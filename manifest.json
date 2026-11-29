@@ -1,0 +1,20 @@
+{
+  "name": "Mayurakshi Result Sheet & ID Card Maker",
+  "short_name": "Mayurakshi Result",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7ff",
+  "theme_color": "#4338ca",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
