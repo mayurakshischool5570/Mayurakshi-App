@@ -255,6 +255,10 @@
 
       <!-- Action Buttons -->
       <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
+          <i data-lucide="cloud" class="w-4 h-4"></i>
+          <span id="cloudSyncTopLabel" class="hidden sm:inline">Cloud Sync</span>
+        </button>
         <button id="btnSettings" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition" title="School & Exam Setup">
           <i data-lucide="settings-2" class="w-4 h-4"></i>
           <span class="hidden lg:inline">Setup</span>
@@ -999,6 +1003,47 @@
                 </button>
                 <button id="btnRestoreJsonBackup" type="button" class="px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold flex items-center gap-1.5 transition">
                   <i data-lucide="folder-up" class="w-3.5 h-3.5"></i> Restore (.json)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CLOUD LIVE SYNC (PHONE ↔ LAPTOP VIA FREE GOOGLE FIREBASE) -->
+          <div id="cloudSyncSetupCard" class="mt-3 pt-3 border-t border-slate-200 bg-sky-50/70 border border-sky-200 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 text-xs font-extrabold text-sky-950">
+                <i data-lucide="cloud" class="w-4 h-4 text-sky-600"></i>
+                <span>Live Cloud Sync (Phone ↔ Laptop)</span>
+              </div>
+              <span id="cloudSyncStatusBadge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">Not Connected</span>
+            </div>
+            <p class="text-[11px] text-sky-900/80 leading-relaxed">
+              Apna free <strong>Firebase Realtime Database URL</strong> aur koi bhi secret code yahan Phone aur Laptop dono me daal dein — photos, students aur marks automatically live sync honge!
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="sm:col-span-2">
+                <label for="cloudDbUrl" class="block text-[11px] font-bold text-sky-900 mb-1">Firebase Realtime Database URL</label>
+                <input id="cloudDbUrl" type="url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full px-2.5 py-1.5 text-xs border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+              </div>
+              <div>
+                <label for="cloudSyncKey" class="block text-[11px] font-bold text-sky-900 mb-1">School Secret Code</label>
+                <input id="cloudSyncKey" type="text" placeholder="e.g. MEAS2026" class="w-full px-2.5 py-1.5 text-xs font-bold uppercase border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-950 cursor-pointer">
+                <input id="cloudAutoSyncToggle" type="checkbox" checked class="rounded border-sky-300 text-sky-600" />
+                <span>Auto-Sync live on every change</span>
+              </label>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btnCloudSaveAndSync" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">
+                  Connect &amp; Sync
+                </button>
+                <button id="btnCloudPushNow" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition" title="Upload this device's data to Cloud">
+                  ↑ Push
+                </button>
+                <button id="btnCloudPullNow" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition" title="Download latest data from Cloud">
+                  ↓ Pull
                 </button>
               </div>
             </div>
@@ -2197,6 +2242,7 @@
           students: state.students
         };
         // Debounced IndexedDB write (350ms) so fast typing with 200+ photos never lags
+        if (typeof scheduleCloudAutoPush === 'function') scheduleCloudAutoPush(clsKey);
         if (window._idbSaveTimer) clearTimeout(window._idbSaveTimer);
         window._idbSaveTimer = setTimeout(() => {
           window._idbSaveTimer = null;
@@ -7699,6 +7745,272 @@
         setTimeout(cleanup, 4000);
       });
 
+      // ==================== 4. LIVE CLOUD SYNC (FIREBASE REALTIME DB · PHONE ↔ LAPTOP) ====================
+      const CLOUD_CFG_KEY = 'mayurakshi_cloud_sync_cfg_v1';
+      let cloudSyncTimer = null;
+      let cloudSyncBusy = false;
+      let cloudLastSyncedTs = 0;
+      const CLOUD_DEVICE_ID = (() => {
+        try {
+          let id = localStorage.getItem('mayurakshi_device_id');
+          if (!id) { id = 'dev_' + Math.random().toString(36).slice(2, 10); localStorage.setItem('mayurakshi_device_id', id); }
+          return id;
+        } catch (e) { return 'dev_' + Math.random().toString(36).slice(2, 10); }
+      })();
+
+      function getCloudConfig() {
+        try {
+          const raw = localStorage.getItem(CLOUD_CFG_KEY);
+          if (!raw) return { url: '', key: 'MEAS2026', auto: true };
+          const parsed = JSON.parse(raw);
+          return {
+            url: String(parsed.url || '').trim().replace(/\/+$/, ''),
+            key: String(parsed.key || 'MEAS2026').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'MEAS2026',
+            auto: parsed.auto !== false
+          };
+        } catch (e) { return { url: '', key: 'MEAS2026', auto: true }; }
+      }
+
+      function saveCloudConfig(cfg) {
+        try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+      }
+
+      function safeCloudKey(clsKey) {
+        return String(clsKey || 'SIXTH').toUpperCase().replace(/[^A-Z0-9]/g, '_');
+      }
+
+      function updateCloudSyncBadges(statusText, tone) {
+        const topBtn = document.getElementById('btnCloudSyncTop');
+        const topLbl = document.getElementById('cloudSyncTopLabel');
+        const badge = document.getElementById('cloudSyncStatusBadge');
+        if (topLbl) topLbl.textContent = statusText;
+        if (badge) {
+          badge.textContent = statusText;
+          badge.className = tone === 'ok'
+            ? 'px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold'
+            : tone === 'busy'
+              ? 'px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-bold'
+              : tone === 'err'
+                ? 'px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold'
+                : 'px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold';
+        }
+        if (topBtn) {
+          topBtn.className = tone === 'ok'
+            ? 'whitespace-nowrap px-2.5 py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition'
+            : tone === 'err'
+              ? 'whitespace-nowrap px-2.5 py-2 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition'
+              : 'whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition';
+        }
+      }
+
+      function populateCloudSetupInputs() {
+        const cfg = getCloudConfig();
+        const uEl = document.getElementById('cloudDbUrl');
+        const kEl = document.getElementById('cloudSyncKey');
+        const aEl = document.getElementById('cloudAutoSyncToggle');
+        if (uEl) uEl.value = cfg.url;
+        if (kEl) kEl.value = cfg.key;
+        if (aEl) aEl.checked = cfg.auto;
+        if (cfg.url) updateCloudSyncBadges('Cloud Ready', 'ok');
+        else updateCloudSyncBadges('Cloud Sync', 'idle');
+      }
+
+      async function cloudPushAllOrClass(onlyClsKey, silent) {
+        const cfg = getCloudConfig();
+        if (!cfg.url) return false;
+        if (cloudSyncBusy) return false;
+        cloudSyncBusy = true;
+        updateCloudSyncBadges('Syncing ↑...', 'busy');
+        try {
+          const base = `${cfg.url}/mayurakshi_sync/${cfg.key}`;
+          const activeCls = (state.config.className || 'SIXTH').toUpperCase();
+          if (!state.classStore) state.classStore = {};
+          state.classStore[activeCls] = {
+            patternId: state.patternId,
+            className: state.config.className,
+            subjects: state.subjects,
+            students: state.students
+          };
+
+          const configRes = await fetch(`${base}/config.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state.config)
+          });
+          if (!configRes.ok) throw new Error(`HTTP ${configRes.status}`);
+
+          const keysToPush = onlyClsKey ? [onlyClsKey] : Object.keys(state.classStore);
+          for (const ck of keysToPush) {
+            if (!state.classStore[ck]) continue;
+            const cRes = await fetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ rawKey: ck, data: state.classStore[ck] })
+            });
+            if (!cRes.ok) throw new Error(`HTTP ${cRes.status}`);
+          }
+
+          const nowTs = Date.now();
+          await fetch(`${base}/meta.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ updatedAt: nowTs, updatedBy: CLOUD_DEVICE_ID, activeClass: activeCls, classKeys: Object.keys(state.classStore) })
+          });
+          cloudLastSyncedTs = nowTs;
+          updateCloudSyncBadges('Synced ✓', 'ok');
+          if (!silent) showToast('All school data uploaded to Cloud!');
+          return true;
+        } catch (err) {
+          updateCloudSyncBadges('Sync Error', 'err');
+          if (!silent) showToast('Cloud Push failed — check Firebase URL & Rules (.read/.write: true).', 'error');
+          return false;
+        } finally {
+          cloudSyncBusy = false;
+        }
+      }
+
+      async function cloudPullFromCloud(silent) {
+        const cfg = getCloudConfig();
+        if (!cfg.url) return false;
+        if (cloudSyncBusy) return false;
+        cloudSyncBusy = true;
+        updateCloudSyncBadges('Syncing ↓...', 'busy');
+        try {
+          const base = `${cfg.url}/mayurakshi_sync/${cfg.key}`;
+          const metaRes = await fetch(`${base}/meta.json`);
+          if (!metaRes.ok) throw new Error(`HTTP ${metaRes.status}`);
+          const meta = await metaRes.json();
+          if (!meta || !meta.updatedAt) {
+            updateCloudSyncBadges('Cloud Empty', 'idle');
+            if (!silent) showToast('Cloud is empty yet — click Push to upload this device first.', 'info');
+            return false;
+          }
+
+          const [cfgRes, clsRes] = await Promise.all([
+            fetch(`${base}/config.json`),
+            fetch(`${base}/classes.json`)
+          ]);
+          const remoteCfg = cfgRes.ok ? await cfgRes.json() : null;
+          const remoteClasses = clsRes.ok ? await clsRes.json() : null;
+
+          if (remoteCfg && typeof remoteCfg === 'object') {
+            state.config = { ...state.config, ...remoteCfg };
+          }
+          if (remoteClasses && typeof remoteClasses === 'object') {
+            if (!state.classStore) state.classStore = {};
+            Object.values(remoteClasses).forEach((entry) => {
+              if (entry && entry.rawKey && entry.data) {
+                state.classStore[entry.rawKey] = entry.data;
+              }
+            });
+            const curKey = (state.config.className || meta.activeClass || 'SIXTH').toUpperCase();
+            const chosen = state.classStore[curKey] || state.classStore[meta.activeClass];
+            if (chosen) {
+              state.patternId = chosen.patternId || CLASS_TO_PATTERN[curKey] || state.patternId;
+              state.subjects = chosen.subjects || state.subjects;
+              state.students = chosen.students || state.students;
+              activeSubId = state.subjects[0] ? state.subjects[0].id : 'hin';
+              selectedReportStudentId = state.students[0] ? state.students[0].id : '';
+              selectedIdCardStudentId = state.students[0] ? state.students[0].id : '';
+            }
+          }
+
+          cloudLastSyncedTs = meta.updatedAt;
+          saveToIndexedDB(state);
+          renderAll();
+          updateCloudSyncBadges('Synced ✓', 'ok');
+          if (!silent) showToast('Latest data synced from Cloud!');
+          return true;
+        } catch (err) {
+          updateCloudSyncBadges('Sync Error', 'err');
+          if (!silent) showToast('Cloud Pull failed — check Firebase URL & internet.', 'error');
+          return false;
+        } finally {
+          cloudSyncBusy = false;
+        }
+      }
+
+      async function checkCloudForUpdatesSilent() {
+        const cfg = getCloudConfig();
+        if (!cfg.url || !cfg.auto || cloudSyncBusy) return;
+        try {
+          const res = await fetch(`${cfg.url}/mayurakshi_sync/${cfg.key}/meta.json`);
+          if (!res.ok) return;
+          const meta = await res.json();
+          if (meta && meta.updatedAt && meta.updatedAt > cloudLastSyncedTs && meta.updatedBy !== CLOUD_DEVICE_ID) {
+            await cloudPullFromCloud(true);
+            showToast('Live update synced from other device!', 'info');
+          }
+        } catch (e) {}
+      }
+
+      function scheduleCloudAutoPush(clsKey) {
+        const cfg = getCloudConfig();
+        if (!cfg.url || !cfg.auto) return;
+        if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(() => {
+          cloudSyncTimer = null;
+          cloudPushAllOrClass(clsKey, true);
+        }, 2000);
+      }
+
+      document.getElementById('btnCloudSyncTop').addEventListener('click', async () => {
+        const cfg = getCloudConfig();
+        if (!cfg.url) {
+          document.getElementById('btnSettings').click();
+          setTimeout(() => {
+            const card = document.getElementById('cloudSyncSetupCard');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 120);
+          return;
+        }
+        await checkCloudForUpdatesSilent();
+        await cloudPushAllOrClass(null, false);
+      });
+
+      document.getElementById('btnCloudSaveAndSync').addEventListener('click', async () => {
+        const url = (document.getElementById('cloudDbUrl').value || '').trim().replace(/\/+$/, '');
+        const key = (document.getElementById('cloudSyncKey').value || 'MEAS2026').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'MEAS2026';
+        const auto = document.getElementById('cloudAutoSyncToggle').checked;
+        if (!url || !url.startsWith('https://')) {
+          showToast('Please paste a valid https:// Firebase Realtime Database URL.', 'error');
+          return;
+        }
+        saveCloudConfig({ url, key, auto });
+        showToast('Connecting to Cloud Sync...', 'info');
+        try {
+          const res = await fetch(`${url}/mayurakshi_sync/${key}/meta.json`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const meta = await res.json();
+          if (meta && meta.updatedAt) {
+            await cloudPullFromCloud(false);
+          } else {
+            await cloudPushAllOrClass(null, false);
+          }
+        } catch (e) {
+          updateCloudSyncBadges('Sync Error', 'err');
+          showToast('Connection failed — verify Firebase URL and Test Mode Rules.', 'error');
+        }
+      });
+
+      document.getElementById('btnCloudPushNow').addEventListener('click', () => {
+        const url = (document.getElementById('cloudDbUrl').value || '').trim().replace(/\/+$/, '');
+        const key = (document.getElementById('cloudSyncKey').value || 'MEAS2026').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'MEAS2026';
+        const auto = document.getElementById('cloudAutoSyncToggle').checked;
+        if (url) saveCloudConfig({ url, key, auto });
+        cloudPushAllOrClass(null, false);
+      });
+
+      document.getElementById('btnCloudPullNow').addEventListener('click', () => {
+        const url = (document.getElementById('cloudDbUrl').value || '').trim().replace(/\/+$/, '');
+        const key = (document.getElementById('cloudSyncKey').value || 'MEAS2026').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'MEAS2026';
+        const auto = document.getElementById('cloudAutoSyncToggle').checked;
+        if (url) saveCloudConfig({ url, key, auto });
+        cloudPullFromCloud(false);
+      });
+
+      setInterval(checkCloudForUpdatesSilent, 25000);
+
       // Initialize Logos & View
       const hLogo = document.getElementById('headerLogoImg'); if (hLogo) hLogo.src = SCHOOL_LOGO_SRC;
       const bLogo = document.getElementById('bannerLogoImg'); if (bLogo) bLogo.src = SCHOOL_LOGO_SRC;
@@ -7715,6 +8027,10 @@
           saveToIndexedDB(state);
         }
         refreshBackupReminderUI();
+        populateCloudSetupInputs();
+        if (getCloudConfig().url && getCloudConfig().auto) {
+          setTimeout(checkCloudForUpdatesSilent, 1200);
+        }
       });
     })();
   </script>
