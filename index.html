@@ -7495,20 +7495,26 @@
                 <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;font-size:${d.font};">
                   <thead>
                     <tr style="background:#e2e8f0;font-weight:800;color:#000000;">
-                      <th ${hasOralSplit ? 'rowspan="2"' : ''} style="border:1px solid #000000;padding:3px 2px;text-align:center;width:3.5%;">S.No</th>
-                      <th ${hasOralSplit ? 'rowspan="2"' : ''} style="border:1px solid #000000;padding:3px 2px;text-align:center;width:5%;">SR</th>
-                      <th ${hasOralSplit ? 'rowspan="2"' : ''} style="border:1px solid #000000;padding:3px 2px;text-align:center;width:5%;">ROLL</th>
-                      <th ${hasOralSplit ? 'rowspan="2"' : ''} style="border:1px solid #000000;padding:3px 6px;text-align:left;width:20%;">STUDENT NAME</th>
-                      ${subjectsList.map((sub) => `<th ${hasOralSplit ? 'colspan="2"' : ''} style="border:1px solid #000000;padding:3px 2px;text-align:center;text-transform:uppercase;">${escapeHtml(sub.name)}${!hasOralSplit ? ` (${writtenMax})` : ''}</th>`).join('')}
-                      <th ${hasOralSplit ? 'rowspan="2"' : ''} style="border:1px solid #000000;padding:3px 2px;text-align:center;width:6.5%;background:#cbd5e1;">TOTAL</th>
-                      <th ${hasOralSplit ? 'rowspan="2"' : ''} style="border:1px solid #000000;padding:3px 2px;text-align:center;width:5.5%;">REMARK</th>
+                      <th style="border:1px solid #000000;${hasOralSplit ? 'border-bottom:none;' : ''}padding:4px 2px 6px 2px;text-align:center;width:3.5%;vertical-align:middle;">S.No</th>
+                      <th style="border:1px solid #000000;${hasOralSplit ? 'border-bottom:none;' : ''}padding:4px 2px 6px 2px;text-align:center;width:5%;vertical-align:middle;">SR</th>
+                      <th style="border:1px solid #000000;${hasOralSplit ? 'border-bottom:none;' : ''}padding:4px 2px 6px 2px;text-align:center;width:5%;vertical-align:middle;">ROLL</th>
+                      <th style="border:1px solid #000000;${hasOralSplit ? 'border-bottom:none;' : ''}padding:4px 6px 6px 6px;text-align:left;width:20%;vertical-align:middle;">STUDENT NAME</th>
+                      ${subjectsList.map((sub) => `<th ${hasOralSplit ? 'colspan="2"' : ''} style="border:1px solid #000000;padding:4px 2px 6px 2px;text-align:center;text-transform:uppercase;vertical-align:middle;">${escapeHtml(sub.name)}${!hasOralSplit ? ` (${writtenMax})` : ''}</th>`).join('')}
+                      <th style="border:1px solid #000000;${hasOralSplit ? 'border-bottom:none;' : ''}padding:4px 2px 6px 2px;text-align:center;width:6.5%;background:#cbd5e1;vertical-align:middle;">TOTAL</th>
+                      <th style="border:1px solid #000000;${hasOralSplit ? 'border-bottom:none;' : ''}padding:4px 2px 6px 2px;text-align:center;width:5.5%;vertical-align:middle;">REMARK</th>
                     </tr>
                     ${hasOralSplit ? `
                     <tr style="background:#f1f5f9;font-weight:800;color:#000000;font-size:10.5px;">
+                      <th style="border:1px solid #000000;border-top:none;background:#e2e8f0;padding:0;"></th>
+                      <th style="border:1px solid #000000;border-top:none;background:#e2e8f0;padding:0;"></th>
+                      <th style="border:1px solid #000000;border-top:none;background:#e2e8f0;padding:0;"></th>
+                      <th style="border:1px solid #000000;border-top:none;background:#e2e8f0;padding:0;"></th>
                       ${subjectsList.map(() => `
-                        <th style="border:1px solid #000000;padding:2px 2px;text-align:center;">Oral<br/>(${oralMax})</th>
-                        <th style="border:1px solid #000000;padding:2px 2px;text-align:center;">Wr<br/>(${writtenMax})</th>
+                        <th style="border:1px solid #000000;padding:3px 2px 6px 2px;text-align:center;line-height:1.15;">Oral<br/>(${oralMax})</th>
+                        <th style="border:1px solid #000000;padding:3px 2px 6px 2px;text-align:center;line-height:1.15;">Wr<br/>(${writtenMax})</th>
                       `).join('')}
+                      <th style="border:1px solid #000000;border-top:none;background:#cbd5e1;padding:0;"></th>
+                      <th style="border:1px solid #000000;border-top:none;background:#e2e8f0;padding:0;"></th>
                     </tr>` : ''}
                   </thead>
                   <tbody>
@@ -7786,16 +7792,12 @@
                         const bottomBorder = isLastSub ? '2px solid #000000' : '1px solid #94a3b8';
                         return `
                           <tr>
-                            ${sIdx === 0 ? `
-                              <td rowspan="${subCount}" style="border:1px solid #000000;border-bottom:2px solid #000000;text-align:center;vertical-align:middle;font-weight:800;padding:2px;">${item.sno}</td>
-                              <td rowspan="${subCount}" style="border:1px solid #000000;border-bottom:2px solid #000000;text-align:center;vertical-align:middle;font-weight:800;padding:2px;">${escapeHtml(item.roll)}</td>
-                              <td rowspan="${subCount}" style="border:1px solid #000000;border-bottom:2px solid #000000;text-align:left;vertical-align:middle;font-weight:800;padding:3px 5px;text-transform:uppercase;line-height:1.2;">${escapeHtml(item.name)}${item.sr ? `<div style="font-size:9.5px;font-weight:600;color:#475569;">SR: ${escapeHtml(item.sr)}</div>` : ''}</td>
-                            ` : ''}
+                            <td style="border-left:1px solid #000000;border-right:1px solid #000000;border-top:${sIdx === 0 ? '1px solid #000000' : 'none'};border-bottom:${isLastSub ? '2px solid #000000' : 'none'};text-align:center;vertical-align:middle;font-weight:800;padding:1px 2px;">${sIdx === 0 ? item.sno : ''}</td>
+                            <td style="border-left:1px solid #000000;border-right:1px solid #000000;border-top:${sIdx === 0 ? '1px solid #000000' : 'none'};border-bottom:${isLastSub ? '2px solid #000000' : 'none'};text-align:center;vertical-align:middle;font-weight:800;padding:1px 2px;">${sIdx === 0 ? escapeHtml(item.roll) : ''}</td>
+                            <td style="border-left:1px solid #000000;border-right:1px solid #000000;border-top:${sIdx === 0 ? '1px solid #000000' : 'none'};border-bottom:${isLastSub ? '2px solid #000000' : 'none'};text-align:left;vertical-align:middle;font-weight:800;padding:1px 5px;text-transform:uppercase;white-space:nowrap;">${sIdx === 0 ? escapeHtml(item.name) : (sIdx === 1 && item.sr ? `<span style="font-size:9.5px;font-weight:600;color:#475569;">SR: ${escapeHtml(item.sr)}</span>` : '')}</td>
                             <td style="border:1px solid #000000;border-bottom:${bottomBorder};height:${rowH};padding:1px 5px;font-weight:700;text-transform:uppercase;background:#f8fafc;white-space:nowrap;">${escapeHtml(sb.name)}</td>
                             ${termCols.map((c) => `<td style="border:1px solid #000000;border-bottom:${bottomBorder};height:${rowH};text-align:center;font-weight:${c.bold ? '900' : '700'};background:${c.bold ? '#f8fafc' : '#ffffff'};">${res ? c.getVal(res) : ''}</td>`).join('')}
-                            ${sIdx === 0 ? `
-                              <td rowspan="${subCount}" style="border:1px solid #000000;border-bottom:2px solid #000000;text-align:center;vertical-align:middle;font-weight:900;font-size:13px;background:#f1f5f9;">${isFilled && hasStudentAny ? studentGrand : ''}</td>
-                            ` : ''}
+                            <td style="border-left:1px solid #000000;border-right:1px solid #000000;border-top:${sIdx === 0 ? '1px solid #000000' : 'none'};border-bottom:${isLastSub ? '2px solid #000000' : 'none'};text-align:center;vertical-align:middle;font-weight:900;font-size:12.5px;background:#f1f5f9;">${sIdx === 0 && isFilled && hasStudentAny ? studentGrand : ''}</td>
                           </tr>
                         `;
                       }).join('');
@@ -7866,21 +7868,25 @@
                 <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;font-size:${d.subFont};">
                   <thead>
                     <tr style="background:#e2e8f0;font-weight:800;color:#000000;">
-                      <th rowspan="2" style="border:1px solid #000000;padding:3px 2px;text-align:center;width:3.2%;">S.No</th>
-                      <th rowspan="2" style="border:1px solid #000000;padding:3px 2px;text-align:center;width:4.8%;">SR</th>
-                      <th rowspan="2" style="border:1px solid #000000;padding:3px 2px;text-align:center;width:4.8%;">ROLL</th>
-                      <th rowspan="2" style="border:1px solid #000000;padding:3px 5px;text-align:left;width:16%;">STUDENT NAME</th>
-                      ${coList.map((co) => `<th colspan="7" style="border:1.5px solid #000000;padding:3px 2px;text-align:center;text-transform:uppercase;background:#dbeafe;">${escapeHtml(co)}</th>`).join('')}
+                      <th style="border:1px solid #000000;border-bottom:none;padding:4px 2px 6px 2px;text-align:center;width:3.2%;">S.No</th>
+                      <th style="border:1px solid #000000;border-bottom:none;padding:4px 2px 6px 2px;text-align:center;width:4.8%;">SR</th>
+                      <th style="border:1px solid #000000;border-bottom:none;padding:4px 2px 6px 2px;text-align:center;width:4.8%;">ROLL</th>
+                      <th style="border:1px solid #000000;border-bottom:none;padding:4px 5px 6px 5px;text-align:left;width:16%;">STUDENT NAME</th>
+                      ${coList.map((co) => `<th colspan="7" style="border:1.5px solid #000000;padding:4px 2px 6px 2px;text-align:center;text-transform:uppercase;background:#dbeafe;">${escapeHtml(co)}</th>`).join('')}
                     </tr>
                     <tr style="background:#f1f5f9;font-weight:800;color:#000000;font-size:10px;">
+                      <th style="border:1px solid #000000;border-top:none;background:#e2e8f0;padding:0;"></th>
+                      <th style="border:1px solid #000000;border-top:none;background:#e2e8f0;padding:0;"></th>
+                      <th style="border:1px solid #000000;border-top:none;background:#e2e8f0;padding:0;"></th>
+                      <th style="border:1px solid #000000;border-top:none;background:#e2e8f0;padding:0;"></th>
                       ${coList.map(() => `
-                        <th style="border:1px solid #000000;padding:2px 1px;text-align:center;">I</th>
-                        <th style="border:1px solid #000000;padding:2px 1px;text-align:center;">II</th>
-                        <th style="border:1px solid #000000;padding:2px 1px;text-align:center;">III</th>
-                        <th style="border:1px solid #000000;padding:2px 1px;text-align:center;">IV</th>
-                        <th style="border:1px solid #000000;padding:2px 1px;text-align:center;">V</th>
-                        <th style="border:1px solid #000000;padding:2px 1px;text-align:center;background:#e2e8f0;">Tot</th>
-                        <th style="border:1px solid #000000;border-right:1.5px solid #000000;padding:2px 1px;text-align:center;background:#e2e8f0;">Gr</th>
+                        <th style="border:1px solid #000000;padding:3px 1px 5px 1px;text-align:center;">I</th>
+                        <th style="border:1px solid #000000;padding:3px 1px 5px 1px;text-align:center;">II</th>
+                        <th style="border:1px solid #000000;padding:3px 1px 5px 1px;text-align:center;">III</th>
+                        <th style="border:1px solid #000000;padding:3px 1px 5px 1px;text-align:center;">IV</th>
+                        <th style="border:1px solid #000000;padding:3px 1px 5px 1px;text-align:center;">V</th>
+                        <th style="border:1px solid #000000;padding:3px 1px 5px 1px;text-align:center;background:#e2e8f0;">Tot</th>
+                        <th style="border:1px solid #000000;border-right:1.5px solid #000000;padding:3px 1px 5px 1px;text-align:center;background:#e2e8f0;">Gr</th>
                       `).join('')}
                     </tr>
                   </thead>
