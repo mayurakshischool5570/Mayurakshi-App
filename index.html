@@ -1018,12 +1018,12 @@
               <span id="cloudSyncStatusBadge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">Not Connected</span>
             </div>
             <p class="text-[11px] text-sky-900/80 leading-relaxed">
-              Apna free <strong>Firebase Realtime Database URL</strong> aur koi bhi secret code yahan Phone aur Laptop dono me daal dein — photos, students aur marks automatically live sync honge!
+              School ka Cloud Server pehle se set hai — staff ko bas <strong>School Secret Code</strong> daal kar <strong>Connect &amp; Sync</strong> dabana hai!
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div class="sm:col-span-2">
                 <label for="cloudDbUrl" class="block text-[11px] font-bold text-sky-900 mb-1">Firebase Realtime Database URL</label>
-                <input id="cloudDbUrl" type="url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full px-2.5 py-1.5 text-xs border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+                <input id="cloudDbUrl" type="url" value="https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app" placeholder="https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full px-2.5 py-1.5 text-xs border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
               </div>
               <div>
                 <label for="cloudSyncKey" class="block text-[11px] font-bold text-sky-900 mb-1">School Secret Code</label>
@@ -7758,17 +7758,22 @@
         } catch (e) { return 'dev_' + Math.random().toString(36).slice(2, 10); }
       })();
 
+      const DEFAULT_SCHOOL_CLOUD_URL = 'https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app';
+
       function getCloudConfig() {
         try {
           const raw = localStorage.getItem(CLOUD_CFG_KEY);
-          if (!raw) return { url: '', key: 'MEAS2026', auto: true };
+          if (!raw) return { url: DEFAULT_SCHOOL_CLOUD_URL, key: '', auto: true, connected: false };
           const parsed = JSON.parse(raw);
+          const u = String(parsed.url || DEFAULT_SCHOOL_CLOUD_URL).trim().replace(/^https?:\/\//i, 'https://').replace(/\/+$/, '');
+          const k = String(parsed.key || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
           return {
-            url: String(parsed.url || '').trim().replace(/^https?:\/\//i, 'https://').replace(/\/+$/, ''),
-            key: String(parsed.key || 'MEAS2026').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'MEAS2026',
-            auto: parsed.auto !== false
+            url: u || DEFAULT_SCHOOL_CLOUD_URL,
+            key: k,
+            auto: parsed.auto !== false,
+            connected: Boolean(u && k)
           };
-        } catch (e) { return { url: '', key: 'MEAS2026', auto: true }; }
+        } catch (e) { return { url: DEFAULT_SCHOOL_CLOUD_URL, key: '', auto: true, connected: false }; }
       }
 
       function saveCloudConfig(cfg) {
@@ -7808,16 +7813,16 @@
         const uEl = document.getElementById('cloudDbUrl');
         const kEl = document.getElementById('cloudSyncKey');
         const aEl = document.getElementById('cloudAutoSyncToggle');
-        if (uEl) uEl.value = cfg.url;
-        if (kEl) kEl.value = cfg.key;
+        if (uEl) uEl.value = cfg.url || DEFAULT_SCHOOL_CLOUD_URL;
+        if (kEl) kEl.value = cfg.key || '';
         if (aEl) aEl.checked = cfg.auto;
-        if (cfg.url) updateCloudSyncBadges('Cloud Ready', 'ok');
+        if (cfg.connected) updateCloudSyncBadges('Cloud Ready', 'ok');
         else updateCloudSyncBadges('Cloud Sync', 'idle');
       }
 
       async function cloudPushAllOrClass(onlyClsKey, silent) {
         const cfg = getCloudConfig();
-        if (!cfg.url) return false;
+        if (!cfg.url || !cfg.key) return false;
         if (cloudSyncBusy) return false;
         cloudSyncBusy = true;
         updateCloudSyncBadges('Syncing ↑...', 'busy');
@@ -7871,7 +7876,7 @@
 
       async function cloudPullFromCloud(silent) {
         const cfg = getCloudConfig();
-        if (!cfg.url) return false;
+        if (!cfg.url || !cfg.key) return false;
         if (cloudSyncBusy) return false;
         cloudSyncBusy = true;
         updateCloudSyncBadges('Syncing ↓...', 'busy');
@@ -7933,7 +7938,7 @@
 
       async function checkCloudForUpdatesSilent() {
         const cfg = getCloudConfig();
-        if (!cfg.url || !cfg.auto || cloudSyncBusy) return;
+        if (!cfg.connected || !cfg.auto || cloudSyncBusy) return;
         try {
           const res = await fetch(`${cfg.url}/mayurakshi_sync/${cfg.key}/meta.json`);
           if (!res.ok) return;
@@ -7947,7 +7952,7 @@
 
       function scheduleCloudAutoPush(clsKey) {
         const cfg = getCloudConfig();
-        if (!cfg.url || !cfg.auto) return;
+        if (!cfg.connected || !cfg.auto) return;
         if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
         cloudSyncTimer = setTimeout(() => {
           cloudSyncTimer = null;
@@ -7957,7 +7962,7 @@
 
       document.getElementById('btnCloudSyncTop').addEventListener('click', async () => {
         const cfg = getCloudConfig();
-        if (!cfg.url) {
+        if (!cfg.connected) {
           document.getElementById('btnSettings').click();
           setTimeout(() => {
             const card = document.getElementById('cloudSyncSetupCard');
@@ -8029,7 +8034,7 @@
         }
         refreshBackupReminderUI();
         populateCloudSetupInputs();
-        if (getCloudConfig().url && getCloudConfig().auto) {
+        if (getCloudConfig().connected && getCloudConfig().auto) {
           setTimeout(checkCloudForUpdatesSilent, 1200);
         }
       });
