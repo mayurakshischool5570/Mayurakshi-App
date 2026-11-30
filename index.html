@@ -5766,11 +5766,11 @@
         `).join('') + (allMatches.length > 120 ? `<tr><td colspan="9" class="py-2 text-center text-xs text-slate-500 bg-slate-50">Showing first 120 of ${allMatches.length} matches — type a Name or SR No. to narrow results.</td></tr>` : '');
       }
 
-      document.getElementById('studentsSearchInput').addEventListener('input', () => renderStudentsDetailsTable());
-      document.getElementById('studentsSearchScope').addEventListener('change', () => renderStudentsDetailsTable());
+      document.getElementById('studentsSearchInput').addEventListener('input', () => renderStudentsDetailsTab());
+      document.getElementById('studentsSearchScope').addEventListener('change', () => renderStudentsDetailsTab());
       document.getElementById('btnClearStudentSearch').addEventListener('click', () => {
         document.getElementById('studentsSearchInput').value = '';
-        renderStudentsDetailsTable();
+        renderStudentsDetailsTab();
       });
 
       document.getElementById('allClassesSearchBody').addEventListener('click', (e) => {
@@ -7371,7 +7371,7 @@
         const card = document.querySelector('#idCardsContainer .id-card-unit');
         if (!card) { showToast('No ID card available to share.', 'error'); return; }
         showToast('Preparing ID Card Photo for WhatsApp...', 'info');
-        const cv = await captureIdCardElement(card);
+        const cv = await captureIdCardCanvas(card);
         if (!cv) return;
         const st = state.students.find((s) => s.id === selectedIdCardStudentId);
         const safeName = st ? st.name.replace(/[^a-z0-9]+/gi, '_') : 'Student';
@@ -7396,7 +7396,7 @@
         const { jsPDF } = window.jspdf;
         if (cards.length === 1) {
           showToast('Preparing ID Card PDF for WhatsApp...', 'info');
-          const cv = await captureIdCardElement(cards[0]);
+          const cv = await captureIdCardCanvas(cards[0]);
           if (!cv) return;
           const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
           const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
@@ -7420,7 +7420,7 @@
         const positions = [[12, 10], [110, 10], [12, 105], [110, 105], [12, 200], [110, 200]];
         for (let i = 0; i < cards.length; i++) {
           if (i > 0 && i % 6 === 0) pdf.addPage();
-          const cv = await captureIdCardElement(cards[i]);
+          const cv = await captureIdCardCanvas(cards[i]);
           const [x, y] = positions[i % 6];
           const maxW = 86, maxH = 88;
           const r = Math.min(maxW / cv.width, maxH / cv.height);
@@ -9164,7 +9164,7 @@
           if (btn.dataset.fixName) {
             document.getElementById('studentsSearchScope').value = 'class';
             document.getElementById('studentsSearchInput').value = btn.dataset.fixName;
-            renderStudentsDetailsTable();
+            renderStudentsDetailsTab();
           }
         } else {
           switchTab('marks');
