@@ -4852,12 +4852,27 @@
       document.getElementById('btnBroadsheetAllClassesExcel').addEventListener('click', exportAllClassesExcel);
 
       // Photo & PDF Capture Helpers (Uses fixed 1120px A4-Landscape offscreen stage so mobile exports NEVER clip!)
-      // Compensate for html2canvas vertical text-baseline downward shift inside colored pills/badges
+      // Compensate for html2canvas vertical text-baseline downward shift inside colored pills AND all table cells
       function fixHtml2CanvasTextAlignment(clonedDoc) {
+        const view = clonedDoc.defaultView;
         clonedDoc.querySelectorAll('.hc-pill-text').forEach((el) => {
-          const fs = parseFloat(clonedDoc.defaultView.getComputedStyle(el).fontSize) || 16;
+          const fs = parseFloat(view.getComputedStyle(el).fontSize) || 16;
           el.style.position = 'relative';
           el.style.top = `${-Math.round(fs * 0.34)}px`;
+        });
+        clonedDoc.querySelectorAll('.blank-export-unit td, .blank-export-unit th, .sheet-outer-frame td, .sheet-outer-frame th, .school-cert-export-unit td, .school-cert-export-unit th, .cert-export-target td, .cert-export-target th, .id-card-unit td').forEach((cell) => {
+          if (cell.querySelector('table, img, .hc-pill-text')) return;
+          const txt = (cell.textContent || '').trim();
+          if (!txt) return;
+          const cs = view.getComputedStyle(cell);
+          if (cs.verticalAlign === 'bottom' || cs.verticalAlign === 'top') return;
+          const fs = parseFloat(cs.fontSize) || 12;
+          const lift = Math.max(3, Math.round(fs * 0.38));
+          const curTop = parseFloat(cs.paddingTop) || 0;
+          const curBot = parseFloat(cs.paddingBottom) || 0;
+          cell.style.verticalAlign = 'middle';
+          cell.style.paddingTop = `${Math.max(0, curTop - Math.round(lift * 0.4))}px`;
+          cell.style.paddingBottom = `${curBot + lift}px`;
         });
       }
 
@@ -7353,14 +7368,15 @@
       });
 
       document.getElementById('btnShareIdCardPngWa').addEventListener('click', async () => {
-        const card = document.querySelector('#idCardPreviewContainer .id-card-frame');
-        if (!card) return;
+        const card = document.querySelector('#idCardsContainer .id-card-unit');
+        if (!card) { showToast('No ID card available to share.', 'error'); return; }
         showToast('Preparing ID Card Photo for WhatsApp...', 'info');
         const cv = await captureIdCardElement(card);
         if (!cv) return;
         const st = state.students.find((s) => s.id === selectedIdCardStudentId);
         const safeName = st ? st.name.replace(/[^a-z0-9]+/gi, '_') : 'Student';
         cv.toBlob(async (blob) => {
+          cv.width = 0; cv.height = 0;
           if (!blob) return;
           const fileName = `ID_Card_${safeName}.png`;
           const file = new File([blob], fileName, { type: 'image/png' });
@@ -7375,24 +7391,48 @@
       });
 
       document.getElementById('btnShareIdCardPdfWa').addEventListener('click', async () => {
-        const card = document.querySelector('#idCardPreviewContainer .id-card-frame');
-        if (!card || !window.jspdf) return;
-        showToast('Preparing ID Card PDF for WhatsApp...', 'info');
-        const cv = await captureIdCardElement(card);
-        if (!cv) return;
+        const cards = Array.from(document.querySelectorAll('#idCardsContainer .id-card-unit'));
+        if (!cards.length || !window.jspdf) { showToast('No ID card available to share.', 'error'); return; }
         const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [86, 128] });
-        pdf.addImage(cv.toDataURL('image/png'), 'PNG', 0, 0, 86, 128, undefined, 'FAST');
-        const st = state.students.find((s) => s.id === selectedIdCardStudentId);
-        const safeName = st ? st.name.replace(/[^a-z0-9]+/gi, '_') : 'Student';
-        const fileName = `ID_Card_${safeName}.pdf`;
-        const blob = pdf.output('blob');
-        const file = new File([blob], fileName, { type: 'application/pdf' });
-        const caption = `${state.config.schoolName} — Student ID Card (${st ? st.name : ''}, Class ${state.config.className})`;
+        if (cards.length === 1) {
+          showToast('Preparing ID Card PDF for WhatsApp...', 'info');
+          const cv = await captureIdCardElement(cards[0]);
+          if (!cv) return;
+          const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+          const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+          const cardW = 86, cardH = (cv.height / cv.width) * cardW;
+          pdf.addImage(cv.toDataURL('image/png'), 'PNG', (pw - cardW) / 2, (ph - cardH) / 2, cardW, cardH, undefined, 'FAST');
+          cv.width = 0; cv.height = 0;
+          const st = state.students.find((s) => s.id === selectedIdCardStudentId);
+          const safeName = st ? st.name.replace(/[^a-z0-9]+/gi, '_') : 'Student';
+          const fileName = `ID_Card_${safeName}.pdf`;
+          const file = new File([pdf.output('blob')], fileName, { type: 'application/pdf' });
+          const caption = `${state.config.schoolName} — Student ID Card (${st ? st.name : ''}, Class ${state.config.className})`;
+          await shareOrDownloadFile(file, () => {
+            pdf.save(fileName);
+            showToast('ID Card PDF downloaded — attach it in WhatsApp!');
+          }, caption);
+          return;
+        }
+        // Batch 6-per-A4 PDF share when Show All ID Cards is checked
+        showToast(`Preparing ${cards.length} ID Cards PDF for WhatsApp...`, 'info');
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const positions = [[12, 10], [110, 10], [12, 105], [110, 105], [12, 200], [110, 200]];
+        for (let i = 0; i < cards.length; i++) {
+          if (i > 0 && i % 6 === 0) pdf.addPage();
+          const cv = await captureIdCardElement(cards[i]);
+          const [x, y] = positions[i % 6];
+          const maxW = 86, maxH = 88;
+          const r = Math.min(maxW / cv.width, maxH / cv.height);
+          pdf.addImage(cv.toDataURL('image/png'), 'PNG', x, y, cv.width * r, cv.height * r, undefined, 'FAST');
+          cv.width = 0; cv.height = 0;
+        }
+        const fileName = `${getSafeFileBase('All_ID_Cards')}.pdf`;
+        const file = new File([pdf.output('blob')], fileName, { type: 'application/pdf' });
         await shareOrDownloadFile(file, () => {
           pdf.save(fileName);
-          showToast('ID Card PDF downloaded — attach it in WhatsApp!');
-        }, caption);
+          showToast('Batch ID Cards PDF downloaded — attach it in WhatsApp!');
+        }, `${state.config.schoolName} — Class ${state.config.className} ID Cards`);
       });
 
       document.getElementById('btnPrintIdCard').addEventListener('click', () => triggerPrintWithOrientation('portrait'));
