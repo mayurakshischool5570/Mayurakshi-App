@@ -469,6 +469,9 @@
             <button id="btnOpenPromoteModal" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Promote Pass Students to Next Class for New Session">
               <i data-lucide="arrow-up-circle" class="w-4 h-4"></i> Promote Class
             </button>
+            <button id="btnOpenAutoRollModal" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-2xs transition" title="Assign Roll Numbers safely (New Admissions Only or Fresh A-Z)">
+              <i data-lucide="hash" class="w-4 h-4"></i> Auto Roll No.
+            </button>
             <button id="btnAddStudentFromDetails" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
               <i data-lucide="user-plus" class="w-4 h-4"></i> Add New Student
             </button>
@@ -478,8 +481,15 @@
           </div>
         </div>
         <div class="text-xs text-indigo-700 bg-indigo-50/70 border border-indigo-100 rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-          <span><strong>Live Connected:</strong> Yahan jo bhi Student Details (Photo, SR No., Roll No., Name, Father's/Mother's Name, DOB, Attendance) fill karenge, wo automatically <strong>Marking Sheet</strong> aur <strong>Report Card</strong> me sync ho jayengi!</span>
-          <span id="studentsCountBadge" class="font-bold text-indigo-900">0 Students</span>
+          <span><strong>Live Connected:</strong> Details automatically <strong>Marking Sheet</strong> &amp; <strong>Report Card</strong> me sync hoti hain. Attendance me sirf present days likhne par class ki Max Attendance apne aap lag jayegi!</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-1.5 bg-white border border-indigo-200 rounded-lg px-2 py-1 shadow-2xs">
+              <label for="classMaxAttendanceInput" class="font-bold text-indigo-900 whitespace-nowrap">Class Max Att.:</label>
+              <input id="classMaxAttendanceInput" type="number" min="1" max="366" placeholder="e.g. 352" class="w-16 text-center px-1.5 py-0.5 text-xs font-extrabold border border-indigo-200 rounded bg-indigo-50/50 text-indigo-950 focus:outline-none focus:border-indigo-500" />
+              <button id="btnApplyClassMaxAtt" type="button" class="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition">Apply</button>
+            </div>
+            <span id="studentsCountBadge" class="font-bold text-indigo-900">0 Students</span>
+          </div>
         </div>
       </div>
 
@@ -578,6 +588,12 @@
             <button id="btnBlankFormats" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Download neat blank handwritten marks entry sheets (All Subjects or Subject-wise PDF)">
               <i data-lucide="clipboard-list" class="w-4 h-4"></i> Blank Entry Sheets
             </button>
+            <button id="btnOpenCoAutoFill" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Auto-fill Co-Scholastic (I-V) marks for the whole class in 1 click">
+              <i data-lucide="wand-2" class="w-4 h-4"></i> Auto-Fill Co-Scholastic
+            </button>
+            <button id="btnOpenMissingCheck" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Check missing photos, empty marks, missing DOB/SR, or duplicate roll numbers before printing">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i> Check Missing Data
+            </button>
             <button id="btnSyncMasterExcel" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Re-import edited 5-sheet Master Excel (.xlsx) to update both Details & Term Marks">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sync Master Excel
             </button>
@@ -675,6 +691,9 @@
           </button>
           <button id="btnReportShare" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="share-2" class="w-4 h-4"></i> Share
+          </button>
+          <button id="btnOpenParentWaList" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Send results directly to each parent's saved WhatsApp number in 1 click">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Parent WhatsApp List
           </button>
           <button id="btnPrintReportCard" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
             <i data-lucide="printer" class="w-4 h-4"></i> Print Report Card
@@ -820,6 +839,10 @@
               <option value="NINTH">Class 9 — NINTH (1200M)</option>
               <option value="TENTH">Class 10 — TENTH (1200M)</option>
           </select>
+          <label class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 ml-1 cursor-pointer">
+            <input id="broadsheetShowPhotoToggle" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+            <span>Show Photos</span>
+          </label>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btnBroadsheetPdf" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
@@ -830,6 +853,9 @@
           </button>
           <button id="btnBroadsheetExcel" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition" title="Download Complete 4-Sheet Formula-Linked Editable Master Excel">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Master Excel (.xlsx)
+          </button>
+          <button id="btnBroadsheetAllClassesExcel" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Export ALL saved classes (Details + Results + School Toppers) into one Excel workbook">
+            <i data-lucide="layers" class="w-4 h-4"></i> All-Classes Master Excel
           </button>
           <button id="btnBroadsheetShare" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="share-2" class="w-4 h-4"></i> Share
@@ -1607,7 +1633,14 @@
       <!-- Scrollable Body (Controls + Actions + Preview scroll smoothly together on mobile & desktop) -->
       <div class="flex-1 overflow-y-auto overscroll-contain">
       <!-- Controls Bar -->
-      <div class="px-4 sm:px-5 py-3 bg-slate-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-end text-xs">
+      <div class="px-4 sm:px-5 py-3 bg-slate-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-end text-xs">
+        <div>
+          <label for="blankSheetMode" class="block font-bold text-slate-600 mb-1">Sheet Mode</label>
+          <select id="blankSheetMode" class="w-full px-2.5 py-1.5 font-bold border border-emerald-300 rounded-lg bg-emerald-50/70 text-emerald-900 focus:outline-none">
+            <option value="blank">Blank (Handwritten Entry)</option>
+            <option value="filled">Filled (Verify Marks)</option>
+          </select>
+        </div>
         <div>
           <label for="blankClassSelect" class="block font-bold text-slate-600 mb-1">1. Select Class</label>
           <select id="blankClassSelect" class="w-full px-2.5 py-1.5 font-bold border border-indigo-200 rounded-lg bg-white text-indigo-900 focus:outline-none">
@@ -1632,6 +1665,8 @@
             <option value="all_combined">All Subjects Combined</option>
             <option value="single_subject">Single Subject Detailed (Term-wise)</option>
             <option value="all_separate">All Subjects Separate (Each Subject)</option>
+            <option value="all_main_complete">All Main Subjects Full (3 Tests + HY + Yearly + Grand Total)</option>
+            <option value="coscholastic_only">Co-Scholastic Subjects Separate (I–V, Total, Grade)</option>
           </select>
         </div>
         <div id="blankSubjectWrap" class="hidden">
@@ -1657,6 +1692,14 @@
             <option value="30">30 Students / Sheet</option>
             <option value="40">40 Students / Sheet</option>
             <option value="50">50 Students / Sheet</option>
+          </select>
+        </div>
+        <div>
+          <label for="blankOrientSelect" class="block font-bold text-slate-600 mb-1">Page Layout</label>
+          <select id="blankOrientSelect" class="w-full px-2.5 py-1.5 font-bold border border-slate-200 rounded-lg bg-white text-slate-800 focus:outline-none">
+            <option value="auto">Auto (Smart Best Fit)</option>
+            <option value="landscape">A4 Landscape (Wide)</option>
+            <option value="portrait">A4 Portrait (Tall)</option>
           </select>
         </div>
       </div>
@@ -1883,6 +1926,184 @@
         </div>
 
         <div id="schoolCertPreview" class="p-3 sm:p-5 overflow-x-auto bg-slate-100"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: 1-CLICK CO-SCHOLASTIC AUTO-FILL -->
+  <div id="modalCoAutoFill" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-violet-50/70">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-violet-600 text-white flex items-center justify-center">
+            <i data-lucide="wand-2" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">1-Click Co-Scholastic Auto-Fill</h3>
+            <p id="coAutoFillSub" class="text-[11px] text-slate-600">Fill I–V marks for all students in this class</p>
+          </div>
+        </div>
+        <button data-close-modal="modalCoAutoFill" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3.5 text-sm">
+        <div>
+          <label for="coFillPreset" class="block text-xs font-bold text-slate-600 mb-1">Choose Marks Pattern (out of 20 each)</label>
+          <select id="coFillPreset" class="w-full px-3 py-2 text-xs sm:text-sm font-semibold border border-violet-200 rounded-xl bg-white text-slate-800">
+            <option value="rand_18_20">Natural Mix: 18 to 20 (Grade A · Recommended)</option>
+            <option value="rand_17_19">Natural Mix: 17 to 19 (Grade A/B)</option>
+            <option value="fixed_20">Fixed: 20 / 20 in every box</option>
+            <option value="fixed_19">Fixed: 19 / 20 in every box</option>
+            <option value="fixed_18">Fixed: 18 / 20 in every box</option>
+          </select>
+        </div>
+        <div>
+          <label for="coFillScope" class="block text-xs font-bold text-slate-600 mb-1">Apply To</label>
+          <select id="coFillScope" class="w-full px-3 py-2 text-xs sm:text-sm font-semibold border border-slate-200 rounded-xl bg-white text-slate-800">
+            <option value="empty_only">Empty Boxes Only (Safe — keeps existing marks)</option>
+            <option value="overwrite_all">Overwrite All Co-Scholastic Boxes in Class</option>
+          </select>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+        <button data-close-modal="modalCoAutoFill" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
+        <button id="btnRunCoAutoFill" class="px-4 py-2 text-xs sm:text-sm font-bold bg-violet-600 hover:bg-violet-700 text-white rounded-lg shadow-sm transition">
+          Auto-Fill Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: MISSING MARKS & MISSING PHOTO CHECKER -->
+  <div id="modalMissingCheck" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-rose-50/70 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Pre-Print Missing Data Checker</h3>
+            <p id="missingCheckSub" class="text-[11px] text-slate-600">Verify missing photos, empty marks, SR/DOB, and duplicate roll numbers</p>
+          </div>
+        </div>
+        <button data-close-modal="modalMissingCheck" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-2 text-xs" id="missingCheckSummaryPills"></div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5" id="missingCheckListBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: 1-CLICK PARENT WHATSAPP RESULT LIST -->
+  <div id="modalParentWaList" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-emerald-50/70 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">1-Click Parent WhatsApp Result Sender</h3>
+            <p id="parentWaSub" class="text-[11px] text-slate-600">Send Result Summary or Report Card PDF directly to each parent's WhatsApp (no need to save numbers!)</p>
+          </div>
+        </div>
+        <button data-close-modal="modalParentWaList" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-3 sm:p-4">
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr>
+                <th class="py-2 px-2 text-center font-semibold text-xs uppercase">Roll</th>
+                <th class="py-2 px-3 text-left font-semibold text-xs uppercase">Student Name</th>
+                <th class="py-2 px-2 text-center font-semibold text-xs uppercase">Result</th>
+                <th class="py-2 px-2 text-center font-semibold text-xs uppercase">Parent Mobile No.</th>
+                <th class="py-2 px-3 text-right font-semibold text-xs uppercase">Direct Send</th>
+              </tr>
+            </thead>
+            <tbody id="parentWaTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SAFE 2-MODE AUTO ROLL NO. GENERATOR -->
+  <div id="modalAutoRoll" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-indigo-50/70">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
+            <i data-lucide="hash" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Safe Auto Roll No. Generator</h3>
+            <p id="autoRollSub" class="text-[11px] text-slate-600">Assign Roll Numbers without disturbing existing students</p>
+          </div>
+        </div>
+        <button data-close-modal="modalAutoRoll" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3.5 text-sm">
+        <div>
+          <label for="autoRollMode" class="block text-xs font-bold text-slate-600 mb-1">1. Choose Mode</label>
+          <select id="autoRollMode" class="w-full px-3 py-2 text-xs sm:text-sm font-bold border border-indigo-200 rounded-xl bg-white text-indigo-950">
+            <option value="new_only">New Admissions Only (Safe — keeps existing Roll Nos.)</option>
+            <option value="fresh_az">Fresh Session A–Z Order (Re-number entire class)</option>
+          </select>
+        </div>
+        <div id="autoRollStartWrap">
+          <label for="autoRollStartInput" class="block text-xs font-bold text-slate-600 mb-1">2. Starting Roll Number</label>
+          <input id="autoRollStartInput" type="number" min="1" value="601" class="w-full px-3 py-2 text-sm font-extrabold border border-slate-200 rounded-xl bg-slate-50 text-slate-900 focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div id="autoRollPreviewBox" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-semibold">
+          Checking class students...
+        </div>
+        <div id="autoRollWarnBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-semibold">
+          ⚠️ Warning: Is class me kuch students ke marks already bhare hue hain! Mid-session me A–Z re-number karne par purani sheets ke Roll No. mismatch ho sakte hain.
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+        <button data-close-modal="modalAutoRoll" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
+        <button id="btnRunAutoRoll" class="px-4 py-2 text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm transition">
+          Assign Roll Nos.
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: FILE READY TO SHARE ON WHATSAPP (0ms Fresh User Gesture for Mobile Android/iOS!) -->
+  <div id="modalReadyToShare" class="no-print fixed inset-0 z-[80] hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-emerald-200 w-full max-w-sm p-5 text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+        <i data-lucide="share-2" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 class="text-base font-extrabold text-slate-900">File Ready for WhatsApp!</h3>
+        <p id="readyShareFileInfo" class="text-xs font-semibold text-emerald-700 mt-1 break-all">Report_Card.pdf</p>
+        <p class="text-[11px] text-slate-500 mt-1">Niche button par tap karein aur Share menu se <strong>WhatsApp</strong> choose kar lein.</p>
+      </div>
+      <div class="space-y-2">
+        <button id="btnReadyShareNativeNow" type="button" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-md transition">
+          <i data-lucide="send" class="w-4 h-4"></i> Send File on WhatsApp Now
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnReadyShareDownload" type="button" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+            Download File
+          </button>
+          <a id="linkReadyShareWaWeb" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center justify-center transition">
+            Open WhatsApp
+          </a>
+        </div>
+        <button data-close-modal="modalReadyToShare" type="button" class="w-full py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800">
+          Close
+        </button>
       </div>
     </div>
   </div>
@@ -2292,7 +2513,25 @@
         }
       }
 
+      const UPPER_STUDENT_FIELDS = ['sr', 'nic', 'roll', 'name', 'father', 'mother', 'address'];
+      function normalizeStudentUpper(st) {
+        if (!st || typeof st !== 'object') return st;
+        UPPER_STUDENT_FIELDS.forEach((f) => {
+          if (typeof st[f] === 'string') st[f] = st[f].toUpperCase();
+        });
+        return st;
+      }
+      function normalizeAllStudentsUpper() {
+        if (Array.isArray(state.students)) state.students.forEach(normalizeStudentUpper);
+        if (state.classStore && typeof state.classStore === 'object') {
+          Object.values(state.classStore).forEach((cls) => {
+            if (cls && Array.isArray(cls.students)) cls.students.forEach(normalizeStudentUpper);
+          });
+        }
+      }
+
       function saveState() {
+        normalizeAllStudentsUpper();
         if (!state.classData) state.classData = {};
         if (!state.classStore) state.classStore = {};
         const clsKey = (state.config.className || 'SIXTH').toUpperCase();
@@ -3232,96 +3471,117 @@
       function renderBroadsheet(computed) {
         const container = document.getElementById('broadsheetPreview');
         const subStats = computeSubjectStats(computed);
-        const sorted = [...computed].sort((a, b) => a.roll.localeCompare(b.roll, undefined, { numeric: true }));
+        const sorted = [...computed].sort((a, b) => String(a.roll).localeCompare(String(b.roll), undefined, { numeric: true }));
         const grandMax = state.subjects.length * 200;
         const passed = computed.filter((s) => s.status === 'Pass').length;
         const passRate = computed.length > 0 ? ((passed / computed.length) * 100).toFixed(1) : '0.0';
+        const showPhotos = document.getElementById('broadsheetShowPhotoToggle') ? document.getElementById('broadsheetShowPhotoToggle').checked : true;
 
-        container.innerHTML = `
-          <div class="sheet-outer-frame min-w-[860px]">
-          <div class="sheet-border p-5 sm:p-7 bg-white">
-            ${state.config.showWatermark !== false ? `<div class="sheet-watermark"><img src="${SCHOOL_LOGO_SRC}" alt="" /></div>` : ''}
-            <div class="sheet-content">
-            <div class="border-b-2 border-slate-800 pb-3 mb-4">
-              <div class="flex items-center justify-between gap-4">
-                <img src="${SCHOOL_LOGO_SRC}" alt="School Logo" class="w-16 h-16 object-contain shrink-0" />
-                <div class="flex-1 text-center">
-                  <h2 class="text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-slate-900">${escapeHtml(state.config.schoolName)}</h2>
-                  <p class="text-xs sm:text-sm text-slate-700 font-bold uppercase">${escapeHtml(state.config.schoolAddress).toUpperCase()}</p>
-                  <div class="mt-2 inline-block px-4 py-1 rounded-full bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">
-                    MASTER RESULT SHEET · SESSION ${escapeHtml(state.config.session)}
+        const PER_PAGE = 25;
+        const pages = [];
+        for (let i = 0; i < sorted.length; i += PER_PAGE) {
+          pages.push(sorted.slice(i, i + PER_PAGE));
+        }
+        if (pages.length === 0) pages.push([]);
+        const totalPages = pages.length;
+        const avgColspan = showPhotos ? 6 : 5;
+
+        container.innerHTML = pages.map((pageRows, pIdx) => {
+          const isLastPage = pIdx === totalPages - 1;
+          const pageBadge = totalPages > 1 ? ` · SHEET ${pIdx + 1}/${totalPages}` : '';
+          return `
+            <div class="sheet-outer-frame min-w-[860px] ${pIdx > 0 ? 'page-break mt-6' : ''}">
+            <div class="sheet-border p-5 sm:p-7 bg-white">
+              ${state.config.showWatermark !== false ? `<div class="sheet-watermark"><img src="${SCHOOL_LOGO_SRC}" alt="" /></div>` : ''}
+              <div class="sheet-content">
+              <div class="border-b-2 border-slate-800 pb-3 mb-4">
+                <div class="flex items-center justify-between gap-4">
+                  <img src="${SCHOOL_LOGO_SRC}" alt="School Logo" class="w-16 h-16 object-contain shrink-0" />
+                  <div class="flex-1 text-center">
+                    <h2 class="text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-slate-900">${escapeHtml(state.config.schoolName)}</h2>
+                    <p class="text-xs sm:text-sm text-slate-700 font-bold uppercase">${escapeHtml(state.config.schoolAddress).toUpperCase()}</p>
+                    <table style="margin:8px auto 0 auto;border-collapse:separate;">
+                      <tr>
+                        <td style="background:#0f172a;color:#ffffff;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;padding:6px 18px;border-radius:999px;text-align:center;vertical-align:middle;line-height:1;">
+                          <span class="hc-pill-text" style="display:inline-block;line-height:1;vertical-align:middle;">MASTER RESULT SHEET · SESSION ${escapeHtml(state.config.session)}${pageBadge}</span>
+                        </td>
+                      </tr>
+                    </table>
                   </div>
+                  <div class="w-16 shrink-0"></div>
                 </div>
-                <div class="w-16 shrink-0"></div>
+                <div class="mt-2 flex items-center justify-between text-xs font-semibold text-slate-700 pt-1">
+                  <span>Class: ${escapeHtml(state.config.className)}</span>
+                  <span>Total Students: ${computed.length} · Pass Rate: ${passRate}%</span>
+                  <span>Grand Max Marks: ${grandMax}</span>
+                </div>
               </div>
-              <div class="mt-2 flex items-center justify-between text-xs font-semibold text-slate-700 pt-1">
-                <span>Class: ${escapeHtml(state.config.className)}</span>
-                <span>Total Students: ${computed.length} · Pass Rate: ${passRate}%</span>
-                <span>Grand Max Marks: ${grandMax}</span>
-              </div>
-            </div>
 
-            <table class="w-full text-xs border-collapse border border-slate-400">
-              <thead>
-                <tr class="bg-slate-100">
-                  <th class="border border-slate-400 py-2 px-1.5 text-center">SR</th>
-                  <th class="border border-slate-400 py-2 px-1.5 text-center">NIC Code</th>
-                  <th class="border border-slate-400 py-2 px-1.5 text-center">Photo</th>
-                  <th class="border border-slate-400 py-2 px-1.5 text-center">Roll</th>
-                  <th class="border border-slate-400 py-2 px-2 text-left">Student Name</th>
-                  <th class="border border-slate-400 py-2 px-2 text-left">Father's Name</th>
-                  ${state.subjects.map((sub) => `
-                    <th class="border border-slate-400 py-2 px-1.5 text-center">
-                      <div>${escapeHtml(sub.name)}</div>
-                      <div class="text-[10px] font-normal text-slate-500">(200)</div>
-                    </th>
-                  `).join('')}
-                  <th class="border border-slate-400 py-2 px-1.5 text-center">Total<br/><span class="text-[10px] font-normal">(${grandMax})</span></th>
-                  <th class="border border-slate-400 py-2 px-1.5 text-center">%</th>
-                  <th class="border border-slate-400 py-2 px-1.5 text-center">Grade</th>
-                  <th class="border border-slate-400 py-2 px-1.5 text-center">Result</th>
-                  <th class="border border-slate-400 py-2 px-1.5 text-center">Rank</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${sorted.map((st) => `
-                  <tr>
-                    <td class="border border-slate-400 py-1 px-1.5 text-center">${escapeHtml(st.sr || '—')}</td>
-                    <td class="border border-slate-400 py-1 px-1.5 text-center font-mono text-[11px]">${escapeHtml(st.nic || '—')}</td>
-                    <td class="border border-slate-400 py-1 px-1.5 text-center">${renderPhotoAvatar(st, 'w-7 h-7 mx-auto')}</td>
-                    <td class="border border-slate-400 py-1 px-1.5 text-center font-semibold">${escapeHtml(st.roll)}</td>
-                    <td class="border border-slate-400 py-1 px-2 font-semibold text-slate-900">${escapeHtml(st.name)}</td>
-                    <td class="border border-slate-400 py-1 px-2 text-slate-700">${escapeHtml(st.father || '—')}</td>
-                    ${state.subjects.map((sub) => {
-                      const sr = st.subResults[sub.id];
-                      const cls = sr.isFail ? 'text-rose-700 font-bold bg-rose-50/60' : 'text-slate-800';
-                      return `<td class="border border-slate-400 py-1 px-1.5 text-center ${cls}">${sr.grandTotal}</td>`;
-                    }).join('')}
-                    <td class="border border-slate-400 py-1 px-1.5 text-center font-bold">${st.total}</td>
-                    <td class="border border-slate-400 py-1 px-1.5 text-center font-semibold">${st.pct.toFixed(1)}%</td>
-                    <td class="border border-slate-400 py-1 px-1.5 text-center font-bold">${st.grade}</td>
-                    <td class="border border-slate-400 py-1 px-1.5 text-center font-bold ${st.status === 'Pass' ? 'text-emerald-700' : 'text-rose-700'}">${st.status}</td>
-                    <td class="border border-slate-400 py-1 px-1.5 text-center font-bold">${st.rank ?? '—'}</td>
+              <table class="w-full text-xs border-collapse border border-slate-400">
+                <thead>
+                  <tr class="bg-slate-100">
+                    <th class="border border-slate-400 py-2 px-1.5 text-center">SR</th>
+                    <th class="border border-slate-400 py-2 px-1.5 text-center">NIC Code</th>
+                    ${showPhotos ? '<th class="border border-slate-400 py-2 px-1.5 text-center">Photo</th>' : ''}
+                    <th class="border border-slate-400 py-2 px-1.5 text-center">Roll</th>
+                    <th class="border border-slate-400 py-2 px-2 text-left">Student Name</th>
+                    <th class="border border-slate-400 py-2 px-2 text-left">Father's Name</th>
+                    ${state.subjects.map((sub) => `
+                      <th class="border border-slate-400 py-2 px-1.5 text-center">
+                        <div>${escapeHtml(sub.name)}</div>
+                        <div class="text-[10px] font-normal text-slate-500">(200)</div>
+                      </th>
+                    `).join('')}
+                    <th class="border border-slate-400 py-2 px-1.5 text-center">Total<br/><span class="text-[10px] font-normal">(${grandMax})</span></th>
+                    <th class="border border-slate-400 py-2 px-1.5 text-center">%</th>
+                    <th class="border border-slate-400 py-2 px-1.5 text-center">Grade</th>
+                    <th class="border border-slate-400 py-2 px-1.5 text-center">Result</th>
+                    <th class="border border-slate-400 py-2 px-1.5 text-center">Rank</th>
                   </tr>
-                `).join('')}
-              </tbody>
-              <tfoot>
-                <tr class="bg-slate-50 font-semibold">
-                  <td colspan="6" class="border border-slate-400 py-2 px-2 text-right">Subject Average (Out of 200):</td>
-                  ${subStats.map((ss) => `<td class="border border-slate-400 py-2 px-1.5 text-center">${ss.avg}</td>`).join('')}
-                  <td colspan="5" class="border border-slate-400 py-2 px-2 text-center text-[11px] font-normal text-slate-600">RBSE Pattern · Pass Mark ≥ 62 / 200</td>
-                </tr>
-              </tfoot>
-            </table>
+                </thead>
+                <tbody>
+                  ${pageRows.map((st) => `
+                    <tr>
+                      <td class="border border-slate-400 py-1 px-1.5 text-center">${escapeHtml(st.sr || '—')}</td>
+                      <td class="border border-slate-400 py-1 px-1.5 text-center font-mono text-[11px]">${escapeHtml(st.nic || '—')}</td>
+                      ${showPhotos ? `<td class="border border-slate-400 py-1 px-1.5 text-center">${renderPhotoAvatar(st, 'w-7 h-7 mx-auto')}</td>` : ''}
+                      <td class="border border-slate-400 py-1 px-1.5 text-center font-semibold">${escapeHtml(st.roll)}</td>
+                      <td class="border border-slate-400 py-1 px-2 font-semibold text-slate-900">${escapeHtml(st.name)}</td>
+                      <td class="border border-slate-400 py-1 px-2 text-slate-700">${escapeHtml(st.father || '—')}</td>
+                      ${state.subjects.map((sub) => {
+                        const sr = st.subResults[sub.id];
+                        const cls = sr.isFail ? 'text-rose-700 font-bold bg-rose-50/60' : 'text-slate-800';
+                        return `<td class="border border-slate-400 py-1 px-1.5 text-center ${cls}">${sr.grandTotal}</td>`;
+                      }).join('')}
+                      <td class="border border-slate-400 py-1 px-1.5 text-center font-bold">${st.total}</td>
+                      <td class="border border-slate-400 py-1 px-1.5 text-center font-semibold">${st.pct.toFixed(1)}%</td>
+                      <td class="border border-slate-400 py-1 px-1.5 text-center font-bold">${st.grade}</td>
+                      <td class="border border-slate-400 py-1 px-1.5 text-center font-bold ${st.status === 'Pass' ? 'text-emerald-700' : 'text-rose-700'}">${st.status}</td>
+                      <td class="border border-slate-400 py-1 px-1.5 text-center font-bold">${st.rank ?? '—'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+                ${isLastPage ? `
+                <tfoot>
+                  <tr class="bg-slate-50 font-semibold">
+                    <td colspan="${avgColspan}" class="border border-slate-400 py-2 px-2 text-right">Subject Average (Out of 200):</td>
+                    ${subStats.map((ss) => `<td class="border border-slate-400 py-2 px-1.5 text-center">${ss.avg}</td>`).join('')}
+                    <td colspan="5" class="border border-slate-400 py-2 px-2 text-center text-[11px] font-normal text-slate-600">RBSE Pattern · Pass Mark ≥ 62 / 200</td>
+                  </tr>
+                </tfoot>` : ''}
+              </table>
 
-            <div class="grid grid-cols-3 gap-6 mt-12 pt-4 text-center text-xs font-semibold text-slate-800">
-              <div><div class="border-t border-slate-500 w-44 mx-auto pt-1.5">${escapeHtml(state.config.teacherName)}</div></div>
-              <div><div class="border-t border-slate-500 w-44 mx-auto pt-1.5">Signature of Exam Incharge</div></div>
-              <div><div class="border-t border-slate-500 w-44 mx-auto pt-1.5">${escapeHtml(state.config.principalName)}</div></div>
+              ${isLastPage ? `
+              <div class="grid grid-cols-3 gap-6 mt-12 pt-4 text-center text-xs font-semibold text-slate-800">
+                <div><div class="border-t border-slate-500 w-44 mx-auto pt-1.5">${escapeHtml(state.config.teacherName)}</div></div>
+                <div><div class="border-t border-slate-500 w-44 mx-auto pt-1.5">Signature of Exam Incharge</div></div>
+                <div><div class="border-t border-slate-500 w-44 mx-auto pt-1.5">${escapeHtml(state.config.principalName)}</div></div>
+              </div>` : ''}
+              </div>
             </div>
             </div>
-          </div>
-        `;
+          `;
+        }).join('');
       }
 
       function renderAnalytics(computed) {
@@ -3411,6 +3671,10 @@
         }
         const badge = document.getElementById('studentsCountBadge');
         if (badge) badge.textContent = `${state.students.length} Student(s) · ${state.config.className}`;
+        const activeClsKeyForAtt = (state.config.className || 'SIXTH').toUpperCase();
+        const savedMaxAtt = getClassMaxAttendance(activeClsKeyForAtt);
+        const maxAttInp = document.getElementById('classMaxAttendanceInput');
+        if (maxAttInp && document.activeElement !== maxAttInp) maxAttInp.value = savedMaxAtt;
 
         const q = (document.getElementById('studentsSearchInput').value || '').trim().toLowerCase();
         const scopeSel = document.getElementById('studentsSearchScope');
@@ -3454,7 +3718,7 @@
             <td class="py-1.5 px-1.5"><input type="text" data-sd-field="dob" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.dob || '')}" placeholder="DD/MM/YYYY" class="w-full text-center px-2 py-1.5 text-xs border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
             <td class="py-1.5 px-1.5"><input type="text" data-sd-field="mobile" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.mobile || '')}" placeholder="98290XXXXX" class="w-full text-center px-2 py-1.5 text-xs font-mono border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
             <td class="py-1.5 px-1.5"><input type="text" data-sd-field="address" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.address || '')}" placeholder="Village / City" class="w-full px-2 py-1.5 text-xs border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
-            <td class="py-1.5 px-1.5"><input type="text" data-sd-field="attendance" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.attendance || '')}" placeholder="328 / 352" class="w-full text-center px-2 py-1.5 text-xs border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
+            <td class="py-1.5 px-1.5"><input type="text" data-sd-field="attendance" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.attendance || '')}" placeholder="${savedMaxAtt ? `Present / ${escapeHtml(savedMaxAtt)}` : `328 / 352`}" class="w-full text-center px-2 py-1.5 text-xs border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
             <td class="py-1.5 px-1.5 text-center">
               <div class="inline-flex items-center gap-1">
                 <button type="button" data-sd-marks="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-indigo-600 hover:bg-indigo-50 transition" title="Enter Marks">
@@ -4094,40 +4358,112 @@
         saveState();
         const origCls = state.config.className;
         const wb = XLSX.utils.book_new();
-        const classKeys = Object.keys(state.classStore || {});
+        const order = ['PP3', 'PP.4+', 'PP.5+', 'FIRST', 'SECOND', 'THIRD', 'FOURTH', 'FIFTH', 'SIXTH', 'SEVENTH', 'EIGHTH', 'NINTH', 'TENTH'];
+        const rawKeys = Object.keys(state.classStore || {});
+        const classKeys = [...order.filter((k) => rawKeys.includes(k)), ...rawKeys.filter((k) => !order.includes(k))];
         if (classKeys.length === 0) {
-          exportExcelWorkbook();
+          exportCompleteMasterExcel();
           return;
         }
+
+        const summaryRows = [
+          [state.config.schoolName],
+          [`${state.config.schoolAddress} | ALL-CLASSES MASTER SUMMARY & TOPPERS | SESSION ${state.config.session}`],
+          [],
+          ['Class', 'Total Students', 'Passed', 'Fail / Supp.', 'Pass Rate %', 'Class Avg %', 'Class Topper (#1)', 'Topper Score', 'Topper %']
+        ];
+
+        const classSheets = [];
+        const classWiseTop3Rows = [
+          [],
+          ['CLASS-WISE TOP 3 MERIT LIST (1ST, 2ND & 3RD POSITION)'],
+          ['Class', 'Position', 'Roll No.', 'SR No.', 'Student Name', "Father's Name", 'Marks Obtained', 'Percentage (%)', 'Grade']
+        ];
+        const posLabels = ['1st Position', '2nd Position', '3rd Position'];
+        let grandStudents = 0, grandPassed = 0;
+
         classKeys.forEach((clsKey) => {
           switchToExactClass(clsKey);
-          const computed = computeAllResults().sort((a, b) => a.roll.localeCompare(b.roll, undefined, { numeric: true }));
+          const computed = computeAllResults().sort((a, b) => String(a.roll).localeCompare(String(b.roll), undefined, { numeric: true }));
           const grandMax = state.subjects.length * 200;
-          const rows = [
+          const passed = computed.filter((s) => s.status === 'Pass');
+          const avgPct = computed.length ? (computed.reduce((sum, s) => sum + s.pct, 0) / computed.length) : 0;
+          const passRate = computed.length ? (passed.length / computed.length) * 100 : 0;
+          const top3 = [...passed].sort((a, b) => b.total - a.total).slice(0, 3);
+          const topper = top3[0] || null;
+          grandStudents += computed.length;
+          grandPassed += passed.length;
+
+          summaryRows.push([
+            clsKey,
+            computed.length,
+            passed.length,
+            computed.length - passed.length,
+            Number(passRate.toFixed(1)),
+            Number(avgPct.toFixed(1)),
+            topper ? `${topper.name} (Roll ${topper.roll})` : '—',
+            topper ? `${topper.total}/${grandMax}` : '—',
+            topper ? Number(topper.pct.toFixed(2)) : '—'
+          ]);
+
+          top3.forEach((st, idx) => {
+            classWiseTop3Rows.push([
+              clsKey,
+              posLabels[idx] || `#${idx + 1}`,
+              st.roll,
+              st.sr || '',
+              st.name,
+              st.father || '',
+              `${st.total} / ${grandMax}`,
+              Number(st.pct.toFixed(2)),
+              st.grade
+            ]);
+          });
+
+          const resRows = [
             [state.config.schoolName],
             [`Class: ${clsKey} | Session ${state.config.session} | Total Students: ${computed.length}`],
             [],
             [
-              'SR No', 'NIC Code', 'Roll No', 'Student Name', "Father's Name", "Mother's Name", 'DOB',
+              'SR No', 'NIC Code', 'Roll No', 'Student Name', "Father's Name", "Mother's Name", 'DOB', 'Mobile No.', 'Address',
               ...state.subjects.map((s) => `${s.name} (200)`),
               `Total (${grandMax})`, 'Percentage (%)', 'Grade', 'Division', 'Result', 'Rank', 'Attendance'
             ]
           ];
           computed.forEach((st) => {
-            rows.push([
-              st.sr || '', st.nic || '', st.roll, st.name, st.father || '', st.mother || '', st.dob || '',
+            resRows.push([
+              st.sr || '', st.nic || '', st.roll, st.name, st.father || '', st.mother || '', st.dob || '', st.mobile || '', st.address || '',
               ...state.subjects.map((s) => st.subResults[s.id].grandTotal),
               st.total, Number(st.pct.toFixed(2)), st.grade, st.division, st.status, st.rank ?? '-', st.attendance || ''
             ]);
           });
+
           const safeTabName = clsKey.replace(/[\\/?*[\]:]/g, '_').slice(0, 31);
-          const ws = XLSX.utils.aoa_to_sheet(rows);
-          XLSX.utils.book_append_sheet(wb, ws, safeTabName);
+          const ws = XLSX.utils.aoa_to_sheet(resRows);
+          ws['!cols'] = [{ wch: 9 }, { wch: 15 }, { wch: 9 }, { wch: 22 }, { wch: 20 }, { wch: 20 }, { wch: 12 }, { wch: 13 }, { wch: 18 }];
+          classSheets.push({ name: safeTabName, ws });
         });
+
+        summaryRows.push([]);
+        summaryRows.push([
+          'TOTAL SCHOOL',
+          grandStudents,
+          grandPassed,
+          grandStudents - grandPassed,
+          grandStudents ? Number(((grandPassed / grandStudents) * 100).toFixed(1)) : 0,
+          '', '', '', ''
+        ]);
+
+        const finalSummaryRows = [...summaryRows, ...classWiseTop3Rows];
+        const wsSum = XLSX.utils.aoa_to_sheet(finalSummaryRows);
+        wsSum['!cols'] = [{ wch: 14 }, { wch: 14 }, { wch: 10 }, { wch: 12 }, { wch: 24 }, { wch: 22 }, { wch: 16 }, { wch: 14 }, { wch: 12 }];
+        XLSX.utils.book_append_sheet(wb, wsSum, 'School Summary & Toppers');
+        classSheets.forEach((item) => XLSX.utils.book_append_sheet(wb, item.ws, item.name));
+
         switchToExactClass(origCls);
         renderAll();
-        XLSX.writeFile(wb, `All_Classes_Result_${state.config.session.replace(/[^0-9a-z]+/gi, '_')}.xlsx`);
-        showToast(`Exported all ${classKeys.length} class(es) into one Excel workbook!`);
+        XLSX.writeFile(wb, `All_Classes_Master_${state.config.session.replace(/[^0-9a-z]+/gi, '_')}.xlsx`);
+        showToast(`Exported School Summary + ${classKeys.length} class(es) into one Master Excel!`);
       }
 
       // Complete 4-Sheet Formula-Linked Editable Master Excel Workbook:
@@ -4464,12 +4800,56 @@
         ws3['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
         XLSX.utils.book_append_sheet(wb, ws5, 'All Report Cards');
 
+        // ==================== SHEET 6: SUBJECT-WISE SUMMARY & TOPPERS ====================
+        const computedForSum = computeAllResults();
+        const subStatsForSum = computeSubjectStats(computedForSum);
+        const passedSum = computedForSum.filter((s) => s.status === 'Pass');
+        const topRankers = [...passedSum].sort((a, b) => b.total - a.total).slice(0, 5);
+        const avgPctSum = computedForSum.length ? (computedForSum.reduce((acc, s) => acc + s.pct, 0) / computedForSum.length) : 0;
+
+        const s6 = [
+          [state.config.schoolName],
+          [`${state.config.schoolAddress} | CLASS ${state.config.className} SUMMARY & TOPPERS | SESSION ${state.config.session}`],
+          [],
+          ['CLASS OVERVIEW', 'VALUE'],
+          ['Total Students', computedForSum.length],
+          ['Passed Students', passedSum.length],
+          ['Fail / Supplementary', computedForSum.length - passedSum.length],
+          ['Pass Percentage (%)', computedForSum.length ? Number(((passedSum.length / computedForSum.length) * 100).toFixed(2)) : 0],
+          ['Class Average (%)', Number(avgPctSum.toFixed(2))],
+          [],
+          ['TOP PERFORMERS (MERIT LIST)'],
+          ['Rank', 'Roll No.', 'SR No.', 'Student Name', "Father's Name", `Total (${grandMax})`, 'Percentage (%)', 'Grade', 'Division']
+        ];
+        topRankers.forEach((st, idx) => {
+          s6.push([
+            `#${idx + 1}`, st.roll, st.sr || '', st.name, st.father || '',
+            st.total, Number(st.pct.toFixed(2)), st.grade, st.division
+          ]);
+        });
+        s6.push([]);
+        s6.push(['SUBJECT-WISE PERFORMANCE SUMMARY (OUT OF 200)']);
+        s6.push(['Subject', 'Max Marks', 'Highest', 'Lowest', 'Average', 'Average %', 'Passed', 'Failed', 'Pass Rate %']);
+        subStatsForSum.forEach((ss) => {
+          s6.push([
+            ss.name, 200,
+            ss.highest === '—' ? '' : ss.highest,
+            ss.lowest === '—' ? '' : ss.lowest,
+            Number(ss.avg), ss.avgPct, ss.passed, ss.failed, ss.passRate
+          ]);
+        });
+        const ws6 = XLSX.utils.aoa_to_sheet(s6);
+        ws6['!cols'] = [{ wch: 22 }, { wch: 12 }, { wch: 12 }, { wch: 24 }, { wch: 22 }, { wch: 14 }, { wch: 14 }, { wch: 10 }, { wch: 14 }];
+        ws6['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
+        XLSX.utils.book_append_sheet(wb, ws6, 'Summary & Toppers');
+
         XLSX.writeFile(wb, `${getSafeFileBase('Complete_Editable_Master')}.xlsx`);
-        showToast('5-Sheet Editable Master Excel downloaded (includes All Report Cards ready to print)!');
+        showToast('6-Sheet Master Excel downloaded (includes Summary & Toppers + All Report Cards)!');
       }
 
       document.getElementById('btnExportExcel').addEventListener('click', exportCompleteMasterExcel);
       document.getElementById('btnBroadsheetExcel').addEventListener('click', exportCompleteMasterExcel);
+      document.getElementById('btnBroadsheetAllClassesExcel').addEventListener('click', exportAllClassesExcel);
 
       // Photo & PDF Capture Helpers (Uses fixed 1120px A4-Landscape offscreen stage so mobile exports NEVER clip!)
       // Compensate for html2canvas vertical text-baseline downward shift inside colored pills/badges
@@ -4587,8 +4967,12 @@
         downloadElementAsPhoto(target, `${getSafeFileBase('Result_Sheet')}.png`);
       });
       document.getElementById('btnBroadsheetPdf').addEventListener('click', () => {
-        const target = document.querySelector('#broadsheetPreview .sheet-outer-frame') || document.getElementById('broadsheetPreview');
-        downloadElementsAsPdf([target], 'landscape', `${getSafeFileBase('Result_Sheet')}.pdf`);
+        const frames = Array.from(document.querySelectorAll('#broadsheetPreview .sheet-outer-frame'));
+        const targets = frames.length ? frames : [document.getElementById('broadsheetPreview')];
+        downloadElementsAsPdf(targets, 'landscape', `${getSafeFileBase('Result_Sheet')}.pdf`);
+      });
+      document.getElementById('broadsheetShowPhotoToggle')?.addEventListener('change', () => {
+        renderBroadsheet(computeAllResults());
       });
       document.getElementById('btnAnalyticsPhoto').addEventListener('click', () => {
         downloadElementAsPhoto(document.getElementById('analyticsCaptureArea'), `${getSafeFileBase('Analytics')}.png`);
@@ -4679,17 +5063,38 @@
         }
       });
 
-      async function shareOrDownloadFile(file, fallbackFn, customText) {
-        const shareText = customText !== undefined ? customText : (document.getElementById('shareTextPreview')?.value || state.config.schoolName);
+      let pendingReadyShare = null;
+
+      function openReadyToShareModal(file, fallbackFn, shareText) {
+        pendingReadyShare = { file, fallbackFn, shareText };
+        const infoEl = document.getElementById('readyShareFileInfo');
+        const kb = Math.max(1, Math.round((file.size || 0) / 1024));
+        if (infoEl) infoEl.textContent = `${file.name} (${kb} KB)`;
+        const waLink = document.getElementById('linkReadyShareWaWeb');
+        if (waLink) waLink.href = `https://wa.me/?text=${encodeURIComponent(shareText || file.name)}`;
+        const nativeBtn = document.getElementById('btnReadyShareNativeNow');
+        const canNative = Boolean(navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+        if (nativeBtn) {
+          nativeBtn.textContent = canNative ? 'Send File on WhatsApp Now' : 'Download File & Open WhatsApp';
+        }
+        openModal('modalReadyToShare');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      document.getElementById('btnReadyShareNativeNow').addEventListener('click', async () => {
+        if (!pendingReadyShare) return;
+        const { file, fallbackFn, shareText } = pendingReadyShare;
         if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
-            await navigator.share({ title: state.config.schoolName, text: shareText, files: [file] });
+            await navigator.share({ files: [file], title: state.config.schoolName, text: shareText });
+            closeModal('modalReadyToShare');
             showToast('File shared successfully!');
             return;
           } catch (e) {
             if (e && e.name === 'AbortError') return;
             try {
               await navigator.share({ files: [file] });
+              closeModal('modalReadyToShare');
               showToast('File shared successfully!');
               return;
             } catch (e2) {
@@ -4698,11 +5103,30 @@
           }
         }
         fallbackFn();
-        if (shareText) {
-          setTimeout(() => {
-            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
-          }, 450);
+        closeModal('modalReadyToShare');
+      });
+
+      document.getElementById('btnReadyShareDownload').addEventListener('click', () => {
+        if (!pendingReadyShare) return;
+        pendingReadyShare.fallbackFn();
+        closeModal('modalReadyToShare');
+      });
+
+      async function shareOrDownloadFile(file, fallbackFn, customText) {
+        const shareText = customText !== undefined ? customText : (document.getElementById('shareTextPreview')?.value || state.config.schoolName);
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: state.config.schoolName, text: shareText });
+            showToast('File shared successfully!');
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+            // Gesture likely expired during PDF/Photo generation — show 0ms fresh-tap modal!
+            openReadyToShareModal(file, fallbackFn, shareText);
+            return;
+          }
         }
+        openReadyToShareModal(file, fallbackFn, shareText);
       }
 
       document.getElementById('btnShareNativePhoto').addEventListener('click', async () => {
@@ -4736,7 +5160,7 @@
           ? Array.from(document.querySelectorAll('#reportCardsContainer .sheet-outer-frame'))
           : mode === 'analytics'
             ? [document.getElementById('analyticsCaptureArea')]
-            : [document.querySelector('#broadsheetPreview .sheet-outer-frame') || document.getElementById('broadsheetPreview')];
+            : (Array.from(document.querySelectorAll('#broadsheetPreview .sheet-outer-frame')).length ? Array.from(document.querySelectorAll('#broadsheetPreview .sheet-outer-frame')) : [document.getElementById('broadsheetPreview')]);
         if (!elements.length || !elements[0]) return;
         const orientation = 'landscape';
         showToast('Preparing PDF...', 'info');
@@ -5382,12 +5806,37 @@
       });
 
       const sdTbody = document.getElementById('studentsDetailsTableBody');
+      sdTbody.addEventListener('input', (e) => {
+        const el = e.target;
+        if (!el.dataset.sdField || !UPPER_STUDENT_FIELDS.includes(el.dataset.sdField)) return;
+        const pos = el.selectionStart;
+        const up = el.value.toUpperCase();
+        if (el.value !== up) {
+          el.value = up;
+          try { if (pos !== null) el.setSelectionRange(pos, pos); } catch (err) {}
+        }
+      });
       sdTbody.addEventListener('change', (e) => {
         const el = e.target;
         if (!el.dataset.sdField || !el.dataset.sdId) return;
         const st = state.students.find((x) => x.id === el.dataset.sdId);
         if (!st) return;
-        st[el.dataset.sdField] = el.value.trim();
+        const rawVal = el.value.trim();
+        let finalVal = UPPER_STUDENT_FIELDS.includes(el.dataset.sdField) ? rawVal.toUpperCase() : rawVal;
+        if (el.dataset.sdField === 'attendance' && finalVal) {
+          const curMax = getClassMaxAttendance((state.config.className || 'SIXTH').toUpperCase());
+          if (/^\d+$/.test(finalVal) && curMax) {
+            finalVal = `${finalVal} / ${curMax}`;
+          } else {
+            const slashM = finalVal.match(/^(\d+)\s*\/\s*(\d+)$/);
+            if (slashM) {
+              finalVal = `${slashM[1]} / ${slashM[2]}`;
+              if (!curMax) setClassMaxAttendance((state.config.className || 'SIXTH').toUpperCase(), slashM[2]);
+            }
+          }
+        }
+        el.value = finalVal;
+        st[el.dataset.sdField] = finalVal;
         if (el.dataset.sdField === 'roll') checkDuplicateRollWarning(st.roll, st.id);
         saveState();
         renderHeaderAndKpis(computeAllResults());
@@ -6802,6 +7251,14 @@
         document.getElementById(elId).addEventListener('input', (e) => {
           const st = state.students.find((x) => x.id === selectedIdCardStudentId);
           if (!st) return;
+          if (UPPER_STUDENT_FIELDS.includes(field)) {
+            const pos = e.target.selectionStart;
+            const up = e.target.value.toUpperCase();
+            if (e.target.value !== up) {
+              e.target.value = up;
+              try { if (pos !== null) e.target.setSelectionRange(pos, pos); } catch (err) {}
+            }
+          }
           st[field] = e.target.value;
           saveState();
           if (!showAllIdCards) {
@@ -6941,19 +7398,33 @@
       document.getElementById('btnPrintIdCard').addEventListener('click', () => triggerPrintWithOrientation('portrait'));
 
       // ==================== BLANK HANDWRITTEN MARKS ENTRY FORMATS (AWARD LISTS) ====================
-      function getBlankSheetDensity(rowsPerSheet) {
+      function getBlankSheetOrientation(rowsPerSheet, fmtType) {
+        const manual = document.getElementById('blankOrientSelect')?.value || 'auto';
+        if (manual === 'landscape' || manual === 'portrait') return manual;
         const n = Number(rowsPerSheet) || 25;
-        if (n <= 20) return { rowH: '31px', font: '12.5px', subFont: '12px', pad: '3px 5px', logo: '62px', headPad: '6px 8px', sigTop: '18px' };
-        if (n <= 25) return { rowH: '25.5px', font: '12px', subFont: '11.5px', pad: '2px 5px', logo: '58px', headPad: '5px 8px', sigTop: '16px' };
-        if (n <= 30) return { rowH: '21.5px', font: '11.5px', subFont: '11px', pad: '1.5px 4px', logo: '52px', headPad: '4px 8px', sigTop: '14px' };
-        if (n <= 40) return { rowH: '16.5px', font: '10.5px', subFont: '10px', pad: '1px 4px', logo: '46px', headPad: '3px 8px', sigTop: '11px' };
-        return { rowH: '13.5px', font: '9.5px', subFont: '9px', pad: '0.5px 3px', logo: '42px', headPad: '2px 8px', sigTop: '9px' };
+        if (fmtType === 'all_combined' || fmtType === 'all_main_complete' || fmtType === 'coscholastic_only') return 'landscape';
+        return n >= 30 ? 'portrait' : 'landscape';
+      }
+
+      function getBlankSheetDensity(rowsPerSheet, fmtType) {
+        const n = Number(rowsPerSheet) || 25;
+        const orient = getBlankSheetOrientation(n, fmtType);
+        if (orient === 'portrait') {
+          if (n <= 30) return { orient: 'portrait', minW: '940px', rowH: '33px', font: '12px', subFont: '11px', pad: '2px 5px', logo: '54px', headPad: '5px 8px', sigTop: '16px' };
+          if (n <= 40) return { orient: 'portrait', minW: '940px', rowH: '25px', font: '11px', subFont: '10.5px', pad: '1.5px 4px', logo: '48px', headPad: '4px 8px', sigTop: '14px' };
+          return { orient: 'portrait', minW: '940px', rowH: '20.5px', font: '10.5px', subFont: '9.5px', pad: '1px 4px', logo: '44px', headPad: '3px 8px', sigTop: '10px' };
+        }
+        if (n <= 20) return { orient: 'landscape', minW: '1180px', rowH: '31px', font: '12.5px', subFont: '12px', pad: '3px 5px', logo: '62px', headPad: '6px 8px', sigTop: '18px' };
+        if (n <= 25) return { orient: 'landscape', minW: '1180px', rowH: '25.5px', font: '12px', subFont: '11.5px', pad: '2px 5px', logo: '58px', headPad: '5px 8px', sigTop: '16px' };
+        if (n <= 30) return { orient: 'landscape', minW: '1180px', rowH: '22px', font: '11.5px', subFont: '11px', pad: '1.5px 4px', logo: '52px', headPad: '4px 8px', sigTop: '14px' };
+        if (n <= 40) return { orient: 'landscape', minW: '1180px', rowH: '18px', font: '10.5px', subFont: '10px', pad: '1px 4px', logo: '46px', headPad: '3px 8px', sigTop: '11px' };
+        return { orient: 'landscape', minW: '1180px', rowH: '15px', font: '9.5px', subFont: '9px', pad: '0.5px 3px', logo: '42px', headPad: '2px 8px', sigTop: '9px' };
       }
 
       function getBlankRowPages(studentsList, padToFull, rowsPerSheet) {
         const perPage = Math.max(10, Number(rowsPerSheet) || 25);
         const sorted = [...studentsList].sort((a, b) => String(a.roll).localeCompare(String(b.roll), undefined, { numeric: true }));
-        const allRows = sorted.map((st, idx) => ({ sno: idx + 1, sr: st.sr || '', roll: st.roll || '', name: st.name || '', father: st.father || '' }));
+        const allRows = sorted.map((st, idx) => ({ sno: idx + 1, sr: st.sr || '', roll: st.roll || '', name: st.name || '', father: st.father || '', stObj: st }));
         const pages = [];
         for (let i = 0; i < allRows.length; i += perPage) {
           pages.push(allRows.slice(i, i + perPage));
@@ -6963,30 +7434,39 @@
           const last = pages[pages.length - 1];
           let nextSno = (pages.length - 1) * perPage + last.length + 1;
           while (last.length < perPage) {
-            last.push({ sno: nextSno++, sr: '', roll: '', name: '', father: '' });
+            last.push({ sno: nextSno++, sr: '', roll: '', name: '', father: '', stObj: null });
           }
         }
         return pages;
       }
 
-      function buildBlankAllSubjectsSheetHtml(clsName, pid, subjectsList, studentsList, examTitle, padToFull, rowsPerSheet) {
+      function fmtVerifyCell(val) {
+        const s = String(val === undefined || val === null ? '' : val).trim();
+        if (!s) return '';
+        if (s.toUpperCase() === 'AB') return '<span style="color:#dc2626;font-weight:900;">AB</span>';
+        return escapeHtml(s);
+      }
+
+      function buildBlankAllSubjectsSheetHtml(clsName, pid, subjectsList, studentsList, examTitle, padToFull, rowsPerSheet, isFilled) {
         const pat = PATTERNS[pid] || PATTERNS.cls_6_8;
         const pages = getBlankRowPages(studentsList, padToFull, rowsPerSheet);
-        const d = getBlankSheetDensity(rowsPerSheet);
+        const d = getBlankSheetDensity(rowsPerSheet, 'all_combined');
         const totalPages = pages.length;
 
         const isHY = examTitle === 'HALF YEARLY EXAMINATION';
         const isAnnual = examTitle === 'ANNUAL / YEARLY EXAMINATION';
         const isTest = examTitle.includes('UNIT TEST');
+        const testKey = examTitle.includes('1st') ? 't1' : (examTitle.includes('2nd') ? 't2' : 't3');
         const oralMax = isHY ? (pat.hyOralMax || 0) : (isAnnual ? (pat.yrOralMax || 0) : 0);
         const writtenMax = isHY ? (pat.hyWrittenMax || 0) : (isAnnual ? (pat.yrWrittenMax || 0) : (isTest ? (pat.t1Max || 10) : 200));
         const hasOralSplit = (isHY || isAnnual) && oralMax > 0;
         const maxSubLabel = isHY || isAnnual ? `${oralMax + writtenMax} (${hasOralSplit ? `Oral ${oralMax} + Wr ${writtenMax}` : `Wr ${writtenMax}`})` : (isTest ? `${writtenMax}` : '200');
+        const sheetHeading = isFilled ? 'FILLED MARKS VERIFICATION SHEET (ALL SUBJECTS)' : 'HANDWRITTEN MARKS ENTRY SHEET (ALL SUBJECTS)';
 
         return pages.map((rows, pIdx) => {
           const pageBadge = totalPages > 1 ? ` — SHEET ${pIdx + 1} OF ${totalPages}` : '';
           return `
-            <div class="blank-export-unit" style="background:#ffffff;border:2.5px solid #000000;padding:3px;min-width:1180px;margin:0 auto;">
+            <div class="blank-export-unit" data-orient="${d.orient}" style="background:#ffffff;border:2.5px solid #000000;padding:3px;min-width:${d.minW};margin:0 auto;">
               <div style="border:1.5px solid #000000;padding:8px 14px;background:#ffffff;">
                 <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;margin-bottom:5px;">
                   <tr>
@@ -6996,8 +7476,8 @@
                     <td style="text-align:center;vertical-align:middle;padding:${d.headPad};">
                       <div style="font-size:19px;font-weight:900;color:#000000;text-transform:uppercase;line-height:1.15;">${escapeHtml(state.config.schoolName)}</div>
                       <div style="font-size:11.5px;font-weight:700;color:#1e293b;text-transform:uppercase;margin-top:1px;">${escapeHtml(state.config.schoolAddress).toUpperCase()}</div>
-                      <div style="font-size:12.5px;font-weight:900;color:#000000;margin-top:2px;text-transform:uppercase;letter-spacing:0.3px;">
-                        HANDWRITTEN MARKS ENTRY SHEET (ALL SUBJECTS) — ${escapeHtml(examTitle)} (${escapeHtml(state.config.session)})${pageBadge}
+                      <div style="font-size:12.5px;font-weight:900;color:${isFilled ? '#065f46' : '#000000'};margin-top:2px;text-transform:uppercase;letter-spacing:0.3px;">
+                        ${sheetHeading} — ${escapeHtml(examTitle)} (${escapeHtml(state.config.session)})${pageBadge}
                       </div>
                     </td>
                   </tr>
@@ -7032,20 +7512,53 @@
                     </tr>` : ''}
                   </thead>
                   <tbody>
-                    ${rows.map((r) => `
-                      <tr>
-                        <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;font-weight:700;line-height:1.1;">${r.sno}</td>
-                        <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;line-height:1.1;">${escapeHtml(r.sr)}</td>
-                        <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;font-weight:800;line-height:1.1;">${escapeHtml(r.roll)}</td>
-                        <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${escapeHtml(r.name)}</td>
-                        ${hasOralSplit
-                          ? subjectsList.map(() => `<td style="border:1px solid #000000;height:${d.rowH};background:#ffffff;"></td><td style="border:1px solid #000000;height:${d.rowH};background:#ffffff;"></td>`).join('')
-                          : subjectsList.map(() => `<td style="border:1px solid #000000;height:${d.rowH};background:#ffffff;"></td>`).join('')
+                    ${rows.map((r) => {
+                      let rowSum = 0;
+                      let hasAny = false;
+                      const subCells = subjectsList.map((sub) => {
+                        if (!isFilled || !r.stObj) {
+                          return hasOralSplit
+                            ? `<td style="border:1px solid #000000;height:${d.rowH};background:#ffffff;"></td><td style="border:1px solid #000000;height:${d.rowH};background:#ffffff;"></td>`
+                            : `<td style="border:1px solid #000000;height:${d.rowH};background:#ffffff;"></td>`;
                         }
-                        <td style="border:1px solid #000000;height:${d.rowH};background:#f8fafc;"></td>
-                        <td style="border:1px solid #000000;height:${d.rowH};background:#ffffff;"></td>
-                      </tr>
-                    `).join('')}
+                        const res = computeSubjectResult(r.stObj, sub.id, pat);
+                        const m = res.m || {};
+                        if (isHY) {
+                          if (hasOralSplit) {
+                            if (m.hyO !== '' || m.hyW !== '') { hasAny = true; rowSum += res.hyTotal; }
+                            return `<td style="border:1px solid #000000;height:${d.rowH};text-align:center;font-weight:700;">${fmtVerifyCell(m.hyO)}</td><td style="border:1px solid #000000;height:${d.rowH};text-align:center;font-weight:700;">${fmtVerifyCell(m.hyW)}</td>`;
+                          }
+                          if (m.hyW !== '') { hasAny = true; rowSum += res.hyTotal; }
+                          return `<td style="border:1px solid #000000;height:${d.rowH};text-align:center;font-weight:700;">${fmtVerifyCell(m.hyW)}</td>`;
+                        } else if (isAnnual) {
+                          if (hasOralSplit) {
+                            if (m.yrO !== '' || m.yrW !== '') { hasAny = true; rowSum += res.yrTotal; }
+                            return `<td style="border:1px solid #000000;height:${d.rowH};text-align:center;font-weight:700;">${fmtVerifyCell(m.yrO)}</td><td style="border:1px solid #000000;height:${d.rowH};text-align:center;font-weight:700;">${fmtVerifyCell(m.yrW)}</td>`;
+                          }
+                          if (m.yrW !== '') { hasAny = true; rowSum += res.yrTotal; }
+                          return `<td style="border:1px solid #000000;height:${d.rowH};text-align:center;font-weight:700;">${fmtVerifyCell(m.yrW)}</td>`;
+                        } else if (isTest) {
+                          const tv = m[testKey] || '';
+                          if (tv !== '') { hasAny = true; rowSum += parseScore(tv).num; }
+                          return `<td style="border:1px solid #000000;height:${d.rowH};text-align:center;font-weight:700;">${fmtVerifyCell(tv)}</td>`;
+                        } else {
+                          if (m.hyW !== '' || m.yrW !== '' || m.t1 !== '' || m.t2 !== '' || m.t3 !== '') { hasAny = true; rowSum += res.grandTotal; }
+                          return `<td style="border:1px solid #000000;height:${d.rowH};text-align:center;font-weight:700;">${hasAny ? res.grandTotal : ''}</td>`;
+                        }
+                      }).join('');
+                      const totText = isFilled && r.stObj && hasAny ? rowSum : '';
+                      return `
+                        <tr>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;font-weight:700;line-height:1.1;">${r.sno}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;line-height:1.1;">${escapeHtml(r.sr)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;font-weight:800;line-height:1.1;">${escapeHtml(r.roll)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${escapeHtml(r.name)}</td>
+                          ${subCells}
+                          <td style="border:1px solid #000000;height:${d.rowH};background:#f8fafc;text-align:center;font-weight:900;">${totText}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};background:#ffffff;text-align:center;font-size:10.5px;">${isFilled && r.stObj && r.stObj.remark ? escapeHtml(r.stObj.remark) : ''}</td>
+                        </tr>
+                      `;
+                    }).join('')}
                   </tbody>
                 </table>
 
@@ -7062,48 +7575,56 @@
         }).join('');
       }
 
-      function buildBlankSingleSubjectSheetHtml(clsName, pid, subName, studentsList, examTitle, padToFull, rowsPerSheet) {
+      function buildBlankSingleSubjectSheetHtml(clsName, pid, subId, subName, studentsList, examTitle, padToFull, rowsPerSheet, isFilled) {
         const pat = PATTERNS[pid] || PATTERNS.cls_6_8;
         const pages = getBlankRowPages(studentsList, padToFull, rowsPerSheet);
-        const d = getBlankSheetDensity(rowsPerSheet);
+        const d = getBlankSheetDensity(rowsPerSheet, 'all_combined');
         const totalPages = pages.length;
 
         const isHY = examTitle === 'HALF YEARLY EXAMINATION';
         const isAnnual = examTitle === 'ANNUAL / YEARLY EXAMINATION';
         const isTest = examTitle.includes('UNIT TEST');
+        const testKey = examTitle.includes('1st') ? 't1' : (examTitle.includes('2nd') ? 't2' : 't3');
 
-        const termCols = [];
+        const cols = [];
         if (isHY) {
-          if (pat.hyOralMax > 0) termCols.push(`HY Oral<br/>(${pat.hyOralMax})`);
-          termCols.push(`HY Written<br/>(${pat.hyWrittenMax})`);
-          termCols.push(`HY Total<br/>(${pat.hyOralMax + pat.hyWrittenMax})`);
-          termCols.push(`Remark`);
+          if (pat.hyOralMax > 0) cols.push({ label: `HY Oral<br/>(${pat.hyOralMax})`, getVal: (res) => fmtVerifyCell(res.m.hyO) });
+          cols.push({ label: `HY Written<br/>(${pat.hyWrittenMax})`, getVal: (res) => fmtVerifyCell(res.m.hyW) });
+          cols.push({ label: `HY Total<br/>(${pat.hyOralMax + pat.hyWrittenMax})`, bold: true, getVal: (res) => (res.m.hyO !== '' || res.m.hyW !== '' ? res.hyTotal : '') });
+          cols.push({ label: `Remark`, getVal: () => '' });
         } else if (isAnnual) {
-          if (pat.yrOralMax > 0) termCols.push(`Annual Oral<br/>(${pat.yrOralMax})`);
-          termCols.push(`Annual Written<br/>(${pat.yrWrittenMax})`);
-          termCols.push(`Annual Total<br/>(${pat.yrOralMax + pat.yrWrittenMax})`);
-          termCols.push(`Remark`);
+          if (pat.yrOralMax > 0) cols.push({ label: `Annual Oral<br/>(${pat.yrOralMax})`, getVal: (res) => fmtVerifyCell(res.m.yrO) });
+          cols.push({ label: `Annual Written<br/>(${pat.yrWrittenMax})`, getVal: (res) => fmtVerifyCell(res.m.yrW) });
+          cols.push({ label: `Annual Total<br/>(${pat.yrOralMax + pat.yrWrittenMax})`, bold: true, getVal: (res) => (res.m.yrO !== '' || res.m.yrW !== '' ? res.yrTotal : '') });
+          cols.push({ label: `Remark`, getVal: () => '' });
         } else if (isTest) {
-          termCols.push(`${escapeHtml(examTitle)}<br/>(${pat.t1Max || 10})`);
-          termCols.push(`Remark`);
+          cols.push({ label: `${escapeHtml(examTitle)}<br/>(${pat.t1Max || 10})`, getVal: (res) => fmtVerifyCell(res.m[testKey]) });
+          cols.push({ label: `Remark`, getVal: () => '' });
         } else {
           if (pat.hasTests) {
-            termCols.push(`1st Test<br/>(${pat.t1Max})`, `2nd Test<br/>(${pat.t2Max})`, `3rd Test<br/>(${pat.t3Max})`, `Test Tot<br/>(30)`);
+            cols.push(
+              { label: `1st Test<br/>(${pat.t1Max})`, getVal: (res) => fmtVerifyCell(res.m.t1) },
+              { label: `2nd Test<br/>(${pat.t2Max})`, getVal: (res) => fmtVerifyCell(res.m.t2) },
+              { label: `3rd Test<br/>(${pat.t3Max})`, getVal: (res) => fmtVerifyCell(res.m.t3) },
+              { label: `Test Tot<br/>(30)`, bold: true, getVal: (res) => (res.m.t1 !== '' || res.m.t2 !== '' || res.m.t3 !== '' ? res.testTotal : '') }
+            );
           }
-          if (pat.hyOralMax > 0) termCols.push(`HY Oral<br/>(${pat.hyOralMax})`);
-          termCols.push(`HY Written<br/>(${pat.hyWrittenMax})`);
-          if (pat.hyOralMax > 0) termCols.push(`HY Total<br/>(${pat.hyOralMax + pat.hyWrittenMax})`);
-          termCols.push(`Total at HY<br/>(100)`);
-          if (pat.yrOralMax > 0) termCols.push(`Yr Oral<br/>(${pat.yrOralMax})`);
-          termCols.push(`Yr Written<br/>(${pat.yrWrittenMax})`);
-          if (pat.yrOralMax > 0) termCols.push(`Yr Total<br/>(100)`);
-          termCols.push(`Grand Total<br/>(200)`);
+          if (pat.hyOralMax > 0) cols.push({ label: `HY Oral<br/>(${pat.hyOralMax})`, getVal: (res) => fmtVerifyCell(res.m.hyO) });
+          cols.push({ label: `HY Written<br/>(${pat.hyWrittenMax})`, getVal: (res) => fmtVerifyCell(res.m.hyW) });
+          if (pat.hyOralMax > 0) cols.push({ label: `HY Total<br/>(${pat.hyOralMax + pat.hyWrittenMax})`, bold: true, getVal: (res) => (res.m.hyO !== '' || res.m.hyW !== '' ? res.hyTotal : '') });
+          cols.push({ label: `Total at HY<br/>(100)`, bold: true, getVal: (res) => (res.m.hyW !== '' || res.m.t1 !== '' ? res.totalAtHy : '') });
+          if (pat.yrOralMax > 0) cols.push({ label: `Yr Oral<br/>(${pat.yrOralMax})`, getVal: (res) => fmtVerifyCell(res.m.yrO) });
+          cols.push({ label: `Yr Written<br/>(${pat.yrWrittenMax})`, getVal: (res) => fmtVerifyCell(res.m.yrW) });
+          if (pat.yrOralMax > 0) cols.push({ label: `Yr Total<br/>(100)`, bold: true, getVal: (res) => (res.m.yrO !== '' || res.m.yrW !== '' ? res.yrTotal : '') });
+          cols.push({ label: `Grand Total<br/>(200)`, bold: true, getVal: (res) => (res.m.hyW !== '' || res.m.yrW !== '' || res.m.t1 !== '' ? res.grandTotal : '') });
         }
+
+        const sheetHeading = isFilled ? 'FILLED AWARD LIST (VERIFICATION COPY)' : 'SUBJECT-WISE AWARD LIST (HANDWRITTEN MARKS ENTRY)';
 
         return pages.map((rows, pIdx) => {
           const pageBadge = totalPages > 1 ? ` — SHEET ${pIdx + 1} OF ${totalPages}` : '';
           return `
-            <div class="blank-export-unit" style="background:#ffffff;border:2.5px solid #000000;padding:3px;min-width:1180px;margin:0 auto;">
+            <div class="blank-export-unit" data-orient="${d.orient}" style="background:#ffffff;border:2.5px solid #000000;padding:3px;min-width:${d.minW};margin:0 auto;">
               <div style="border:1.5px solid #000000;padding:8px 14px;background:#ffffff;">
                 <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;margin-bottom:5px;">
                   <tr>
@@ -7113,8 +7634,8 @@
                     <td style="text-align:center;vertical-align:middle;padding:${d.headPad};">
                       <div style="font-size:19px;font-weight:900;color:#000000;text-transform:uppercase;line-height:1.15;">${escapeHtml(state.config.schoolName)}</div>
                       <div style="font-size:11.5px;font-weight:700;color:#1e293b;text-transform:uppercase;margin-top:1px;">${escapeHtml(state.config.schoolAddress).toUpperCase()}</div>
-                      <div style="font-size:12.5px;font-weight:900;color:#000000;margin-top:2px;text-transform:uppercase;">
-                        SUBJECT-WISE AWARD LIST (HANDWRITTEN MARKS ENTRY) — ${escapeHtml(examTitle)} (${escapeHtml(state.config.session)})${pageBadge}
+                      <div style="font-size:12.5px;font-weight:900;color:${isFilled ? '#065f46' : '#000000'};margin-top:2px;text-transform:uppercase;">
+                        ${sheetHeading} — ${escapeHtml(examTitle)} (${escapeHtml(state.config.session)})${pageBadge}
                       </div>
                     </td>
                   </tr>
@@ -7136,19 +7657,22 @@
                       <th style="border:1px solid #000000;padding:3.5px 2px;text-align:center;width:6%;">ROLL</th>
                       <th style="border:1px solid #000000;padding:3.5px 5px;text-align:left;width:22%;">STUDENT NAME</th>
                       <th style="border:1px solid #000000;padding:3.5px 5px;text-align:left;width:18%;">FATHER'S NAME</th>
-                      ${termCols.map((lbl) => `<th style="border:1px solid #000000;padding:3.5px 2px;text-align:center;line-height:1.15;">${lbl}</th>`).join('')}
+                      ${cols.map((c) => `<th style="border:1px solid #000000;padding:3.5px 2px;text-align:center;line-height:1.15;">${c.label}</th>`).join('')}
                     </tr>
                   </thead>
                   <tbody>
-                    ${rows.map((r) => `
-                      <tr>
-                        <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;font-weight:700;line-height:1.1;">${r.sno}</td>
-                        <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;font-weight:800;line-height:1.1;">${escapeHtml(r.roll)}</td>
-                        <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${escapeHtml(r.name)}</td>
-                        <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${escapeHtml(r.father)}</td>
-                        ${termCols.map((_, ci) => `<td style="border:1px solid #000000;height:${d.rowH};background:${ci === termCols.length - 1 ? '#f8fafc' : '#ffffff'};"></td>`).join('')}
-                      </tr>
-                    `).join('')}
+                    ${rows.map((r) => {
+                      const res = isFilled && r.stObj ? computeSubjectResult(r.stObj, subId, pat) : null;
+                      return `
+                        <tr>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;font-weight:700;line-height:1.1;">${r.sno}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;font-weight:800;line-height:1.1;">${escapeHtml(r.roll)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${escapeHtml(r.name)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${escapeHtml(r.father)}</td>
+                          ${cols.map((c, ci) => `<td style="border:1px solid #000000;height:${d.rowH};text-align:center;font-weight:${c.bold ? '900' : '700'};background:${ci === cols.length - 1 || c.bold ? '#f8fafc' : '#ffffff'};">${res ? c.getVal(res) : ''}</td>`).join('')}
+                        </tr>
+                      `;
+                    }).join('')}
                   </tbody>
                 </table>
 
@@ -7165,7 +7689,253 @@
         }).join('');
       }
 
-      function getBlankClassData(clsKey) {
+      function buildBlankAllMainCompleteSheetHtml(clsName, pid, subjectsList, studentsList, padToFull, rowsPerSheet, isFilled) {
+        const pat = PATTERNS[pid] || PATTERNS.cls_6_8;
+        const subCount = Math.max(1, subjectsList.length);
+        // Fit clean student blocks per A4 Landscape page (approx 24-30 subject rows per page)
+        const targetSubRowsPerPage = Math.max(18, Math.min(36, Number(rowsPerSheet) || 25));
+        const studentsPerPage = Math.max(3, Math.floor(targetSubRowsPerPage / subCount));
+
+        const sorted = [...studentsList].sort((a, b) => String(a.roll).localeCompare(String(b.roll), undefined, { numeric: true }));
+        const allItems = sorted.map((st, idx) => ({ sno: idx + 1, sr: st.sr || '', roll: st.roll || '', name: st.name || '', stObj: st }));
+        const pages = [];
+        for (let i = 0; i < allItems.length; i += studentsPerPage) {
+          pages.push(allItems.slice(i, i + studentsPerPage));
+        }
+        if (pages.length === 0) pages.push([]);
+        if (padToFull) {
+          const last = pages[pages.length - 1];
+          let nextSno = (pages.length - 1) * studentsPerPage + last.length + 1;
+          while (last.length < studentsPerPage) {
+            last.push({ sno: nextSno++, sr: '', roll: '', name: '', stObj: null });
+          }
+        }
+
+        const termCols = [];
+        if (pat.hasTests) {
+          termCols.push(
+            { label: `1st T<br/>(${pat.t1Max})`, getVal: (res) => fmtVerifyCell(res.m.t1) },
+            { label: `2nd T<br/>(${pat.t2Max})`, getVal: (res) => fmtVerifyCell(res.m.t2) },
+            { label: `3rd T<br/>(${pat.t3Max})`, getVal: (res) => fmtVerifyCell(res.m.t3) },
+            { label: `T.Tot<br/>(30)`, bold: true, getVal: (res) => (res.m.t1 !== '' || res.m.t2 !== '' || res.m.t3 !== '' ? res.testTotal : '') }
+          );
+        }
+        if (pat.hyOralMax > 0) termCols.push({ label: `HY Oral<br/>(${pat.hyOralMax})`, getVal: (res) => fmtVerifyCell(res.m.hyO) });
+        termCols.push({ label: `HY Wr<br/>(${pat.hyWrittenMax})`, getVal: (res) => fmtVerifyCell(res.m.hyW) });
+        if (pat.hyOralMax > 0) termCols.push({ label: `HY Tot<br/>(${pat.hyOralMax + pat.hyWrittenMax})`, bold: true, getVal: (res) => (res.m.hyO !== '' || res.m.hyW !== '' ? res.hyTotal : '') });
+        termCols.push({ label: `Tot@HY<br/>(100)`, bold: true, getVal: (res) => (res.m.hyW !== '' || res.m.t1 !== '' ? res.totalAtHy : '') });
+        if (pat.yrOralMax > 0) termCols.push({ label: `Yr Oral<br/>(${pat.yrOralMax})`, getVal: (res) => fmtVerifyCell(res.m.yrO) });
+        termCols.push({ label: `Yr Wr<br/>(${pat.yrWrittenMax})`, getVal: (res) => fmtVerifyCell(res.m.yrW) });
+        if (pat.yrOralMax > 0) termCols.push({ label: `Yr Tot<br/>(100)`, bold: true, getVal: (res) => (res.m.yrO !== '' || res.m.yrW !== '' ? res.yrTotal : '') });
+        termCols.push({ label: `Sub Tot<br/>(200)`, bold: true, getVal: (res) => (res.m.hyW !== '' || res.m.yrW !== '' || res.m.t1 !== '' ? res.grandTotal : '') });
+
+        const heading = isFilled
+          ? 'ALL MAIN SUBJECTS COMPLETE MARKS SHEET (VERIFICATION COPY)'
+          : 'ALL MAIN SUBJECTS COMPLETE MARKS ENTRY SHEET (HANDWRITTEN)';
+        const totalPages = pages.length;
+        const rowH = studentsPerPage * subCount > 26 ? '18.5px' : '22px';
+        const fontSz = studentsPerPage * subCount > 26 ? '10.5px' : '11px';
+
+        return pages.map((pageStudents, pIdx) => {
+          const pageBadge = totalPages > 1 ? ` — SHEET ${pIdx + 1} OF ${totalPages}` : '';
+          return `
+            <div class="blank-export-unit" style="background:#ffffff;border:2.5px solid #000000;padding:3px;min-width:1180px;margin:0 auto;">
+              <div style="border:1.5px solid #000000;padding:8px 12px;background:#ffffff;">
+                <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;margin-bottom:5px;">
+                  <tr>
+                    <td style="width:66px;border-right:1.5px solid #000000;text-align:center;vertical-align:middle;padding:3px;">
+                      <img src="${SCHOOL_LOGO_SRC}" alt="Logo" style="width:52px;height:52px;object-fit:contain;display:block;margin:0 auto;" />
+                    </td>
+                    <td style="text-align:center;vertical-align:middle;padding:4px 8px;">
+                      <div style="font-size:18.5px;font-weight:900;color:#000000;text-transform:uppercase;line-height:1.15;">${escapeHtml(state.config.schoolName)}</div>
+                      <div style="font-size:11px;font-weight:700;color:#1e293b;text-transform:uppercase;margin-top:1px;">${escapeHtml(state.config.schoolAddress).toUpperCase()}</div>
+                      <div style="font-size:12px;font-weight:900;color:${isFilled ? '#065f46' : '#000000'};margin-top:2px;text-transform:uppercase;">
+                        ${heading} — CLASS ${escapeHtml(clsName)} (${escapeHtml(state.config.session)})${pageBadge}
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+
+                <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;font-size:${fontSz};">
+                  <thead>
+                    <tr style="background:#e2e8f0;font-weight:800;color:#000000;">
+                      <th style="border:1px solid #000000;padding:3px 2px;text-align:center;width:3%;">S.No</th>
+                      <th style="border:1px solid #000000;padding:3px 2px;text-align:center;width:4.5%;">ROLL</th>
+                      <th style="border:1px solid #000000;padding:3px 4px;text-align:left;width:14%;">STUDENT NAME</th>
+                      <th style="border:1px solid #000000;padding:3px 4px;text-align:left;width:10%;">SUBJECT</th>
+                      ${termCols.map((c) => `<th style="border:1px solid #000000;padding:3px 2px;text-align:center;line-height:1.15;">${c.label}</th>`).join('')}
+                      <th style="border:1px solid #000000;padding:3px 2px;text-align:center;width:6.5%;background:#cbd5e1;">GRAND<br/>TOTAL<br/>(${subCount * 200})</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${pageStudents.map((item) => {
+                      let studentGrand = 0;
+                      let hasStudentAny = false;
+                      const subResList = subjectsList.map((sb) => {
+                        if (!isFilled || !item.stObj) return null;
+                        const r = computeSubjectResult(item.stObj, sb.id, pat);
+                        if (r.m.hyW !== '' || r.m.yrW !== '' || r.m.t1 !== '' || r.m.t2 !== '' || r.m.t3 !== '') {
+                          hasStudentAny = true;
+                          studentGrand += r.grandTotal;
+                        }
+                        return r;
+                      });
+                      return subjectsList.map((sb, sIdx) => {
+                        const res = subResList[sIdx];
+                        const isLastSub = sIdx === subCount - 1;
+                        const bottomBorder = isLastSub ? '2px solid #000000' : '1px solid #94a3b8';
+                        return `
+                          <tr>
+                            ${sIdx === 0 ? `
+                              <td rowspan="${subCount}" style="border:1px solid #000000;border-bottom:2px solid #000000;text-align:center;vertical-align:middle;font-weight:800;padding:2px;">${item.sno}</td>
+                              <td rowspan="${subCount}" style="border:1px solid #000000;border-bottom:2px solid #000000;text-align:center;vertical-align:middle;font-weight:800;padding:2px;">${escapeHtml(item.roll)}</td>
+                              <td rowspan="${subCount}" style="border:1px solid #000000;border-bottom:2px solid #000000;text-align:left;vertical-align:middle;font-weight:800;padding:3px 5px;text-transform:uppercase;line-height:1.2;">${escapeHtml(item.name)}${item.sr ? `<div style="font-size:9.5px;font-weight:600;color:#475569;">SR: ${escapeHtml(item.sr)}</div>` : ''}</td>
+                            ` : ''}
+                            <td style="border:1px solid #000000;border-bottom:${bottomBorder};height:${rowH};padding:1px 5px;font-weight:700;text-transform:uppercase;background:#f8fafc;white-space:nowrap;">${escapeHtml(sb.name)}</td>
+                            ${termCols.map((c) => `<td style="border:1px solid #000000;border-bottom:${bottomBorder};height:${rowH};text-align:center;font-weight:${c.bold ? '900' : '700'};background:${c.bold ? '#f8fafc' : '#ffffff'};">${res ? c.getVal(res) : ''}</td>`).join('')}
+                            ${sIdx === 0 ? `
+                              <td rowspan="${subCount}" style="border:1px solid #000000;border-bottom:2px solid #000000;text-align:center;vertical-align:middle;font-weight:900;font-size:13px;background:#f1f5f9;">${isFilled && hasStudentAny ? studentGrand : ''}</td>
+                            ` : ''}
+                          </tr>
+                        `;
+                      }).join('');
+                    }).join('')}
+                  </tbody>
+                </table>
+
+                <table style="width:100%;border-collapse:collapse;margin-top:14px;font-size:11.5px;font-weight:800;color:#000000;">
+                  <tr>
+                    <td style="width:33%;text-align:center;padding:0 18px;"><div style="border-top:1.5px solid #000000;padding-top:3px;">Class Teacher Signature</div></td>
+                    <td style="width:34%;text-align:center;padding:0 18px;"><div style="border-top:1.5px solid #000000;padding-top:3px;">Exam Incharge Signature</div></td>
+                    <td style="width:33%;text-align:center;padding:0 18px;"><div style="border-top:1.5px solid #000000;padding-top:3px;">Principal / Headmaster Signature</div></td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function buildBlankCoScholasticSheetHtml(clsName, pid, studentsList, padToFull, rowsPerSheet, isFilled) {
+        const pat = PATTERNS[pid] || PATTERNS.cls_6_8;
+        const coList = pat.coScholastic || ['WORK EXP.', 'ART EDU.', 'H&P EDUCATION'];
+        const pages = getBlankRowPages(studentsList, padToFull, rowsPerSheet);
+        const d = getBlankSheetDensity(rowsPerSheet, 'coscholastic_only');
+        const totalPages = pages.length;
+        const heading = isFilled
+          ? 'CO-SCHOLASTIC SUBJECTS EVALUATION SHEET (FILLED VERIFICATION COPY)'
+          : 'CO-SCHOLASTIC SUBJECTS EVALUATION SHEET (HANDWRITTEN MARKS ENTRY)';
+
+        function getCoGradeLocal(tot) {
+          if (tot >= 86) return 'A';
+          if (tot >= 71) return 'B';
+          if (tot >= 51) return 'C';
+          if (tot >= 33) return 'D';
+          return 'F';
+        }
+
+        return pages.map((rows, pIdx) => {
+          const pageBadge = totalPages > 1 ? ` — SHEET ${pIdx + 1} OF ${totalPages}` : '';
+          return `
+            <div class="blank-export-unit" style="background:#ffffff;border:2.5px solid #000000;padding:3px;min-width:1180px;margin:0 auto;">
+              <div style="border:1.5px solid #000000;padding:8px 12px;background:#ffffff;">
+                <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;margin-bottom:5px;">
+                  <tr>
+                    <td style="width:72px;border-right:1.5px solid #000000;text-align:center;vertical-align:middle;padding:3px;">
+                      <img src="${SCHOOL_LOGO_SRC}" alt="Logo" style="width:${d.logo};height:${d.logo};object-fit:contain;display:block;margin:0 auto;" />
+                    </td>
+                    <td style="text-align:center;vertical-align:middle;padding:${d.headPad};">
+                      <div style="font-size:19px;font-weight:900;color:#000000;text-transform:uppercase;line-height:1.15;">${escapeHtml(state.config.schoolName)}</div>
+                      <div style="font-size:11.5px;font-weight:700;color:#1e293b;text-transform:uppercase;margin-top:1px;">${escapeHtml(state.config.schoolAddress).toUpperCase()}</div>
+                      <div style="font-size:12.5px;font-weight:900;color:${isFilled ? '#065f46' : '#4338ca'};margin-top:2px;text-transform:uppercase;">
+                        ${heading} — (${escapeHtml(state.config.session)})${pageBadge}
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+
+                <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;margin-bottom:5px;font-size:12px;font-weight:700;">
+                  <tr style="background:#f1f5f9;">
+                    <td style="border:1px solid #000000;padding:3.5px 8px;width:22%;">CLASS: <strong>${escapeHtml(clsName)}</strong>${totalPages > 1 ? ` (P.${pIdx + 1}/${totalPages})` : ''}</td>
+                    <td style="border:1px solid #000000;padding:3.5px 8px;width:30%;">EVALUATION SCALE: <strong>I–V (20 × 5 = 100)</strong></td>
+                    <td style="border:1px solid #000000;padding:3.5px 8px;width:28%;">CLASS TEACHER: ______________</td>
+                    <td style="border:1px solid #000000;padding:3.5px 8px;width:20%;">DATE: ____/____/202__</td>
+                  </tr>
+                </table>
+
+                <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;font-size:${d.subFont};">
+                  <thead>
+                    <tr style="background:#e2e8f0;font-weight:800;color:#000000;">
+                      <th rowspan="2" style="border:1px solid #000000;padding:3px 2px;text-align:center;width:3.2%;">S.No</th>
+                      <th rowspan="2" style="border:1px solid #000000;padding:3px 2px;text-align:center;width:4.8%;">SR</th>
+                      <th rowspan="2" style="border:1px solid #000000;padding:3px 2px;text-align:center;width:4.8%;">ROLL</th>
+                      <th rowspan="2" style="border:1px solid #000000;padding:3px 5px;text-align:left;width:16%;">STUDENT NAME</th>
+                      ${coList.map((co) => `<th colspan="7" style="border:1.5px solid #000000;padding:3px 2px;text-align:center;text-transform:uppercase;background:#dbeafe;">${escapeHtml(co)}</th>`).join('')}
+                    </tr>
+                    <tr style="background:#f1f5f9;font-weight:800;color:#000000;font-size:10px;">
+                      ${coList.map(() => `
+                        <th style="border:1px solid #000000;padding:2px 1px;text-align:center;">I</th>
+                        <th style="border:1px solid #000000;padding:2px 1px;text-align:center;">II</th>
+                        <th style="border:1px solid #000000;padding:2px 1px;text-align:center;">III</th>
+                        <th style="border:1px solid #000000;padding:2px 1px;text-align:center;">IV</th>
+                        <th style="border:1px solid #000000;padding:2px 1px;text-align:center;">V</th>
+                        <th style="border:1px solid #000000;padding:2px 1px;text-align:center;background:#e2e8f0;">Tot</th>
+                        <th style="border:1px solid #000000;border-right:1.5px solid #000000;padding:2px 1px;text-align:center;background:#e2e8f0;">Gr</th>
+                      `).join('')}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rows.map((r) => {
+                      const coCells = coList.map((co) => {
+                        if (!isFilled || !r.stObj) {
+                          return `
+                            <td style="border:1px solid #000000;height:${d.rowH};"></td>
+                            <td style="border:1px solid #000000;height:${d.rowH};"></td>
+                            <td style="border:1px solid #000000;height:${d.rowH};"></td>
+                            <td style="border:1px solid #000000;height:${d.rowH};"></td>
+                            <td style="border:1px solid #000000;height:${d.rowH};"></td>
+                            <td style="border:1px solid #000000;height:${d.rowH};background:#f8fafc;"></td>
+                            <td style="border:1px solid #000000;border-right:1.5px solid #000000;height:${d.rowH};background:#f8fafc;"></td>
+                          `;
+                        }
+                        const arr = (r.stObj.coMarks && Array.isArray(r.stObj.coMarks[co])) ? r.stObj.coMarks[co] : ['', '', '', '', ''];
+                        let sum = 0, hasV = false;
+                        const cells = [0, 1, 2, 3, 4].map((idx) => {
+                          const v = String(arr[idx] ?? '').trim();
+                          if (v !== '') { hasV = true; sum += (parseFloat(v) || 0); }
+                          return `<td style="border:1px solid #000000;height:${d.rowH};text-align:center;font-weight:700;">${escapeHtml(v)}</td>`;
+                        }).join('');
+                        return cells +
+                          `<td style="border:1px solid #000000;height:${d.rowH};text-align:center;font-weight:900;background:#f8fafc;">${hasV ? sum : ''}</td>` +
+                          `<td style="border:1px solid #000000;border-right:1.5px solid #000000;height:${d.rowH};text-align:center;font-weight:900;background:#f8fafc;">${hasV ? getCoGradeLocal(sum) : ''}</td>`;
+                      }).join('');
+                      return `
+                        <tr>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;font-weight:700;line-height:1.1;">${r.sno}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;line-height:1.1;">${escapeHtml(r.sr)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;font-weight:800;line-height:1.1;">${escapeHtml(r.roll)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${escapeHtml(r.name)}</td>
+                          ${coCells}
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+
+                <table style="width:100%;border-collapse:collapse;margin-top:${d.sigTop};font-size:11.5px;font-weight:800;color:#000000;">
+                  <tr>
+                    <td style="width:33%;text-align:center;padding:0 18px;"><div style="border-top:1.5px solid #000000;padding-top:3px;">Class Teacher Signature</div></td>
+                    <td style="width:34%;text-align:center;padding:0 18px;"><div style="border-top:1.5px solid #000000;padding-top:3px;">Exam Incharge Signature</div></td>
+                    <td style="width:33%;text-align:center;padding:0 18px;"><div style="border-top:1.5px solid #000000;padding-top:3px;">Principal / Headmaster Signature</div></td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+            function getBlankClassData(clsKey) {
         const up = String(clsKey || 'SIXTH').toUpperCase();
         const pid = CLASS_TO_PATTERN[up] || 'cls_6_8';
         if (up === (state.config.className || '').toUpperCase()) {
@@ -7184,6 +7954,7 @@
         const examTitle = document.getElementById('blankExamLabel').value;
         const padToFull = document.getElementById('blankExtraRowsToggle').checked;
         const rowsPerSheet = Number(document.getElementById('blankRowsPerSheet').value) || 25;
+        const isFilled = (document.getElementById('blankSheetMode')?.value || 'blank') === 'filled';
         const data = getBlankClassData(clsKey);
 
         const subWrap = document.getElementById('blankSubjectWrap');
@@ -7195,17 +7966,25 @@
         subWrap.classList.toggle('hidden', fmtType !== 'single_subject');
         const preview = document.getElementById('blankSheetPreview');
 
+        const examWrap = document.getElementById('blankExamWrap');
+        if (examWrap) examWrap.classList.toggle('hidden', fmtType === 'all_main_complete' || fmtType === 'coscholastic_only');
+
         if (fmtType === 'all_combined') {
-          preview.innerHTML = buildBlankAllSubjectsSheetHtml(data.clsName, data.pid, data.subjects, data.students, examTitle, padToFull, rowsPerSheet);
+          preview.innerHTML = buildBlankAllSubjectsSheetHtml(data.clsName, data.pid, data.subjects, data.students, examTitle, padToFull, rowsPerSheet, isFilled);
         } else if (fmtType === 'single_subject') {
           const chosen = data.subjects.find((sb) => sb.id === subSel.value) || data.subjects[0];
-          preview.innerHTML = buildBlankSingleSubjectSheetHtml(data.clsName, data.pid, chosen ? chosen.name : 'Subject', data.students, examTitle, padToFull, rowsPerSheet);
+          preview.innerHTML = buildBlankSingleSubjectSheetHtml(data.clsName, data.pid, chosen ? chosen.id : 'hin', chosen ? chosen.name : 'Subject', data.students, examTitle, padToFull, rowsPerSheet, isFilled);
+        } else if (fmtType === 'all_main_complete') {
+          preview.innerHTML = buildBlankAllMainCompleteSheetHtml(data.clsName, data.pid, data.subjects, data.students, padToFull, rowsPerSheet, isFilled);
+        } else if (fmtType === 'coscholastic_only') {
+          preview.innerHTML = buildBlankCoScholasticSheetHtml(data.clsName, data.pid, data.students, padToFull, rowsPerSheet, isFilled);
         } else {
-          preview.innerHTML = data.subjects.map((sb) => buildBlankSingleSubjectSheetHtml(data.clsName, data.pid, sb.name, data.students, examTitle, padToFull, rowsPerSheet)).join('');
+          preview.innerHTML = data.subjects.map((sb) => buildBlankSingleSubjectSheetHtml(data.clsName, data.pid, sb.id, sb.name, data.students, examTitle, padToFull, rowsPerSheet, isFilled)).join('');
         }
         const totalUnits = preview.querySelectorAll('.blank-export-unit').length;
         const badge = document.getElementById('blankSheetSummaryBadge');
-        if (badge) badge.textContent = `${totalUnits} Sheet${totalUnits > 1 ? 's' : ''} · ${rowsPerSheet} Students / Sheet`;
+        const orientLabel = getBlankSheetOrientation(rowsPerSheet, fmtType) === 'portrait' ? 'A4 Portrait' : 'A4 Landscape';
+        if (badge) badge.textContent = `${isFilled ? 'Filled Verify' : 'Blank'} · ${totalUnits} Sheet${totalUnits > 1 ? 's' : ''} · ${rowsPerSheet}/Sheet (${orientLabel})`;
       }
 
       // Full-Screen A4 Preview State & Handlers
@@ -7301,7 +8080,8 @@
           window.removeEventListener('afterprint', cleanup);
         };
         window.addEventListener('afterprint', cleanup);
-        triggerPrintWithOrientation('landscape');
+        const blankOrient = units[0]?.dataset?.orient === 'portrait' ? 'portrait' : 'landscape';
+        triggerPrintWithOrientation(blankOrient);
         setTimeout(cleanup, 4000);
       });
 
@@ -7312,18 +8092,21 @@
         openModal('modalBlankSheet');
       });
 
-      ['blankClassSelect', 'blankFormatType', 'blankSubjectSelect', 'blankExamLabel', 'blankRowsPerSheet', 'blankExtraRowsToggle'].forEach((id) => {
+      ['blankSheetMode', 'blankClassSelect', 'blankFormatType', 'blankSubjectSelect', 'blankExamLabel', 'blankRowsPerSheet', 'blankOrientSelect', 'blankExtraRowsToggle'].forEach((id) => {
         document.getElementById(id).addEventListener('change', renderBlankSheetPreview);
       });
 
       async function captureBlankSheetUnit(el) {
+        const isPort = el && el.dataset && el.dataset.orient === 'portrait';
+        const stageW = isPort ? 980 : 1220;
+        const winW = isPort ? 1040 : 1280;
         const stage = document.createElement('div');
-        stage.style.cssText = 'position:fixed;left:-10000px;top:0;width:1220px;background:#ffffff;padding:8px;z-index:-1;';
+        stage.style.cssText = `position:fixed;left:-10000px;top:0;width:${stageW}px;background:#ffffff;padding:8px;z-index:-1;`;
         stage.appendChild(el.cloneNode(true));
         document.body.appendChild(stage);
         await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 50)));
         try {
-          return await html2canvas(stage, { scale: 3, width: stage.scrollWidth, height: stage.scrollHeight, windowWidth: 1280, backgroundColor: '#ffffff', useCORS: true, logging: false, onclone: fixHtml2CanvasTextAlignment });
+          return await html2canvas(stage, { scale: 3, width: stage.scrollWidth, height: stage.scrollHeight, windowWidth: winW, backgroundColor: '#ffffff', useCORS: true, logging: false, onclone: fixHtml2CanvasTextAlignment });
         } finally {
           stage.remove();
         }
@@ -7349,7 +8132,8 @@
         const units = Array.from(document.querySelectorAll('#blankSheetPreview .blank-export-unit'));
         if (!units.length || !window.jspdf) return;
         const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        const blankOrient = units[0]?.dataset?.orient === 'portrait' ? 'portrait' : 'landscape';
+        const pdf = new jsPDF({ orientation: blankOrient, unit: 'mm', format: 'a4' });
         const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
         const rps = document.getElementById('blankRowsPerSheet').value;
         const progCard = document.getElementById('pdfProgressCard');
@@ -7396,7 +8180,8 @@
         else showToast('Preparing Blank Entry Sheet PDF for WhatsApp...', 'info');
         try {
           const { jsPDF } = window.jspdf;
-          const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+          const blankOrient = units[0]?.dataset?.orient === 'portrait' ? 'portrait' : 'landscape';
+          const pdf = new jsPDF({ orientation: blankOrient, unit: 'mm', format: 'a4' });
           const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
           for (let i = 0; i < units.length; i++) {
             const pct = Math.round((i / units.length) * 100);
@@ -8006,6 +8791,7 @@
           }
 
           cloudLastSyncedTs = meta.updatedAt;
+          normalizeAllStudentsUpper();
           saveToIndexedDB(state);
           renderAll();
           applyPinLockUI();
@@ -8190,6 +8976,393 @@
         }
       });
 
+      // ==================== 6. 1-CLICK CO-SCHOLASTIC AUTO-FILL ====================
+      document.getElementById('btnOpenCoAutoFill').addEventListener('click', () => {
+        const sub = document.getElementById('coAutoFillSub');
+        if (sub) sub.textContent = `Class ${state.config.className} · ${state.students.length} student(s)`;
+        openModal('modalCoAutoFill');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('btnRunCoAutoFill').addEventListener('click', () => {
+        const preset = document.getElementById('coFillPreset').value;
+        const overwrite = document.getElementById('coFillScope').value === 'overwrite_all';
+        const pat = getPattern();
+        const coList = pat.coScholastic || ['WORK EXP.', 'ART EDU.', 'H&P EDUCATION'];
+        const pickVal = () => {
+          if (preset === 'fixed_20') return '20';
+          if (preset === 'fixed_19') return '19';
+          if (preset === 'fixed_18') return '18';
+          if (preset === 'rand_17_19') return String(17 + Math.floor(Math.random() * 3));
+          return String(18 + Math.floor(Math.random() * 3));
+        };
+        let filledCount = 0;
+        state.students.forEach((st) => {
+          if (!st.coMarks || typeof st.coMarks !== 'object') st.coMarks = {};
+          coList.forEach((co) => {
+            if (!Array.isArray(st.coMarks[co]) || st.coMarks[co].length < 5) {
+              st.coMarks[co] = ['', '', '', '', ''];
+            }
+            for (let i = 0; i < 5; i++) {
+              if (overwrite || String(st.coMarks[co][i] ?? '').trim() === '') {
+                st.coMarks[co][i] = pickVal();
+                filledCount++;
+              }
+            }
+          });
+        });
+        saveState();
+        renderAll();
+        closeModal('modalCoAutoFill');
+        showToast(`Auto-filled ${filledCount} Co-Scholastic boxes for Class ${state.config.className}!`);
+      });
+
+      // ==================== 7. MISSING MARKS & MISSING PHOTO CHECKER ====================
+      function runMissingDataCheck() {
+        const pat = getPattern();
+        const subEl = document.getElementById('missingCheckSub');
+        const pillsEl = document.getElementById('missingCheckSummaryPills');
+        const bodyEl = document.getElementById('missingCheckListBody');
+        if (subEl) subEl.textContent = `Class ${state.config.className} · Checking ${state.students.length} students & ${state.subjects.length} subjects`;
+
+        const rollCounts = {};
+        state.students.forEach((st) => {
+          const r = String(st.roll || '').trim();
+          if (r) rollCounts[r] = (rollCounts[r] || 0) + 1;
+        });
+
+        let missPhoto = 0, missMarks = 0, missDetails = 0, dupRolls = 0;
+        const issueRows = [];
+
+        state.students.forEach((st) => {
+          const tags = [];
+          if (!st.photo) { missPhoto++; tags.push({ text: 'No Photo', tone: 'rose', target: 'students' }); }
+          if (!String(st.sr || '').trim()) { missDetails++; tags.push({ text: 'SR Empty', tone: 'amber', target: 'students' }); }
+          if (!String(st.dob || '').trim()) { missDetails++; tags.push({ text: 'DOB Empty', tone: 'amber', target: 'students' }); }
+          if (!String(st.mobile || '').trim()) { missDetails++; tags.push({ text: 'Mobile Empty', tone: 'amber', target: 'students' }); }
+          const rKey = String(st.roll || '').trim();
+          if (!rKey) { dupRolls++; tags.push({ text: 'Roll Empty', tone: 'rose', target: 'students' }); }
+          else if (rollCounts[rKey] > 1) { dupRolls++; tags.push({ text: `Duplicate Roll (${rKey})`, tone: 'rose', target: 'students' }); }
+
+          const emptySubs = [];
+          state.subjects.forEach((sb) => {
+            const m = ensureSubjectMarks(st, sb.id);
+            const missingFields = [];
+            if (pat.hyOralMax > 0 && String(m.hyO || '').trim() === '') missingFields.push('HY Oral');
+            if (String(m.hyW || '').trim() === '') missingFields.push('HY Wr');
+            if (pat.yrOralMax > 0 && String(m.yrO || '').trim() === '') missingFields.push('Yr Oral');
+            if (String(m.yrW || '').trim() === '') missingFields.push('Yr Wr');
+            if (missingFields.length > 0) emptySubs.push(`${sb.name} (${missingFields.join(', ')})`);
+          });
+          if (emptySubs.length > 0) {
+            missMarks++;
+            tags.push({ text: `Empty Marks: ${emptySubs.slice(0, 2).join('; ')}${emptySubs.length > 2 ? ` +${emptySubs.length - 2} more` : ''}`, tone: 'indigo', target: 'marks' });
+          }
+
+          if (tags.length > 0) issueRows.push({ st, tags });
+        });
+
+        if (pillsEl) {
+          pillsEl.innerHTML = `
+            <span class="px-2.5 py-1 rounded-full font-bold ${missPhoto ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">Missing Photos: ${missPhoto}</span>
+            <span class="px-2.5 py-1 rounded-full font-bold ${missMarks ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">Incomplete Marks: ${missMarks}</span>
+            <span class="px-2.5 py-1 rounded-full font-bold ${missDetails ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">Missing SR/DOB/Mobile: ${missDetails}</span>
+            <span class="px-2.5 py-1 rounded-full font-bold ${dupRolls ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">Duplicate/Empty Roll: ${dupRolls}</span>
+          `;
+        }
+
+        if (bodyEl) {
+          if (issueRows.length === 0) {
+            bodyEl.innerHTML = `
+              <div class="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                <div class="text-3xl mb-2">✅</div>
+                <div class="text-base font-extrabold text-emerald-900">All Clear! Koi Data Missing Nahi Hai!</div>
+                <p class="text-xs text-emerald-700 mt-1">Class ${escapeHtml(state.config.className)} ke sabhi students ki photos, details aur marks complete hain — ab aap aaram se print kar sakte hain.</p>
+              </div>
+            `;
+          } else {
+            bodyEl.innerHTML = `
+              <div class="space-y-2">
+                ${issueRows.map(({ st, tags }) => `
+                  <div class="p-3 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs sm:text-sm font-extrabold text-slate-900 uppercase">Roll ${escapeHtml(st.roll || '—')} · ${escapeHtml(st.name || 'Unnamed Student')}</div>
+                      <div class="flex flex-wrap gap-1.5 mt-1.5">
+                        ${tags.map((t) => `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${t.tone === 'rose' ? 'bg-rose-100 text-rose-800' : t.tone === 'indigo' ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(t.text)}</span>`).join('')}
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" data-fix-tab="students" data-fix-name="${escapeHtml(st.name || '')}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">Edit Details</button>
+                      <button type="button" data-fix-tab="marks" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">Fill Marks</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+        }
+      }
+
+      document.getElementById('btnOpenMissingCheck').addEventListener('click', () => {
+        runMissingDataCheck();
+        openModal('modalMissingCheck');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('missingCheckListBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-fix-tab]');
+        if (!btn) return;
+        closeModal('modalMissingCheck');
+        if (btn.dataset.fixTab === 'students') {
+          switchTab('students');
+          if (btn.dataset.fixName) {
+            document.getElementById('studentsSearchScope').value = 'class';
+            document.getElementById('studentsSearchInput').value = btn.dataset.fixName;
+            renderStudentsDetailsTable();
+          }
+        } else {
+          switchTab('marks');
+        }
+      });
+
+      // ==================== 8. 1-CLICK PARENT WHATSAPP RESULT LIST ====================
+      function cleanIndianPhoneForWa(raw) {
+        const digits = String(raw || '').replace(/\D/g, '');
+        if (digits.length === 10) return '91' + digits;
+        if (digits.length === 12 && digits.startsWith('91')) return digits;
+        if (digits.length >= 10) return digits;
+        return '';
+      }
+
+      function buildParentSingleWaMessage(st) {
+        const lines = [
+          `🎓 *${state.config.schoolName}*`,
+          `${state.config.schoolAddress}`,
+          `*REPORT CARD SUMMARY (${state.config.session})*`,
+          `------------------------`,
+          `👤 Student: *${st.name}*`,
+          `🏫 Class: *${state.config.className}* | Roll: *${st.roll}*`,
+          `------------------------`,
+          ...state.subjects.map((sb) => `• ${sb.name}: *${st.subResults[sb.id].grandTotal}/200* (${st.subResults[sb.id].grade})`),
+          `------------------------`,
+          `📊 Total: *${st.total} / ${st.grandMax}* (${st.pct.toFixed(2)}%)`,
+          `🏅 Grade: *${st.grade}* | Result: *${st.status}*`,
+          `✨ Heartiest Congratulations!`
+        ];
+        return lines.join('\n');
+      }
+
+      function renderParentWaListModal() {
+        const computed = computeAllResults().sort((a, b) => String(a.roll).localeCompare(String(b.roll), undefined, { numeric: true }));
+        const sub = document.getElementById('parentWaSub');
+        if (sub) sub.textContent = `Class ${state.config.className} · ${computed.length} student(s) — tap Send to open parent's WhatsApp directly!`;
+        const tbody = document.getElementById('parentWaTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = computed.map((st) => {
+          const ph = cleanIndianPhoneForWa(st.mobile);
+          return `
+            <tr class="hover:bg-emerald-50/40">
+              <td class="py-2 px-2 text-center font-bold text-slate-700">${escapeHtml(st.roll)}</td>
+              <td class="py-2 px-3 font-bold text-slate-900 uppercase">${escapeHtml(st.name)}</td>
+              <td class="py-2 px-2 text-center font-semibold">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${st.status === 'Pass' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${st.pct.toFixed(1)}% · ${st.grade}</span>
+              </td>
+              <td class="py-2 px-2 text-center">
+                <input type="tel" data-pwa-phone-id="${escapeHtml(st.id)}" value="${escapeHtml(st.mobile || '')}" placeholder="10-digit Mobile"
+                  class="w-32 text-center px-2 py-1 text-xs font-semibold border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-emerald-500" />
+              </td>
+              <td class="py-2 px-3 text-right whitespace-nowrap">
+                <button type="button" data-pwa-send-text="${escapeHtml(st.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition mr-1">
+                  ${ph ? 'WhatsApp Text' : 'Send (No No.)'}
+                </button>
+                <button type="button" data-pwa-send-pdf="${escapeHtml(st.id)}" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
+                  Card PDF
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('btnOpenParentWaList').addEventListener('click', () => {
+        renderParentWaListModal();
+        openModal('modalParentWaList');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('parentWaTableBody').addEventListener('change', (e) => {
+        const inp = e.target;
+        if (!inp.dataset.pwaPhoneId) return;
+        const st = state.students.find((s) => s.id === inp.dataset.pwaPhoneId);
+        if (!st) return;
+        st.mobile = inp.value.trim();
+        saveState();
+        renderParentWaListModal();
+      });
+
+      document.getElementById('parentWaTableBody').addEventListener('click', async (e) => {
+        const txtBtn = e.target.closest('[data-pwa-send-text]');
+        if (txtBtn) {
+          const st = computeAllResults().find((s) => s.id === txtBtn.dataset.pwaSendText);
+          if (!st) return;
+          const ph = cleanIndianPhoneForWa(st.mobile);
+          const msg = buildParentSingleWaMessage(st);
+          const url = ph
+            ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}`
+            : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        const pdfBtn = e.target.closest('[data-pwa-send-pdf]');
+        if (pdfBtn) {
+          const stId = pdfBtn.dataset.pwaSendPdf;
+          selectedReportStudentId = stId;
+          closeModal('modalParentWaList');
+          switchTab('reportcard');
+          renderReportCards(computeAllResults());
+          setTimeout(() => {
+            openShareModal('reportcard');
+            document.getElementById('btnShareNativePdf')?.click();
+          }, 180);
+        }
+      });
+
+      // ==================== 9. CLASS-WISE MAX ATTENDANCE HELPER ====================
+      function getClassMaxAttendance(clsKey) {
+        const up = String(clsKey || 'SIXTH').toUpperCase();
+        if (state.config && state.config.classMaxAttendance && state.config.classMaxAttendance[up]) {
+          return String(state.config.classMaxAttendance[up]).trim();
+        }
+        // Fallback: infer from existing student attendance in active class if formatted like "328 / 352"
+        if (up === (state.config.className || '').toUpperCase() && Array.isArray(state.students)) {
+          for (const st of state.students) {
+            const m = String(st.attendance || '').match(/\/\s*(\d+)/);
+            if (m) return m[1];
+          }
+        }
+        return '';
+      }
+
+      function setClassMaxAttendance(clsKey, maxVal) {
+        const up = String(clsKey || 'SIXTH').toUpperCase();
+        if (!state.config.classMaxAttendance || typeof state.config.classMaxAttendance !== 'object') {
+          state.config.classMaxAttendance = {};
+        }
+        state.config.classMaxAttendance[up] = String(maxVal || '').trim();
+      }
+
+      function applyMaxAttendanceToActiveClass() {
+        const inp = document.getElementById('classMaxAttendanceInput');
+        const val = String(inp ? inp.value : '').trim();
+        if (!val || isNaN(Number(val)) || Number(val) <= 0) {
+          showToast('Please enter a valid Max Attendance number (e.g. 340 or 352).', 'error');
+          return;
+        }
+        const clsKey = (state.config.className || 'SIXTH').toUpperCase();
+        setClassMaxAttendance(clsKey, val);
+        let updated = 0;
+        state.students.forEach((st) => {
+          const cur = String(st.attendance || '').trim();
+          if (!cur) return;
+          const m = cur.match(/^(\d+)/);
+          if (m) {
+            st.attendance = `${m[1]} / ${val}`;
+            updated++;
+          }
+        });
+        saveState();
+        renderAll();
+        showToast(`Class ${clsKey} Max Attendance saved as ${val}${updated ? ` (${updated} student rows updated)` : ''}!`);
+      }
+
+      document.getElementById('btnApplyClassMaxAtt').addEventListener('click', applyMaxAttendanceToActiveClass);
+      document.getElementById('classMaxAttendanceInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); applyMaxAttendanceToActiveClass(); }
+      });
+
+      // ==================== 10. SAFE 2-MODE AUTO ROLL NO. GENERATOR ====================
+      function getDefaultStartRollForClass(clsName) {
+        const map = { 'PP3': 1, 'PP.4+': 1, 'PP.5+': 1, 'FIRST': 101, 'SECOND': 201, 'THIRD': 301, 'FOURTH': 401, 'FIFTH': 501, 'SIXTH': 601, 'SEVENTH': 701, 'EIGHTH': 801, 'NINTH': 901, 'TENTH': 1001 };
+        return map[String(clsName || 'SIXTH').toUpperCase()] || 101;
+      }
+
+      function classHasAnyEnteredMarks() {
+        return state.students.some((st) => state.subjects.some((sb) => {
+          const m = st.marks && st.marks[sb.id];
+          return m && (m.t1 || m.t2 || m.t3 || m.hyO || m.hyW || m.yrO || m.yrW);
+        }));
+      }
+
+      function updateAutoRollPreview() {
+        const mode = document.getElementById('autoRollMode').value;
+        const startInp = document.getElementById('autoRollStartInput');
+        const prevBox = document.getElementById('autoRollPreviewBox');
+        const warnBox = document.getElementById('autoRollWarnBox');
+        const nums = state.students.map((s) => parseInt(s.roll, 10)).filter((n) => !isNaN(n) && n > 0);
+        const missing = state.students.filter((s) => !String(s.roll || '').trim());
+
+        if (mode === 'new_only') {
+          const nextNum = nums.length ? Math.max(...nums) + 1 : getDefaultStartRollForClass(state.config.className);
+          if (document.activeElement !== startInp) startInp.value = nextNum;
+          prevBox.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-semibold';
+          prevBox.textContent = missing.length > 0
+            ? `Safe Mode: ${missing.length} new student(s) with empty Roll No. will get ${startInp.value || nextNum} onwards. All ${state.students.length - missing.length} existing Roll Nos. remain untouched!`
+            : `All ${state.students.length} students already have Roll Nos. — nothing will be changed in Safe Mode.`;
+          warnBox.classList.add('hidden');
+        } else {
+          const defStart = getDefaultStartRollForClass(state.config.className);
+          if (document.activeElement !== startInp) startInp.value = defStart;
+          prevBox.className = 'p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 font-semibold';
+          prevBox.textContent = `Fresh A–Z Mode: All ${state.students.length} students will be sorted A–Z by name and numbered ${startInp.value || defStart} to ${(Number(startInp.value || defStart) + Math.max(0, state.students.length - 1))}.`;
+          warnBox.classList.toggle('hidden', !classHasAnyEnteredMarks());
+        }
+      }
+
+      document.getElementById('btnOpenAutoRollModal').addEventListener('click', () => {
+        const sub = document.getElementById('autoRollSub');
+        if (sub) sub.textContent = `Class ${state.config.className} · ${state.students.length} student(s)`;
+        document.getElementById('autoRollMode').value = 'new_only';
+        updateAutoRollPreview();
+        openModal('modalAutoRoll');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('autoRollMode').addEventListener('change', updateAutoRollPreview);
+      document.getElementById('autoRollStartInput').addEventListener('input', updateAutoRollPreview);
+
+      document.getElementById('btnRunAutoRoll').addEventListener('click', () => {
+        const mode = document.getElementById('autoRollMode').value;
+        let nextRoll = Math.max(1, parseInt(document.getElementById('autoRollStartInput').value, 10) || 1);
+        let updated = 0;
+
+        if (mode === 'new_only') {
+          const emptyList = state.students
+            .filter((s) => !String(s.roll || '').trim())
+            .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+          emptyList.forEach((st) => {
+            st.roll = String(nextRoll++);
+            updated++;
+          });
+          if (updated === 0) {
+            closeModal('modalAutoRoll');
+            showToast('No empty Roll Nos. found — existing Roll Nos. kept safe!', 'info');
+            return;
+          }
+        } else {
+          const sorted = [...state.students].sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+          sorted.forEach((st) => {
+            st.roll = String(nextRoll++);
+            updated++;
+          });
+          state.students = sorted;
+        }
+
+        saveState();
+        renderAll();
+        closeModal('modalAutoRoll');
+        showToast(`Assigned Roll Nos. to ${updated} student(s) in Class ${state.config.className}!`);
+      });
+
       // Initialize Logos & View
       const hLogo = document.getElementById('headerLogoImg'); if (hLogo) hLogo.src = SCHOOL_LOGO_SRC;
       const bLogo = document.getElementById('bannerLogoImg'); if (bLogo) bLogo.src = SCHOOL_LOGO_SRC;
@@ -8199,6 +9372,7 @@
       loadFromIndexedDB().then((saved) => {
         if (saved && saved.config && Array.isArray(saved.students)) {
           state = saved;
+          normalizeAllStudentsUpper();
           activeSubId = state.subjects && state.subjects[0] ? state.subjects[0].id : 'hin';
           selectedReportStudentId = state.students && state.students[0] ? state.students[0].id : '';
           renderAll();
