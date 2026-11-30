@@ -7764,7 +7764,7 @@
           if (!raw) return { url: '', key: 'MEAS2026', auto: true };
           const parsed = JSON.parse(raw);
           return {
-            url: String(parsed.url || '').trim().replace(/\/+$/, ''),
+            url: String(parsed.url || '').trim().replace(/^https?:\/\//i, 'https://').replace(/\/+$/, ''),
             key: String(parsed.key || 'MEAS2026').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'MEAS2026',
             auto: parsed.auto !== false
           };
@@ -7835,9 +7835,9 @@
           const configRes = await fetch(`${base}/config.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(state.config)
+            body: JSON.stringify({ json: JSON.stringify(state.config) })
           });
-          if (!configRes.ok) throw new Error(`HTTP ${configRes.status}`);
+          if (!configRes.ok) throw new Error(`Config HTTP ${configRes.status}`);
 
           const keysToPush = onlyClsKey ? [onlyClsKey] : Object.keys(state.classStore);
           for (const ck of keysToPush) {
@@ -7845,9 +7845,9 @@
             const cRes = await fetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
               method: 'PUT',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ rawKey: ck, data: state.classStore[ck] })
+              body: JSON.stringify({ rawKey: ck, json: JSON.stringify(state.classStore[ck]) })
             });
-            if (!cRes.ok) throw new Error(`HTTP ${cRes.status}`);
+            if (!cRes.ok) throw new Error(`Class ${ck} HTTP ${cRes.status}`);
           }
 
           const nowTs = Date.now();
@@ -7862,7 +7862,7 @@
           return true;
         } catch (err) {
           updateCloudSyncBadges('Sync Error', 'err');
-          if (!silent) showToast('Cloud Push failed — check Firebase URL & Rules (.read/.write: true).', 'error');
+          if (!silent) showToast(`Cloud Push failed (${err && err.message ? err.message : 'Network error'}).`, 'error');
           return false;
         } finally {
           cloudSyncBusy = false;
@@ -7894,14 +7894,15 @@
           const remoteClasses = clsRes.ok ? await clsRes.json() : null;
 
           if (remoteCfg && typeof remoteCfg === 'object') {
-            state.config = { ...state.config, ...remoteCfg };
+            const parsedCfg = typeof remoteCfg.json === 'string' ? JSON.parse(remoteCfg.json) : remoteCfg;
+            state.config = { ...state.config, ...parsedCfg };
           }
           if (remoteClasses && typeof remoteClasses === 'object') {
             if (!state.classStore) state.classStore = {};
             Object.values(remoteClasses).forEach((entry) => {
-              if (entry && entry.rawKey && entry.data) {
-                state.classStore[entry.rawKey] = entry.data;
-              }
+              if (!entry || !entry.rawKey) return;
+              const clsObj = typeof entry.json === 'string' ? JSON.parse(entry.json) : entry.data;
+              if (clsObj) state.classStore[entry.rawKey] = clsObj;
             });
             const curKey = (state.config.className || meta.activeClass || 'SIXTH').toUpperCase();
             const chosen = state.classStore[curKey] || state.classStore[meta.activeClass];
@@ -7923,7 +7924,7 @@
           return true;
         } catch (err) {
           updateCloudSyncBadges('Sync Error', 'err');
-          if (!silent) showToast('Cloud Pull failed — check Firebase URL & internet.', 'error');
+          if (!silent) showToast(`Cloud Pull failed (${err && err.message ? err.message : 'Network error'}).`, 'error');
           return false;
         } finally {
           cloudSyncBusy = false;
@@ -7969,7 +7970,7 @@
       });
 
       document.getElementById('btnCloudSaveAndSync').addEventListener('click', async () => {
-        const url = (document.getElementById('cloudDbUrl').value || '').trim().replace(/\/+$/, '');
+        const url = (document.getElementById('cloudDbUrl').value || '').trim().replace(/^https?:\/\//i, 'https://').replace(/\/+$/, '');
         const key = (document.getElementById('cloudSyncKey').value || 'MEAS2026').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'MEAS2026';
         const auto = document.getElementById('cloudAutoSyncToggle').checked;
         if (!url || !url.startsWith('https://')) {
@@ -7994,7 +7995,7 @@
       });
 
       document.getElementById('btnCloudPushNow').addEventListener('click', () => {
-        const url = (document.getElementById('cloudDbUrl').value || '').trim().replace(/\/+$/, '');
+        const url = (document.getElementById('cloudDbUrl').value || '').trim().replace(/^https?:\/\//i, 'https://').replace(/\/+$/, '');
         const key = (document.getElementById('cloudSyncKey').value || 'MEAS2026').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'MEAS2026';
         const auto = document.getElementById('cloudAutoSyncToggle').checked;
         if (url) saveCloudConfig({ url, key, auto });
@@ -8002,7 +8003,7 @@
       });
 
       document.getElementById('btnCloudPullNow').addEventListener('click', () => {
-        const url = (document.getElementById('cloudDbUrl').value || '').trim().replace(/\/+$/, '');
+        const url = (document.getElementById('cloudDbUrl').value || '').trim().replace(/^https?:\/\//i, 'https://').replace(/\/+$/, '');
         const key = (document.getElementById('cloudSyncKey').value || 'MEAS2026').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'MEAS2026';
         const auto = document.getElementById('cloudAutoSyncToggle').checked;
         if (url) saveCloudConfig({ url, key, auto });
