@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -2262,11 +2262,17 @@
           <label for="srRegPassDate" class="block font-bold text-slate-700 mb-1">2. Class Passing Date (कक्षा पास करने की दिनांक)</label>
           <input id="srRegPassDate" type="text" placeholder="e.g. 25/03/2027" class="w-full px-3 py-1.5 font-bold border border-indigo-200 rounded-lg bg-white text-indigo-950 focus:outline-none focus:border-indigo-500" />
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btnDownloadSrRegisterExcel" type="button" class="flex-1 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
-            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Download SR Excel (.xlsx)
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btnDownloadSrRegisterExcel" type="button" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition" title="Download 2-Sheet Excel Workbook">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Excel (.xlsx)
           </button>
-          <button id="btnCopySrRegisterTsv" type="button" class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold transition" title="Copy to paste into Excel">
+          <button id="btnDownloadSrRegisterPdf" type="button" class="px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition" title="Save active sheet as A4 Portrait PDF (30 students/page)">
+            <i data-lucide="file-text" class="w-4 h-4"></i> Save PDF
+          </button>
+          <button id="btnDownloadSrRegisterBothPdf" type="button" class="px-2.5 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold flex items-center justify-center gap-1 shadow-sm transition" title="Save BOTH Sheet 1 & Sheet 2 in one A4 Portrait PDF (30 students/page)">
+            <i data-lucide="files" class="w-3.5 h-3.5"></i> Both PDF
+          </button>
+          <button id="btnCopySrRegisterTsv" type="button" class="px-2.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold transition" title="Copy active sheet to paste into Excel">
             Copy
           </button>
         </div>
@@ -4527,17 +4533,261 @@
           ...state.subjects.map(() => ({ wch: 13 })),
           { wch: 12 }, { wch: 13 }, { wch: 8 }, { wch: 10 }, { wch: 10 }, { wch: 8 }, { wch: 12 }
         ];
+        polishExcelSheet(ws1, { orientation: 'landscape' });
         XLSX.utils.book_append_sheet(wb, ws1, 'Result Sheet');
 
         const ws2 = XLSX.utils.aoa_to_sheet(sheet2);
+        polishExcelSheet(ws2, { orientation: 'landscape' });
         XLSX.utils.book_append_sheet(wb, ws2, 'Detailed Term Marks');
 
         const ws3 = XLSX.utils.aoa_to_sheet(sheet3);
         ws3['!cols'] = [{ wch: 18 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 11 }, { wch: 10 }, { wch: 10 }, { wch: 12 }];
+        polishExcelSheet(ws3, { orientation: 'portrait' });
         XLSX.utils.book_append_sheet(wb, ws3, 'Subject Summary');
 
         XLSX.writeFile(wb, `${getSafeFileBase('Result_Sheet')}.xlsx`);
         showToast('Excel (.xlsx) downloaded with 3 sheets (Result + Detailed Term Marks + Summary)!');
+      }
+
+      // Universal Professional Excel Formatter:
+      // Auto-fits every column width & row height, adds Navy school banner, styled table headers,
+      // crisp borders, zebra striping, smart alignment, Pass/Fail color coding, AutoFilter & A4 Print Setup
+      function polishExcelSheet(ws, opts = {}) {
+        if (!ws || !ws['!ref']) return ws;
+        const range = XLSX.utils.decode_range(ws['!ref']);
+        const totalRows = range.e.r - range.s.r + 1;
+        const totalCols = range.e.c - range.s.c + 1;
+        if (totalRows <= 0 || totalCols <= 0) return ws;
+
+        const orientation = opts.orientation || (totalCols > 10 ? 'landscape' : 'portrait');
+        const enableFilter = opts.autoFilter !== false;
+        const minWch = opts.minWch || 8;
+        const maxWch = opts.maxWch || 36;
+
+        const thinBorder = {
+          top: { style: 'thin', color: { rgb: 'CBD5E1' } },
+          bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
+          left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+          right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+        };
+        const headerBorder = {
+          top: { style: 'thin', color: { rgb: '1B365D' } },
+          bottom: { style: 'medium', color: { rgb: '0F2544' } },
+          left: { style: 'thin', color: { rgb: '2C4C7C' } },
+          right: { style: 'thin', color: { rgb: '2C4C7C' } }
+        };
+        const totalBorder = {
+          top: { style: 'medium', color: { rgb: '1B365D' } },
+          bottom: { style: 'medium', color: { rgb: '1B365D' } },
+          left: { style: 'thin', color: { rgb: '94A3B8' } },
+          right: { style: 'thin', color: { rgb: '94A3B8' } }
+        };
+
+        const rowInfo = [];
+        for (let r = range.s.r; r <= range.e.r; r++) {
+          let nonEmpty = 0;
+          let firstText = '';
+          let numericCount = 0;
+          for (let c = range.s.c; c <= range.e.c; c++) {
+            const addr = XLSX.utils.encode_cell({ r, c });
+            const cell = ws[addr];
+            if (cell && cell.v !== undefined && cell.v !== null && String(cell.v).trim() !== '') {
+              nonEmpty++;
+              if (!firstText) firstText = String(cell.v).trim();
+              if (typeof cell.v === 'number') numericCount++;
+            }
+          }
+          rowInfo[r] = { nonEmpty, firstText, numericCount };
+        }
+
+        const merges = Array.isArray(ws['!merges']) ? [...ws['!merges']] : [];
+        const hasMergeOnRow = (r) => merges.some((m) => m.s.r <= r && m.e.r >= r);
+        const addFullRowMerge = (r) => {
+          if (totalCols > 1 && !hasMergeOnRow(r)) {
+            merges.push({ s: { r, c: 0 }, e: { r, c: totalCols - 1 } });
+          }
+        };
+
+        const rowKind = {};
+        let firstHeaderRow = -1;
+        const headerKeywords = /^(sr\.?\s*no\.?|roll\s*no\.?|class|subject|student\s*name|position|rank|field|metric|nic\s*code|s\.?\s*no\.?)$/i;
+        const totalKeywords = /^(total|grand\s*total|total\s*school|class\s*average|summary|overall)/i;
+
+        for (let r = range.s.r; r <= range.e.r; r++) {
+          const info = rowInfo[r];
+          if (info.nonEmpty === 0) {
+            rowKind[r] = 'blank';
+            continue;
+          }
+          if (r === 0 && info.nonEmpty <= 2) {
+            rowKind[r] = 'banner_title';
+            addFullRowMerge(r);
+            continue;
+          }
+          if (r === 1 && info.nonEmpty <= 2 && rowKind[0] === 'banner_title') {
+            rowKind[r] = 'banner_sub';
+            addFullRowMerge(r);
+            continue;
+          }
+          const prevBlankOrBanner = r === 0 || rowKind[r - 1] === 'blank' || rowKind[r - 1] === 'banner_title' || rowKind[r - 1] === 'banner_sub' || rowKind[r - 1] === 'section';
+          if (info.nonEmpty === 1 && prevBlankOrBanner && totalCols > 2) {
+            rowKind[r] = 'section';
+            addFullRowMerge(r);
+            continue;
+          }
+          if (prevBlankOrBanner && info.nonEmpty >= 3 && info.numericCount === 0) {
+            rowKind[r] = 'header';
+            if (firstHeaderRow === -1) firstHeaderRow = r;
+            continue;
+          }
+          if (prevBlankOrBanner && info.nonEmpty >= 2 && headerKeywords.test(info.firstText)) {
+            rowKind[r] = 'header';
+            if (firstHeaderRow === -1) firstHeaderRow = r;
+            continue;
+          }
+          if (totalKeywords.test(info.firstText)) {
+            rowKind[r] = 'total';
+            continue;
+          }
+          rowKind[r] = 'data';
+        }
+
+        const colAlign = {};
+        if (firstHeaderRow >= 0) {
+          for (let c = range.s.c; c <= range.e.c; c++) {
+            const hCell = ws[XLSX.utils.encode_cell({ r: firstHeaderRow, c })];
+            const hText = hCell ? String(hCell.v || '').toLowerCase() : '';
+            if (/name|father|mother|address|subject|remark|division|topper|school|note/.test(hText)) {
+              colAlign[c] = 'left';
+            } else if (/class/.test(hText) && !/scholars|rank|size/.test(hText)) {
+              colAlign[c] = 'left';
+            } else if (/max|att|days|scholars|rank|total|%|pct|marks|avg|highest|lowest|passed|failed|students|count/.test(hText)) {
+              colAlign[c] = 'right';
+            } else {
+              colAlign[c] = 'center';
+            }
+          }
+        }
+
+        const colWidths = new Array(totalCols).fill(minWch);
+        const rowsMeta = [];
+        let zebraIdx = 0;
+
+        for (let r = range.s.r; r <= range.e.r; r++) {
+          const kind = rowKind[r] || 'data';
+          if (kind === 'header' || kind === 'blank' || kind === 'section') zebraIdx = 0;
+          else if (kind === 'data') zebraIdx++;
+
+          let maxLinesInRow = 1;
+
+          for (let c = range.s.c; c <= range.e.c; c++) {
+            const addr = XLSX.utils.encode_cell({ r, c });
+            if (!ws[addr] && (kind === 'header' || kind === 'data' || kind === 'total' || kind === 'banner_title' || kind === 'banner_sub' || kind === 'section')) {
+              ws[addr] = { t: 's', v: '' };
+            }
+            const cell = ws[addr];
+            if (!cell) continue;
+
+            const rawStr = cell.v !== undefined && cell.v !== null ? String(cell.v) : '';
+            const lines = rawStr.split(/\r?\n/);
+            if (lines.length > maxLinesInRow) maxLinesInRow = lines.length;
+
+            if (kind === 'header' || kind === 'data' || kind === 'total') {
+              const longestLine = lines.reduce((m, s) => Math.max(m, s.length), 0);
+              const pad = kind === 'header' ? 4 : 3.2;
+              const est = Math.min(maxWch, Math.max(minWch, longestLine + pad));
+              if (est > colWidths[c]) colWidths[c] = est;
+            }
+
+            if (kind === 'banner_title') {
+              cell.s = {
+                font: { name: 'Calibri', sz: 13.5, bold: true, color: { rgb: 'FFFFFF' } },
+                fill: { fgColor: { rgb: '1B365D' } },
+                alignment: { horizontal: 'center', vertical: 'center', wrapText: true }
+              };
+            } else if (kind === 'banner_sub') {
+              cell.s = {
+                font: { name: 'Calibri', sz: 10, bold: false, color: { rgb: 'DCE6F2' } },
+                fill: { fgColor: { rgb: '1B365D' } },
+                alignment: { horizontal: 'center', vertical: 'center', wrapText: true }
+              };
+            } else if (kind === 'section') {
+              cell.s = {
+                font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '1B365D' } },
+                fill: { fgColor: { rgb: 'E2E8F0' } },
+                alignment: { horizontal: 'left', vertical: 'center', wrapText: true },
+                border: thinBorder
+              };
+            } else if (kind === 'header') {
+              cell.s = {
+                font: { name: 'Calibri', sz: 10.5, bold: true, color: { rgb: 'FFFFFF' } },
+                fill: { fgColor: { rgb: '1B365D' } },
+                alignment: { horizontal: colAlign[c] === 'left' ? 'left' : 'center', vertical: 'center', wrapText: true },
+                border: headerBorder
+              };
+            } else if (kind === 'total') {
+              cell.s = {
+                font: { name: 'Calibri', sz: 10.5, bold: true, color: { rgb: '0F172A' } },
+                fill: { fgColor: { rgb: 'DBEAFE' } },
+                alignment: { horizontal: typeof cell.v === 'number' ? 'right' : (colAlign[c] || 'left'), vertical: 'center', wrapText: true },
+                border: totalBorder
+              };
+            } else if (kind === 'data') {
+              const isZebra = zebraIdx % 2 === 0;
+              let fontColor = '0F172A';
+              let isBold = c === 0;
+              const trimmedUpper = rawStr.trim().toUpperCase();
+              if (trimmedUpper === 'PASS' || trimmedUpper === 'PROMOTED') {
+                fontColor = '15803D';
+                isBold = true;
+              } else if (trimmedUpper === 'FAIL' || trimmedUpper === 'NEEDS IMPROVEMENT') {
+                fontColor = 'B91C1C';
+                isBold = true;
+              }
+              const hAlign = colAlign[c] || (typeof cell.v === 'number' ? 'right' : 'left');
+              cell.s = {
+                font: { name: 'Calibri', sz: 10, bold: isBold, color: { rgb: fontColor } },
+                fill: { fgColor: { rgb: isZebra ? 'F4F7FB' : 'FFFFFF' } },
+                alignment: { horizontal: hAlign, vertical: 'center', wrapText: rawStr.length > 26 },
+                border: thinBorder
+              };
+            }
+          }
+
+          let hpt = 20;
+          if (kind === 'banner_title') hpt = 28;
+          else if (kind === 'banner_sub') hpt = 20;
+          else if (kind === 'section') hpt = 23;
+          else if (kind === 'header') hpt = 26;
+          else if (kind === 'total') hpt = 23;
+          else if (kind === 'blank') hpt = 10;
+          else if (maxLinesInRow > 1) hpt = Math.min(72, 16 + maxLinesInRow * 13);
+          rowsMeta[r] = { hpt };
+        }
+
+        ws['!cols'] = colWidths.map((w) => ({ wch: Math.ceil(w) }));
+        ws['!rows'] = rowsMeta;
+        if (merges.length) ws['!merges'] = merges;
+
+        ws['!pageSetup'] = {
+          orientation,
+          paperSize: 9,
+          fitToWidth: 1,
+          fitToHeight: 0,
+          horizontalCentered: true
+        };
+        ws['!margins'] = { left: 0.35, right: 0.35, top: 0.45, bottom: 0.45, header: 0.2, footer: 0.2 };
+
+        const headerCount = Object.values(rowKind).filter((k) => k === 'header').length;
+        if (enableFilter && headerCount === 1 && firstHeaderRow >= 0 && firstHeaderRow < range.e.r) {
+          ws['!autofilter'] = {
+            ref: XLSX.utils.encode_range({
+              s: { r: firstHeaderRow, c: 0 },
+              e: { r: range.e.r, c: totalCols - 1 }
+            })
+          };
+        }
+        return ws;
       }
 
       // Export ALL Saved Classes into ONE Combined School Excel Workbook!
@@ -4629,6 +4879,7 @@
           const safeTabName = clsKey.replace(/[\\/?*[\]:]/g, '_').slice(0, 31);
           const ws = XLSX.utils.aoa_to_sheet(resRows);
           ws['!cols'] = [{ wch: 9 }, { wch: 15 }, { wch: 9 }, { wch: 22 }, { wch: 20 }, { wch: 20 }, { wch: 12 }, { wch: 13 }, { wch: 18 }];
+          polishExcelSheet(ws, { orientation: 'landscape' });
           classSheets.push({ name: safeTabName, ws });
         });
 
@@ -4645,6 +4896,7 @@
         const finalSummaryRows = [...summaryRows, ...classWiseTop3Rows];
         const wsSum = XLSX.utils.aoa_to_sheet(finalSummaryRows);
         wsSum['!cols'] = [{ wch: 14 }, { wch: 14 }, { wch: 10 }, { wch: 12 }, { wch: 24 }, { wch: 22 }, { wch: 16 }, { wch: 14 }, { wch: 12 }];
+        polishExcelSheet(wsSum, { orientation: 'landscape', autoFilter: false });
         XLSX.utils.book_append_sheet(wb, wsSum, 'School Summary & Toppers');
         classSheets.forEach((item) => XLSX.utils.book_append_sheet(wb, item.ws, item.name));
 
@@ -4684,6 +4936,7 @@
         });
         const ws1 = XLSX.utils.aoa_to_sheet(s1);
         ws1['!cols'] = [{ wch: 10 }, { wch: 15 }, { wch: 11 }, { wch: 10 }, { wch: 24 }, { wch: 22 }, { wch: 22 }, { wch: 14 }, { wch: 14 }];
+        polishExcelSheet(ws1, { orientation: 'landscape' });
         XLSX.utils.book_append_sheet(wb, ws1, 'Students Details');
 
         // ==================== SHEET 2: MARKING SHEET (EDITABLE MARKS + LIVE FORMULAS) ====================
@@ -4780,6 +5033,7 @@
 
         const ws2 = XLSX.utils.aoa_to_sheet(s2);
         ws2['!cols'] = [{ wch: 9 }, { wch: 14 }, { wch: 9 }, { wch: 22 }, ...mHeader.slice(4).map(() => ({ wch: 13 }))];
+        polishExcelSheet(ws2, { orientation: 'landscape' });
         XLSX.utils.book_append_sheet(wb, ws2, 'Marking Sheet');
 
         // ==================== SHEET 3: MASTER SHEET (AUTO-CALCULATED BROADSHEET) ====================
@@ -4849,6 +5103,7 @@
           ...state.subjects.map(() => ({ wch: 13 })),
           { wch: 14 }, { wch: 11 }, { wch: 14 }, { wch: 8 }, { wch: 11 }, { wch: 10 }, { wch: 8 }, { wch: 13 }
         ];
+        polishExcelSheet(ws3, { orientation: 'landscape' });
         XLSX.utils.book_append_sheet(wb, ws3, 'Master Sheet');
 
         // ==================== SHEET 4: DYNAMIC REPORT CARD (CHANGE ROLL NO. IN E6!) ====================
@@ -4925,6 +5180,7 @@
           { wch: 14 }, { wch: 14 }, { wch: 15 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 16 }, { wch: 10 }
         ];
         ws4['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 1 };
+        polishExcelSheet(ws4, { orientation: 'portrait', autoFilter: false });
         XLSX.utils.book_append_sheet(wb, ws4, 'Report Card');
 
         // ==================== SHEET 5: ALL REPORT CARDS (PRINT-READY FOR ALL STUDENTS OF THIS CLASS!) ====================
@@ -4986,6 +5242,7 @@
         ];
         ws5['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
         ws3['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
+        polishExcelSheet(ws5, { orientation: 'portrait', autoFilter: false });
         XLSX.utils.book_append_sheet(wb, ws5, 'All Report Cards');
 
         // ==================== SHEET 6: SUBJECT-WISE SUMMARY & TOPPERS ====================
@@ -5029,6 +5286,7 @@
         const ws6 = XLSX.utils.aoa_to_sheet(s6);
         ws6['!cols'] = [{ wch: 22 }, { wch: 12 }, { wch: 12 }, { wch: 24 }, { wch: 22 }, { wch: 14 }, { wch: 14 }, { wch: 10 }, { wch: 14 }];
         ws6['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
+        polishExcelSheet(ws6, { orientation: 'landscape', autoFilter: false });
         XLSX.utils.book_append_sheet(wb, ws6, 'Summary & Toppers');
 
         XLSX.writeFile(wb, `${getSafeFileBase('Complete_Editable_Master')}.xlsx`);
@@ -5419,6 +5677,7 @@
         ];
         const wb = XLSX.utils.book_new();
         const ws = XLSX.utils.aoa_to_sheet(aoa);
+        polishExcelSheet(ws, { orientation: 'landscape' });
         XLSX.utils.book_append_sheet(wb, ws, 'Result_Sheet');
         const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
         const blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -10242,7 +10501,7 @@
 
         const { rows, classCount } = collectAllClassesSrRegisterRows(entryDate, passDate);
         const sub = document.getElementById('srRegSubtitle');
-        if (sub) sub.textContent = `2 Separate Sheets in 1 Excel · Total ${rows.length} Students across ${classCount} Class(es) · Session ${state.config.session}`;
+        if (sub) sub.textContent = `2 Separate Sheets (Excel & A4 Portrait PDF · 30 Students/Page) · Total ${rows.length} Students across ${classCount} Class(es) · Session ${state.config.session}`;
 
         const thead = document.getElementById('srRegPreviewHead');
         const tbody = document.getElementById('srRegPreviewBody');
@@ -10255,8 +10514,8 @@
               <th class="py-2 px-2 text-center font-bold">SR. No.</th>
               <th class="py-2 px-2.5 text-left font-bold">Student Name</th>
               <th class="py-2 px-2 text-center font-bold">Class</th>
-              <th class="py-2 px-2 text-center font-bold">New Class Entry Date</th>
-              <th class="py-2 px-2 text-center font-bold">Class Passing Date</th>
+              <th class="py-2 px-2 text-center font-bold">Entry Date</th>
+              <th class="py-2 px-2 text-center font-bold">Pass Date</th>
               <th class="py-2 px-2 text-center font-bold">Max Days</th>
               <th class="py-2 px-2 text-center font-bold">Attendance</th>
               <th class="py-2 px-2 text-center font-bold">Scholars</th>
@@ -10279,7 +10538,7 @@
               <td class="py-1.5 px-2 text-center">${r.scholars}</td>
               <td class="py-1.5 px-2 text-center font-bold">${r.rank !== '' ? r.rank : '—'}</td>
             </tr>
-          `).join('') + (rows.length > 150 ? `<tr><td colspan="9" class="py-2 text-center text-slate-500 bg-slate-50">Showing first 150 of ${rows.length} students — Excel download includes ALL ${rows.length} students!</td></tr>` : '');
+          `).join('') + (rows.length > 150 ? `<tr><td colspan="9" class="py-2 text-center text-slate-500 bg-slate-50">Showing first 150 of ${rows.length} students — Excel &amp; PDF include ALL ${rows.length} students!</td></tr>` : '');
         } else {
           thead.innerHTML = `
             <tr>
@@ -10290,10 +10549,9 @@
               <th class="py-2 px-2.5 text-left font-bold">Student Name</th>
               <th class="py-2 px-2.5 text-left font-bold">Father's Name</th>
               <th class="py-2 px-2 text-center font-bold">Marks %</th>
-              <th class="py-2 px-2 text-center font-bold">Result</th>
             </tr>`;
           if (!rows.length) {
-            tbody.innerHTML = '<tr><td colspan="8" class="py-8 text-center text-slate-400">No students found.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400">No students found.</td></tr>';
             return;
           }
           const shown = rows.slice(0, 150);
@@ -10306,9 +10564,175 @@
               <td class="py-1.5 px-2.5 font-bold text-slate-900">${escapeHtml(r.name)}</td>
               <td class="py-1.5 px-2.5 text-slate-700">${escapeHtml(r.father || '—')}</td>
               <td class="py-1.5 px-2 text-center font-bold text-emerald-700">${r.pct !== '' ? r.pct.toFixed(2) + '%' : '—'}</td>
-              <td class="py-1.5 px-2 text-center font-bold ${r.status === 'Pass' ? 'text-emerald-700' : (r.status ? 'text-rose-700' : 'text-slate-400')}">${escapeHtml(r.status || '—')}</td>
             </tr>
-          `).join('') + (rows.length > 150 ? `<tr><td colspan="8" class="py-2 text-center text-slate-500 bg-slate-50">Showing first 150 of ${rows.length} students — Excel download includes ALL ${rows.length} students!</td></tr>` : '');
+          `).join('') + (rows.length > 150 ? `<tr><td colspan="7" class="py-2 text-center text-slate-500 bg-slate-50">Showing first 150 of ${rows.length} students — Excel &amp; PDF include ALL ${rows.length} students!</td></tr>` : '');
+        }
+      }
+
+      // Build exact A4 Portrait 30-students-per-page HTML matching user's uploaded Scholar Register & Attendance Register PDFs
+      function buildSrRegisterPdfPageHtml(sheetType, chunk, pageNum, totalPages, startIdx, endIdx, totalStudents) {
+        const schoolUpper = escapeHtml(String(state.config.schoolName || 'MAYURAKSHI ENGLISH ACADEMY SEC. SCHOOL MALWARA (R)').toUpperCase());
+        const schoolTitle = escapeHtml(
+          String(state.config.schoolName || 'Mayurakshi English Academy Sec. School Malwara (R)')
+            .toLowerCase()
+            .replace(/\b\w/g, (c) => c.toUpperCase())
+        );
+        const sess = escapeHtml(state.config.session || '2026-27');
+        const isSheet1 = sheetType === 1;
+        const subtitle = isSheet1
+          ? `Scholar Register Entry Sheet (Session ${sess}) — SR. No. Wise &nbsp;|&nbsp; Total: ${totalStudents} Students &nbsp;|&nbsp; Entries ${startIdx}–${endIdx}`
+          : `Sr. No. Wise Attendance Register — Session ${sess} &nbsp;|&nbsp; Total: ${totalStudents} Students &nbsp;|&nbsp; Entries ${startIdx}–${endIdx}`;
+        const footerLeft = isSheet1
+          ? `${schoolTitle} — Scholar Register Sheet (${sess})`
+          : `${schoolTitle} — Session ${sess}`;
+
+        let tableHead = '';
+        let tableRows = '';
+        if (isSheet1) {
+          tableHead = `
+            <tr style="background:#1b365d;color:#ffffff;">
+              <th style="width:7.5%;padding:7px 4px;text-align:right;font-weight:700;border:1px solid #1b365d;white-space:nowrap;">SR. No.</th>
+              <th style="width:24%;padding:7px 6px;text-align:left;font-weight:700;border:1px solid #1b365d;">Student Name</th>
+              <th style="width:10.5%;padding:7px 4px;text-align:left;font-weight:700;border:1px solid #1b365d;">Class</th>
+              <th style="width:12.5%;padding:7px 4px;text-align:center;font-weight:700;border:1px solid #1b365d;white-space:nowrap;">Entry Date</th>
+              <th style="width:12.5%;padding:7px 4px;text-align:center;font-weight:700;border:1px solid #1b365d;white-space:nowrap;">Pass Date</th>
+              <th style="width:8.5%;padding:7px 4px;text-align:right;font-weight:700;border:1px solid #1b365d;white-space:nowrap;">Max Days</th>
+              <th style="width:9.5%;padding:7px 4px;text-align:right;font-weight:700;border:1px solid #1b365d;white-space:nowrap;">Attendance</th>
+              <th style="width:8.5%;padding:7px 4px;text-align:right;font-weight:700;border:1px solid #1b365d;white-space:nowrap;">Scholars</th>
+              <th style="width:6.5%;padding:7px 5px;text-align:right;font-weight:700;border:1px solid #1b365d;white-space:nowrap;">Rank</th>
+            </tr>`;
+          tableRows = chunk.map((r, idx) => {
+            const bg = idx % 2 === 1 ? '#f4f7fb' : '#ffffff';
+            return `
+              <tr style="background:${bg};height:28.5px;">
+                <td style="padding:4px 5px;text-align:right;font-weight:700;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${escapeHtml(r.srRaw || '—')}</td>
+                <td style="padding:4px 6px;text-align:left;font-weight:500;color:#0f172a;border:1px solid #cbd5e1;">${escapeHtml(r.name)}</td>
+                <td style="padding:4px 5px;text-align:left;font-weight:500;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${escapeHtml(r.cls)}</td>
+                <td style="padding:4px 4px;text-align:center;font-weight:500;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${escapeHtml(r.entryDate || '—')}</td>
+                <td style="padding:4px 4px;text-align:center;font-weight:500;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${escapeHtml(r.passDate || '—')}</td>
+                <td style="padding:4px 5px;text-align:right;font-weight:500;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${escapeHtml(r.maxDays || '—')}</td>
+                <td style="padding:4px 5px;text-align:right;font-weight:700;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${escapeHtml(r.attendance || '—')}</td>
+                <td style="padding:4px 5px;text-align:right;font-weight:500;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${r.scholars}</td>
+                <td style="padding:4px 6px;text-align:right;font-weight:700;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${r.rank !== '' ? r.rank : '—'}</td>
+              </tr>`;
+          }).join('');
+        } else {
+          tableHead = `
+            <tr style="background:#1b365d;color:#ffffff;">
+              <th style="width:8.5%;padding:7px 5px;text-align:right;font-weight:700;border:1px solid #1b365d;white-space:nowrap;">Sr. No.</th>
+              <th style="width:9.5%;padding:7px 5px;text-align:right;font-weight:700;border:1px solid #1b365d;white-space:nowrap;">Max Att.</th>
+              <th style="width:11.5%;padding:7px 5px;text-align:right;font-weight:700;border:1px solid #1b365d;white-space:nowrap;">Attendance</th>
+              <th style="width:11%;padding:7px 5px;text-align:left;font-weight:700;border:1px solid #1b365d;white-space:nowrap;">Class</th>
+              <th style="width:24%;padding:7px 6px;text-align:left;font-weight:700;border:1px solid #1b365d;">Student Name</th>
+              <th style="width:24.5%;padding:7px 6px;text-align:left;font-weight:700;border:1px solid #1b365d;">Father's Name</th>
+              <th style="width:11%;padding:7px 6px;text-align:right;font-weight:700;border:1px solid #1b365d;white-space:nowrap;">Marks %</th>
+            </tr>`;
+          tableRows = chunk.map((r, idx) => {
+            const bg = idx % 2 === 1 ? '#f4f7fb' : '#ffffff';
+            return `
+              <tr style="background:${bg};height:28.5px;">
+                <td style="padding:4px 6px;text-align:right;font-weight:700;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${escapeHtml(r.srRaw || '—')}</td>
+                <td style="padding:4px 6px;text-align:right;font-weight:500;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${escapeHtml(r.maxDays || '—')}</td>
+                <td style="padding:4px 6px;text-align:right;font-weight:700;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${escapeHtml(r.attendance || '—')}</td>
+                <td style="padding:4px 6px;text-align:left;font-weight:500;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${escapeHtml(r.cls)}</td>
+                <td style="padding:4px 6px;text-align:left;font-weight:500;color:#0f172a;border:1px solid #cbd5e1;">${escapeHtml(r.name)}</td>
+                <td style="padding:4px 6px;text-align:left;font-weight:500;color:#0f172a;border:1px solid #cbd5e1;">${escapeHtml(r.father || '—')}</td>
+                <td style="padding:4px 6px;text-align:right;font-weight:500;color:#0f172a;border:1px solid #cbd5e1;white-space:nowrap;">${r.pct !== '' ? r.pct.toFixed(2) + '%' : '—'}</td>
+              </tr>`;
+          }).join('');
+        }
+
+        return `
+          <div class="sr-pdf-page sheet-outer-frame" style="width:794px;height:1123px;background:#ffffff;padding:30px 34px 26px 34px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;font-family:'Inter','Segoe UI',Arial,sans-serif;color:#0f172a;">
+            <div>
+              <div style="background:#1b365d;color:#ffffff;border-radius:6px;padding:11px 16px 10px 16px;text-align:center;margin-bottom:8px;">
+                <div style="font-size:17px;font-weight:800;letter-spacing:0.35px;line-height:1.25;">${schoolUpper}</div>
+                <div style="font-size:11.5px;font-weight:500;color:#dce6f2;margin-top:4px;line-height:1.25;">${subtitle}</div>
+              </div>
+              <table style="width:100%;border-collapse:collapse;font-size:11.2px;line-height:1.2;table-layout:fixed;">
+                <thead>${tableHead}</thead>
+                <tbody>${tableRows}</tbody>
+              </table>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;font-size:11px;color:#475569;font-weight:500;">
+              <div>${footerLeft}</div>
+              <div>Page ${pageNum} of ${totalPages}</div>
+            </div>
+          </div>`;
+      }
+
+      async function generateSrRegisterPdf(sheetModes) {
+        if (typeof html2canvas === 'undefined' || !window.jspdf) {
+          showToast('PDF libraries are loading...', 'error');
+          return;
+        }
+        const entryDate = document.getElementById('srRegEntryDate').value.trim();
+        const passDate = document.getElementById('srRegPassDate').value.trim();
+        state.config.srEntryDate = entryDate;
+        state.config.srPassDate = passDate;
+        saveState();
+
+        const { rows } = collectAllClassesSrRegisterRows(entryDate, passDate);
+        if (!rows.length) {
+          showToast('No students found to export.', 'error');
+          return;
+        }
+
+        const perPage = 30;
+        const pageSpecs = [];
+        sheetModes.forEach((sheetType) => {
+          const totalPagesForSheet = Math.max(1, Math.ceil(rows.length / perPage));
+          for (let p = 0; p < totalPagesForSheet; p++) {
+            const start = p * perPage;
+            const chunk = rows.slice(start, start + perPage);
+            pageSpecs.push({
+              sheetType,
+              chunk,
+              pageNum: p + 1,
+              totalPages: totalPagesForSheet,
+              startIdx: start + 1,
+              endIdx: start + chunk.length
+            });
+          }
+        });
+
+        showToast(`Generating A4 Portrait PDF (${pageSpecs.length} page${pageSpecs.length > 1 ? 's' : ''}, 30 students/page)...`);
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const host = document.createElement('div');
+        host.style.cssText = 'position:fixed;left:-99999px;top:0;width:794px;background:#ffffff;z-index:-1;';
+        document.body.appendChild(host);
+
+        try {
+          for (let i = 0; i < pageSpecs.length; i++) {
+            const sp = pageSpecs[i];
+            host.innerHTML = buildSrRegisterPdfPageHtml(sp.sheetType, sp.chunk, sp.pageNum, sp.totalPages, sp.startIdx, sp.endIdx, rows.length);
+            const pageEl = host.firstElementChild;
+            const canvas = await html2canvas(pageEl, {
+              scale: 2.5,
+              useCORS: true,
+              backgroundColor: '#ffffff',
+              width: 794,
+              height: 1123,
+              windowWidth: 794,
+              onclone: fixHtml2CanvasTextAlignment
+            });
+            const imgData = canvas.toDataURL('image/jpeg', 0.94);
+            if (i > 0) pdf.addPage('a4', 'portrait');
+            pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+          }
+          const sess = String(state.config.session || '2026_27').replace(/[^0-9a-z]+/gi, '_');
+          const fname = sheetModes.length === 2
+            ? `SR_Register_Both_Sheets_${sess}.pdf`
+            : (sheetModes[0] === 1 ? `Scholar_Register_Entry_Sheet_${sess}.pdf` : `Sr_No_Wise_Attendance_Register_${sess}.pdf`);
+          pdf.save(fname);
+          showToast(`PDF saved: ${fname} (${rows.length} students, ${pageSpecs.length} pages)!`);
+        } catch (err) {
+          console.error(err);
+          showToast('PDF export failed — please try again.', 'error');
+        } finally {
+          host.remove();
         }
       }
 
@@ -10339,6 +10763,14 @@
         });
       });
 
+      document.getElementById('btnDownloadSrRegisterPdf').addEventListener('click', () => {
+        generateSrRegisterPdf([activeSrPreviewSheet]);
+      });
+
+      document.getElementById('btnDownloadSrRegisterBothPdf').addEventListener('click', () => {
+        generateSrRegisterPdf([1, 2]);
+      });
+
       document.getElementById('btnDownloadSrRegisterExcel').addEventListener('click', () => {
         if (typeof XLSX === 'undefined') { showToast('Excel library is loading...', 'error'); return; }
         const entryDate = document.getElementById('srRegEntryDate').value.trim();
@@ -10349,65 +10781,76 @@
 
         const { rows } = collectAllClassesSrRegisterRows(entryDate, passDate);
         const wb = XLSX.utils.book_new();
+        const schoolUpper = String(state.config.schoolName || 'MAYURAKSHI ENGLISH ACADEMY SEC. SCHOOL MALWARA (R)').toUpperCase();
+        const sessLabel = state.config.session || '2026-27';
 
-        // SHEET 1: Scholar Register Entry Sheet (PDF 1 + Both Dates)
+        // SHEET 1: Scholar Register Entry Sheet (Exact PDF 1 format + Entry Date & Pass Date)
         const aoa1 = [
-          [state.config.schoolName],
-          [`${state.config.schoolAddress} | SCHOLAR REGISTER ENTRY SHEET (SESSION ${state.config.session}) — SR. NO. WISE | TOTAL: ${rows.length} STUDENTS`],
+          [schoolUpper],
+          [`Scholar Register Entry Sheet (Session ${sessLabel}) — SR. No. Wise | Total: ${rows.length} Students`],
           [],
           [
             'SR. No.', 'Student Name', 'Class',
-            'New Class Entry Date', 'Class Passing Date',
+            'Entry Date', 'Pass Date',
             'Max Days', 'Attendance', 'Scholars', 'Rank'
           ],
           ...rows.map((r) => [
-            r.srRaw ? (isNaN(Number(r.srRaw)) ? r.srRaw : Number(r.srRaw)) : '',
+            r.srRaw ? (isNaN(Number(r.srRaw)) ? r.srRaw : Number(r.srRaw)) : '—',
             r.name, r.cls,
-            r.entryDate, r.passDate,
-            r.maxDays ? Number(r.maxDays) : '',
-            r.attendance ? Number(r.attendance) : '',
+            r.entryDate || '—', r.passDate || '—',
+            r.maxDays ? Number(r.maxDays) : '—',
+            r.attendance ? Number(r.attendance) : '—',
             r.scholars,
-            r.rank !== '' ? Number(r.rank) : ''
+            r.rank !== '' ? Number(r.rank) : '—'
           ])
         ];
         const ws1 = XLSX.utils.aoa_to_sheet(aoa1);
-        ws1['!cols'] = [
-          { wch: 10 }, { wch: 26 }, { wch: 11 },
-          { wch: 20 }, { wch: 20 },
-          { wch: 11 }, { wch: 12 }, { wch: 11 }, { wch: 9 }
+        ws1['!merges'] = [
+          { s: { r: 0, c: 0 }, e: { r: 0, c: 8 } },
+          { s: { r: 1, c: 0 }, e: { r: 1, c: 8 } }
         ];
-        ws1['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
+        ws1['!cols'] = [
+          { wch: 9 }, { wch: 24 }, { wch: 11 },
+          { wch: 13 }, { wch: 13 },
+          { wch: 10 }, { wch: 12 }, { wch: 10 }, { wch: 8 }
+        ];
+        ws1['!pageSetup'] = { orientation: 'portrait', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
+        polishExcelSheet(ws1, { orientation: 'portrait', minWch: 9 });
         XLSX.utils.book_append_sheet(wb, ws1, 'Scholar Register Entry');
 
-        // SHEET 2: Sr. No. Wise Attendance & Marks % Register (PDF 2)
+        // SHEET 2: Sr. No. Wise Attendance Register (Exact PDF 2 format)
         const aoa2 = [
-          [state.config.schoolName],
-          [`${state.config.schoolAddress} | SR. NO. WISE ATTENDANCE & MARKS % REGISTER (SESSION ${state.config.session}) | TOTAL: ${rows.length} STUDENTS`],
+          [schoolUpper],
+          [`Sr. No. Wise Attendance Register — Session ${sessLabel} | Total: ${rows.length} Students`],
           [],
           [
             'Sr. No.', 'Max Att.', 'Attendance', 'Class',
-            'Student Name', "Father's Name", 'Marks %', 'Result'
+            'Student Name', "Father's Name", 'Marks %'
           ],
           ...rows.map((r) => [
-            r.srRaw ? (isNaN(Number(r.srRaw)) ? r.srRaw : Number(r.srRaw)) : '',
-            r.maxDays ? Number(r.maxDays) : '',
-            r.attendance ? Number(r.attendance) : '',
-            r.cls, r.name, r.father,
-            r.pct !== '' ? Number(r.pct.toFixed(2)) : '',
-            r.status
+            r.srRaw ? (isNaN(Number(r.srRaw)) ? r.srRaw : Number(r.srRaw)) : '—',
+            r.maxDays ? Number(r.maxDays) : '—',
+            r.attendance ? Number(r.attendance) : '—',
+            r.cls, r.name, r.father || '—',
+            r.pct !== '' ? r.pct.toFixed(2) + '%' : '—'
           ])
         ];
         const ws2 = XLSX.utils.aoa_to_sheet(aoa2);
-        ws2['!cols'] = [
-          { wch: 10 }, { wch: 11 }, { wch: 12 }, { wch: 11 },
-          { wch: 26 }, { wch: 26 }, { wch: 11 }, { wch: 10 }
+        ws2['!merges'] = [
+          { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
+          { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } }
         ];
-        ws2['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
+        ws2['!cols'] = [
+          { wch: 9 }, { wch: 10 }, { wch: 12 }, { wch: 11 },
+          { wch: 24 }, { wch: 24 }, { wch: 11 }
+        ];
+        ws2['!pageSetup'] = { orientation: 'portrait', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
+        polishExcelSheet(ws2, { orientation: 'portrait', minWch: 9 });
         XLSX.utils.book_append_sheet(wb, ws2, 'Attendance & Marks %');
 
         const sess = String(state.config.session || '2026_27').replace(/[^0-9a-z]+/gi, '_');
         XLSX.writeFile(wb, `SR_Register_Details_${sess}.xlsx`);
-        showToast(`SR Register Excel downloaded with 2 separate sheets (${rows.length} students)!`);
+        showToast(`SR Register Excel downloaded with 2 sheets (${rows.length} students)!`);
       });
 
       document.getElementById('btnCopySrRegisterTsv').addEventListener('click', async () => {
@@ -10416,18 +10859,18 @@
         const { rows } = collectAllClassesSrRegisterRows(entryDate, passDate);
         let tsv = '';
         if (activeSrPreviewSheet === 1) {
-          const header = ['SR. No.', 'Student Name', 'Class', 'New Class Entry Date', 'Class Passing Date', 'Max Days', 'Attendance', 'Scholars', 'Rank'].join('\t');
-          tsv = [header, ...rows.map((r) => [r.srRaw, r.name, r.cls, r.entryDate, r.passDate, r.maxDays, r.attendance, r.scholars, r.rank].join('\t'))].join('\n');
+          const header = ['SR. No.', 'Student Name', 'Class', 'Entry Date', 'Pass Date', 'Max Days', 'Attendance', 'Scholars', 'Rank'].join('\t');
+          tsv = [header, ...rows.map((r) => [r.srRaw || '—', r.name, r.cls, r.entryDate || '—', r.passDate || '—', r.maxDays || '—', r.attendance || '—', r.scholars, r.rank !== '' ? r.rank : '—'].join('\t'))].join('\n');
         } else {
-          const header = ['Sr. No.', 'Max Att.', 'Attendance', 'Class', 'Student Name', "Father's Name", 'Marks %', 'Result'].join('\t');
-          tsv = [header, ...rows.map((r) => [r.srRaw, r.maxDays, r.attendance, r.cls, r.name, r.father, r.pct !== '' ? r.pct.toFixed(2) + '%' : '', r.status].join('\t'))].join('\n');
+          const header = ['Sr. No.', 'Max Att.', 'Attendance', 'Class', 'Student Name', "Father's Name", 'Marks %'].join('\t');
+          tsv = [header, ...rows.map((r) => [r.srRaw || '—', r.maxDays || '—', r.attendance || '—', r.cls, r.name, r.father || '—', r.pct !== '' ? r.pct.toFixed(2) + '%' : '—'].join('\t'))].join('\n');
         }
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(tsv);
           else { const ta = document.createElement('textarea'); ta.value = tsv; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
           showToast(`Copied Sheet ${activeSrPreviewSheet} (${rows.length} rows) — paste directly into Excel!`);
         } catch (err) {
-          showToast('Copy failed — use Download SR Excel (.xlsx).', 'error');
+          showToast('Copy failed — use Excel (.xlsx).', 'error');
         }
       });
 
