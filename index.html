@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.01-v2" />
+  <meta name="app-version" content="2026.12.01-v5" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -1224,6 +1224,48 @@
                 <input id="setGradeD" type="number" min="1" max="200" value="62" class="w-full px-2 py-1.5 font-bold text-center border border-slate-300 rounded-lg bg-white text-slate-800" />
               </div>
             </div>
+          </div>
+
+          <!-- Editable Exam Max Marks Setup (Active Class Pattern) -->
+          <div class="mt-3 pt-3 border-t border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <div class="text-xs font-extrabold text-slate-800">Exam Max Marks Setup (<span id="setMaxPatternLabel" class="text-indigo-700">Active Pattern</span>)</div>
+              <div class="flex items-center gap-2">
+                <span id="setMaxGrandTotalBadge" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">Grand Total: 200 / Sub</span>
+                <button id="btnResetMaxMarks" type="button" class="text-[11px] font-bold text-indigo-600 hover:underline">Reset RBSE Default</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 text-xs">
+              <div>
+                <label for="setMaxT1" class="block text-[10px] font-bold text-slate-600 mb-0.5">Test 1</label>
+                <input id="setMaxT1" type="number" min="0" max="100" class="set-max-input w-full px-1.5 py-1.5 font-bold text-center border border-slate-300 rounded-lg bg-white text-slate-800" />
+              </div>
+              <div>
+                <label for="setMaxT2" class="block text-[10px] font-bold text-slate-600 mb-0.5">Test 2</label>
+                <input id="setMaxT2" type="number" min="0" max="100" class="set-max-input w-full px-1.5 py-1.5 font-bold text-center border border-slate-300 rounded-lg bg-white text-slate-800" />
+              </div>
+              <div>
+                <label for="setMaxT3" class="block text-[10px] font-bold text-slate-600 mb-0.5">Test 3</label>
+                <input id="setMaxT3" type="number" min="0" max="100" class="set-max-input w-full px-1.5 py-1.5 font-bold text-center border border-slate-300 rounded-lg bg-white text-slate-800" />
+              </div>
+              <div>
+                <label for="setMaxHyO" class="block text-[10px] font-bold text-slate-600 mb-0.5">HY Oral</label>
+                <input id="setMaxHyO" type="number" min="0" max="100" class="set-max-input w-full px-1.5 py-1.5 font-bold text-center border border-slate-300 rounded-lg bg-white text-slate-800" />
+              </div>
+              <div>
+                <label for="setMaxHyW" class="block text-[10px] font-bold text-slate-600 mb-0.5">HY Writ.</label>
+                <input id="setMaxHyW" type="number" min="0" max="200" class="set-max-input w-full px-1.5 py-1.5 font-bold text-center border border-slate-300 rounded-lg bg-white text-slate-800" />
+              </div>
+              <div>
+                <label for="setMaxYrO" class="block text-[10px] font-bold text-slate-600 mb-0.5">Yr Oral</label>
+                <input id="setMaxYrO" type="number" min="0" max="100" class="set-max-input w-full px-1.5 py-1.5 font-bold text-center border border-slate-300 rounded-lg bg-white text-slate-800" />
+              </div>
+              <div>
+                <label for="setMaxYrW" class="block text-[10px] font-bold text-slate-600 mb-0.5">Yr Writ.</label>
+                <input id="setMaxYrW" type="number" min="0" max="200" class="set-max-input w-full px-1.5 py-1.5 font-bold text-center border border-slate-300 rounded-lg bg-white text-slate-800" />
+              </div>
+            </div>
+            <p class="text-[10px] text-slate-500 mt-1">Kisi component ko band rakhne ke liye 0 daalein (e.g. PP3–2 mein Tests = 0).</p>
           </div>
 
           <div class="mt-3 pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -2846,7 +2888,23 @@
       }
 
       function getPattern() {
-        return PATTERNS[state.patternId] || PATTERNS.cls_6_8;
+        const base = PATTERNS[state.patternId] || PATTERNS.cls_6_8;
+        const ov = (state.config && state.config.customMaxMarks && state.config.customMaxMarks[state.patternId]) || null;
+        const merged = ov ? {
+          ...base,
+          t1Max: Number(ov.t1Max) >= 0 ? Number(ov.t1Max) : base.t1Max,
+          t2Max: Number(ov.t2Max) >= 0 ? Number(ov.t2Max) : base.t2Max,
+          t3Max: Number(ov.t3Max) >= 0 ? Number(ov.t3Max) : base.t3Max,
+          hyOralMax: Number(ov.hyOralMax) >= 0 ? Number(ov.hyOralMax) : base.hyOralMax,
+          hyWrittenMax: Number(ov.hyWrittenMax) >= 0 ? Number(ov.hyWrittenMax) : base.hyWrittenMax,
+          yrOralMax: Number(ov.yrOralMax) >= 0 ? Number(ov.yrOralMax) : base.yrOralMax,
+          yrWrittenMax: Number(ov.yrWrittenMax) >= 0 ? Number(ov.yrWrittenMax) : base.yrWrittenMax
+        } : { ...base };
+        merged.hasTests = (merged.t1Max + merged.t2Max + merged.t3Max) > 0;
+        merged.hyTotalMax = (merged.hasTests ? (merged.t1Max + merged.t2Max + merged.t3Max) : 0) + merged.hyOralMax + merged.hyWrittenMax;
+        merged.yrTotalMax = merged.yrOralMax + merged.yrWrittenMax;
+        merged.subjectMax = (merged.hyTotalMax + merged.yrTotalMax) || 200;
+        return merged;
       }
 
       function showToast(msg, type = 'success') {
@@ -3031,9 +3089,12 @@
         const yrTotal = (pat.yrOralMax > 0 ? yrO.num : 0) + yrW.num; // out of 100
         const grandTotal = totalAtHy + yrTotal; // out of 200
 
+        const subMax = pat.subjectMax || 200;
+        const gs = getGradeScale();
+        const scaled200 = subMax > 0 ? (grandTotal / subMax) * 200 : 0;
         const isAbsentAll = hyW.isAbsent && yrW.isAbsent;
-        const isFail = isAbsentAll || grandTotal < 62;
-        const grade = getGradeFrom200(grandTotal, isFail);
+        const isFail = isAbsentAll || scaled200 < gs.d;
+        const grade = getGradeFrom200(scaled200, isFail);
 
         return {
           m, testTotal, hyTotal, totalAtHy, yrTotal, grandTotal,
@@ -3043,7 +3104,7 @@
 
       function computeAllResults() {
         const pat = getPattern();
-        const grandMax = state.subjects.length * 200;
+        const grandMax = state.subjects.length * (pat.subjectMax || 200);
 
         const computed = state.students.map((st) => {
           let total = 0;
@@ -3059,7 +3120,7 @@
 
           const pct = grandMax > 0 ? (total / grandMax) * 100 : 0;
           let status = 'Pass';
-          if (failedSubjects > 2 || pct < 31) status = 'Fail';
+          if (failedSubjects > 2 || pct < (getGradeScale().d / 2)) status = 'Fail';
           else if (failedSubjects > 0) status = 'Supp.';
 
           const grade = getOverallGrade(pct, status === 'Pass');
@@ -3114,7 +3175,7 @@
             highest: highest === null ? '—' : highest,
             lowest: lowest === null ? '—' : lowest,
             avg: count > 0 ? avg.toFixed(1) : '0.0',
-            avgPct: Number(((avg / 200) * 100).toFixed(1)),
+            avgPct: Number(((avg / (getPattern().subjectMax || 200)) * 100).toFixed(1)),
             passed,
             failed,
             passRate: count > 0 ? Number(((passed / count) * 100).toFixed(1)) : 0
@@ -3149,7 +3210,7 @@
         const failedCount = totalStudents - passedList.length;
         const passRate = totalStudents > 0 ? ((passedList.length / totalStudents) * 100).toFixed(1) : '0.0';
         const avgPct = totalStudents > 0 ? (computed.reduce((sum, s) => sum + s.pct, 0) / totalStudents).toFixed(1) : '0.0';
-        const grandMax = state.subjects.length * 200;
+        const grandMax = state.subjects.length * (pat.subjectMax || 200);
         const topper = [...computed].sort((a, b) => b.total - a.total)[0];
 
         document.getElementById('kpiTotal').textContent = totalStudents;
@@ -3241,7 +3302,7 @@
                   <button type="button" data-jump-sub="${escapeHtml(sub.id)}" class="hover:text-indigo-700 underline decoration-dotted underline-offset-2" title="Click to enter term-wise marks">
                     ${escapeHtml(sub.name)}
                   </button>
-                  <div class="text-[10px] font-normal text-slate-400">Out of 200</div>
+                  <div class="text-[10px] font-normal text-slate-400">Out of ${getPattern().subjectMax || 200}</div>
                 </th>
               `).join('')}
               <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-slate-100/70">Total</th>
@@ -3418,9 +3479,9 @@
               <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase w-16">Roll</th>
               <th class="py-2.5 px-3 text-left font-semibold text-xs uppercase min-w-[165px]">Student (${escapeHtml(activeSub.name)})</th>
               ${cols.map((c) => `<th class="py-2.5 px-1.5 text-center font-semibold text-xs min-w-[72px]">${c.label}</th>`).join('')}
-              <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-indigo-50/70 text-indigo-800">HY Total (100)</th>
-              <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-indigo-50/70 text-indigo-800">Yearly Total (100)</th>
-              <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-slate-100">Grand Total (200)</th>
+              <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-indigo-50/70 text-indigo-800">HY Total (${getPattern().hyTotalMax || 100})</th>
+              <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-indigo-50/70 text-indigo-800">Yearly Total (${getPattern().yrTotalMax || 100})</th>
+              <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-slate-100">Grand Total (${getPattern().subjectMax || 200})</th>
               <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-slate-100">Grade</th>
             </tr>
           `;
@@ -3727,7 +3788,7 @@
         const container = document.getElementById('broadsheetPreview');
         const subStats = computeSubjectStats(computed);
         const sorted = [...computed].sort((a, b) => String(a.roll).localeCompare(String(b.roll), undefined, { numeric: true }));
-        const grandMax = state.subjects.length * 200;
+        const grandMax = state.subjects.length * (getPattern().subjectMax || 200);
         const passed = computed.filter((s) => s.status === 'Pass').length;
         const passRate = computed.length > 0 ? ((passed / computed.length) * 100).toFixed(1) : '0.0';
         const showPhotos = document.getElementById('broadsheetShowPhotoToggle') ? document.getElementById('broadsheetShowPhotoToggle').checked : true;
@@ -3784,7 +3845,7 @@
                     ${state.subjects.map((sub) => `
                       <th class="border border-slate-400 py-2 px-1.5 text-center">
                         <div>${escapeHtml(sub.name)}</div>
-                        <div class="text-[10px] font-normal text-slate-500">(200)</div>
+                        <div class="text-[10px] font-normal text-slate-500">(${getPattern().subjectMax || 200})</div>
                       </th>
                     `).join('')}
                     <th class="border border-slate-400 py-2 px-1.5 text-center">Total<br/><span class="text-[10px] font-normal">(${grandMax})</span></th>
@@ -3819,9 +3880,9 @@
                 ${isLastPage ? `
                 <tfoot>
                   <tr class="bg-slate-50 font-semibold">
-                    <td colspan="${avgColspan}" class="border border-slate-400 py-2 px-2 text-right">Subject Average (Out of 200):</td>
+                    <td colspan="${avgColspan}" class="border border-slate-400 py-2 px-2 text-right">Subject Average (Out of ${getPattern().subjectMax || 200}):</td>
                     ${subStats.map((ss) => `<td class="border border-slate-400 py-2 px-1.5 text-center">${ss.avg}</td>`).join('')}
-                    <td colspan="5" class="border border-slate-400 py-2 px-2 text-center text-[11px] font-normal text-slate-600">RBSE Pattern · Pass Mark ≥ 62 / 200</td>
+                    <td colspan="5" class="border border-slate-400 py-2 px-2 text-center text-[11px] font-normal text-slate-600">RBSE Pattern · Pass Mark ≥ ${Number(((getGradeScale().d / 200) * (getPattern().subjectMax || 200)).toFixed(0))} / ${getPattern().subjectMax || 200}</td>
                   </tr>
                 </tfoot>` : ''}
               </table>
@@ -3869,7 +3930,7 @@
         document.getElementById('subjectStatsBody').innerHTML = subStats.map((ss) => `
           <tr class="hover:bg-slate-50">
             <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(ss.name)}</td>
-            <td class="py-2.5 px-2 text-center text-slate-600">200</td>
+            <td class="py-2.5 px-2 text-center text-slate-600">${getPattern().subjectMax || 200}</td>
             <td class="py-2.5 px-2 text-center font-semibold text-emerald-700">${ss.highest}</td>
             <td class="py-2.5 px-2 text-center font-semibold text-rose-600">${ss.lowest}</td>
             <td class="py-2.5 px-2 text-center font-semibold text-slate-800">${ss.avg}</td>
@@ -4248,9 +4309,44 @@
         document.getElementById('setGradeB').value = curGs.b;
         document.getElementById('setGradeC').value = curGs.c;
         document.getElementById('setGradeD').value = curGs.d;
+        const curPat = getPattern();
+        const patLbl = document.getElementById('setMaxPatternLabel');
+        if (patLbl) patLbl.textContent = curPat.label;
+        document.getElementById('setMaxT1').value = curPat.hasTests ? curPat.t1Max : 0;
+        document.getElementById('setMaxT2').value = curPat.hasTests ? curPat.t2Max : 0;
+        document.getElementById('setMaxT3').value = curPat.hasTests ? curPat.t3Max : 0;
+        document.getElementById('setMaxHyO').value = curPat.hyOralMax || 0;
+        document.getElementById('setMaxHyW').value = curPat.hyWrittenMax || 0;
+        document.getElementById('setMaxYrO').value = curPat.yrOralMax || 0;
+        document.getElementById('setMaxYrW').value = curPat.yrWrittenMax || 0;
+        updateSetMaxGrandTotalPreview();
         openModal('modalSettings');
       });
 
+      function updateSetMaxGrandTotalPreview() {
+        const ids = ['setMaxT1', 'setMaxT2', 'setMaxT3', 'setMaxHyO', 'setMaxHyW', 'setMaxYrO', 'setMaxYrW'];
+        const sum = ids.reduce((acc, id) => acc + Math.max(0, Number(document.getElementById(id)?.value) || 0), 0);
+        const badge = document.getElementById('setMaxGrandTotalBadge');
+        if (badge) badge.textContent = `Grand Total: ${sum} / Sub`;
+      }
+      document.querySelectorAll('.set-max-input').forEach((inp) => {
+        inp.addEventListener('input', updateSetMaxGrandTotalPreview);
+      });
+      const btnResetMax = document.getElementById('btnResetMaxMarks');
+      if (btnResetMax) {
+        btnResetMax.addEventListener('click', () => {
+          const base = PATTERNS[state.patternId] || PATTERNS.cls_6_8;
+          document.getElementById('setMaxT1').value = base.hasTests ? base.t1Max : 0;
+          document.getElementById('setMaxT2').value = base.hasTests ? base.t2Max : 0;
+          document.getElementById('setMaxT3').value = base.hasTests ? base.t3Max : 0;
+          document.getElementById('setMaxHyO').value = base.hyOralMax || 0;
+          document.getElementById('setMaxHyW').value = base.hyWrittenMax || 0;
+          document.getElementById('setMaxYrO').value = base.yrOralMax || 0;
+          document.getElementById('setMaxYrW').value = base.yrWrittenMax || 0;
+          updateSetMaxGrandTotalPreview();
+          showToast('RBSE default max marks restored (click Save Changes to apply).', 'info');
+        });
+      }
       const btnResetGs = document.getElementById('btnResetGradeScale');
       if (btnResetGs) {
         btnResetGs.addEventListener('click', () => {
@@ -4272,6 +4368,22 @@
         const gC = Math.min(gB - 1, Math.max(1, Number(document.getElementById('setGradeC').value) || 101));
         const gD = Math.min(gC - 1, Math.max(1, Number(document.getElementById('setGradeD').value) || 62));
         state.config.gradeScale = { a: gA, b: gB, c: gC, d: gD };
+        const mT1 = Math.max(0, Number(document.getElementById('setMaxT1').value) || 0);
+        const mT2 = Math.max(0, Number(document.getElementById('setMaxT2').value) || 0);
+        const mT3 = Math.max(0, Number(document.getElementById('setMaxT3').value) || 0);
+        const mHyO = Math.max(0, Number(document.getElementById('setMaxHyO').value) || 0);
+        const mHyW = Math.max(0, Number(document.getElementById('setMaxHyW').value) || 0);
+        const mYrO = Math.max(0, Number(document.getElementById('setMaxYrO').value) || 0);
+        const mYrW = Math.max(0, Number(document.getElementById('setMaxYrW').value) || 0);
+        const sumMax = mT1 + mT2 + mT3 + mHyO + mHyW + mYrO + mYrW;
+        if (sumMax > 0) {
+          if (!state.config.customMaxMarks) state.config.customMaxMarks = {};
+          state.config.customMaxMarks[state.patternId] = {
+            t1Max: mT1, t2Max: mT2, t3Max: mT3,
+            hyOralMax: mHyO, hyWrittenMax: mHyW,
+            yrOralMax: mYrO, yrWrittenMax: mYrW
+          };
+        }
         refreshGradeRuleBadge();
         state.config.resultDate = document.getElementById('setResultDate').value.trim();
         state.config.teacherName = document.getElementById('setTeacherName').value.trim() || 'Signature of Class Teacher';
@@ -4510,7 +4622,7 @@
         const computed = computeAllResults().sort((a, b) => a.roll.localeCompare(b.roll, undefined, { numeric: true }));
         const headers = [
           'SR No', 'NIC Code', 'Roll No', 'Student Name', "Father's Name", "Mother's Name", 'DOB',
-          ...state.subjects.map((s) => `${s.name} (200)`),
+          ...state.subjects.map((s) => `${s.name} (${getPattern().subjectMax || 200})`),
           'Grand Total', 'Max Marks', 'Percentage', 'Grade', 'Division', 'Result', 'Rank'
         ];
         const rows = computed.map((st) => [
@@ -4540,11 +4652,11 @@
           if (pat.hasTests) header.push(`${sub.name} T1`, `${sub.name} T2`, `${sub.name} T3`, `${sub.name} Test Tot`);
           if (pat.hyOralMax > 0) header.push(`${sub.name} HY Oral`);
           header.push(`${sub.name} HY Writ.`);
-          header.push(`${sub.name} HY Tot(100)`);
+          header.push(`${sub.name} HY Tot(${getPattern().hyTotalMax || 100})`);
           if (pat.yrOralMax > 0) header.push(`${sub.name} Yr Oral`);
           header.push(`${sub.name} Yr Writ.`);
-          header.push(`${sub.name} Yr Tot(100)`);
-          header.push(`${sub.name} Grand(200)`, `${sub.name} Grade`);
+          header.push(`${sub.name} Yr Tot(${getPattern().yrTotalMax || 100})`);
+          header.push(`${sub.name} Grand(${getPattern().subjectMax || 200})`, `${sub.name} Grade`);
         });
         coList.forEach((c) => header.push(`${c} (I-V Tot)`, `${c} Grade`));
 
@@ -4579,7 +4691,7 @@
         if (typeof XLSX === 'undefined') { showToast('Excel library is loading...', 'error'); return; }
         const computed = computeAllResults().sort((a, b) => a.roll.localeCompare(b.roll, undefined, { numeric: true }));
         const subStats = computeSubjectStats(computed);
-        const grandMax = state.subjects.length * 200;
+        const grandMax = state.subjects.length * (getPattern().subjectMax || 200);
 
         const sheet1 = [
           [state.config.schoolName],
@@ -4587,7 +4699,7 @@
           [],
           [
             'SR No', 'NIC Code', 'Roll No', 'Student Name', "Father's Name", "Mother's Name", 'DOB', 'Photo Added',
-            ...state.subjects.map((s) => `${s.name} (200)`),
+            ...state.subjects.map((s) => `${s.name} (${getPattern().subjectMax || 200})`),
             `Total (${grandMax})`, 'Percentage (%)', 'Grade', 'Division', 'Result', 'Rank', 'Attendance'
           ]
         ];
@@ -4610,7 +4722,7 @@
           ['Subject', 'Max Marks', 'Highest', 'Lowest', 'Average', 'Average %', 'Passed', 'Failed', 'Pass Rate %']
         ];
         subStats.forEach((ss) => {
-          sheet3.push([ss.name, 200, ss.highest === '—' ? '' : ss.highest, ss.lowest === '—' ? '' : ss.lowest, Number(ss.avg), ss.avgPct, ss.passed, ss.failed, ss.passRate]);
+          sheet3.push([ss.name, getPattern().subjectMax || 200, ss.highest === '—' ? '' : ss.highest, ss.lowest === '—' ? '' : ss.lowest, Number(ss.avg), ss.avgPct, ss.passed, ss.failed, ss.passRate]);
         });
 
         const wb = XLSX.utils.book_new();
@@ -4910,7 +5022,7 @@
         classKeys.forEach((clsKey) => {
           switchToExactClass(clsKey);
           const computed = computeAllResults().sort((a, b) => String(a.roll).localeCompare(String(b.roll), undefined, { numeric: true }));
-          const grandMax = state.subjects.length * 200;
+          const grandMax = state.subjects.length * (getPattern().subjectMax || 200);
           const passed = computed.filter((s) => s.status === 'Pass');
           const avgPct = computed.length ? (computed.reduce((sum, s) => sum + s.pct, 0) / computed.length) : 0;
           const passRate = computed.length ? (passed.length / computed.length) * 100 : 0;
@@ -4951,7 +5063,7 @@
             [],
             [
               'SR No', 'NIC Code', 'Roll No', 'Student Name', "Father's Name", "Mother's Name", 'DOB', 'Mobile No.', 'Address',
-              ...state.subjects.map((s) => `${s.name} (200)`),
+              ...state.subjects.map((s) => `${s.name} (${getPattern().subjectMax || 200})`),
               `Total (${grandMax})`, 'Percentage (%)', 'Grade', 'Division', 'Result', 'Rank', 'Attendance'
             ]
           ];
@@ -5003,7 +5115,7 @@
         const nSt = Math.max(sorted.length, 1);
         const dataStartRow = 5; // 1-indexed Excel row
         const dataEndRow = dataStartRow + nSt - 1;
-        const grandMax = state.subjects.length * 200;
+        const grandMax = state.subjects.length * (getPattern().subjectMax || 200);
         const colL = (c) => XLSX.utils.encode_col(c);
 
         const wb = XLSX.utils.book_new();
@@ -5041,11 +5153,11 @@
           if (pat.hyOralMax > 0) { info.hyO = cIdx++; mHeader.push(`${sub.name} HY Oral (${pat.hyOralMax})`); }
           info.hyW = cIdx++; mHeader.push(`${sub.name} HY Written (${pat.hyWrittenMax})`);
           if (pat.hyOralMax > 0) { info.hyTot = cIdx++; mHeader.push(`${sub.name} HY Tot (${pat.hyOralMax + pat.hyWrittenMax})`); }
-          info.totAtHy = cIdx++; mHeader.push(`${sub.name} Total HY (100)`);
+          info.totAtHy = cIdx++; mHeader.push(`${sub.name} Total HY (${getPattern().hyTotalMax || 100})`);
           if (pat.yrOralMax > 0) { info.yrO = cIdx++; mHeader.push(`${sub.name} Yr Oral (${pat.yrOralMax})`); }
           info.yrW = cIdx++; mHeader.push(`${sub.name} Yr Written (${pat.yrWrittenMax})`);
-          info.yrTot = cIdx++; mHeader.push(`${sub.name} Yr Tot (100)`);
-          info.grand = cIdx++; mHeader.push(`${sub.name} Grand (200)`);
+          info.yrTot = cIdx++; mHeader.push(`${sub.name} Yr Tot (${getPattern().yrTotalMax || 100})`);
+          info.grand = cIdx++; mHeader.push(`${sub.name} Grand (${getPattern().subjectMax || 200})`);
           info.grade = cIdx++; mHeader.push(`${sub.name} Grade`);
           subColMap[sub.id] = info;
         });
@@ -5104,7 +5216,7 @@
             // Grand Total (200) & Grade
             row.push({ f: `${colL(info.totAtHy)}${r}+${colL(info.yrTot)}${r}` });
             const gCell = `${colL(info.grand)}${r}`;
-            row.push({ f: `IF(${gCell}>=171,"A",IF(${gCell}>=141,"B",IF(${gCell}>=101,"C",IF(${gCell}>=62,"D","F"))))` });
+            const _gs = getGradeScale(); const _sm = getPattern().subjectMax || 200; const _aCut = Number(((_gs.a / 200) * _sm).toFixed(2)); const _bCut = Number(((_gs.b / 200) * _sm).toFixed(2)); const _cCut = Number(((_gs.c / 200) * _sm).toFixed(2)); const _dCut = Number(((_gs.d / 200) * _sm).toFixed(2)); row.push({ f: `IF(${gCell}>=${_aCut},"A",IF(${gCell}>=${_bCut},"B",IF(${gCell}>=${_cCut},"C",IF(${gCell}>=${_dCut},"D","F"))))` });
           });
 
           coList.forEach((item) => {
@@ -5126,7 +5238,7 @@
         // ==================== SHEET 3: MASTER SHEET (AUTO-CALCULATED BROADSHEET) ====================
         const msHeader = [
           'SR NO.', 'NIC CODE', 'ROLL NO.', 'STUDENT NAME', "FATHER'S NAME", "MOTHER'S NAME", 'DOB',
-          ...state.subjects.map((sub) => `${sub.name} (200)`),
+          ...state.subjects.map((sub) => `${sub.name} (${getPattern().subjectMax || 200})`),
           'TOTAL OBTAINED', 'MAX MARKS', 'PERCENTAGE (%)', 'GRADE', 'DIVISION', 'RESULT', 'RANK', 'ATTENDANCE'
         ];
         const firstSubCol = 7;
@@ -5165,7 +5277,7 @@
           row.push(grandMax);
           row.push({ f: `ROUND(${colL(totObtCol)}${r}/${colL(maxCol)}${r}*100,2)` });
           const pRef = `${colL(pctCol)}${r}`;
-          row.push({ f: `IF(${pRef}>=85.5,"A",IF(${pRef}>=70.5,"B",IF(${pRef}>=50.5,"C",IF(${pRef}>=31,"D","F"))))` });
+          const _gsPct = getGradeScale(); row.push({ f: `IF(${pRef}>=${_gsPct.a / 2},"A",IF(${pRef}>=${_gsPct.b / 2},"B",IF(${pRef}>=${_gsPct.c / 2},"C",IF(${pRef}>=${_gsPct.d / 2},"D","F"))))` });
           row.push({ f: `IF(${pRef}>=60,"FIRST",IF(${pRef}>=45,"SECOND",IF(${pRef}>=31,"THIRD","FAIL")))` });
           row.push({ f: `IF(${pRef}>=31,"PASS","FAIL")` });
           row.push({ f: `RANK(${colL(totObtCol)}${r},$${colL(totObtCol)}$${dataStartRow}:$${colL(totObtCol)}$${dataEndRow})` });
@@ -5219,9 +5331,9 @@
         if (pat.hyOralMax > 0) rcMarksHdr.push(`HY ORAL (${pat.hyOralMax})`);
         rcMarksHdr.push(`HY WRITTEN (${pat.hyWrittenMax})`);
         if (pat.hyOralMax > 0) rcMarksHdr.push(`HY TOTAL (${pat.hyOralMax + pat.hyWrittenMax})`);
-        rcMarksHdr.push('TOTAL AT HY (100)');
+        rcMarksHdr.push(`TOTAL AT HY (${getPattern().hyTotalMax || 100})`);
         if (pat.yrOralMax > 0) rcMarksHdr.push(`YR ORAL (${pat.yrOralMax})`);
-        rcMarksHdr.push(`YR WRITTEN (${pat.yrWrittenMax})`, 'YR TOTAL (100)', 'GRAND TOTAL (200)', 'GRADE');
+        rcMarksHdr.push(`YR WRITTEN (${pat.yrWrittenMax})`, `YR TOTAL (${getPattern().yrTotalMax || 100})`, `GRAND TOTAL (${getPattern().subjectMax || 200})`, 'GRADE');
         s4.push(rcMarksHdr);
 
         state.subjects.forEach((sub) => {
@@ -5360,7 +5472,7 @@
           ]);
         });
         s6.push([]);
-        s6.push(['SUBJECT-WISE PERFORMANCE SUMMARY (OUT OF 200)']);
+        s6.push([`SUBJECT-WISE PERFORMANCE SUMMARY (OUT OF ${getPattern().subjectMax || 200})`]);
         s6.push(['Subject', 'Max Marks', 'Highest', 'Lowest', 'Average', 'Average %', 'Passed', 'Failed', 'Pass Rate %']);
         subStatsForSum.forEach((ss) => {
           s6.push([
@@ -5558,7 +5670,7 @@
             `REPORT CARD (${state.config.session}) — Class: ${state.config.className}`,
             `Student: *${st.name}* (Roll ${st.roll}, SR ${st.sr || '—'})`,
             `------------------------`,
-            ...state.subjects.map((sub) => `${sub.name}: ${st.subResults[sub.id].grandTotal} / 200 (${st.subResults[sub.id].grade})`),
+            ...state.subjects.map((sub) => `${sub.name}: ${st.subResults[sub.id].grandTotal} / ${getPattern().subjectMax || 200} (${st.subResults[sub.id].grade})`),
             `------------------------`,
             `Total: *${st.total} / ${st.grandMax}* (${st.pct.toFixed(1)}%)`,
             `Result: *${st.status}* | Division: *${st.division}* | Grade: *${st.grade}*${st.rank ? ' | Rank: #' + st.rank : ''}`
@@ -5751,7 +5863,7 @@
         if (typeof XLSX === 'undefined') { showToast('Excel library loading...', 'error'); return; }
         showToast('Preparing Excel (.xlsx) for WhatsApp...', 'info');
         const computed = computeAllResults().sort((a, b) => String(a.roll).localeCompare(String(b.roll), undefined, { numeric: true }));
-        const headers = ['SR No', 'NIC Code', 'Roll No', 'Student Name', "Father's Name", "Mother's Name", 'DOB', ...state.subjects.map((s) => `${s.name} (200)`), 'Grand Total', 'Max Marks', 'Percentage', 'Grade', 'Division', 'Result', 'Rank'];
+        const headers = ['SR No', 'NIC Code', 'Roll No', 'Student Name', "Father's Name", "Mother's Name", 'DOB', ...state.subjects.map((s) => `${s.name} (${getPattern().subjectMax || 200})`), 'Grand Total', 'Max Marks', 'Percentage', 'Grade', 'Division', 'Result', 'Rank'];
         const aoa = [
           [state.config.schoolName],
           [`${state.config.schoolAddress} — Class ${state.config.className} (${state.config.session})`],
@@ -8196,11 +8308,11 @@
           if (pat.hyOralMax > 0) cols.push({ label: `HY Oral<br/>(${pat.hyOralMax})`, getVal: (res) => fmtVerifyCell(res.m.hyO) });
           cols.push({ label: `HY Written<br/>(${pat.hyWrittenMax})`, getVal: (res) => fmtVerifyCell(res.m.hyW) });
           if (pat.hyOralMax > 0) cols.push({ label: `HY Total<br/>(${pat.hyOralMax + pat.hyWrittenMax})`, bold: true, getVal: (res) => (res.m.hyO !== '' || res.m.hyW !== '' ? res.hyTotal : '') });
-          cols.push({ label: `Total at HY<br/>(100)`, bold: true, getVal: (res) => (res.m.hyW !== '' || res.m.t1 !== '' ? res.totalAtHy : '') });
+          cols.push({ label: `Total at HY<br/>(${pat.hyTotalMax || 100})`, bold: true, getVal: (res) => (res.m.hyW !== '' || res.m.t1 !== '' ? res.totalAtHy : '') });
           if (pat.yrOralMax > 0) cols.push({ label: `Yr Oral<br/>(${pat.yrOralMax})`, getVal: (res) => fmtVerifyCell(res.m.yrO) });
           cols.push({ label: `Yr Written<br/>(${pat.yrWrittenMax})`, getVal: (res) => fmtVerifyCell(res.m.yrW) });
-          if (pat.yrOralMax > 0) cols.push({ label: `Yr Total<br/>(100)`, bold: true, getVal: (res) => (res.m.yrO !== '' || res.m.yrW !== '' ? res.yrTotal : '') });
-          cols.push({ label: `Grand Total<br/>(200)`, bold: true, getVal: (res) => (res.m.hyW !== '' || res.m.yrW !== '' || res.m.t1 !== '' ? res.grandTotal : '') });
+          if (pat.yrOralMax > 0) cols.push({ label: `Yr Total<br/>(${pat.yrTotalMax || 100})`, bold: true, getVal: (res) => (res.m.yrO !== '' || res.m.yrW !== '' ? res.yrTotal : '') });
+          cols.push({ label: `Grand Total<br/>(${pat.subjectMax || 200})`, bold: true, getVal: (res) => (res.m.hyW !== '' || res.m.yrW !== '' || res.m.t1 !== '' ? res.grandTotal : '') });
         }
 
         const sheetHeading = isFilled ? 'FILLED AWARD LIST (VERIFICATION COPY)' : 'SUBJECT-WISE AWARD LIST (HANDWRITTEN MARKS ENTRY)';
@@ -8307,11 +8419,11 @@
         if (pat.hyOralMax > 0) termCols.push({ label: `HY Oral<br/>(${pat.hyOralMax})`, getVal: (res) => fmtVerifyCell(res.m.hyO) });
         termCols.push({ label: `HY Wr<br/>(${pat.hyWrittenMax})`, getVal: (res) => fmtVerifyCell(res.m.hyW) });
         if (pat.hyOralMax > 0) termCols.push({ label: `HY Tot<br/>(${pat.hyOralMax + pat.hyWrittenMax})`, bold: true, getVal: (res) => (res.m.hyO !== '' || res.m.hyW !== '' ? res.hyTotal : '') });
-        termCols.push({ label: `Tot@HY<br/>(100)`, bold: true, getVal: (res) => (res.m.hyW !== '' || res.m.t1 !== '' ? res.totalAtHy : '') });
+        termCols.push({ label: `Tot@HY<br/>(${pat.hyTotalMax || 100})`, bold: true, getVal: (res) => (res.m.hyW !== '' || res.m.t1 !== '' ? res.totalAtHy : '') });
         if (pat.yrOralMax > 0) termCols.push({ label: `Yr Oral<br/>(${pat.yrOralMax})`, getVal: (res) => fmtVerifyCell(res.m.yrO) });
         termCols.push({ label: `Yr Wr<br/>(${pat.yrWrittenMax})`, getVal: (res) => fmtVerifyCell(res.m.yrW) });
-        if (pat.yrOralMax > 0) termCols.push({ label: `Yr Tot<br/>(100)`, bold: true, getVal: (res) => (res.m.yrO !== '' || res.m.yrW !== '' ? res.yrTotal : '') });
-        termCols.push({ label: `Sub Tot<br/>(200)`, bold: true, getVal: (res) => (res.m.hyW !== '' || res.m.yrW !== '' || res.m.t1 !== '' ? res.grandTotal : '') });
+        if (pat.yrOralMax > 0) termCols.push({ label: `Yr Tot<br/>(${pat.yrTotalMax || 100})`, bold: true, getVal: (res) => (res.m.yrO !== '' || res.m.yrW !== '' ? res.yrTotal : '') });
+        termCols.push({ label: `Sub Tot<br/>(${pat.subjectMax || 200})`, bold: true, getVal: (res) => (res.m.hyW !== '' || res.m.yrW !== '' || res.m.t1 !== '' ? res.grandTotal : '') });
 
         const heading = isFilled
           ? 'ALL MAIN SUBJECTS COMPLETE MARKS SHEET (VERIFICATION COPY)'
@@ -8348,7 +8460,7 @@
                       <th style="border:1px solid #000000;padding:3px 4px;text-align:left;width:14%;">STUDENT NAME</th>
                       <th style="border:1px solid #000000;padding:3px 4px;text-align:left;width:10%;">SUBJECT</th>
                       ${termCols.map((c) => `<th style="border:1px solid #000000;padding:3px 2px;text-align:center;line-height:1.15;">${c.label}</th>`).join('')}
-                      <th style="border:1px solid #000000;padding:3px 2px;text-align:center;width:6.5%;background:#cbd5e1;">GRAND<br/>TOTAL<br/>(${subCount * 200})</th>
+                      <th style="border:1px solid #000000;padding:3px 2px;text-align:center;width:6.5%;background:#cbd5e1;">GRAND<br/>TOTAL<br/>(${subCount * (pat.subjectMax || 200)})</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -9796,7 +9908,7 @@
             `नमस्ते अभिभावक जी,`,
             `आपके बच्चे *${st.name}* (Class *${state.config.className}*, Roll No. *${st.roll}*) का Session *${state.config.session}* का रिजल्ट तैयार है:`,
             `------------------------`,
-            ...state.subjects.map((sb) => `• ${sb.name}: *${st.subResults[sb.id].grandTotal}/200* (${st.subResults[sb.id].grade})`),
+            ...state.subjects.map((sb) => `• ${sb.name}: *${st.subResults[sb.id].grandTotal}/${getPattern().subjectMax || 200}* (${st.subResults[sb.id].grade})`),
             `------------------------`,
             `📊 कुल अंक: *${st.total} / ${st.grandMax}* (${st.pct.toFixed(2)}%)`,
             `🏅 ग्रेड: *${st.grade}* | परिणाम: *${st.status}*`,
@@ -9839,7 +9951,7 @@
           `👤 Student: *${st.name}*`,
           `🏫 Class: *${state.config.className}* | Roll: *${st.roll}*`,
           `------------------------`,
-          ...state.subjects.map((sb) => `• ${sb.name}: *${st.subResults[sb.id].grandTotal}/200* (${st.subResults[sb.id].grade})`),
+          ...state.subjects.map((sb) => `• ${sb.name}: *${st.subResults[sb.id].grandTotal}/${getPattern().subjectMax || 200}* (${st.subResults[sb.id].grade})`),
           `------------------------`,
           `📊 Total: *${st.total} / ${st.grandMax}* (${st.pct.toFixed(2)}%)`,
           `🏅 Grade: *${st.grade}* | Result: *${st.status}*`,
@@ -10221,7 +10333,7 @@
                   <th class="py-2 px-2 text-center font-bold">Tests</th>
                   <th class="py-2 px-2 text-center font-bold">Half Yearly</th>
                   <th class="py-2 px-2 text-center font-bold">Yearly</th>
-                  <th class="py-2 px-2 text-center font-bold">Total (200)</th>
+                  <th class="py-2 px-2 text-center font-bold">Total (${getPattern().subjectMax || 200})</th>
                   <th class="py-2 px-2 text-center font-bold">Grade</th>
                 </tr>
               </thead>
@@ -10529,8 +10641,8 @@
       // 1-Click Copy Master Result Sheet as Tab-Separated Table (Directly Ctrl+V into Excel / Master Excel!)
       document.getElementById('btnCopyMasterTable').addEventListener('click', async () => {
         const computed = computeAllResults().sort((a, b) => String(a.roll).localeCompare(String(b.roll), undefined, { numeric: true }));
-        const grandMax = state.subjects.length * 200;
-        const headers = ['SR No', 'NIC Code', 'Roll No', 'Student Name', "Father's Name", "Mother's Name", 'DOB', 'Mobile No.', 'Address', ...state.subjects.map((s) => `${s.name} (200)`), `Total (${grandMax})`, 'Percentage (%)', 'Grade', 'Division', 'Result', 'Rank', 'Attendance'];
+        const grandMax = state.subjects.length * (getPattern().subjectMax || 200);
+        const headers = ['SR No', 'NIC Code', 'Roll No', 'Student Name', "Father's Name", "Mother's Name", 'DOB', 'Mobile No.', 'Address', ...state.subjects.map((s) => `${s.name} (${getPattern().subjectMax || 200})`), `Total (${grandMax})`, 'Percentage (%)', 'Grade', 'Division', 'Result', 'Rank', 'Attendance'];
         const lines = [
           headers.join('\t'),
           ...computed.map((st) => [
@@ -11127,7 +11239,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.01-v2';
+      const APP_VERSION = '2026.12.01-v5';
       function showPwaUpdateBanner(newVer) {
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
