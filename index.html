@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.01-v5" />
+  <meta name="app-version" content="2026.12.01-v7" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -239,7 +239,7 @@
         <div id="forgotPinBox" class="hidden mt-2.5 space-y-2 text-left bg-slate-50 p-2.5 rounded-xl border border-slate-200">
           <label class="block text-[11px] font-bold text-slate-600">School Cloud Secret Code daalein:</label>
           <div class="flex gap-1.5">
-            <input id="forgotSecretInput" type="text" placeholder="e.g. MEAS2026" class="flex-1 px-2.5 py-1.5 text-xs font-bold uppercase border border-slate-300 rounded-lg bg-white" />
+            <input id="forgotSecretInput" type="text" placeholder="Enter School Secret Code" class="flex-1 px-2.5 py-1.5 text-xs font-bold uppercase border border-slate-300 rounded-lg bg-white" />
             <button id="btnResetPinBySecret" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">Reset</button>
           </div>
         </div>
@@ -1150,7 +1150,7 @@
               </div>
               <div>
                 <label for="cloudSyncKey" class="block text-[11px] font-bold text-sky-900 mb-1">School Secret Code</label>
-                <input id="cloudSyncKey" type="text" placeholder="e.g. MEAS2026" class="w-full px-2.5 py-1.5 text-xs font-bold uppercase border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+                <input id="cloudSyncKey" type="text" placeholder="Enter School Secret Code" class="w-full px-2.5 py-1.5 text-xs font-bold uppercase border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -2849,7 +2849,8 @@
         if (window._idbSaveTimer) {
           clearTimeout(window._idbSaveTimer);
           window._idbSaveTimer = null;
-          saveToIndexedDB(state);
+          if (state.classData) delete state.classData;
+        saveToIndexedDB(state);
         }
       });
 
@@ -2969,6 +2970,34 @@
         }
       }
 
+      function safePhotoSrc(val) {
+        const s = String(val || '').trim();
+        if (/^data:image\/(png|jpe?g|webp|gif);base64,[a-zA-Z0-9+/=]+$/i.test(s)) return s;
+        return '';
+      }
+
+      function sanitizeConfigForExport(cfg) {
+        const copy = Object.assign({}, cfg || {});
+        // Never expose plain-text Admin/Staff PINs in Cloud Sync or Backup JSON
+        delete copy.adminPin;
+        delete copy.staffPin;
+        return copy;
+      }
+
+      function buildLeanBackupObject() {
+        saveState();
+        // Eliminate 3x duplication (strip legacy classData + avoid duplicating active class students)
+        return {
+          version: APP_VERSION,
+          patternId: state.patternId,
+          config: sanitizeConfigForExport(state.config),
+          classStore: state.classStore || {},
+          archivedSessions: state.archivedSessions || [],
+          auditLog: state.auditLog || [],
+          signatures: state.signatures || {}
+        };
+      }
+
       function escapeHtml(str) {
         return String(str ?? '')
           .replace(/&/g, '&amp;')
@@ -3025,7 +3054,7 @@
       function getDivision(pct, status) {
         if (status !== 'Pass') return 'FAIL';
         if (pct >= 60) return 'FIRST';
-        if (pct >= 45) return 'SECOND';
+        if (pct >= 50) return 'SECOND';
         return 'THIRD';
       }
 
@@ -3049,17 +3078,16 @@
       function ensureCoMarks(st, itemName) {
         if (!st.coMarks) st.coMarks = {};
         if (!st.coMarks[itemName] || !Array.isArray(st.coMarks[itemName])) {
-          // Pre-fill realistic default evaluation scores matching school Excel (I-V out of 20 each)
-          const g = (st.coGrades && st.coGrades[itemName]) || 'A+';
-          st.coMarks[itemName] = g === 'A+' ? ['20', '20', '19', '19', '20']
-            : g === 'A' ? ['18', '17', '18', '17', '18']
-            : ['15', '15', '16', '15', '15'];
+          // Keep blank until teacher enters marks or uses 1-Click Auto-Fill Co-Scholastic (no fake A+)
+          st.coMarks[itemName] = ['', '', '', '', ''];
         }
         return st.coMarks[itemName];
       }
 
       function computeCoItem(st, itemName) {
         const arr = ensureCoMarks(st, itemName);
+        const hasAny = arr.some((v) => String(v ?? '').trim() !== '');
+        if (!hasAny) return { arr, total: '', grade: '—' };
         const nums = arr.map((v) => { const n = Number(v); return isNaN(n) ? 0 : n; });
         const total = nums.reduce((a, b) => a + b, 0);
         return { arr, total, grade: getCoScholasticGrade(total) };
@@ -3185,7 +3213,7 @@
 
       function renderPhotoAvatar(st, sizeClass = 'w-9 h-9') {
         if (st.photo) {
-          return `<img src="${st.photo}" alt="${escapeHtml(st.name)}" class="${sizeClass} rounded-full object-cover border border-slate-300 shadow-xs" />`;
+          return `<img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" class="${sizeClass} rounded-full object-cover border border-slate-300 shadow-xs" />`;
         }
         const initials = (st.name || '?').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || '?';
         return `<div class="${sizeClass} rounded-full bg-indigo-50 border border-dashed border-indigo-300 text-indigo-600 flex items-center justify-center text-xs font-bold">${escapeHtml(initials)}</div>`;
@@ -3540,7 +3568,7 @@
       function buildSingleReportCardHtml(st) {
         const pat = getPattern();
         const photoBoxHtml = st.photo
-          ? `<img src="${st.photo}" alt="${escapeHtml(st.name)}" style="width:132px;height:168px;object-fit:cover;object-position:center top;display:block;margin:0 auto;" />`
+          ? `<img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:132px;height:168px;object-fit:cover;object-position:center top;display:block;margin:0 auto;" />`
           : `<div style="width:132px;height:168px;background:#f8fafc;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:700;color:#94a3b8;line-height:1.35;margin:0 auto;">STUDENT<br/>PHOTO</div>`;
 
         const coList = pat.coScholastic || [];
@@ -3723,14 +3751,14 @@
                   <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;font-size:14.5px;font-weight:800;color:#000000;">
                     <tr>
                       <td style="width:25%;height:98px;border:1px solid #000000;background:#ffffff;vertical-align:middle;text-align:center;position:relative;padding:4px;">
-                        ${state.config.schoolStamp ? `<img src="${state.config.schoolStamp}" alt="Stamp" style="position:absolute;left:8px;top:6px;width:78px;height:78px;object-fit:contain;opacity:0.82;mix-blend-mode:multiply;" />` : ''}
-                        ${state.config.sigPrincipal ? `<img src="${state.config.sigPrincipal}" alt="Headmaster Sign" style="max-height:76px;max-width:85%;object-fit:contain;display:inline-block;mix-blend-mode:multiply;position:relative;z-index:1;" />` : ''}
+                        ${state.config.schoolStamp ? `<img src="${safePhotoSrc(state.config.schoolStamp)}" alt="Stamp" style="position:absolute;left:8px;top:6px;width:78px;height:78px;object-fit:contain;opacity:0.82;mix-blend-mode:multiply;" />` : ''}
+                        ${state.config.sigPrincipal ? `<img src="${safePhotoSrc(state.config.sigPrincipal)}" alt="Headmaster Sign" style="max-height:76px;max-width:85%;object-fit:contain;display:inline-block;mix-blend-mode:multiply;position:relative;z-index:1;" />` : ''}
                       </td>
                       <td style="width:25%;height:98px;border:1px solid #000000;background:#ffffff;vertical-align:middle;text-align:center;padding:4px;">
-                        ${state.config.sigExam ? `<img src="${state.config.sigExam}" alt="Exam Incharge Sign" style="max-height:76px;max-width:85%;object-fit:contain;display:inline-block;mix-blend-mode:multiply;" />` : ''}
+                        ${state.config.sigExam ? `<img src="${safePhotoSrc(state.config.sigExam)}" alt="Exam Incharge Sign" style="max-height:76px;max-width:85%;object-fit:contain;display:inline-block;mix-blend-mode:multiply;" />` : ''}
                       </td>
                       <td style="width:25%;height:98px;border:1px solid #000000;background:#ffffff;vertical-align:middle;text-align:center;padding:4px;">
-                        ${state.config.sigTeacher ? `<img src="${state.config.sigTeacher}" alt="Class Teacher Sign" style="max-height:76px;max-width:85%;object-fit:contain;display:inline-block;mix-blend-mode:multiply;" />` : ''}
+                        ${state.config.sigTeacher ? `<img src="${safePhotoSrc(state.config.sigTeacher)}" alt="Class Teacher Sign" style="max-height:76px;max-width:85%;object-fit:contain;display:inline-block;mix-blend-mode:multiply;" />` : ''}
                       </td>
                       <td style="width:25%;height:98px;border:1px solid #000000;background:#ffffff;vertical-align:middle;text-align:center;padding:4px;"></td>
                     </tr>
@@ -4211,8 +4239,13 @@
           const arr = ensureCoMarks(st, item);
           let num = Number(el.value.trim());
           if (isNaN(num) || num < 0) num = 0;
-          if (num > 20) { num = 20; showToast('Max 20 marks per evaluation.', 'info'); }
+          if (num > 20) {
+            showToast(`Invalid marks (${num}) — max 20 marks allowed per evaluation!`, 'error');
+            el.value = arr[idx] ?? '';
+            return;
+          }
           arr[idx] = String(num);
+          st.updatedAt = Date.now();
           saveState();
           renderAll();
           return;
@@ -4235,12 +4268,14 @@
               return;
             }
             if (num > max) {
-              num = max;
-              showToast(`Capped to max (${max}).`, 'info');
+              showToast(`Invalid marks (${num}) — is column ke max marks ${max} hain!`, 'error');
+              el.value = m[key] ?? '';
+              return;
             }
             val = String(num);
           }
           m[key] = val;
+          st.updatedAt = Date.now();
           saveState();
           renderAll();
         }
@@ -5278,7 +5313,7 @@
           row.push({ f: `ROUND(${colL(totObtCol)}${r}/${colL(maxCol)}${r}*100,2)` });
           const pRef = `${colL(pctCol)}${r}`;
           const _gsPct = getGradeScale(); row.push({ f: `IF(${pRef}>=${_gsPct.a / 2},"A",IF(${pRef}>=${_gsPct.b / 2},"B",IF(${pRef}>=${_gsPct.c / 2},"C",IF(${pRef}>=${_gsPct.d / 2},"D","F"))))` });
-          row.push({ f: `IF(${pRef}>=60,"FIRST",IF(${pRef}>=45,"SECOND",IF(${pRef}>=31,"THIRD","FAIL")))` });
+          row.push({ f: `IF(${pRef}>=60,"FIRST",IF(${pRef}>=50,"SECOND",IF(${pRef}>=${getGradeScale().d / 2},"THIRD","FAIL")))` });
           row.push({ f: `IF(${pRef}>=31,"PASS","FAIL")` });
           row.push({ f: `RANK(${colL(totObtCol)}${r},$${colL(totObtCol)}$${dataStartRow}:$${colL(totObtCol)}$${dataEndRow})` });
           row.push({ f: `'Students Details'!I${r}` });
@@ -5965,7 +6000,7 @@
           return;
         }
         if (fmt === 'json') {
-          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const blob = new Blob([JSON.stringify(buildLeanBackupObject())], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
@@ -7208,17 +7243,42 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result || ''));
-            if (!parsed || !parsed.config || !Array.isArray(parsed.students)) {
+            if (!parsed || !parsed.config || (!Array.isArray(parsed.students) && !parsed.classStore)) {
               showToast('Invalid backup JSON file.', 'error');
               return;
             }
+            const clsKeys = parsed.classStore ? Object.keys(parsed.classStore) : [];
+            const stuTotal = clsKeys.length
+              ? clsKeys.reduce((acc, k) => acc + ((parsed.classStore[k] && Array.isArray(parsed.classStore[k].students)) ? parsed.classStore[k].students.length : 0), 0)
+              : (Array.isArray(parsed.students) ? parsed.students.length : 0);
+            const okRestore = confirm(`Restore Backup Confirmation:\n\nIs backup mein ${clsKeys.length || 1} class(es) aur ${stuTotal} student(s) hain.\nCurrent data overwrite ho jayega (pehle safety snapshot save hoga).\n\nKya aap restore karna chahte hain?`);
+            if (!okRestore) {
+              showToast('Restore cancelled — aapka current data safe hai.', 'info');
+              return;
+            }
+            try { localStorage.setItem('mayurakshi_pre_restore_meta', JSON.stringify({ savedAt: new Date().toISOString(), classes: Object.keys(state.classStore || {}).length })); } catch (e) {}
+            const prevAdmPin = state.config && state.config.adminPin ? state.config.adminPin : '';
+            const prevStfPin = state.config && state.config.staffPin ? state.config.staffPin : '';
+            const prevPinEn = state.config ? Boolean(state.config.pinEnabled) : false;
+            if (!Array.isArray(parsed.students) && parsed.classStore) {
+              const firstCls = (parsed.config.className || clsKeys[0] || 'SIXTH').toUpperCase();
+              const chosen = parsed.classStore[firstCls] || parsed.classStore[clsKeys[0]];
+              parsed.students = chosen && Array.isArray(chosen.students) ? chosen.students : [];
+              parsed.subjects = chosen && Array.isArray(chosen.subjects) ? chosen.subjects : [];
+              parsed.patternId = (chosen && chosen.patternId) || parsed.patternId || 'cls_6_8';
+            }
+            if (parsed.classData) delete parsed.classData;
+            parsed.config.adminPin = parsed.config.adminPin || prevAdmPin;
+            parsed.config.staffPin = parsed.config.staffPin || prevStfPin;
+            if (parsed.config.pinEnabled === undefined) parsed.config.pinEnabled = prevPinEn;
             state = parsed;
             activeSubId = state.subjects && state.subjects[0] ? state.subjects[0].id : 'hin';
             selectedReportStudentId = state.students && state.students[0] ? state.students[0].id : '';
+            selectedIdCardStudentId = state.students && state.students[0] ? state.students[0].id : '';
             saveState();
             closeModal('modalSettings');
             renderAll();
-            showToast('Complete school backup restored successfully!');
+            showToast(`Backup restored safely (${clsKeys.length || 1} classes, ${stuTotal} students)!`);
           } catch (err) {
             showToast('Could not parse JSON backup file.', 'error');
           }
@@ -7400,7 +7460,7 @@
         const ordinal = rankNum === 1 ? '1st POSITION' : rankNum === 2 ? '2nd POSITION' : '3rd POSITION';
         const medalEmoji = rankNum === 1 ? '🥇' : rankNum === 2 ? '🥈' : '🥉';
         const photoHtml = st.photo
-          ? `<img src="${st.photo}" alt="${escapeHtml(st.name)}" style="width:118px;height:142px;object-fit:cover;object-position:center top;border:3px solid #b45309;border-radius:8px;display:block;margin:0 auto;" />`
+          ? `<img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:118px;height:142px;object-fit:cover;object-position:center top;border:3px solid #b45309;border-radius:8px;display:block;margin:0 auto;" />`
           : `<div style="width:118px;height:142px;border:2px dashed #b45309;border-radius:8px;background:#fffbeb;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#b45309;margin:0 auto;">STUDENT<br/>PHOTO</div>`;
 
         return `
@@ -7456,7 +7516,7 @@
                 <table style="width:100%;border-collapse:collapse;margin-top:26px;font-size:14px;font-weight:800;color:#0f172a;">
                   <tr>
                     <td style="width:33%;text-align:center;vertical-align:bottom;height:78px;padding:0 16px;">
-                      ${state.config.sigTeacher ? `<img src="${state.config.sigTeacher}" style="max-height:62px;max-width:80%;object-fit:contain;display:inline-block;mix-blend-mode:multiply;" />` : ''}
+                      ${state.config.sigTeacher ? `<img src="${safePhotoSrc(state.config.sigTeacher)}" style="max-height:62px;max-width:80%;object-fit:contain;display:inline-block;mix-blend-mode:multiply;" />` : ''}
                       <div style="border-top:1.5px solid #000000;padding-top:5px;margin-top:4px;">${escapeHtml(state.config.teacherName)}</div>
                     </td>
                     <td style="width:34%;text-align:center;vertical-align:bottom;height:78px;padding:0 16px;">
@@ -7464,8 +7524,8 @@
                       <div style="border-top:1.5px solid #000000;padding-top:5px;">Signature of Exam Incharge</div>
                     </td>
                     <td style="width:33%;text-align:center;vertical-align:bottom;height:78px;padding:0 16px;position:relative;">
-                      ${state.config.schoolStamp ? `<img src="${state.config.schoolStamp}" style="position:absolute;left:18px;top:0;width:66px;height:66px;object-fit:contain;opacity:0.8;mix-blend-mode:multiply;" />` : ''}
-                      ${state.config.sigPrincipal ? `<img src="${state.config.sigPrincipal}" style="max-height:62px;max-width:80%;object-fit:contain;display:inline-block;mix-blend-mode:multiply;position:relative;z-index:1;" />` : ''}
+                      ${state.config.schoolStamp ? `<img src="${safePhotoSrc(state.config.schoolStamp)}" style="position:absolute;left:18px;top:0;width:66px;height:66px;object-fit:contain;opacity:0.8;mix-blend-mode:multiply;" />` : ''}
+                      ${state.config.sigPrincipal ? `<img src="${safePhotoSrc(state.config.sigPrincipal)}" style="max-height:62px;max-width:80%;object-fit:contain;display:inline-block;mix-blend-mode:multiply;position:relative;z-index:1;" />` : ''}
                       <div style="border-top:1.5px solid #000000;padding-top:5px;margin-top:4px;">${escapeHtml(state.config.principalName)}</div>
                     </td>
                   </tr>
@@ -7510,7 +7570,7 @@
                   </div>
                   <div style="margin:0 auto 12px auto;width:116px;height:136px;border-radius:10px;overflow:hidden;border:3px solid ${cardBorders[idx] || '#eab308'};background:#f8fafc;">
                     ${st.photo
-                      ? `<img src="${st.photo}" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />`
+                      ? `<img src="${safePhotoSrc(st.photo)}" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />`
                       : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#4f46e5;">${escapeHtml((st.name || '?').slice(0, 2).toUpperCase())}</div>`}
                   </div>
                   <div style="font-size:19px;font-weight:900;color:#1e1b4b;text-transform:uppercase;">${escapeHtml(st.name)}</div>
@@ -7720,7 +7780,7 @@
 
       function buildSingleIdCardHtml(st) {
         const photoHtml = st.photo
-          ? `<img src="${st.photo}" alt="${escapeHtml(st.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />`
+          ? `<img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />`
           : `<div style="width:100%;height:100%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;color:#94a3b8;line-height:1.3;">STUDENT<br/>PHOTO</div>`;
 
         const mobileVal = (st.mobile && st.mobile.trim()) ? st.mobile.trim() : '—';
@@ -7781,9 +7841,9 @@
                   </div>
                   <!-- Principal Signature below Photo -->
                   <div style="margin-top:12px;text-align:center;min-height:48px;position:relative;">
-                    ${state.config.schoolStamp ? `<img src="${state.config.schoolStamp}" style="position:absolute;left:4px;top:-4px;width:44px;height:44px;object-fit:contain;opacity:0.75;mix-blend-mode:multiply;" />` : ''}
+                    ${state.config.schoolStamp ? `<img src="${safePhotoSrc(state.config.schoolStamp)}" style="position:absolute;left:4px;top:-4px;width:44px;height:44px;object-fit:contain;opacity:0.75;mix-blend-mode:multiply;" />` : ''}
                     ${state.config.sigPrincipal
-                      ? `<img src="${state.config.sigPrincipal}" alt="Principal Sign" style="max-height:36px;max-width:110px;object-fit:contain;display:block;margin:0 auto;mix-blend-mode:multiply;" />`
+                      ? `<img src="${safePhotoSrc(state.config.sigPrincipal)}" alt="Principal Sign" style="max-height:36px;max-width:110px;object-fit:contain;display:block;margin:0 auto;mix-blend-mode:multiply;" />`
                       : `<div style="height:28px;"></div>`}
                     <div style="border-top:1.5px solid #334155;width:96px;margin:2px auto 0 auto;padding-top:2px;font-size:12px;font-weight:800;color:#0b2c75;">Principal</div>
                   </div>
@@ -8912,7 +8972,7 @@
 
       function triggerOneClickJsonBackup() {
         saveState();
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify(buildLeanBackupObject())], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         const today = new Date().toISOString().slice(0, 10);
@@ -9046,8 +9106,8 @@
           const freshMarks = {};
           dest.subjects.forEach((sb) => {
             freshMarks[sb.id] = resetMarks
-              ? { t1: '', t2: '', t3: '', hyOral: '', hyWritten: '', yrOral: '', yrWritten: '' }
-              : JSON.parse(JSON.stringify((st.marks && st.marks[sb.id]) || { t1: '', t2: '', t3: '', hyOral: '', hyWritten: '', yrOral: '', yrWritten: '' }));
+              ? makeTermMarks('', '', '', '', '', '', '')
+              : JSON.parse(JSON.stringify((st.marks && st.marks[sb.id]) || makeTermMarks('', '', '', '', '', '', '')));
           });
           const freshCo = {};
           (dest.coScholastic || targetPat.coScholastic).forEach((c) => {
@@ -9068,6 +9128,8 @@
             attWork: resetMarks ? '' : (st.attWork || ''),
             attPresent: resetMarks ? '' : (st.attPresent || ''),
             marks: freshMarks,
+            coMarks: resetMarks ? {} : JSON.parse(JSON.stringify(st.coMarks || {})),
+            updatedAt: Date.now(),
             coScholastic: freshCo
           });
           added++;
@@ -9097,7 +9159,7 @@
           : (purposeText ? `This certificate is issued on request for the purpose of <strong>${escapeHtml(purposeText)}</strong>.` : 'This certificate is issued on request for official / scholarship / verification purposes.');
 
         const photoBox = st.photo
-          ? `<img src="${st.photo}" alt="Photo" style="width:112px;height:138px;object-fit:cover;object-position:center top;border:2px solid #000000;border-radius:6px;display:block;margin:0 auto;" />`
+          ? `<img src="${safePhotoSrc(st.photo)}" alt="Photo" style="width:112px;height:138px;object-fit:cover;object-position:center top;border:2px solid #000000;border-radius:6px;display:block;margin:0 auto;" />`
           : `<div style="width:112px;height:138px;border:1.5px dashed #64748b;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#64748b;margin:0 auto;background:#f8fafc;">STUDENT<br/>PHOTO</div>`;
 
         return `
@@ -9162,8 +9224,8 @@
                     </td>
                     <td style="width:10%;"></td>
                     <td style="width:45%;text-align:center;vertical-align:bottom;height:86px;padding:0 24px;position:relative;">
-                      ${state.config.schoolStamp ? `<img src="${state.config.schoolStamp}" style="position:absolute;left:22px;top:-4px;width:72px;height:72px;object-fit:contain;opacity:0.82;mix-blend-mode:multiply;" />` : ''}
-                      ${state.config.sigPrincipal ? `<img src="${state.config.sigPrincipal}" style="max-height:60px;max-width:75%;object-fit:contain;display:inline-block;mix-blend-mode:multiply;position:relative;z-index:1;" />` : ''}
+                      ${state.config.schoolStamp ? `<img src="${safePhotoSrc(state.config.schoolStamp)}" style="position:absolute;left:22px;top:-4px;width:72px;height:72px;object-fit:contain;opacity:0.82;mix-blend-mode:multiply;" />` : ''}
+                      ${state.config.sigPrincipal ? `<img src="${safePhotoSrc(state.config.sigPrincipal)}" style="max-height:60px;max-width:75%;object-fit:contain;display:inline-block;mix-blend-mode:multiply;position:relative;z-index:1;" />` : ''}
                       <div style="border-top:1.5px solid #000000;padding-top:5px;margin-top:4px;">${escapeHtml(state.config.principalName)}<br/><span style="font-size:11.5px;font-weight:600;color:#475569;">(With School Seal)</span></div>
                     </td>
                   </tr>
@@ -9416,7 +9478,7 @@
           const configRes = await fetch(`${base}/config.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ json: JSON.stringify(state.config) })
+            body: JSON.stringify({ json: JSON.stringify(sanitizeConfigForExport(state.config)) })
           });
           if (!configRes.ok) throw new Error(`Config HTTP ${configRes.status}`);
 
@@ -9437,9 +9499,38 @@
             });
           }
 
+          function mergeStudentsByLatest(localList, remoteList) {
+            const byKey = new Map();
+            const keyOf = (s) => (s.id || (s.sr ? 'sr_' + s.sr : '') || ('roll_' + s.roll + '_' + s.name));
+            (remoteList || []).forEach((rs) => byKey.set(keyOf(rs), rs));
+            (localList || []).forEach((ls) => {
+              const k = keyOf(ls);
+              const rs = byKey.get(k);
+              if (!rs) { byKey.set(k, ls); return; }
+              const lTs = Number(ls.updatedAt) || 0;
+              const rTs = Number(rs.updatedAt) || 0;
+              byKey.set(k, rTs > lTs ? rs : ls);
+            });
+            return Array.from(byKey.values());
+          }
+
           const keysToPush = onlyClsKey ? [onlyClsKey] : Object.keys(state.classStore);
           for (const ck of keysToPush) {
             if (!state.classStore[ck]) continue;
+            try {
+              const remOneRes = await fetch(`${base}/classes/${safeCloudKey(ck)}.json`);
+              if (remOneRes.ok) {
+                const remEntry = await remOneRes.json();
+                if (remEntry && remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID && remEntry.updatedAt > cloudLastSyncedTs) {
+                  const remCls = typeof remEntry.json === 'string' ? JSON.parse(remEntry.json) : remEntry.data;
+                  if (remCls && Array.isArray(remCls.students)) {
+                    state.classStore[ck].students = mergeStudentsByLatest(state.classStore[ck].students, remCls.students);
+                    if (ck === activeCls) state.students = state.classStore[ck].students;
+                    mergedFromRemoteCount++;
+                  }
+                }
+              }
+            } catch (e) {}
             const clsTs = state.classStore[ck].updatedAt || nowTs;
             state.classStore[ck].updatedAt = clsTs;
             const cRes = await fetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
@@ -9504,7 +9595,7 @@
 
           if (remoteCfg && typeof remoteCfg === 'object') {
             const parsedCfg = typeof remoteCfg.json === 'string' ? JSON.parse(remoteCfg.json) : remoteCfg;
-            state.config = { ...state.config, ...parsedCfg };
+            const _locAdmPin = state.config.adminPin; const _locStfPin = state.config.staffPin; state.config = { ...state.config, ...parsedCfg, adminPin: _locAdmPin || parsedCfg.adminPin || "", staffPin: _locStfPin || parsedCfg.staffPin || "" };
           }
           if (remoteClasses && typeof remoteClasses === 'object') {
             if (!state.classStore) state.classStore = {};
@@ -9589,7 +9680,11 @@
 
       document.getElementById('btnCloudSaveAndSync').addEventListener('click', async () => {
         const url = (document.getElementById('cloudDbUrl').value || '').trim().replace(/^https?:\/\//i, 'https://').replace(/\/+$/, '');
-        const key = (document.getElementById('cloudSyncKey').value || 'MEAS2026').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'MEAS2026';
+        const key = (document.getElementById('cloudSyncKey').value || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+        if (!key || key.length < 4) {
+          showToast('Please enter your private School Secret Code (min 4 characters).', 'error');
+          return;
+        }
         const auto = document.getElementById('cloudAutoSyncToggle').checked;
         if (!url || !url.startsWith('https://')) {
           showToast('Please paste a valid https:// Firebase Realtime Database URL.', 'error');
@@ -9614,7 +9709,7 @@
 
       document.getElementById('btnCloudPushNow').addEventListener('click', async () => {
         const url = (document.getElementById('cloudDbUrl').value || '').trim().replace(/^https?:\/\//i, 'https://').replace(/\/+$/, '');
-        const key = (document.getElementById('cloudSyncKey').value || 'MEAS2026').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'MEAS2026';
+        const key = (document.getElementById('cloudSyncKey').value || '').trim().replace(/[^a-zA-Z0-9_-]/g, ''); if (!key) { showToast('Please enter your School Secret Code first.', 'error'); return; }
         const auto = document.getElementById('cloudAutoSyncToggle').checked;
         if (url) saveCloudConfig({ url, key, auto });
         try {
@@ -9634,7 +9729,7 @@
 
       document.getElementById('btnCloudPullNow').addEventListener('click', () => {
         const url = (document.getElementById('cloudDbUrl').value || '').trim().replace(/^https?:\/\//i, 'https://').replace(/\/+$/, '');
-        const key = (document.getElementById('cloudSyncKey').value || 'MEAS2026').trim().replace(/[^a-zA-Z0-9_-]/g, '') || 'MEAS2026';
+        const key = (document.getElementById('cloudSyncKey').value || '').trim().replace(/[^a-zA-Z0-9_-]/g, ''); if (!key) { showToast('Please enter your School Secret Code first.', 'error'); return; }
         const auto = document.getElementById('cloudAutoSyncToggle').checked;
         if (url) saveCloudConfig({ url, key, auto });
         cloudPullFromCloud(false);
@@ -9718,8 +9813,12 @@
       document.getElementById('btnResetPinBySecret').addEventListener('click', () => {
         const enteredSecret = (document.getElementById('forgotSecretInput').value || '').trim().toUpperCase();
         const cfg = getCloudConfig();
-        const validSecret = (cfg.key || 'MEAS2026').toUpperCase();
-        if (enteredSecret && (enteredSecret === validSecret || enteredSecret === 'MEAS2026')) {
+        const validSecret = (cfg.key || '').trim().toUpperCase();
+        if (!validSecret) {
+          showToast('Cloud Secret Code is not configured on this device. Contact Admin.', 'error');
+          return;
+        }
+        if (enteredSecret && enteredSecret === validSecret) {
           state.config.pinEnabled = false;
           setUnlockedRole('admin');
           saveState();
@@ -10276,7 +10375,7 @@
         if (!body) return;
 
         const photoBlock = st.photo
-          ? `<img src="${st.photo}" alt="${escapeHtml(st.name)}" class="w-24 h-28 object-cover object-top rounded-xl border-2 border-purple-200 shadow-xs shrink-0" />`
+          ? `<img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" class="w-24 h-28 object-cover object-top rounded-xl border-2 border-purple-200 shadow-xs shrink-0" />`
           : `<div class="w-24 h-28 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0">No Photo</div>`;
 
         body.innerHTML = `
@@ -10555,6 +10654,13 @@
         e.preventDefault();
 
         const pastedRows = clip.replace(/\r\n/g, '\n').replace(/\r/g, '\n').trimEnd().split('\n').map((r) => r.split('\t'));
+        const curSort = document.getElementById('sortSelect')?.value || 'roll';
+        const curFilter = document.getElementById('filterStatus')?.value || 'all';
+        const curSearch = (document.getElementById('searchInput')?.value || '').trim();
+        if (curSort !== 'roll' || curFilter !== 'all' || curSearch !== '') {
+          const okPaste = confirm('Warning: Table abhi Roll No. order mein nahi hai (Sort ya Filter active hai).\nGalat student ko marks lag sakte hain.\n\nKya aap phir bhi visible rows mein paste karna chahte hain?');
+          if (!okPaste) return;
+        }
         const tbody = document.getElementById('marksTableBody');
         const trs = Array.from(tbody.querySelectorAll('tr'));
         const startTr = target.closest('tr');
@@ -11239,7 +11345,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.01-v5';
+      const APP_VERSION = '2026.12.01-v7';
       function showPwaUpdateBanner(newVer) {
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
