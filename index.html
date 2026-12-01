@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="app-version" content="2026.12.01-v2" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -10,6 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.3/dist/jspdf.plugin.autotable.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -335,6 +337,24 @@
       </button>
     </div>
   </header>
+
+  <!-- PWA AUTO-UPDATE BANNER (Shows when newer index.html is live on GitHub Pages) -->
+  <div id="pwaUpdateBanner" class="no-print hidden bg-indigo-700 text-white px-4 py-2 text-xs sm:text-sm font-semibold shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4 text-amber-300 shrink-0"></i>
+        <span id="pwaUpdateText">Naya App Update available hai! Latest features ke liye Refresh karein.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnPwaReloadNow" type="button" class="px-3 py-1 rounded-lg bg-white text-indigo-800 hover:bg-indigo-50 text-xs font-extrabold shadow-xs transition">
+          Refresh Now
+        </button>
+        <button id="btnPwaDismissUpdate" type="button" class="p-1 rounded hover:bg-indigo-600 text-indigo-200" title="Dismiss">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
@@ -1180,6 +1200,32 @@
           </div>
 
           <!-- PREVIOUS SESSION ARCHIVE & AUDIT LOG -->
+          <!-- Editable Grading Scale (Out of 200 per subject) -->
+          <div class="mt-3 pt-3 border-t border-slate-200">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="text-xs font-extrabold text-slate-800">Grading Scale (Marks out of 200 / Subject)</div>
+              <button id="btnResetGradeScale" type="button" class="text-[11px] font-bold text-indigo-600 hover:underline">Reset RBSE Default</button>
+            </div>
+            <div class="grid grid-cols-4 gap-2 text-xs">
+              <div>
+                <label for="setGradeA" class="block text-[10px] font-bold text-slate-600 mb-0.5">Grade A (≥)</label>
+                <input id="setGradeA" type="number" min="1" max="200" value="171" class="w-full px-2 py-1.5 font-bold text-center border border-slate-300 rounded-lg bg-white text-slate-800" />
+              </div>
+              <div>
+                <label for="setGradeB" class="block text-[10px] font-bold text-slate-600 mb-0.5">Grade B (≥)</label>
+                <input id="setGradeB" type="number" min="1" max="200" value="141" class="w-full px-2 py-1.5 font-bold text-center border border-slate-300 rounded-lg bg-white text-slate-800" />
+              </div>
+              <div>
+                <label for="setGradeC" class="block text-[10px] font-bold text-slate-600 mb-0.5">Grade C (≥)</label>
+                <input id="setGradeC" type="number" min="1" max="200" value="101" class="w-full px-2 py-1.5 font-bold text-center border border-slate-300 rounded-lg bg-white text-slate-800" />
+              </div>
+              <div>
+                <label for="setGradeD" class="block text-[10px] font-bold text-slate-600 mb-0.5">Grade D / Pass (≥)</label>
+                <input id="setGradeD" type="number" min="1" max="200" value="62" class="w-full px-2 py-1.5 font-bold text-center border border-slate-300 rounded-lg bg-white text-slate-800" />
+              </div>
+            </div>
+          </div>
+
           <div class="mt-3 pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button id="btnOpenSessionArchive" type="button" class="px-3 py-2 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-900 text-xs font-bold flex items-center justify-center gap-1.5 transition">
               <i data-lucide="archive" class="w-4 h-4"></i> Previous Session Archive
@@ -2728,7 +2774,8 @@
           patternId: state.patternId,
           className: state.config.className,
           subjects: state.subjects,
-          students: state.students
+          students: state.students,
+          updatedAt: Date.now()
         };
         state.classData[state.patternId] = {
           className: state.config.className,
@@ -2880,21 +2927,40 @@
         return { num: isNaN(n) ? 0 : n, isAbsent: false, isBlank: false, raw: s };
       }
 
-      // RBSE Grade scale from uploaded RESULT 26 - Copy.xlsx (out of 200)
+      // Editable RBSE Grade scale (out of 200 per subject; customizable in Setup)
+      function getGradeScale() {
+        const gs = (state && state.config && state.config.gradeScale) ? state.config.gradeScale : {};
+        return {
+          a: Number(gs.a) > 0 ? Number(gs.a) : 171,
+          b: Number(gs.b) > 0 ? Number(gs.b) : 141,
+          c: Number(gs.c) > 0 ? Number(gs.c) : 101,
+          d: Number(gs.d) > 0 ? Number(gs.d) : 62
+        };
+      }
+
+      function refreshGradeRuleBadge() {
+        const badge = document.getElementById('passRuleBadge');
+        if (!badge) return;
+        const gs = getGradeScale();
+        badge.textContent = `Grade: A(≥${gs.a}) · B(≥${gs.b}) · C(≥${gs.c}) · D(≥${gs.d})`;
+      }
+
       function getGradeFrom200(score, isFail) {
-        if (isFail || score < 62) return 'F';
-        if (score >= 171) return 'A';
-        if (score >= 141) return 'B';
-        if (score >= 101) return 'C';
+        const gs = getGradeScale();
+        if (isFail || score < gs.d) return 'F';
+        if (score >= gs.a) return 'A';
+        if (score >= gs.b) return 'B';
+        if (score >= gs.c) return 'C';
         return 'D';
       }
 
       function getOverallGrade(pct, passed) {
         if (!passed) return 'F';
-        if (pct >= 85.5) return 'A';
-        if (pct >= 70.5) return 'B';
-        if (pct >= 50.5) return 'C';
-        if (pct >= 31) return 'D';
+        const gs = getGradeScale();
+        if (pct >= (gs.a / 2)) return 'A';
+        if (pct >= (gs.b / 2)) return 'B';
+        if (pct >= (gs.c / 2)) return 'C';
+        if (pct >= (gs.d / 2)) return 'D';
         return 'F';
       }
 
@@ -3983,7 +4049,7 @@
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 900;
+            const maxDim = 600;
             const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
             const canvas = document.createElement('canvas');
             canvas.width = Math.round(img.width * scale);
@@ -3992,7 +4058,7 @@
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = 'high';
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            st.photo = canvas.toDataURL('image/jpeg', 0.96);
+            st.photo = canvas.toDataURL('image/jpeg', 0.90);
             saveState();
             renderAll();
             showToast(`Photo updated for ${st.name || 'student'}!`);
@@ -4177,15 +4243,36 @@
         document.getElementById('setPinEnabled').checked = Boolean(state.config.pinEnabled);
         document.getElementById('setAdminPin').value = state.config.adminPin || '';
         document.getElementById('setStaffPin').value = state.config.staffPin || '';
+        const curGs = getGradeScale();
+        document.getElementById('setGradeA').value = curGs.a;
+        document.getElementById('setGradeB').value = curGs.b;
+        document.getElementById('setGradeC').value = curGs.c;
+        document.getElementById('setGradeD').value = curGs.d;
         openModal('modalSettings');
       });
 
+      const btnResetGs = document.getElementById('btnResetGradeScale');
+      if (btnResetGs) {
+        btnResetGs.addEventListener('click', () => {
+          document.getElementById('setGradeA').value = 171;
+          document.getElementById('setGradeB').value = 141;
+          document.getElementById('setGradeC').value = 101;
+          document.getElementById('setGradeD').value = 62;
+          showToast('RBSE default grade scale restored (click Save Changes to apply).', 'info');
+        });
+      }
       document.getElementById('btnSaveSettings').addEventListener('click', () => {
         state.config.schoolName = document.getElementById('setSchoolName').value.trim() || 'SCHOOL NAME';
         state.config.schoolAddress = document.getElementById('setSchoolAddress').value.trim();
         state.config.examName = document.getElementById('setExamName').value.trim() || 'REPORT CARD';
         state.config.session = document.getElementById('setSession').value.trim() || '2026–27';
         state.config.className = document.getElementById('setClassName').value.trim() || 'CLASS';
+        const gA = Math.min(200, Math.max(1, Number(document.getElementById('setGradeA').value) || 171));
+        const gB = Math.min(gA - 1, Math.max(1, Number(document.getElementById('setGradeB').value) || 141));
+        const gC = Math.min(gB - 1, Math.max(1, Number(document.getElementById('setGradeC').value) || 101));
+        const gD = Math.min(gC - 1, Math.max(1, Number(document.getElementById('setGradeD').value) || 62));
+        state.config.gradeScale = { a: gA, b: gB, c: gC, d: gD };
+        refreshGradeRuleBadge();
         state.config.resultDate = document.getElementById('setResultDate').value.trim();
         state.config.teacherName = document.getElementById('setTeacherName').value.trim() || 'Signature of Class Teacher';
         state.config.principalName = document.getElementById('setPrincipalName').value.trim() || 'Signature of Headmaster';
@@ -5393,11 +5480,12 @@
             const canvas = await captureElementAsCanvas(elements[i]);
             if (!canvas) continue;
             if (i > 0) pdf.addPage();
-            const imgData = canvas.toDataURL('image/png');
+            const useCompactJpeg = elements.length > 8;
+            const imgData = useCompactJpeg ? canvas.toDataURL('image/jpeg', 0.94) : canvas.toDataURL('image/png');
             const ratio = Math.min(availW / canvas.width, availH / canvas.height);
             const renderW = canvas.width * ratio;
             const renderH = canvas.height * ratio;
-            pdf.addImage(imgData, 'PNG', (pageW - renderW) / 2, (pageH - renderH) / 2, renderW, renderH, undefined, 'FAST');
+            pdf.addImage(imgData, useCompactJpeg ? 'JPEG' : 'PNG', (pageW - renderW) / 2, (pageH - renderH) / 2, renderW, renderH, undefined, 'FAST');
             // Release GPU/RAM immediately without reducing 3x HD quality
             canvas.width = 0;
             canvas.height = 0;
@@ -6967,7 +7055,7 @@
           reader.onload = () => {
             const img = new Image();
             img.onload = () => {
-              const maxDim = 900;
+              const maxDim = 600;
               const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
               const cv = document.createElement('canvas');
               cv.width = Math.round(img.width * scale);
@@ -6976,7 +7064,7 @@
               bctx.imageSmoothingEnabled = true;
               bctx.imageSmoothingQuality = 'high';
               bctx.drawImage(img, 0, 0, cv.width, cv.height);
-              target.photo = cv.toDataURL('image/jpeg', 0.96);
+              target.photo = cv.toDataURL('image/jpeg', 0.90);
               matched++;
               resolve();
             };
@@ -9194,13 +9282,24 @@
         try {
           const base = `${cfg.url}/mayurakshi_sync/${cfg.key}`;
           const activeCls = (state.config.className || 'SIXTH').toUpperCase();
+          const nowTs = Date.now();
           if (!state.classStore) state.classStore = {};
           state.classStore[activeCls] = {
             patternId: state.patternId,
             className: state.config.className,
             subjects: state.subjects,
-            students: state.students
+            students: state.students,
+            updatedAt: nowTs
           };
+
+          let remoteClassesMap = null;
+          let mergedFromRemoteCount = 0;
+          if (!onlyClsKey) {
+            try {
+              const rClsRes = await fetch(`${base}/classes.json`);
+              if (rClsRes.ok) remoteClassesMap = await rClsRes.json();
+            } catch (e) {}
+          }
 
           const configRes = await fetch(`${base}/config.json`, {
             method: 'PUT',
@@ -9209,26 +9308,54 @@
           });
           if (!configRes.ok) throw new Error(`Config HTTP ${configRes.status}`);
 
+          if (remoteClassesMap && typeof remoteClassesMap === 'object') {
+            Object.values(remoteClassesMap).forEach((entry) => {
+              if (!entry || !entry.rawKey) return;
+              const rk = entry.rawKey;
+              if (rk === activeCls) return;
+              const rObj = typeof entry.json === 'string' ? JSON.parse(entry.json) : entry.data;
+              if (!rObj) return;
+              const remoteTs = entry.updatedAt || rObj.updatedAt || 0;
+              const localTs = (state.classStore[rk] && state.classStore[rk].updatedAt) ? state.classStore[rk].updatedAt : 0;
+              if (!state.classStore[rk] || remoteTs > localTs) {
+                rObj.updatedAt = remoteTs || nowTs;
+                state.classStore[rk] = rObj;
+                mergedFromRemoteCount++;
+              }
+            });
+          }
+
           const keysToPush = onlyClsKey ? [onlyClsKey] : Object.keys(state.classStore);
           for (const ck of keysToPush) {
             if (!state.classStore[ck]) continue;
+            const clsTs = state.classStore[ck].updatedAt || nowTs;
+            state.classStore[ck].updatedAt = clsTs;
             const cRes = await fetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
               method: 'PUT',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ rawKey: ck, json: JSON.stringify(state.classStore[ck]) })
+              body: JSON.stringify({ rawKey: ck, updatedAt: clsTs, updatedBy: CLOUD_DEVICE_ID, json: JSON.stringify(state.classStore[ck]) })
             });
             if (!cRes.ok) throw new Error(`Class ${ck} HTTP ${cRes.status}`);
           }
 
-          const nowTs = Date.now();
+          const classTimestamps = {};
+          Object.keys(state.classStore).forEach((k) => {
+            classTimestamps[safeCloudKey(k)] = (state.classStore[k] && state.classStore[k].updatedAt) || nowTs;
+          });
+
           await fetch(`${base}/meta.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ updatedAt: nowTs, updatedBy: CLOUD_DEVICE_ID, activeClass: activeCls, classKeys: Object.keys(state.classStore) })
+            body: JSON.stringify({ updatedAt: nowTs, updatedBy: CLOUD_DEVICE_ID, activeClass: activeCls, classKeys: Object.keys(state.classStore), classTimestamps })
           });
           cloudLastSyncedTs = nowTs;
+          if (mergedFromRemoteCount > 0) saveToIndexedDB(state);
           updateCloudSyncBadges('Synced ✓', 'ok');
-          if (!silent) showToast('All school data uploaded to Cloud!');
+          if (!silent) {
+            showToast(mergedFromRemoteCount > 0
+              ? `Smart Sync done! Uploaded + merged ${mergedFromRemoteCount} newer class(es) from other device.`
+              : 'All school data uploaded to Cloud!');
+          }
           return true;
         } catch (err) {
           updateCloudSyncBadges('Sync Error', 'err');
@@ -9269,12 +9396,19 @@
           }
           if (remoteClasses && typeof remoteClasses === 'object') {
             if (!state.classStore) state.classStore = {};
+            const curKeyBefore = (state.config.className || 'SIXTH').toUpperCase();
             Object.values(remoteClasses).forEach((entry) => {
               if (!entry || !entry.rawKey) return;
               const clsObj = typeof entry.json === 'string' ? JSON.parse(entry.json) : entry.data;
-              if (clsObj) state.classStore[entry.rawKey] = clsObj;
+              if (!clsObj) return;
+              const remoteTs = entry.updatedAt || clsObj.updatedAt || meta.updatedAt || 0;
+              const localTs = (state.classStore[entry.rawKey] && state.classStore[entry.rawKey].updatedAt) || 0;
+              if (!silent || !state.classStore[entry.rawKey] || remoteTs >= localTs) {
+                clsObj.updatedAt = remoteTs;
+                state.classStore[entry.rawKey] = clsObj;
+              }
             });
-            const curKey = (state.config.className || meta.activeClass || 'SIXTH').toUpperCase();
+            const curKey = (state.config.className || curKeyBefore || meta.activeClass || 'SIXTH').toUpperCase();
             const chosen = state.classStore[curKey] || state.classStore[meta.activeClass];
             if (chosen) {
               state.patternId = chosen.patternId || CLASS_TO_PATTERN[curKey] || state.patternId;
@@ -9292,7 +9426,7 @@
           renderAll();
           applyPinLockUI();
           updateCloudSyncBadges('Synced ✓', 'ok');
-          if (!silent) showToast('Latest data synced from Cloud!');
+          if (!silent) showToast('Smart Sync complete — latest data loaded from Cloud!');
           return true;
         } catch (err) {
           updateCloudSyncBadges('Sync Error', 'err');
@@ -9312,7 +9446,7 @@
           const meta = await res.json();
           if (meta && meta.updatedAt && meta.updatedAt > cloudLastSyncedTs && meta.updatedBy !== CLOUD_DEVICE_ID) {
             await cloudPullFromCloud(true);
-            showToast('Live update synced from other device!', 'info');
+            showToast('Live update smart-merged from other device!', 'info');
           }
         } catch (e) {}
       }
@@ -9639,7 +9773,8 @@
             renderStudentsDetailsTab();
           }
         } else {
-          switchTab('marks');
+          refreshGradeRuleBadge();
+      switchTab('marks');
         }
       });
 
@@ -10662,8 +10797,8 @@
       }
 
       async function generateSrRegisterPdf(sheetModes) {
-        if (typeof html2canvas === 'undefined' || !window.jspdf) {
-          showToast('PDF libraries are loading...', 'error');
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF library is loading...', 'error');
           return;
         }
         const entryDate = document.getElementById('srRegEntryDate').value.trim();
@@ -10696,36 +10831,153 @@
           }
         });
 
-        showToast(`Generating A4 Portrait PDF (${pageSpecs.length} page${pageSpecs.length > 1 ? 's' : ''}, 30 students/page)...`);
-
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const sess = String(state.config.session || '2026-27');
+        const sessSafe = sess.replace(/[^0-9a-z]+/gi, '_');
+        const fname = sheetModes.length === 2
+          ? `SR_Register_Both_Sheets_${sessSafe}.pdf`
+          : (sheetModes[0] === 1 ? `Scholar_Register_Entry_Sheet_${sessSafe}.pdf` : `Sr_No_Wise_Attendance_Register_${sessSafe}.pdf`);
+
+        // TRUE SEARCHABLE VECTOR TEXT-PDF via jsPDF-AutoTable (ultra-sharp laser print, tiny size, instant speed!)
+        if (typeof pdf.autoTable === 'function') {
+          try {
+            const schoolUpper = String(state.config.schoolName || 'MAYURAKSHI ENGLISH ACADEMY SEC. SCHOOL MALWARA (R)').toUpperCase();
+            const schoolTitle = String(state.config.schoolName || 'Mayurakshi English Academy Sec. School Malwara (R)')
+              .toLowerCase()
+              .replace(/\b\w/g, (c) => c.toUpperCase());
+
+            pageSpecs.forEach((sp, idx) => {
+              if (idx > 0) pdf.addPage('a4', 'portrait');
+              const isS1 = sp.sheetType === 1;
+
+              // Rounded Navy Header Banner (exact match to uploaded PDFs)
+              pdf.setFillColor(27, 54, 93);
+              pdf.roundedRect(9, 8, 192, 14.5, 1.8, 1.8, 'F');
+              pdf.setTextColor(255, 255, 255);
+              pdf.setFont('helvetica', 'bold');
+              pdf.setFontSize(11.5);
+              pdf.text(schoolUpper, 105, 14.2, { align: 'center' });
+
+              pdf.setTextColor(220, 230, 242);
+              pdf.setFont('helvetica', 'normal');
+              pdf.setFontSize(8.2);
+              const subTxt = isS1
+                ? `Scholar Register Entry Sheet (Session ${sess}) - SR. No. Wise  |  Total: ${rows.length} Students  |  Entries ${sp.startIdx}-${sp.endIdx}`
+                : `Sr. No. Wise Attendance Register - Session ${sess}  |  Total: ${rows.length} Students  |  Entries ${sp.startIdx}-${sp.endIdx}`;
+              pdf.text(subTxt, 105, 19.6, { align: 'center' });
+
+              const head = isS1
+                ? [['SR. No.', 'Student Name', 'Class', 'Entry Date', 'Pass Date', 'Max Days', 'Attendance', 'Scholars', 'Rank']]
+                : [['Sr. No.', 'Max Att.', 'Attendance', 'Class', 'Student Name', "Father's Name", 'Marks %']];
+
+              const body = isS1
+                ? sp.chunk.map((r) => [
+                    r.srRaw || '-', r.name, r.cls,
+                    r.entryDate || '-', r.passDate || '-',
+                    r.maxDays || '-', r.attendance || '-',
+                    String(r.scholars), r.rank !== '' ? String(r.rank) : '-'
+                  ])
+                : sp.chunk.map((r) => [
+                    r.srRaw || '-', r.maxDays || '-', r.attendance || '-',
+                    r.cls, r.name, r.father || '-',
+                    r.pct !== '' ? r.pct.toFixed(2) + '%' : '-'
+                  ]);
+
+              const colStyles = isS1
+                ? {
+                    0: { cellWidth: 14, halign: 'right', fontStyle: 'bold' },
+                    1: { cellWidth: 46, halign: 'left' },
+                    2: { cellWidth: 20, halign: 'left' },
+                    3: { cellWidth: 24, halign: 'center' },
+                    4: { cellWidth: 24, halign: 'center' },
+                    5: { cellWidth: 16.5, halign: 'right' },
+                    6: { cellWidth: 19, halign: 'right', fontStyle: 'bold' },
+                    7: { cellWidth: 16, halign: 'right' },
+                    8: { cellWidth: 12.5, halign: 'right', fontStyle: 'bold' }
+                  }
+                : {
+                    0: { cellWidth: 16, halign: 'right', fontStyle: 'bold' },
+                    1: { cellWidth: 18, halign: 'right' },
+                    2: { cellWidth: 22, halign: 'right', fontStyle: 'bold' },
+                    3: { cellWidth: 21, halign: 'left' },
+                    4: { cellWidth: 46, halign: 'left' },
+                    5: { cellWidth: 47, halign: 'left' },
+                    6: { cellWidth: 22, halign: 'right' }
+                  };
+
+              pdf.autoTable({
+                startY: 24.5,
+                margin: { left: 9, right: 9, bottom: 13 },
+                tableWidth: 192,
+                head,
+                body,
+                theme: 'grid',
+                styles: {
+                  font: 'helvetica',
+                  fontSize: 8.2,
+                  textColor: [15, 23, 42],
+                  lineColor: [203, 213, 225],
+                  lineWidth: 0.22,
+                  cellPadding: { top: 1.9, right: 1.8, bottom: 1.9, left: 1.8 },
+                  valign: 'middle',
+                  minCellHeight: 7.5
+                },
+                headStyles: {
+                  fillColor: [27, 54, 93],
+                  textColor: [255, 255, 255],
+                  fontStyle: 'bold',
+                  fontSize: 8.3,
+                  minCellHeight: 8.2,
+                  lineColor: [27, 54, 93]
+                },
+                alternateRowStyles: { fillColor: [244, 247, 251] },
+                columnStyles: colStyles,
+                pageBreak: 'avoid'
+              });
+
+              // Footer
+              pdf.setFont('helvetica', 'normal');
+              pdf.setFontSize(8.2);
+              pdf.setTextColor(71, 85, 105);
+              const footerLeft = isS1
+                ? `${schoolTitle} - Scholar Register Sheet (${sess})`
+                : `${schoolTitle} - Session ${sess}`;
+              pdf.text(footerLeft, 9, 289.5);
+              pdf.text(`Page ${sp.pageNum} of ${sp.totalPages}`, 201, 289.5, { align: 'right' });
+            });
+
+            pdf.save(fname);
+            showToast(`Vector Text-PDF saved: ${fname} (${rows.length} students, ${pageSpecs.length} pages)!`);
+            return;
+          } catch (e) {
+            console.warn('AutoTable fallback to html2canvas:', e);
+          }
+        }
+
+        // Fallback to html2canvas if autoTable plugin is unavailable offline
+        if (typeof html2canvas === 'undefined') {
+          showToast('PDF libraries are loading...', 'error');
+          return;
+        }
+        showToast(`Generating A4 Portrait PDF (${pageSpecs.length} page${pageSpecs.length > 1 ? 's' : ''}, 30 students/page)...`);
         const host = document.createElement('div');
         host.style.cssText = 'position:fixed;left:-99999px;top:0;width:794px;background:#ffffff;z-index:-1;';
         document.body.appendChild(host);
-
         try {
           for (let i = 0; i < pageSpecs.length; i++) {
             const sp = pageSpecs[i];
             host.innerHTML = buildSrRegisterPdfPageHtml(sp.sheetType, sp.chunk, sp.pageNum, sp.totalPages, sp.startIdx, sp.endIdx, rows.length);
             const pageEl = host.firstElementChild;
             const canvas = await html2canvas(pageEl, {
-              scale: 2.5,
-              useCORS: true,
-              backgroundColor: '#ffffff',
-              width: 794,
-              height: 1123,
-              windowWidth: 794,
-              onclone: fixHtml2CanvasTextAlignment
+              scale: 2.5, useCORS: true, backgroundColor: '#ffffff',
+              width: 794, height: 1123, windowWidth: 794, onclone: fixHtml2CanvasTextAlignment
             });
             const imgData = canvas.toDataURL('image/jpeg', 0.94);
             if (i > 0) pdf.addPage('a4', 'portrait');
             pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+            canvas.width = 0; canvas.height = 0;
           }
-          const sess = String(state.config.session || '2026_27').replace(/[^0-9a-z]+/gi, '_');
-          const fname = sheetModes.length === 2
-            ? `SR_Register_Both_Sheets_${sess}.pdf`
-            : (sheetModes[0] === 1 ? `Scholar_Register_Entry_Sheet_${sess}.pdf` : `Sr_No_Wise_Attendance_Register_${sess}.pdf`);
           pdf.save(fname);
           showToast(`PDF saved: ${fname} (${rows.length} students, ${pageSpecs.length} pages)!`);
         } catch (err) {
@@ -10874,6 +11126,60 @@
         }
       });
 
+      // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
+      const APP_VERSION = '2026.12.01-v2';
+      function showPwaUpdateBanner(newVer) {
+        const banner = document.getElementById('pwaUpdateBanner');
+        const txt = document.getElementById('pwaUpdateText');
+        if (!banner) return;
+        if (txt && newVer) txt.textContent = `Naya App Update (${newVer}) live ho gaya hai! Latest features ke liye Refresh karein.`;
+        banner.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      const btnPwaReload = document.getElementById('btnPwaReloadNow');
+      if (btnPwaReload) {
+        btnPwaReload.addEventListener('click', async () => {
+          try {
+            if ('caches' in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.map((k) => caches.delete(k)));
+            }
+            if ('serviceWorker' in navigator) {
+              const regs = await navigator.serviceWorker.getRegistrations();
+              await Promise.all(regs.map((r) => r.update().catch(() => {})));
+            }
+          } catch (e) {}
+          const baseUrl = window.location.href.split('?')[0].split('#')[0];
+          window.location.replace(baseUrl + '?refresh=' + Date.now());
+        });
+      }
+      const btnPwaDismiss = document.getElementById('btnPwaDismissUpdate');
+      if (btnPwaDismiss) {
+        btnPwaDismiss.addEventListener('click', () => {
+          const b = document.getElementById('pwaUpdateBanner');
+          if (b) b.classList.add('hidden');
+        });
+      }
+
+      async function checkForLiveAppUpdate() {
+        if (!navigator.onLine) return;
+        if (!/^https?:$/i.test(window.location.protocol)) return;
+        try {
+          const res = await fetch(`${window.location.pathname}?_ver=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) return;
+          const text = await res.text();
+          const m = text.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
+          if (m && m[1] && m[1] !== APP_VERSION) {
+            showPwaUpdateBanner(m[1]);
+          }
+        } catch (e) {}
+      }
+      setTimeout(checkForLiveAppUpdate, 3000);
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.addEventListener('controllerchange', () => showPwaUpdateBanner('Latest'));
+      }
+
       // Initialize Logos & View
       const hLogo = document.getElementById('headerLogoImg'); if (hLogo) hLogo.src = SCHOOL_LOGO_SRC;
       const bLogo = document.getElementById('bannerLogoImg'); if (bLogo) bLogo.src = SCHOOL_LOGO_SRC;
@@ -10886,6 +11192,7 @@
           normalizeAllStudentsUpper();
           activeSubId = state.subjects && state.subjects[0] ? state.subjects[0].id : 'hin';
           selectedReportStudentId = state.students && state.students[0] ? state.students[0].id : '';
+          refreshGradeRuleBadge();
           renderAll();
         } else {
           saveToIndexedDB(state);
