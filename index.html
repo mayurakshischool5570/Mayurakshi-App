@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.02-v16" />
+  <meta name="app-version" content="2026.12.02-v21" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=15" />
   <link rel="icon" href="favicon.ico?v=15" sizes="any" />
@@ -298,6 +298,14 @@
 
       <!-- Action Buttons -->
       <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnGlobalCmdSearch" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
+          <i data-lucide="search" class="w-4 h-4"></i>
+          <span class="hidden xl:inline text-[11px] text-slate-400">Ctrl+K</span>
+        </button>
+        <button id="btnQuickUndo" class="hidden whitespace-nowrap px-2 py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1 transition" title="Undo last change (Ctrl+Z)">
+          <i data-lucide="undo-2" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Undo</span>
+        </button>
         <button id="btnLockAppNow" class="hidden whitespace-nowrap px-2.5 py-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold flex items-center gap-1 transition" title="Lock App Now">
           <i data-lucide="lock" class="w-4 h-4"></i>
         </button>
@@ -1283,6 +1291,39 @@
             <p class="text-[10px] text-slate-500 mt-1">Kisi component ko band rakhne ke liye 0 daalein (e.g. PP3–2 mein Tests = 0).</p>
           </div>
 
+          <!-- Excel Report Card Font, Size & Column Customizer (Applies to ALL Cards) -->
+          <div class="mt-3 pt-3 border-t border-slate-200">
+            <div class="text-xs font-extrabold text-slate-800 mb-1.5">Excel Report Card Style (Applies to ALL Report Cards)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div>
+                <label for="setRcFontFamily" class="block text-[10px] font-bold text-slate-600 mb-0.5">Font Family</label>
+                <select id="setRcFontFamily" class="w-full px-2 py-1.5 font-semibold border border-slate-300 rounded-lg bg-white text-slate-800">
+                  <option value="Calibri">Calibri (Default)</option>
+                  <option value="Arial">Arial</option>
+                  <option value="Segoe UI">Segoe UI</option>
+                  <option value="Times New Roman">Times New Roman</option>
+                  <option value="Georgia">Georgia</option>
+                </select>
+              </div>
+              <div>
+                <label for="setRcFontScale" class="block text-[10px] font-bold text-slate-600 mb-0.5">Font Size (All Cards)</label>
+                <select id="setRcFontScale" class="w-full px-2 py-1.5 font-semibold border border-slate-300 rounded-lg bg-white text-slate-800">
+                  <option value="1">Standard (100%)</option>
+                  <option value="1.15" selected>Large — Report Card Tab Size (115%)</option>
+                  <option value="1.3">Extra Large (130%)</option>
+                </select>
+              </div>
+              <div>
+                <label for="setRcColScale" class="block text-[10px] font-bold text-slate-600 mb-0.5">Column Width (All Cards)</label>
+                <select id="setRcColScale" class="w-full px-2 py-1.5 font-semibold border border-slate-300 rounded-lg bg-white text-slate-800">
+                  <option value="0.9">Compact</option>
+                  <option value="1.1" selected>Standard (Balanced)</option>
+                  <option value="1.28">Wide (Spacious)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
           <div class="mt-3 pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button id="btnOpenSessionArchive" type="button" class="px-3 py-2 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-900 text-xs font-bold flex items-center justify-center gap-1.5 transition">
               <i data-lucide="archive" class="w-4 h-4"></i> Previous Session Archive
@@ -1290,6 +1331,13 @@
             <button id="btnOpenAuditLog" type="button" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
               <i data-lucide="history" class="w-4 h-4"></i> Change History (Audit Log)
             </button>
+          </div>
+          <!-- Live System Health Check -->
+          <div id="sysHealthBox" class="mt-3 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-[11px] text-emerald-950 grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div><span class="text-emerald-700 font-semibold block">Saved Data</span><strong id="healthClassesTxt">—</strong></div>
+            <div><span class="text-emerald-700 font-semibold block">Photos</span><strong id="healthPhotosTxt">—</strong></div>
+            <div><span class="text-emerald-700 font-semibold block">Offline Cache</span><strong id="healthSwTxt">Checking...</strong></div>
+            <div><span class="text-emerald-700 font-semibold block">Cloud Sync</span><strong id="healthCloudTxt">—</strong></div>
           </div>
         </div>
       </div>
@@ -2397,6 +2445,26 @@
           </table>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GLOBAL SMART SEARCH & QUICK COMMANDS (Ctrl+K) -->
+  <div id="modalGlobalSearch" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-start justify-center pt-12 sm:pt-20 p-3">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[78vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center gap-2.5 bg-slate-50">
+        <i data-lucide="search" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+        <input id="globalSearchInput" type="text" placeholder="Search any student (Name, Father, SR, Roll, Mobile) across ALL classes..." autocomplete="off"
+          class="flex-1 bg-transparent text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none" />
+        <button data-close-modal="modalGlobalSearch" class="px-2 py-0.5 rounded border border-slate-300 text-[11px] font-bold text-slate-500 hover:bg-slate-200">ESC</button>
+      </div>
+      <div class="px-4 py-2 bg-indigo-50/50 border-b border-indigo-100 flex flex-wrap gap-1.5 text-[11px] font-bold">
+        <button type="button" data-cmd-action="master_excel" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">Master Excel</button>
+        <button type="button" data-cmd-action="sr_register" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700">SR Register</button>
+        <button type="button" data-cmd-action="backup_json" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white hover:bg-amber-700">Backup JSON</button>
+        <button type="button" data-cmd-action="missing_check" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white hover:bg-rose-700">Missing Check</button>
+        <button type="button" data-cmd-action="cloud_sync" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white hover:bg-sky-700">Cloud Sync</button>
+      </div>
+      <div id="globalSearchResults" class="flex-1 overflow-y-auto overscroll-contain p-3 space-y-1.5 text-xs"></div>
     </div>
   </div>
 
@@ -4386,6 +4454,9 @@
         document.getElementById('setMaxYrO').value = curPat.yrOralMax || 0;
         document.getElementById('setMaxYrW').value = curPat.yrWrittenMax || 0;
         updateSetMaxGrandTotalPreview();
+        document.getElementById('setRcFontFamily').value = state.config.rcFontFamily || 'Calibri';
+        document.getElementById('setRcFontScale').value = String(state.config.rcFontScale || '1.15');
+        document.getElementById('setRcColScale').value = String(state.config.rcColScale || '1.1');
         openModal('modalSettings');
       });
 
@@ -4450,6 +4521,9 @@
             yrOralMax: mYrO, yrWrittenMax: mYrW
           };
         }
+        state.config.rcFontFamily = document.getElementById('setRcFontFamily')?.value || 'Calibri';
+        state.config.rcFontScale = Number(document.getElementById('setRcFontScale')?.value) || 1.15;
+        state.config.rcColScale = Number(document.getElementById('setRcColScale')?.value) || 1.1;
         refreshGradeRuleBadge();
         state.config.resultDate = document.getElementById('setResultDate').value.trim();
         state.config.teacherName = document.getElementById('setTeacherName').value.trim() || 'Signature of Class Teacher';
@@ -5006,6 +5080,10 @@
             const cell = ws[addr];
             if (!cell) continue;
 
+            if (cell.t === 's' && typeof cell.v === 'string' && /^(?:0|[1-9]\d{0,9})(?:\.\d+)?$/.test(cell.v.trim())) {
+              cell.t = 'n';
+              cell.v = Number(cell.v.trim());
+            }
             const rawStr = cell.v !== undefined && cell.v !== null ? String(cell.v) : '';
             const lines = rawStr.split(/\r?\n/);
             if (lines.length > maxLinesInRow) maxLinesInRow = lines.length;
@@ -5501,12 +5579,12 @@
           [state.config.schoolName],
           [`${state.config.schoolAddress} | STUDENTS DETAILS REGISTER | CLASS: ${state.config.className} | SESSION: ${state.config.session}`],
           ['Edit any student detail below — Marking Sheet, Master Sheet & Report Card update automatically!'],
-          ['SR NO.', 'NIC CODE', 'CLASS', 'ROLL NO.', 'STUDENT NAME', "FATHER'S NAME", "MOTHER'S NAME", 'DATE OF BIRTH', 'ATTENDANCE']
+          ['SR NO.', 'NIC CODE', 'CLASS', 'ROLL NO.', 'STUDENT NAME', "FATHER'S NAME", "MOTHER'S NAME", 'DATE OF BIRTH', 'ATTENDANCE', 'PHOTO']
         ];
         sorted.forEach((st) => {
           s1.push([
             st.sr || '', st.nic || '', state.config.className, isNaN(Number(st.roll)) ? st.roll : Number(st.roll),
-            st.name || '', st.father || '', st.mother || '', st.dob || '', st.attendance || ''
+            st.name || '', st.father || '', st.mother || '', st.dob || '', st.attendance || '', st.photo ? '' : 'No Photo'
           ]);
         });
         const ws1 = XLSX.utils.aoa_to_sheet(s1);
@@ -5719,6 +5797,11 @@
 
         // ==================== EXACT REPORT CARD SECTION DESIGN HELPER (A4 LANDSCAPE) ====================
         function buildStyledReportCardSheet(cardSpecs, isSingleDynamic) {
+          const rcFont = state.config.rcFontFamily || 'Calibri';
+          const fScale = Number(state.config.rcFontScale) || 1.15;
+          const cScale = Number(state.config.rcColScale) || 1.1;
+          const fSz = (base) => Number((base * fScale).toFixed(1));
+          const rHt = (base) => Math.round(base * (0.65 + 0.35 * fScale));
           const bAll = {
             top: { style: 'thin', color: { rgb: '000000' } },
             bottom: { style: 'thin', color: { rgb: '000000' } },
@@ -5732,7 +5815,7 @@
             right: { style: 'medium', color: { rgb: '000000' } }
           };
 
-          const colsMeta = [{ key: 'sub', wch: 20 }];
+          const colsMeta = [{ key: 'sub', wch: 21 }];
           if (pat.hasTests) {
             colsMeta.push({ key: 't1', wch: 10 }, { key: 't2', wch: 10 }, { key: 't3', wch: 10 }, { key: 'tTot', wch: 12 });
           }
@@ -5783,38 +5866,53 @@
             const cardStartRow = curR;
 
             const rSchool = curR++;
-            setCell(rSchool, 0, String(state.config.schoolName || '').toUpperCase(), {
-              font: { name: 'Calibri', sz: 18, bold: true, color: { rgb: '000000' } },
+            const rAddr = curR++;
+            const rPill = curR++;
+
+            // Dedicated Left School Logo Box (Col 0 merged across 3 header rows — exact match to Report Card section!)
+            const logoBoxS = {
               fill: { fgColor: { rgb: 'FFFFFF' } },
+              alignment: { horizontal: 'center', vertical: 'center' },
+              border: bMed
+            };
+            setCell(rSchool, 0, '', logoBoxS);
+            fillRangeStyle(rSchool, 0, rPill, 0, logoBoxS);
+            addMerge(rSchool, 0, rPill, 0);
+
+            // Right Header Area (Cols 1..N-1): Big Bold School Name + Address + Clean Navy Session Banner (NO "CARD X OF Y"!)
+            const schoolTitleS = {
+              font: { name: rcFont, sz: fSz(21), bold: true, color: { rgb: '0F172A' } },
+              fill: { fgColor: { rgb: 'F8FAFC' } },
               alignment: { horizontal: 'center', vertical: 'center' },
               border: { top: { style: 'medium', color: { rgb: '000000' } }, left: { style: 'medium', color: { rgb: '000000' } }, right: { style: 'medium', color: { rgb: '000000' } } }
-            });
-            fillRangeStyle(rSchool, 1, rSchool, N - 1, ws[XLSX.utils.encode_cell({ r: rSchool, c: 0 })].s);
-            addMerge(rSchool, 0, rSchool, N - 1);
-            rowsMeta[rSchool] = { hpt: 30 };
+            };
+            setCell(rSchool, 1, String(state.config.schoolName || '').toUpperCase(), schoolTitleS);
+            fillRangeStyle(rSchool, 1, rSchool, N - 1, schoolTitleS);
+            addMerge(rSchool, 1, rSchool, N - 1);
+            rowsMeta[rSchool] = { hpt: rHt(38) };
 
-            const rAddr = curR++;
-            setCell(rAddr, 0, String(state.config.schoolAddress || '').toUpperCase(), {
-              font: { name: 'Calibri', sz: 12.5, bold: true, color: { rgb: '000000' } },
-              fill: { fgColor: { rgb: 'FFFFFF' } },
+            const addrTitleS = {
+              font: { name: rcFont, sz: fSz(14), bold: true, color: { rgb: '1E293B' } },
+              fill: { fgColor: { rgb: 'F8FAFC' } },
               alignment: { horizontal: 'center', vertical: 'center' },
               border: { left: { style: 'medium', color: { rgb: '000000' } }, right: { style: 'medium', color: { rgb: '000000' } } }
-            });
-            fillRangeStyle(rAddr, 1, rAddr, N - 1, ws[XLSX.utils.encode_cell({ r: rAddr, c: 0 })].s);
-            addMerge(rAddr, 0, rAddr, N - 1);
-            rowsMeta[rAddr] = { hpt: 22 };
+            };
+            setCell(rAddr, 1, String(state.config.schoolAddress || '').toUpperCase(), addrTitleS);
+            fillRangeStyle(rAddr, 1, rAddr, N - 1, addrTitleS);
+            addMerge(rAddr, 1, rAddr, N - 1);
+            rowsMeta[rAddr] = { hpt: rHt(28) };
 
-            const rPill = curR++;
-            const pillTxt = `${String(state.config.examName || 'PROGRESS REPORT CARD').toUpperCase()}  ·  SESSION ${String(state.config.session || '').toUpperCase()}${cardLabel ? '  (' + cardLabel + ')' : ''}`;
-            setCell(rPill, 0, pillTxt, {
-              font: { name: 'Calibri', sz: 12, bold: true, color: { rgb: 'FFFFFF' } },
+            const pillTxt = `${String(state.config.examName || 'PROGRESS REPORT CARD').toUpperCase()}  ·  SESSION ${String(state.config.session || '').toUpperCase()}`;
+            const pillTitleS = {
+              font: { name: rcFont, sz: fSz(13.5), bold: true, color: { rgb: 'FFFFFF' } },
               fill: { fgColor: { rgb: '1E1B4B' } },
               alignment: { horizontal: 'center', vertical: 'center' },
               border: bMed
-            });
-            fillRangeStyle(rPill, 1, rPill, N - 1, ws[XLSX.utils.encode_cell({ r: rPill, c: 0 })].s);
-            addMerge(rPill, 0, rPill, N - 1);
-            rowsMeta[rPill] = { hpt: 25 };
+            };
+            setCell(rPill, 1, pillTxt, pillTitleS);
+            fillRangeStyle(rPill, 1, rPill, N - 1, pillTitleS);
+            addMerge(rPill, 1, rPill, N - 1);
+            rowsMeta[rPill] = { hpt: rHt(30) };
 
             rowsMeta[curR++] = { hpt: 6 };
 
@@ -5828,19 +5926,19 @@
             const cPhoto = N - 1;
 
             const lblS = {
-              font: { name: 'Calibri', sz: 10.5, bold: true, color: { rgb: '000000' } },
+              font: { name: rcFont, sz: fSz(12), bold: true, color: { rgb: '000000' } },
               fill: { fgColor: { rgb: 'F1F5F9' } },
               alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
               border: bAll
             };
             const valS = {
-              font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '000000' } },
+              font: { name: rcFont, sz: fSz(12.5), bold: true, color: { rgb: '000000' } },
               fill: { fgColor: { rgb: 'FFFFFF' } },
               alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
               border: bAll
             };
             const rollEditS = {
-              font: { name: 'Calibri', sz: 12, bold: true, color: { rgb: '1E1B4B' } },
+              font: { name: rcFont, sz: fSz(13), bold: true, color: { rgb: '1E1B4B' } },
               fill: { fgColor: { rgb: 'FEF08A' } },
               alignment: { horizontal: 'center', vertical: 'center' },
               border: bMed
@@ -5861,10 +5959,10 @@
               const isRollCell = isSingleDynamic && idx === 2;
               const useS = isRollCell ? rollEditS : valS;
               setCell(r, cV2Start, ir[3], useS); fillRangeStyle(r, cV2Start, r, cV2End, useS); addMerge(r, cV2Start, r, cV2End);
-              rowsMeta[r] = { hpt: 28 };
+              rowsMeta[r] = { hpt: rHt(30) };
             });
             const photoBoxS = {
-              font: { name: 'Calibri', sz: 9.5, bold: true, color: { rgb: '64748B' } },
+              font: { name: rcFont, sz: fSz(10.5), bold: true, color: { rgb: '64748B' } },
               fill: { fgColor: { rgb: 'F8FAFC' } },
               alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
               border: bAll
@@ -5877,10 +5975,10 @@
 
             const rGrp = curR++;
             const rSub = curR++;
-            const grpS = { font: { name: 'Calibri', sz: 10.5, bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'E2E8F0' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bAll };
-            const subS = { font: { name: 'Calibri', sz: 9.5, bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'F1F5F9' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bAll };
-            const hyHiHdr = { font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'E0E7FF' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bAll };
-            const grdHiHdr = { font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'CBD5E1' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bAll };
+            const grpS = { font: { name: rcFont, sz: fSz(12), bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'E2E8F0' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bAll };
+            const subS = { font: { name: rcFont, sz: fSz(10.5), bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'F1F5F9' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bAll };
+            const hyHiHdr = { font: { name: rcFont, sz: fSz(11.5), bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'E0E7FF' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bAll };
+            const grdHiHdr = { font: { name: rcFont, sz: fSz(11.5), bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'CBD5E1' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bAll };
 
             let c = 0;
             setCell(rGrp, c, 'SUBJECT', grpS); setCell(rSub, c, 'NAME', grpS); c++;
@@ -5925,14 +6023,14 @@
 
             setCell(rGrp, c, 'GRAND TOTAL', grdHiHdr); setCell(rSub, c, `(${pat.subjectMax || 200})`, grdHiHdr); c++;
             setCell(rGrp, c, 'GRADE', grpS); setCell(rSub, c, '(A–F)', grpS); c++;
-            rowsMeta[rGrp] = { hpt: 22 };
-            rowsMeta[rSub] = { hpt: 20 };
+            rowsMeta[rGrp] = { hpt: rHt(25) };
+            rowsMeta[rSub] = { hpt: rHt(23) };
 
-            const mkCellS = { font: { name: 'Calibri', sz: 10.5, bold: false, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'FFFFFF' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
-            const mkBoldS = { font: { name: 'Calibri', sz: 10.5, bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'FFFFFF' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
-            const hyTotCellS = { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '1E1B4B' } }, fill: { fgColor: { rgb: 'EEF2FF' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
-            const grdTotCellS = { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'F8FAFC' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
-            const gradeCellS = { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '047857' } }, fill: { fgColor: { rgb: 'FFFFFF' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
+            const mkCellS = { font: { name: rcFont, sz: fSz(11.5), bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'FFFFFF' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
+            const mkBoldS = { font: { name: rcFont, sz: fSz(12), bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'FFFFFF' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
+            const hyTotCellS = { font: { name: rcFont, sz: fSz(12.5), bold: true, color: { rgb: '1E1B4B' } }, fill: { fgColor: { rgb: 'EEF2FF' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
+            const grdTotCellS = { font: { name: rcFont, sz: fSz(12.5), bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'F8FAFC' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
+            const gradeCellS = { font: { name: rcFont, sz: fSz(12.5), bold: true, color: { rgb: '047857' } }, fill: { fgColor: { rgb: 'FFFFFF' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
 
             state.subjects.forEach((sub) => {
               const info = subColMap[sub.id];
@@ -5954,7 +6052,7 @@
               if (pat.yrOralMax > 0) setCell(r, sc++, mkRef(colL(info.yrTot)), mkBoldS);
               setCell(r, sc++, mkRef(colL(info.grand)), grdTotCellS);
               setCell(r, sc++, mkRef(colL(info.grade)), gradeCellS);
-              rowsMeta[r] = { hpt: 21 };
+              rowsMeta[r] = { hpt: rHt(24) };
             });
 
             rowsMeta[curR++] = { hpt: 6 };
@@ -5976,7 +6074,7 @@
               fillRangeStyle(rCoHdr, cc.s, rCoHdr, cc.e, cc.style);
               addMerge(rCoHdr, cc.s, rCoHdr, cc.e);
             });
-            rowsMeta[rCoHdr] = { hpt: 21 };
+            rowsMeta[rCoHdr] = { hpt: rHt(24) };
 
             coList.forEach((item) => {
               const ci = coColMap[item];
@@ -5996,7 +6094,7 @@
                 fillRangeStyle(r, cc.s, r, cc.e, vals[idx].st);
                 addMerge(r, cc.s, r, cc.e);
               });
-              rowsMeta[r] = { hpt: 20 };
+              rowsMeta[r] = { hpt: rHt(23) };
             });
 
             rowsMeta[curR++] = { hpt: 6 };
@@ -6019,8 +6117,8 @@
               setCell(rOvHdr, oc.s, oc.lbl, oc.hs); fillRangeStyle(rOvHdr, oc.s, rOvHdr, oc.e, oc.hs); addMerge(rOvHdr, oc.s, rOvHdr, oc.e);
               setCell(rOvVal, oc.s, oc.val, oc.vs); fillRangeStyle(rOvVal, oc.s, rOvVal, oc.e, oc.vs); addMerge(rOvVal, oc.s, rOvVal, oc.e);
             });
-            rowsMeta[rOvHdr] = { hpt: 21 };
-            rowsMeta[rOvVal] = { hpt: 24 };
+            rowsMeta[rOvHdr] = { hpt: rHt(24) };
+            rowsMeta[rOvVal] = { hpt: rHt(27) };
 
             rowsMeta[curR++] = { hpt: 6 };
 
@@ -6041,7 +6139,7 @@
               setCell(rSigLbl, ss.s, ss.lbl, lblS); fillRangeStyle(rSigLbl, ss.s, rSigLbl, ss.e, lblS); addMerge(rSigLbl, ss.s, rSigLbl, ss.e);
             });
             rowsMeta[rSigBox] = { hpt: 54 };
-            rowsMeta[rSigLbl] = { hpt: 22 };
+            rowsMeta[rSigLbl] = { hpt: rHt(25) };
 
             cardLayouts.push({
               startRow: cardStartRow,
@@ -6061,7 +6159,7 @@
 
           ws['!ref'] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: Math.max(0, curR - 1), c: N - 1 } });
           ws['!merges'] = merges;
-          ws['!cols'] = colsMeta.map((cm) => ({ wch: cm.wch }));
+          ws['!cols'] = colsMeta.map((cm) => ({ wch: Math.round(cm.wch * cScale * 10) / 10 }));
           ws['!rows'] = rowsMeta;
           ws['!pageSetup'] = {
             orientation: 'landscape',
@@ -6219,7 +6317,13 @@
                   } else if (sc.t === 'n' && typeof sc.v === 'number') {
                     ec.value = sc.v;
                   } else if (sc.v !== undefined && sc.v !== null) {
-                    ec.value = sc.v;
+                    // Convert pure numeric strings (like Roll "602" or SR "502") to real Excel Numbers so ZERO green warning triangles appear!
+                    const sv = typeof sc.v === 'string' ? sc.v.trim() : sc.v;
+                    if (typeof sv === 'string' && /^(?:0|[1-9]\d{0,9})(?:\.\d+)?$/.test(sv)) {
+                      ec.value = Number(sv);
+                    } else {
+                      ec.value = sc.v;
+                    }
                   }
                   if (sc.s) {
                     if (sc.s.font) {
@@ -6348,11 +6452,10 @@
               img.src = src;
             });
 
-            const logoPng = await makeFittedPhoto(SCHOOL_LOGO_SRC, 180, 180, 'contain');
+            const logoPng = await makeFittedPhoto(SCHOOL_LOGO_SRC, 260, 260, 'contain');
             const logoImgId = addDataUrlImg(logoPng || SCHOOL_LOGO_SRC);
-            const hdrBgPng = await makeAlphaPng(RC_HEADER_BG_SRC, 0.16, 1200, 180, 0);
-            const hdrBgImgId = addDataUrlImg(hdrBgPng);
-            const wmPng = (state.config.showWatermark !== false) ? await makeAlphaPng(SCHOOL_LOGO_SRC, 0.08, 420, 420, 0.1) : null;
+            // Crisp ultra-subtle watermark (0.055 alpha) so marks stay 100% razor-sharp & readable
+            const wmPng = (state.config.showWatermark !== false) ? await makeAlphaPng(SCHOOL_LOGO_SRC, 0.055, 420, 420, 0.08) : null;
             const wmImgId = addDataUrlImg(wmPng);
             const sigPrinId = addDataUrlImg(safePhotoSrc(state.config.sigPrincipal));
             const stampId = addDataUrlImg(safePhotoSrc(state.config.schoolStamp));
@@ -6375,15 +6478,14 @@
               const eWs = ejWb.getWorksheet(sheetName);
               if (!eWs || !Array.isArray(layouts) || !layouts.length) return;
               layouts.forEach((lay, idx) => {
-                if (hdrBgImgId !== null) {
-                  eWs.addImage(hdrBgImgId, { tl: { col: 0, row: lay.startRow }, br: { col: lay.N, row: lay.startRow + 2.95 }, editAs: 'oneCell' });
-                }
+                // Crisp, centered School Logo inside dedicated Col 0 header box (NO hazy image over School Name!)
                 if (logoImgId !== null) {
-                  eWs.addImage(logoImgId, { tl: { col: 0.08, row: lay.startRow + 0.08 }, ext: { width: 88, height: 88 }, editAs: 'oneCell' });
+                  eWs.addImage(logoImgId, { tl: { col: 0.16, row: lay.startRow + 0.06 }, ext: { width: 122, height: 122 }, editAs: 'oneCell' });
                 }
+                // Clean, centered subtle School Logo Watermark over the marks table
                 if (wmImgId !== null) {
-                  const midC = Math.max(2, Math.floor(lay.N / 2) - 2);
-                  eWs.addImage(wmImgId, { tl: { col: midC, row: lay.rInfoStart + 5 }, ext: { width: 220, height: 220 }, editAs: 'oneCell' });
+                  const midC = Math.max(2, Math.floor(lay.N / 2) - 1.4);
+                  eWs.addImage(wmImgId, { tl: { col: midC, row: lay.rInfoStart + 5.2 }, ext: { width: 230, height: 230 }, editAs: 'oneCell' });
                 }
                 const rawP = safePhotoSrc(lay.studentPhoto);
                 const stPhotoId = rawP ? croppedPhotoIds.get(rawP) : null;
@@ -6417,6 +6519,27 @@
 
             applyVisualsToSheet('Report Card', ws4._cardLayouts, false);
             applyVisualsToSheet('All Report Cards', ws5._cardLayouts, true);
+
+            // Embed Student Passport Photos in Sheet 1 (Students Details -> Column J: PHOTO)
+            const sdWs = ejWb.getWorksheet('Students Details');
+            if (sdWs) {
+              sdWs.getColumn(10).width = 11.5;
+              sorted.forEach((st, idx) => {
+                const rawP = safePhotoSrc(st.photo);
+                const pid = rawP ? croppedPhotoIds.get(rawP) : null;
+                if (pid !== null && pid !== undefined) {
+                  const rowNum = dataStartRow + idx; // 1-indexed Excel row (5+)
+                  sdWs.getRow(rowNum).height = 54;
+                  const cell = sdWs.getCell(rowNum, 10);
+                  if (cell) cell.value = '';
+                  sdWs.addImage(pid, {
+                    tl: { col: 9.15, row: (rowNum - 1) + 0.08 },
+                    ext: { width: 48, height: 62 },
+                    editAs: 'oneCell'
+                  });
+                }
+              });
+            }
 
             const outBuf = await ejWb.xlsx.writeBuffer();
             const blob = new Blob([outBuf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -12322,7 +12445,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.02-v16';
+      const APP_VERSION = '2026.12.02-v21';
       function showPwaUpdateBanner(newVer) {
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
@@ -12373,6 +12496,158 @@
       setTimeout(checkForLiveAppUpdate, 3000);
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.addEventListener('controllerchange', () => showPwaUpdateBanner('Latest'));
+      }
+
+      // ==================== ADVANCED: 1-CLICK UNDO STACK (Ctrl+Z) ====================
+      const undoStack = [];
+      function pushUndoSnapshot(label) {
+        try {
+          const snap = {
+            label: label || 'Change',
+            className: state.config.className,
+            patternId: state.patternId,
+            students: JSON.parse(JSON.stringify(state.students || [])),
+            subjects: JSON.parse(JSON.stringify(state.subjects || []))
+          };
+          undoStack.push(snap);
+          if (undoStack.length > 12) undoStack.shift();
+          const uBtn = document.getElementById('btnQuickUndo');
+          if (uBtn) { uBtn.classList.remove('hidden'); uBtn.title = `Undo: ${snap.label} (Ctrl+Z)`; }
+        } catch (e) {}
+      }
+
+      function performQuickUndo() {
+        if (!undoStack.length) { showToast('Nothing to undo.', 'info'); return; }
+        const snap = undoStack.pop();
+        if (snap.className && snap.className !== state.config.className) switchToExactClass(snap.className);
+        state.students = snap.students;
+        state.subjects = snap.subjects;
+        saveState();
+        renderAll();
+        const uBtn = document.getElementById('btnQuickUndo');
+        if (uBtn && !undoStack.length) uBtn.classList.add('hidden');
+        showToast(`Undo done: restored before "${snap.label}"!`);
+      }
+
+      document.getElementById('btnQuickUndo')?.addEventListener('click', performQuickUndo);
+
+      // Hook Undo snapshot before student delete (in marksTableBody & studentsDetailsTableBody)
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-delete-student]') || e.target.closest('[data-del-student]')) {
+          pushUndoSnapshot('Delete Student');
+        }
+      }, true);
+
+      // ==================== ADVANCED: LIVE SYSTEM HEALTH CHECK ====================
+      function refreshSystemHealthUI() {
+        const clsKeys = Object.keys(state.classStore || {});
+        let totalStu = 0, totalPhotos = 0;
+        clsKeys.forEach((k) => {
+          const arr = (state.classStore[k] && Array.isArray(state.classStore[k].students)) ? state.classStore[k].students : [];
+          totalStu += arr.length;
+          arr.forEach((s) => { if (s && s.photo) totalPhotos++; });
+        });
+        if (!clsKeys.length) {
+          totalStu = (state.students || []).length;
+          totalPhotos = (state.students || []).filter((s) => s && s.photo).length;
+        }
+        const elC = document.getElementById('healthClassesTxt');
+        const elP = document.getElementById('healthPhotosTxt');
+        const elS = document.getElementById('healthSwTxt');
+        const elCl = document.getElementById('healthCloudTxt');
+        if (elC) elC.textContent = `${clsKeys.length || 1} Classes · ${totalStu} Students`;
+        if (elP) elP.textContent = `${totalPhotos} HD Photos`;
+        if (elS) elS.textContent = ('serviceWorker' in navigator && navigator.serviceWorker.controller) ? 'Offline Ready ✓' : 'Online Mode';
+        if (elCl) {
+          const cfg = getCloudConfig();
+          elCl.textContent = cfg.connected ? (cfg.auto ? 'Auto-Sync ON ✓' : 'Connected ✓') : 'Not Connected';
+        }
+      }
+      document.getElementById('btnSettings')?.addEventListener('click', () => setTimeout(refreshSystemHealthUI, 40));
+
+      // ==================== ADVANCED: GLOBAL SMART SEARCH (Ctrl+K) ====================
+      function renderGlobalSearchResults(query) {
+        const box = document.getElementById('globalSearchResults');
+        if (!box) return;
+        const q = String(query || '').trim().toLowerCase();
+        saveState();
+        const matches = [];
+        const allCls = Object.keys(state.classStore || {});
+        allCls.forEach((clsKey) => {
+          const list = (state.classStore[clsKey] && Array.isArray(state.classStore[clsKey].students)) ? state.classStore[clsKey].students : [];
+          list.forEach((st) => {
+            const hay = `${st.name || ''} ${st.father || ''} ${st.sr || ''} ${st.roll || ''} ${st.nic || ''} ${st.mobile || ''} ${clsKey}`.toLowerCase();
+            if (!q || hay.includes(q)) matches.push({ clsKey, st });
+          });
+        });
+
+        if (!matches.length) {
+          box.innerHTML = '<div class="py-8 text-center text-slate-400">No matching student found across any class.</div>';
+          return;
+        }
+        box.innerHTML = matches.slice(0, 40).map(({ clsKey, st }) => `
+          <div class="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-slate-900">${escapeHtml(st.name || 'Unnamed')} <span class="ml-1 px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px]">${escapeHtml(clsKey)}</span></div>
+              <div class="text-[11px] text-slate-500">Roll: <b>${escapeHtml(st.roll || '—')}</b> · SR: <b>${escapeHtml(st.sr || '—')}</b> · Father: ${escapeHtml(st.father || '—')}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-gjump="reportcard" data-gcls="${escapeHtml(clsKey)}" data-gst="${escapeHtml(st.id)}" class="px-2 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold hover:bg-indigo-700">Report Card</button>
+              <button type="button" data-gjump="idcard" data-gcls="${escapeHtml(clsKey)}" data-gst="${escapeHtml(st.id)}" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold hover:bg-emerald-700">ID Card</button>
+              <button type="button" data-gjump="students" data-gcls="${escapeHtml(clsKey)}" data-gst="${escapeHtml(st.id)}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 text-[11px] font-bold hover:bg-slate-100">Open</button>
+            </div>
+          </div>
+        `).join('') + (matches.length > 40 ? `<div class="text-center text-[11px] text-slate-400 pt-1">Showing top 40 of ${matches.length} matches — type more to narrow down.</div>` : '');
+      }
+
+      function openGlobalCmdSearch() {
+        openModal('modalGlobalSearch');
+        const inp = document.getElementById('globalSearchInput');
+        if (inp) { inp.value = ''; renderGlobalSearchResults(''); setTimeout(() => inp.focus(), 50); }
+        if (window.lucide) lucide.createIcons();
+      }
+      document.getElementById('btnGlobalCmdSearch')?.addEventListener('click', openGlobalCmdSearch);
+      document.getElementById('globalSearchInput')?.addEventListener('input', (e) => renderGlobalSearchResults(e.target.value));
+      document.getElementById('globalSearchResults')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-gjump]');
+        if (!btn) return;
+        const clsKey = btn.dataset.gcls;
+        const stId = btn.dataset.gst;
+        const tab = btn.dataset.gjump;
+        switchToExactClass(clsKey);
+        selectedReportStudentId = stId;
+        selectedIdCardStudentId = stId;
+        closeModal('modalGlobalSearch');
+        switchTab(tab);
+      });
+      document.getElementById('modalGlobalSearch')?.addEventListener('click', (e) => {
+        const act = e.target.closest('[data-cmd-action]')?.dataset.cmdAction;
+        if (!act) return;
+        closeModal('modalGlobalSearch');
+        if (act === 'master_excel') exportCompleteMasterExcel();
+        else if (act === 'sr_register') document.getElementById('btnOpenSrRegisterModal')?.click();
+        else if (act === 'backup_json') triggerOneClickJsonBackup();
+        else if (act === 'missing_check') document.getElementById('btnOpenMissingCheck')?.click();
+        else if (act === 'cloud_sync') document.getElementById('btnCloudSyncTop')?.click();
+      });
+
+      // Global Keyboard Shortcuts: Ctrl+K (Smart Search) & Ctrl+Z (Undo when not typing in an input)
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openGlobalCmdSearch();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+          if (undoStack.length) { e.preventDefault(); performQuickUndo(); }
+        } else if (e.key === 'Escape') {
+          closeModal('modalGlobalSearch');
+        }
+      });
+
+      // ==================== TRUE OFFLINE PWA SERVICE WORKER REGISTRATION ====================
+      if ('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol)) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
       }
 
       // Initialize Logos & View
