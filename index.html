@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.02-v15" />
+  <meta name="app-version" content="2026.12.02-v16" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=15" />
   <link rel="icon" href="favicon.ico?v=15" sizes="any" />
@@ -2991,9 +2991,25 @@
         return '';
       }
 
+      // Salted PIN hash (syncs PIN safely between Phone & Laptop without ever sending plain-text PIN!)
+      function hashPinSync(pin) {
+        const s = 'MEAS_PIN_V1:' + String(pin || '').trim();
+        let h1 = 0xdeadbeef ^ s.length, h2 = 0x41c6ce57 ^ s.length;
+        for (let i = 0; i < s.length; i++) {
+          const ch = s.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return 'h1_' + (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+      }
+
       function sanitizeConfigForExport(cfg) {
         const copy = Object.assign({}, cfg || {});
-        // Never expose plain-text Admin/Staff PINs in Cloud Sync or Backup JSON
+        // Convert plain-text PINs into secure hashes so Phone -> Laptop Cloud Sync carries the exact same PIN safely!
+        if (copy.adminPin) copy.adminPinHash = hashPinSync(copy.adminPin);
+        if (copy.staffPin) copy.staffPinHash = hashPinSync(copy.staffPin);
         delete copy.adminPin;
         delete copy.staffPin;
         return copy;
@@ -4442,17 +4458,26 @@
         const pinOn = document.getElementById('setPinEnabled').checked;
         const admPin = document.getElementById('setAdminPin').value.trim();
         const stfPin = document.getElementById('setStaffPin').value.trim();
-        if (pinOn && admPin.length < 4) {
+        const hasSyncedAdmin = Boolean(state.config.adminPinHash);
+        if (pinOn && admPin.length < 4 && !hasSyncedAdmin) {
           showToast('Please enter at least a 4-digit Admin PIN before enabling lock.', 'error');
           return;
         }
-        if (pinOn && stfPin && stfPin === admPin) {
+        if (pinOn && stfPin && admPin && stfPin === admPin) {
           showToast('Staff PIN should be different from Admin PIN.', 'error');
           return;
         }
         state.config.pinEnabled = pinOn;
-        state.config.adminPin = admPin;
-        state.config.staffPin = stfPin;
+        if (admPin) {
+          state.config.adminPin = admPin;
+          state.config.adminPinHash = hashPinSync(admPin);
+        }
+        if (stfPin) {
+          state.config.staffPin = stfPin;
+          state.config.staffPinHash = hashPinSync(stfPin);
+        } else if (!state.config.staffPinHash) {
+          state.config.staffPin = '';
+        }
         if (typeof applyPinLockUI === 'function') applyPinLockUI();
         saveState();
         closeModal('modalSettings');
@@ -10700,7 +10725,7 @@
         const lockLogo = document.getElementById('lockScreenLogo');
         if (lockLogo) lockLogo.src = SCHOOL_LOGO_SRC;
 
-        const enabled = Boolean(state.config.pinEnabled && state.config.adminPin);
+        const enabled = Boolean(state.config.pinEnabled && (state.config.adminPin || state.config.adminPinHash));
         if (lockBtn) lockBtn.classList.toggle('hidden', !enabled);
 
         if (!enabled) {
@@ -10728,11 +10753,20 @@
         e.preventDefault();
         const entered = (document.getElementById('appLockPinInput').value || '').trim();
         const errEl = document.getElementById('appLockError');
-        if (entered && entered === String(state.config.adminPin || '').trim()) {
+        const enteredHash = entered ? hashPinSync(entered) : '';
+        const isAdminMatch = entered && (
+          (state.config.adminPin && entered === String(state.config.adminPin).trim()) ||
+          (state.config.adminPinHash && enteredHash === state.config.adminPinHash)
+        );
+        const isStaffMatch = entered && (
+          (state.config.staffPin && entered === String(state.config.staffPin).trim()) ||
+          (state.config.staffPinHash && enteredHash === state.config.staffPinHash)
+        );
+        if (isAdminMatch) {
           setUnlockedRole('admin');
           applyPinLockUI();
           showToast('Unlocked as Admin!');
-        } else if (entered && state.config.staffPin && entered === String(state.config.staffPin).trim()) {
+        } else if (isStaffMatch) {
           setUnlockedRole('staff');
           applyPinLockUI();
           showToast('Unlocked as Staff (Marks & Students Mode)');
@@ -12288,7 +12322,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.02-v15';
+      const APP_VERSION = '2026.12.02-v16';
       function showPwaUpdateBanner(newVer) {
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
