@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.02-v23" />
+  <meta name="app-version" content="2026.12.02-v24" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=15" />
-  <link rel="icon" href="favicon.ico?v=15" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=15" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=15" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=15" />
+    <link rel="manifest" href="manifest.json?v=24" />
+  <link rel="icon" href="favicon.ico?v=24" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=24" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=24" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=24" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -21,8 +21,7 @@
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.3/dist/jspdf.plugin.autotable.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <!-- pdf.js and tesseract.js are lazy-loaded on demand when OCR / PDF import is used -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -299,34 +298,34 @@
 
       <!-- Action Buttons -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btnGlobalCmdSearch" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
+        <button aria-label="Smart Search across ALL classes & quick actions (Ctrl+K)" id="btnGlobalCmdSearch" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
           <i data-lucide="search" class="w-4 h-4"></i>
           <span class="hidden xl:inline text-[11px] text-slate-400">Ctrl+K</span>
         </button>
-        <button id="btnQuickUndo" class="hidden whitespace-nowrap px-2 py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1 transition" title="Undo last change (Ctrl+Z)">
+        <button aria-label="Undo last change (Ctrl+Z)" id="btnQuickUndo" class="hidden whitespace-nowrap px-2 py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1 transition" title="Undo last change (Ctrl+Z)">
           <i data-lucide="undo-2" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Undo</span>
         </button>
-        <button id="btnLockAppNow" class="hidden whitespace-nowrap px-2.5 py-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold flex items-center gap-1 transition" title="Lock App Now">
+        <button aria-label="Lock App Now" id="btnLockAppNow" class="hidden whitespace-nowrap px-2.5 py-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold flex items-center gap-1 transition" title="Lock App Now">
           <i data-lucide="lock" class="w-4 h-4"></i>
         </button>
-        <button id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
+        <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
           <span id="cloudSyncTopLabel" class="hidden sm:inline">Cloud Sync</span>
         </button>
-        <button id="btnSettings" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition" title="School & Exam Setup">
+        <button aria-label="School & Exam Setup" id="btnSettings" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition" title="School & Exam Setup">
           <i data-lucide="settings-2" class="w-4 h-4"></i>
           <span class="hidden lg:inline">Setup</span>
         </button>
-        <button id="btnExportExcel" class="whitespace-nowrap px-2.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition" title="Download Excel (.xlsx)">
+        <button aria-label="Download Excel (.xlsx)" id="btnExportExcel" class="whitespace-nowrap px-2.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition" title="Download Excel (.xlsx)">
           <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Excel</span>
         </button>
-        <button id="btnSaveAs" class="whitespace-nowrap px-2.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition" title="Choose file format to save">
+        <button aria-label="Choose file format to save" id="btnSaveAs" class="whitespace-nowrap px-2.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition" title="Choose file format to save">
           <i data-lucide="save" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Save As</span>
         </button>
-        <button id="btnExportCsv" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition" title="Export CSV">
+        <button aria-label="Export CSV" id="btnExportCsv" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition" title="Export CSV">
           <i data-lucide="download" class="w-4 h-4"></i>
           <span class="hidden xl:inline">Export CSV</span>
         </button>
@@ -367,7 +366,7 @@
         <button id="btnPwaReloadNow" type="button" class="px-3 py-1 rounded-lg bg-white text-indigo-800 hover:bg-indigo-50 text-xs font-extrabold shadow-xs transition">
           Refresh Now
         </button>
-        <button id="btnPwaDismissUpdate" type="button" class="p-1 rounded hover:bg-indigo-600 text-indigo-200" title="Dismiss">
+        <button aria-label="Dismiss" id="btnPwaDismissUpdate" type="button" class="p-1 rounded hover:bg-indigo-600 text-indigo-200" title="Dismiss">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -485,25 +484,25 @@
               <div class="relative w-52 sm:w-64">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
                 <input id="studentsSearchInput" type="text" placeholder="Quick search Name, SR, Roll..." class="w-full pl-9 pr-8 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500" />
-                <button id="btnClearStudentSearch" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" title="Clear search">✕</button>
+                <button aria-label="Clear search" id="btnClearStudentSearch" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold px-1" title="Clear search">✕</button>
               </div>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btnSmartDetailsImport" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Analyze Photo, PDF, or Excel to auto-fill Student Details">
+            <button aria-label="Analyze Photo, PDF, or Excel to auto-fill Student Details" id="btnSmartDetailsImport" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Analyze Photo, PDF, or Excel to auto-fill Student Details">
               <i data-lucide="sparkles" class="w-4 h-4"></i> Auto-Fill (Photo/PDF/Excel)
             </button>
-            <button id="btnBulkPhotos" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Select multiple photos named by Roll No. (e.g. 601.jpg, 602.jpg) to auto-match">
+            <button aria-label="Select multiple photos named by Roll No. (e.g. 601.jpg, 602.jpg) to auto-match" id="btnBulkPhotos" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Select multiple photos named by Roll No. (e.g. 601.jpg, 602.jpg) to auto-match">
               <i data-lucide="images" class="w-4 h-4"></i> Bulk Photos
             </button>
-            <button id="btnOpenSchoolCertModal" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Generate Bonafide or Character Certificate">
+            <button aria-label="Generate Bonafide or Character Certificate" id="btnOpenSchoolCertModal" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Generate Bonafide or Character Certificate">
               <i data-lucide="award" class="w-4 h-4"></i> Bonafide / Character
             </button>
-            <button id="btnOpenPromoteModal" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Promote Pass Students to Next Class for New Session">
+            <button aria-label="Promote Pass Students to Next Class for New Session" id="btnOpenPromoteModal" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Promote Pass Students to Next Class for New Session">
               <i data-lucide="arrow-up-circle" class="w-4 h-4"></i> Promote Class
             </button>
-            <button id="btnOpenAutoRollModal" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-2xs transition" title="Assign Roll Numbers safely (New Admissions Only or Fresh A-Z)">
+            <button aria-label="Assign Roll Numbers safely (New Admissions Only or Fresh A-Z)" id="btnOpenAutoRollModal" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-2xs transition" title="Assign Roll Numbers safely (New Admissions Only or Fresh A-Z)">
               <i data-lucide="hash" class="w-4 h-4"></i> Auto Roll No.
             </button>
             <button id="btnAddStudentFromDetails" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
@@ -610,7 +609,7 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btnQuickAdd" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition shadow-sm" title="Scan Photo or PDF to auto-add students and marks">
+            <button aria-label="Scan Photo or PDF to auto-add students and marks" id="btnQuickAdd" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition shadow-sm" title="Scan Photo or PDF to auto-add students and marks">
               <i data-lucide="scan-text" class="w-4 h-4"></i> Quick Add (Photo/PDF)
             </button>
             <button id="btnAddStudent" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 transition shadow-sm">
@@ -619,19 +618,19 @@
             <button id="btnManageSubjects" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
               <i data-lucide="book-open" class="w-4 h-4"></i> Subjects
             </button>
-            <button id="btnBlankFormats" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Download neat blank handwritten marks entry sheets (All Subjects or Subject-wise PDF)">
+            <button aria-label="Download neat blank handwritten marks entry sheets (All Subjects or Subject-wise PDF)" id="btnBlankFormats" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Download neat blank handwritten marks entry sheets (All Subjects or Subject-wise PDF)">
               <i data-lucide="clipboard-list" class="w-4 h-4"></i> Blank Entry Sheets
             </button>
-            <button id="btnOpenCoAutoFill" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Auto-fill Co-Scholastic (I-V) marks for the whole class in 1 click">
+            <button aria-label="Auto-fill Co-Scholastic (I-V) marks for the whole class in 1 click" id="btnOpenCoAutoFill" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Auto-fill Co-Scholastic (I-V) marks for the whole class in 1 click">
               <i data-lucide="wand-2" class="w-4 h-4"></i> Auto-Fill Co-Scholastic
             </button>
-            <button id="btnOpenMissingCheck" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Check missing photos, empty marks, missing DOB/SR, or duplicate roll numbers before printing">
+            <button aria-label="Check missing photos, empty marks, missing DOB/SR, or duplicate roll numbers before printing" id="btnOpenMissingCheck" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Check missing photos, empty marks, missing DOB/SR, or duplicate roll numbers before printing">
               <i data-lucide="check-circle-2" class="w-4 h-4"></i> Check Missing Data
             </button>
-            <button id="btnToggleMarksLock" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-2xs transition" title="Lock verified marks so nobody edits them accidentally">
+            <button aria-label="Lock verified marks so nobody edits them accidentally" id="btnToggleMarksLock" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-2xs transition" title="Lock verified marks so nobody edits them accidentally">
               <i data-lucide="lock-open" class="w-4 h-4"></i> <span id="marksLockBtnLabel">Lock Marks</span>
             </button>
-            <button id="btnSyncMasterExcel" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Re-import edited 5-sheet Master Excel (.xlsx) to update both Details & Term Marks">
+            <button aria-label="Re-import edited 5-sheet Master Excel (.xlsx) to update both Details & Term Marks" id="btnSyncMasterExcel" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Re-import edited 5-sheet Master Excel (.xlsx) to update both Details & Term Marks">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sync Master Excel
             </button>
             <button id="btnImportCsv" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
@@ -732,7 +731,7 @@
           <button id="btnReportShare" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="share-2" class="w-4 h-4"></i> Share
           </button>
-          <button id="btnOpenParentWaList" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Send results directly to each parent's saved WhatsApp number in 1 click">
+          <button aria-label="Send results directly to each parent's saved WhatsApp number in 1 click" id="btnOpenParentWaList" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Send results directly to each parent's saved WhatsApp number in 1 click">
             <i data-lucide="message-circle" class="w-4 h-4"></i> Parent WhatsApp List
           </button>
           <button id="btnPrintReportCard" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
@@ -749,7 +748,7 @@
             <button id="btnRcUploadPhoto" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1 transition">
               <i data-lucide="camera" class="w-3.5 h-3.5"></i> Upload Photo
             </button>
-            <button id="btnRcRemovePhoto" type="button" class="px-2 py-1.5 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 text-xs font-semibold" title="Remove photo">
+            <button aria-label="Remove photo" id="btnRcRemovePhoto" type="button" class="px-2 py-1.5 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 text-xs font-semibold" title="Remove photo">
               <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
           </div>
@@ -891,16 +890,16 @@
           <button id="btnBroadsheetPhoto" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="image" class="w-4 h-4"></i> Save Photo
           </button>
-          <button id="btnBroadsheetExcel" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition" title="Download Complete 4-Sheet Formula-Linked Editable Master Excel">
+          <button aria-label="Download Complete 4-Sheet Formula-Linked Editable Master Excel" id="btnBroadsheetExcel" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition" title="Download Complete 4-Sheet Formula-Linked Editable Master Excel">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Master Excel (.xlsx)
           </button>
-          <button id="btnBroadsheetAllClassesExcel" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Export ALL saved classes (Details + Results + School Toppers) into one Excel workbook">
+          <button aria-label="Export ALL saved classes (Details + Results + School Toppers) into one Excel workbook" id="btnBroadsheetAllClassesExcel" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Export ALL saved classes (Details + Results + School Toppers) into one Excel workbook">
             <i data-lucide="layers" class="w-4 h-4"></i> All-Classes Master Excel
           </button>
-          <button id="btnCopyMasterTable" class="px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Copy entire Master Result Sheet to clipboard — directly paste (Ctrl+V) into Excel!">
+          <button aria-label="Copy entire Master Result Sheet to clipboard — directly paste (Ctrl+V) into Excel!" id="btnCopyMasterTable" class="px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Copy entire Master Result Sheet to clipboard — directly paste (Ctrl+V) into Excel!">
             <i data-lucide="clipboard-copy" class="w-4 h-4"></i> Copy for Excel
           </button>
-          <button id="btnOpenSrRegisterModal" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Export unified SR. No. Wise Scholar Register Details Excel (with New Class Entry Date & Class Pass Date)">
+          <button aria-label="Export unified SR. No. Wise Scholar Register Details Excel (with New Class Entry Date & Class Pass Date)" id="btnOpenSrRegisterModal" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Export unified SR. No. Wise Scholar Register Details Excel (with New Class Entry Date & Class Pass Date)">
             <i data-lucide="book-marked" class="w-4 h-4"></i> SR Register Details (Excel)
           </button>
           <button id="btnBroadsheetShare" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
@@ -909,10 +908,10 @@
           <button id="btnPrintBroadsheet" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
             <i data-lucide="printer" class="w-4 h-4"></i> Print Result Sheet
           </button>
-          <button id="btnBroadsheetAllCardsPdf" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Download ALL Report Cards of this class as one A4 Landscape PDF (with Logo, Watermark & Photos)">
+          <button aria-label="Download ALL Report Cards of this class as one A4 Landscape PDF (with Logo, Watermark & Photos)" id="btnBroadsheetAllCardsPdf" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Download ALL Report Cards of this class as one A4 Landscape PDF (with Logo, Watermark & Photos)">
             <i data-lucide="file-stack" class="w-4 h-4"></i> Class Report Cards PDF
           </button>
-          <button id="btnBroadsheetPrintAllCards" class="px-3 py-1.5 rounded-lg border border-purple-300 bg-purple-50 hover:bg-purple-100 text-purple-900 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Print ALL Report Cards of this class directly (A4 Landscape, with Logo, Watermark & Photos)">
+          <button aria-label="Print ALL Report Cards of this class directly (A4 Landscape, with Logo, Watermark & Photos)" id="btnBroadsheetPrintAllCards" class="px-3 py-1.5 rounded-lg border border-purple-300 bg-purple-50 hover:bg-purple-100 text-purple-900 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Print ALL Report Cards of this class directly (A4 Landscape, with Logo, Watermark & Photos)">
             <i data-lucide="printer" class="w-4 h-4"></i> Print All Cards
           </button>
         </div>
@@ -1051,7 +1050,7 @@
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">School &amp; Examination Setup</h3>
-        <button data-close-modal="modalSettings" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalSettings" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1106,28 +1105,28 @@
                 <span class="font-semibold text-slate-700 truncate">Headmaster Sign</span>
                 <div class="flex items-center gap-1">
                   <button type="button" data-upload-sig="sigPrincipal" class="px-2 py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">Upload</button>
-                  <button type="button" data-clear-sig="sigPrincipal" class="px-1.5 py-1 rounded border border-rose-200 text-rose-600 hover:bg-rose-50" title="Clear">×</button>
+                  <button aria-label="Clear" type="button" data-clear-sig="sigPrincipal" class="px-1.5 py-1 rounded border border-rose-200 text-rose-600 hover:bg-rose-50" title="Clear">×</button>
                 </div>
               </div>
               <div class="p-2 border border-slate-200 rounded-lg bg-slate-50 flex items-center justify-between gap-1">
                 <span class="font-semibold text-slate-700 truncate">Exam Incharge</span>
                 <div class="flex items-center gap-1">
                   <button type="button" data-upload-sig="sigExam" class="px-2 py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">Upload</button>
-                  <button type="button" data-clear-sig="sigExam" class="px-1.5 py-1 rounded border border-rose-200 text-rose-600 hover:bg-rose-50" title="Clear">×</button>
+                  <button aria-label="Clear" type="button" data-clear-sig="sigExam" class="px-1.5 py-1 rounded border border-rose-200 text-rose-600 hover:bg-rose-50" title="Clear">×</button>
                 </div>
               </div>
               <div class="p-2 border border-slate-200 rounded-lg bg-slate-50 flex items-center justify-between gap-1">
                 <span class="font-semibold text-slate-700 truncate">Class Teacher</span>
                 <div class="flex items-center gap-1">
                   <button type="button" data-upload-sig="sigTeacher" class="px-2 py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">Upload</button>
-                  <button type="button" data-clear-sig="sigTeacher" class="px-1.5 py-1 rounded border border-rose-200 text-rose-600 hover:bg-rose-50" title="Clear">×</button>
+                  <button aria-label="Clear" type="button" data-clear-sig="sigTeacher" class="px-1.5 py-1 rounded border border-rose-200 text-rose-600 hover:bg-rose-50" title="Clear">×</button>
                 </div>
               </div>
               <div class="p-2 border border-slate-200 rounded-lg bg-slate-50 flex items-center justify-between gap-1">
                 <span class="font-semibold text-slate-700 truncate">School Stamp</span>
                 <div class="flex items-center gap-1">
                   <button type="button" data-upload-sig="schoolStamp" class="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">Upload</button>
-                  <button type="button" data-clear-sig="schoolStamp" class="px-1.5 py-1 rounded border border-rose-200 text-rose-600 hover:bg-rose-50" title="Clear">×</button>
+                  <button aria-label="Clear" type="button" data-clear-sig="schoolStamp" class="px-1.5 py-1 rounded border border-rose-200 text-rose-600 hover:bg-rose-50" title="Clear">×</button>
                 </div>
               </div>
             </div>
@@ -1186,10 +1185,10 @@
                 <button id="btnCloudSaveAndSync" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">
                   Connect &amp; Sync
                 </button>
-                <button id="btnCloudPushNow" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition" title="Upload this device's data to Cloud">
+                <button aria-label="Upload this device's data to Cloud" id="btnCloudPushNow" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition" title="Upload this device's data to Cloud">
                   ↑ Push
                 </button>
-                <button id="btnCloudPullNow" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition" title="Download latest data from Cloud">
+                <button aria-label="Download latest data from Cloud" id="btnCloudPullNow" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition" title="Download latest data from Cloud">
                   ↓ Pull
                 </button>
               </div>
@@ -1214,11 +1213,15 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
                 <label for="setAdminPin" class="block text-[11px] font-bold text-indigo-900 mb-1">Admin PIN (Full Access)</label>
-                <input id="setAdminPin" type="text" inputmode="numeric" maxlength="12" placeholder="e.g. 2026" class="w-full px-2.5 py-1.5 text-xs font-bold tracking-wider border border-indigo-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-indigo-500" />
+                <input id="setAdminPin" type="password" autocomplete="new-password" inputmode="numeric" maxlength="12" placeholder="e.g. 2026" class="w-full px-2.5 py-1.5 text-xs font-bold tracking-wider border border-indigo-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-indigo-500" />
               </div>
               <div>
                 <label for="setStaffPin" class="block text-[11px] font-bold text-indigo-900 mb-1">Staff PIN (Optional · Marks Only)</label>
-                <input id="setStaffPin" type="text" inputmode="numeric" maxlength="12" placeholder="Optional e.g. 1111" class="w-full px-2.5 py-1.5 text-xs font-bold tracking-wider border border-indigo-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-indigo-500" />
+                <input id="setStaffPin" type="password" autocomplete="new-password" inputmode="numeric" maxlength="12" placeholder="Optional e.g. 1111" class="w-full px-2.5 py-1.5 text-xs font-bold tracking-wider border border-indigo-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-indigo-500" />
+                <label id="wrapClearStaffPin" class="hidden mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-rose-700 cursor-pointer select-none">
+                  <input id="chkClearStaffPin" type="checkbox" class="rounded border-rose-300 text-rose-600 focus:ring-rose-500" />
+                  <span>Staff PIN hatayein (Remove)</span>
+                </label>
               </div>
             </div>
           </div>
@@ -1343,7 +1346,7 @@
         </div>
       </div>
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-        <button data-close-modal="modalSettings" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
+        <button aria-label="Close modal" data-close-modal="modalSettings" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
         <button id="btnSaveSettings" class="px-4 py-2 text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm">Save Changes</button>
       </div>
     </div>
@@ -1354,7 +1357,7 @@
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">Manage Subjects</h3>
-        <button data-close-modal="modalSubjects" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalSubjects" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1366,7 +1369,7 @@
         </button>
       </div>
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-        <button data-close-modal="modalSubjects" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
+        <button aria-label="Close modal" data-close-modal="modalSubjects" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
         <button id="btnSaveSubjects" class="px-4 py-2 text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm">Apply Subjects</button>
       </div>
     </div>
@@ -1377,7 +1380,7 @@
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">Import Students (CSV or Excel .xlsx)</h3>
-        <button data-close-modal="modalImport" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalImport" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1396,7 +1399,7 @@
         </label>
       </div>
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-        <button data-close-modal="modalImport" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
+        <button aria-label="Close modal" data-close-modal="modalImport" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
         <button id="btnConfirmImport" class="px-4 py-2 text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm">Import Data</button>
       </div>
     </div>
@@ -1412,7 +1415,7 @@
           <button id="btnConfirmClearBlank" class="w-full py-2 px-4 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-semibold transition">Clear All Students (Start Blank)</button>
           <button id="btnResetCurrentSample" class="w-full py-2 px-4 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-sm font-semibold transition">Restore Demo (Current Class Only)</button>
           <button id="btnConfirmLoadSample" class="w-full py-2 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">Restore Sample Class Data</button>
-          <button data-close-modal="modalReset" class="w-full py-2 px-4 rounded-lg text-slate-600 hover:bg-slate-100 text-sm font-medium transition">Cancel</button>
+          <button aria-label="Close modal" data-close-modal="modalReset" class="w-full py-2 px-4 rounded-lg text-slate-600 hover:bg-slate-100 text-sm font-medium transition">Cancel</button>
         </div>
       </div>
     </div>
@@ -1423,7 +1426,7 @@
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 id="shareModalTitle" class="text-base font-bold text-slate-900">Share Result</h3>
-        <button data-close-modal="modalShare" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalShare" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1470,7 +1473,7 @@
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">Save File — Choose Format</h3>
-        <button data-close-modal="modalSaveAs" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalSaveAs" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1514,7 +1517,7 @@
         </div>
       </div>
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-        <button data-close-modal="modalSaveAs" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
+        <button aria-label="Close modal" data-close-modal="modalSaveAs" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
         <button id="btnConfirmSaveAs" class="px-4 py-2 text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm flex items-center gap-1.5">
           <i data-lucide="download" class="w-4 h-4"></i> Save File
         </button>
@@ -1535,7 +1538,7 @@
             <p class="text-[11px] text-slate-500">Result sheet ka photo ya PDF upload karein → text me convert hokar students aur marks auto-fill honge (manually edit bhi kar sakte hain)</p>
           </div>
         </div>
-        <button data-close-modal="modalQuickAdd" class="p-1 rounded-lg hover:bg-slate-200/60 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalQuickAdd" class="p-1 rounded-lg hover:bg-slate-200/60 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1598,7 +1601,7 @@
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
         <span class="text-[11px] text-slate-500">Add hone ke baad Marking Sheet me har cell manually edit ho sakta hai.</span>
         <div class="flex items-center gap-2">
-          <button data-close-modal="modalQuickAdd" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
+          <button aria-label="Close modal" data-close-modal="modalQuickAdd" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
           <button id="btnConfirmQuickAdd" class="px-4 py-2 text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm flex items-center gap-1.5">
             <i data-lucide="check" class="w-4 h-4"></i> Add to Marking Sheet
           </button>
@@ -1620,7 +1623,7 @@
             <p class="text-[11px] text-slate-500">Excel (.xlsx/.csv), PDF, ya Photo upload karein — app SR No., Roll No., Name, Father, Mother, DOB auto-extract karke Marking Sheet &amp; Report Card update kar dega</p>
           </div>
         </div>
-        <button data-close-modal="modalSmartDetails" class="p-1 rounded-lg hover:bg-slate-200/60 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalSmartDetails" class="p-1 rounded-lg hover:bg-slate-200/60 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1735,7 +1738,7 @@
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
         <span class="text-[11px] text-slate-500">Auto-Update mode preserves existing marks &amp; photos for matching students!</span>
         <div class="flex items-center gap-2">
-          <button data-close-modal="modalSmartDetails" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
+          <button aria-label="Close modal" data-close-modal="modalSmartDetails" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
           <button id="btnConfirmSmartDetails" class="px-4 py-2 text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm flex items-center gap-1.5">
             <i data-lucide="check-circle" class="w-4 h-4"></i> Auto-Update Students
           </button>
@@ -1773,7 +1776,7 @@
             <button id="btnCertModeCards" type="button" class="px-3 py-1 rounded-md text-xs font-bold bg-indigo-600 text-white transition">Merit Certificates</button>
             <button id="btnCertModePoster" type="button" class="px-3 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition">Toppers Poster</button>
           </div>
-          <button data-close-modal="modalCertificates" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+          <button aria-label="Close modal" data-close-modal="modalCertificates" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
@@ -1825,7 +1828,7 @@
             <p class="text-[11px] text-slate-600">Pre-filled student names (choose 20, 25, 30, 40, or 50 per A4 sheet) with clean boxes for handwritten marks entry</p>
           </div>
         </div>
-        <button data-close-modal="modalBlankSheet" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalBlankSheet" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1983,7 +1986,7 @@
             <p class="text-[11px] text-slate-600">Shift students (with photos, SR, NIC &amp; details) to the next class in 1 click</p>
           </div>
         </div>
-        <button data-close-modal="modalPromoteClass" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalPromoteClass" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2036,7 +2039,7 @@
         </div>
       </div>
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-        <button data-close-modal="modalPromoteClass" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70 rounded-lg">Cancel</button>
+        <button aria-label="Close modal" data-close-modal="modalPromoteClass" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/70 rounded-lg">Cancel</button>
         <button id="btnConfirmPromoteClass" class="px-4 py-2 text-xs sm:text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white rounded-lg shadow-sm flex items-center gap-1.5 transition">
           <i data-lucide="arrow-up-circle" class="w-4 h-4"></i> Promote Students Now
         </button>
@@ -2057,7 +2060,7 @@
             <p class="text-[11px] text-slate-600">Auto-filled from saved Student Details (SR, NIC, DOB &amp; Photo) — ready to Print or WhatsApp</p>
           </div>
         </div>
-        <button data-close-modal="modalSchoolCert" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalSchoolCert" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2143,7 +2146,7 @@
             <p id="coAutoFillSub" class="text-[11px] text-slate-600">Fill I–V marks for all students in this class</p>
           </div>
         </div>
-        <button data-close-modal="modalCoAutoFill" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalCoAutoFill" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2167,7 +2170,7 @@
         </div>
       </div>
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-        <button data-close-modal="modalCoAutoFill" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
+        <button aria-label="Close modal" data-close-modal="modalCoAutoFill" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
         <button id="btnRunCoAutoFill" class="px-4 py-2 text-xs sm:text-sm font-bold bg-violet-600 hover:bg-violet-700 text-white rounded-lg shadow-sm transition">
           Auto-Fill Now
         </button>
@@ -2188,7 +2191,7 @@
             <p id="missingCheckSub" class="text-[11px] text-slate-600">Verify missing photos, empty marks, SR/DOB, and duplicate roll numbers</p>
           </div>
         </div>
-        <button data-close-modal="modalMissingCheck" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalMissingCheck" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2210,7 +2213,7 @@
             <p id="parentWaSub" class="text-[11px] text-slate-600">Send Result Summary or Report Card PDF directly to each parent's WhatsApp (no need to save numbers!)</p>
           </div>
         </div>
-        <button data-close-modal="modalParentWaList" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalParentWaList" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2256,7 +2259,7 @@
             <p id="autoRollSub" class="text-[11px] text-slate-600">Assign Roll Numbers without disturbing existing students</p>
           </div>
         </div>
-        <button data-close-modal="modalAutoRoll" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalAutoRoll" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2280,7 +2283,7 @@
         </div>
       </div>
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
-        <button data-close-modal="modalAutoRoll" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
+        <button aria-label="Close modal" data-close-modal="modalAutoRoll" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
         <button id="btnRunAutoRoll" class="px-4 py-2 text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm transition">
           Assign Roll Nos.
         </button>
@@ -2311,7 +2314,7 @@
             Open WhatsApp
           </a>
         </div>
-        <button data-close-modal="modalReadyToShare" type="button" class="w-full py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800">
+        <button aria-label="Close modal" data-close-modal="modalReadyToShare" type="button" class="w-full py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800">
           Close
         </button>
       </div>
@@ -2331,7 +2334,7 @@
             <p id="p360Subtitle" class="text-[11px] text-slate-600">Complete details, academic summary &amp; 1-click documents</p>
           </div>
         </div>
-        <button data-close-modal="modalStudentProfile360" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalStudentProfile360" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2352,7 +2355,7 @@
             <p class="text-[11px] text-slate-600">Safely freeze past session records &amp; download archived data anytime</p>
           </div>
         </div>
-        <button data-close-modal="modalSessionArchive" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalSessionArchive" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2379,7 +2382,7 @@
             <p class="text-[11px] text-slate-600">Last 80 important changes (marks lock, edits, promotions, syncs)</p>
           </div>
         </div>
-        <button data-close-modal="modalAuditLog" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalAuditLog" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2400,7 +2403,7 @@
             <p id="srRegSubtitle" class="text-[11px] text-slate-600">2 Separate Sheets inside 1 Excel: Sheet 1 (Scholar Register Entry + Both Dates) &amp; Sheet 2 (Attendance &amp; Marks %)</p>
           </div>
         </div>
-        <button data-close-modal="modalSrRegister" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+        <button aria-label="Close modal" data-close-modal="modalSrRegister" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2415,16 +2418,16 @@
           <input id="srRegPassDate" type="text" placeholder="e.g. 25/03/2027" class="w-full px-3 py-1.5 font-bold border border-indigo-200 rounded-lg bg-white text-indigo-950 focus:outline-none focus:border-indigo-500" />
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button id="btnDownloadSrRegisterExcel" type="button" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition" title="Download 2-Sheet Excel Workbook">
+          <button aria-label="Download 2-Sheet Excel Workbook" id="btnDownloadSrRegisterExcel" type="button" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition" title="Download 2-Sheet Excel Workbook">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Excel (.xlsx)
           </button>
-          <button id="btnDownloadSrRegisterPdf" type="button" class="px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition" title="Save active sheet as A4 Portrait PDF (30 students/page)">
+          <button aria-label="Save active sheet as A4 Portrait PDF (30 students/page)" id="btnDownloadSrRegisterPdf" type="button" class="px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition" title="Save active sheet as A4 Portrait PDF (30 students/page)">
             <i data-lucide="file-text" class="w-4 h-4"></i> Save PDF
           </button>
-          <button id="btnDownloadSrRegisterBothPdf" type="button" class="px-2.5 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold flex items-center justify-center gap-1 shadow-sm transition" title="Save BOTH Sheet 1 & Sheet 2 in one A4 Portrait PDF (30 students/page)">
+          <button aria-label="Save BOTH Sheet 1 & Sheet 2 in one A4 Portrait PDF (30 students/page)" id="btnDownloadSrRegisterBothPdf" type="button" class="px-2.5 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold flex items-center justify-center gap-1 shadow-sm transition" title="Save BOTH Sheet 1 & Sheet 2 in one A4 Portrait PDF (30 students/page)">
             <i data-lucide="files" class="w-3.5 h-3.5"></i> Both PDF
           </button>
-          <button id="btnCopySrRegisterTsv" type="button" class="px-2.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold transition" title="Copy active sheet to paste into Excel">
+          <button aria-label="Copy active sheet to paste into Excel" id="btnCopySrRegisterTsv" type="button" class="px-2.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold transition" title="Copy active sheet to paste into Excel">
             Copy
           </button>
         </div>
@@ -2456,7 +2459,7 @@
         <i data-lucide="search" class="w-4 h-4 text-indigo-600 shrink-0"></i>
         <input id="globalSearchInput" type="text" placeholder="Search any student (Name, Father, SR, Roll, Mobile) across ALL classes..." autocomplete="off"
           class="flex-1 bg-transparent text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none" />
-        <button data-close-modal="modalGlobalSearch" class="px-2 py-0.5 rounded border border-slate-300 text-[11px] font-bold text-slate-500 hover:bg-slate-200">ESC</button>
+        <button aria-label="Close modal" data-close-modal="modalGlobalSearch" class="px-2 py-0.5 rounded border border-slate-300 text-[11px] font-bold text-slate-500 hover:bg-slate-200">ESC</button>
       </div>
       <div class="px-4 py-2 bg-indigo-50/50 border-b border-indigo-100 flex flex-wrap gap-1.5 text-[11px] font-bold">
         <button type="button" data-cmd-action="master_excel" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">Master Excel</button>
@@ -3074,6 +3077,98 @@
         return 'h1_' + (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
       }
 
+      // ---- Strong PIN hashing: PBKDF2-SHA256 + random salt per PIN. Stored as: pb1$iterations$saltB64$hashB64 ----
+      // (hashPinSync above is kept ONLY to read old "h1_" hashes and upgrade them on next successful login.)
+      const PIN_PBKDF2_ITERS = 120000;
+
+      function pinSecureHashAvailable() {
+        return Boolean(window.crypto && window.crypto.subtle && window.TextEncoder);
+      }
+      function pinBytesToB64(bytes) {
+        let str = '';
+        bytes.forEach((b) => { str += String.fromCharCode(b); });
+        return btoa(str);
+      }
+      function pinB64ToBytes(b64) {
+        const str = atob(b64);
+        const out = new Uint8Array(str.length);
+        for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i);
+        return out;
+      }
+      async function pinDerive(pin, saltBytes, iters) {
+        const keyMat = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(pin || '').trim()), 'PBKDF2', false, ['deriveBits']);
+        const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: saltBytes, iterations: iters }, keyMat, 256);
+        return new Uint8Array(bits);
+      }
+      async function hashPinStrong(pin) {
+        if (!pinSecureHashAvailable()) return hashPinSync(pin); // very old browser / non-secure page fallback
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const hash = await pinDerive(pin, salt, PIN_PBKDF2_ITERS);
+        return 'pb1$' + PIN_PBKDF2_ITERS + '$' + pinBytesToB64(salt) + '$' + pinBytesToB64(hash);
+      }
+      function pinSafeEqual(a, b) {
+        const x = String(a), y = String(b);
+        let diff = x.length ^ y.length;
+        const n = Math.max(x.length, y.length);
+        for (let i = 0; i < n; i++) diff |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
+        return diff === 0;
+      }
+      // Checks an entered PIN against a stored plain PIN (very old data) and/or a stored hash.
+      // Returns { ok, upgrade } - upgrade=true means the stored value is old-format and should be re-saved with hashPinStrong.
+      async function matchPin(entered, plain, storedHash) {
+        const e = String(entered || '').trim();
+        if (!e) return { ok: false, upgrade: false };
+        if (plain && pinSafeEqual(e, String(plain).trim())) return { ok: true, upgrade: true };
+        if (!storedHash) return { ok: false, upgrade: false };
+        const h = String(storedHash);
+        if (h.indexOf('pb1$') === 0) {
+          if (!pinSecureHashAvailable()) return { ok: false, upgrade: false };
+          const parts = h.split('$');
+          const iters = parseInt(parts[1], 10);
+          if (parts.length !== 4 || !iters) return { ok: false, upgrade: false };
+          try {
+            const got = await pinDerive(e, pinB64ToBytes(parts[2]), iters);
+            return { ok: pinSafeEqual(pinBytesToB64(got), parts[3]), upgrade: false };
+          } catch (err) { return { ok: false, upgrade: false }; }
+        }
+        return { ok: pinSafeEqual(hashPinSync(e), h), upgrade: true }; // legacy h1_ hash
+      }
+
+      // Wrong-PIN slow-down: 5 wrong tries -> wait 30s, then doubles each time (max 15 min). Stored on this device.
+      function makePinThrottle(storageKey) {
+        const read = () => { try { return JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch (e) { return {}; } };
+        const write = (o) => { try { localStorage.setItem(storageKey, JSON.stringify(o)); } catch (e) {} };
+        return {
+          remainingMs() { return Math.max(0, (read().until || 0) - Date.now()); },
+          fail() {
+            const fails = (read().fails || 0) + 1;
+            const until = fails >= 5 ? Date.now() + Math.min(15 * 60 * 1000, 30 * 1000 * Math.pow(2, fails - 5)) : 0;
+            write({ fails, until });
+            return { fails, waitMs: Math.max(0, until - Date.now()) };
+          },
+          clear() { try { localStorage.removeItem(storageKey); } catch (e) {} }
+        };
+      }
+      function pinWaitText(ms) {
+        const sec = Math.ceil(ms / 1000);
+        return sec >= 60 ? Math.ceil(sec / 60) + ' min' : sec + ' sec';
+      }
+      const pinLoginThrottle = makePinThrottle('mayurakshi_pin_login_throttle_v1');
+      const pinResetThrottle = makePinThrottle('mayurakshi_pin_reset_throttle_v1');
+
+      // Converts any leftover plain-text PINs (from older versions) into salted hashes and removes the plain copy.
+      let pinMigrating = false;
+      async function migrateLegacyPins() {
+        const c = state && state.config;
+        if (pinMigrating || !c || (!c.adminPin && !c.staffPin) || !pinSecureHashAvailable()) return;
+        pinMigrating = true;
+        try {
+          if (c.adminPin) { c.adminPinHash = await hashPinStrong(c.adminPin); delete c.adminPin; }
+          if (c.staffPin) { c.staffPinHash = await hashPinStrong(c.staffPin); delete c.staffPin; }
+          saveState();
+        } catch (e) {} finally { pinMigrating = false; }
+      }
+
       function sanitizeConfigForExport(cfg) {
         const copy = Object.assign({}, cfg || {});
         // Convert plain-text PINs into secure hashes so Phone -> Laptop Cloud Sync carries the exact same PIN safely!
@@ -3427,7 +3522,7 @@
               <th class="py-2.5 px-3 text-left font-semibold text-xs uppercase min-w-[175px]">Student Name</th>
               ${state.subjects.map((sub) => `
                 <th class="py-2.5 px-2 text-center font-semibold text-xs min-w-[82px]">
-                  <button type="button" data-jump-sub="${escapeHtml(sub.id)}" class="hover:text-indigo-700 underline decoration-dotted underline-offset-2" title="Click to enter term-wise marks">
+                  <button aria-label="Click to enter term-wise marks" type="button" data-jump-sub="${escapeHtml(sub.id)}" class="hover:text-indigo-700 underline decoration-dotted underline-offset-2" title="Click to enter term-wise marks">
                     ${escapeHtml(sub.name)}
                   </button>
                   <div class="text-[10px] font-normal text-slate-400">Out of ${getPattern().subjectMax || 200}</div>
@@ -3451,7 +3546,7 @@
                     class="w-14 text-center px-1 py-1 text-xs font-medium text-slate-600 border border-transparent hover:border-slate-200 focus:border-indigo-500 focus:bg-white rounded bg-transparent focus:outline-none" />
                 </td>
                 <td class="py-1.5 px-1.5 text-center">
-                  <button type="button" data-upload-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Click to upload student photo">
+                  <button aria-label="Click to upload student photo" type="button" data-upload-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Click to upload student photo">
                     ${renderPhotoAvatar(st, 'w-9 h-9')}
                   </button>
                 </td>
@@ -3468,7 +3563,7 @@
                   const cls = sr.isFail ? 'text-rose-700 bg-rose-50/70' : 'text-slate-800';
                   return `
                     <td class="py-1.5 px-2 text-center">
-                      <button type="button" data-jump-sub="${escapeHtml(sub.id)}" class="w-full py-1 px-1.5 rounded-md font-semibold text-sm hover:bg-indigo-50 hover:text-indigo-700 transition ${cls}" title="Click to edit ${escapeHtml(sub.name)} term marks">
+                      <button aria-label="Click to edit ${escapeHtml(sub.name)} term marks" type="button" data-jump-sub="${escapeHtml(sub.id)}" class="w-full py-1 px-1.5 rounded-md font-semibold text-sm hover:bg-indigo-50 hover:text-indigo-700 transition ${cls}" title="Click to edit ${escapeHtml(sub.name)} term marks">
                         ${sr.grandTotal} <span class="text-[10px] font-bold opacity-70">(${sr.grade})</span>
                       </button>
                     </td>
@@ -3484,10 +3579,10 @@
                 <td class="py-1.5 px-2 text-center font-bold text-slate-700 bg-slate-50/50">${st.rank ?? '—'}</td>
                 <td class="py-1.5 px-1.5 text-center">
                   <div class="inline-flex items-center gap-0.5">
-                    <button type="button" data-open-rc="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-indigo-500 hover:bg-indigo-50 transition" title="View Report Card">
+                    <button aria-label="View Report Card" type="button" data-open-rc="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-indigo-500 hover:bg-indigo-50 transition" title="View Report Card">
                       <i data-lucide="award" class="w-4 h-4"></i>
                     </button>
-                    <button type="button" data-delete-student="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete student">
+                    <button aria-label="Delete student" type="button" data-delete-student="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete student">
                       <i data-lucide="trash-2" class="w-4 h-4"></i>
                     </button>
                   </div>
@@ -3528,7 +3623,7 @@
             tbody.innerHTML = rows.map((st) => `
               <tr class="hover:bg-slate-50/80 transition-colors">
                 <td class="py-1.5 px-1.5 text-center">
-                  <button type="button" data-upload-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Upload photo">
+                  <button aria-label="Upload photo" type="button" data-upload-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Upload photo">
                     ${renderPhotoAvatar(st, 'w-8 h-8')}
                   </button>
                 </td>
@@ -3622,7 +3717,7 @@
               return `
                 <tr class="hover:bg-slate-50/80 transition-colors">
                   <td class="py-1.5 px-1.5 text-center">
-                    <button type="button" data-upload-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Upload student photo">
+                    <button aria-label="Upload student photo" type="button" data-upload-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Upload student photo">
                       ${renderPhotoAvatar(st, 'w-8 h-8')}
                     </button>
                   </td>
@@ -4150,7 +4245,7 @@
         tbody.innerHTML = rows.map((st) => `
           <tr class="hover:bg-slate-50/80 transition-colors">
             <td class="py-1.5 px-2 text-center">
-              <button type="button" data-sd-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Upload student photo">
+              <button aria-label="Upload student photo" type="button" data-sd-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Upload student photo">
                 ${renderPhotoAvatar(st, 'w-9 h-9')}
               </button>
             </td>
@@ -4166,16 +4261,16 @@
             <td class="py-1.5 px-1.5"><input type="text" data-sd-field="attendance" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.attendance || '')}" placeholder="${savedMaxAtt ? `Present / ${escapeHtml(savedMaxAtt)}` : `328 / 352`}" class="w-full text-center px-2 py-1.5 text-xs border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
             <td class="py-1.5 px-1.5 text-center">
               <div class="inline-flex items-center gap-1">
-                <button type="button" data-sd-profile="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-purple-600 hover:bg-purple-50 transition" title="Student Profile 360° &amp; Documents">
+                <button aria-label="Student Profile 360° &amp; Documents" type="button" data-sd-profile="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-purple-600 hover:bg-purple-50 transition" title="Student Profile 360° &amp; Documents">
                   <i data-lucide="eye" class="w-4 h-4"></i>
                 </button>
-                <button type="button" data-sd-marks="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-indigo-600 hover:bg-indigo-50 transition" title="Enter Marks">
+                <button aria-label="Enter Marks" type="button" data-sd-marks="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-indigo-600 hover:bg-indigo-50 transition" title="Enter Marks">
                   <i data-lucide="table-2" class="w-4 h-4"></i>
                 </button>
-                <button type="button" data-sd-rc="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 transition" title="View Report Card">
+                <button aria-label="View Report Card" type="button" data-sd-rc="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 transition" title="View Report Card">
                   <i data-lucide="award" class="w-4 h-4"></i>
                 </button>
-                <button type="button" data-sd-del="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete Student">
+                <button aria-label="Delete Student" type="button" data-sd-del="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete Student">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
               </div>
@@ -4437,8 +4532,18 @@
         document.getElementById('setPrincipalName').value = state.config.principalName;
         document.getElementById('setShowWatermark').checked = (state.config.showWatermark !== false);
         document.getElementById('setPinEnabled').checked = Boolean(state.config.pinEnabled);
-        document.getElementById('setAdminPin').value = state.config.adminPin || '';
-        document.getElementById('setStaffPin').value = state.config.staffPin || '';
+        // PINs are stored only as salted hashes, so they cannot be shown again. Blank field = keep current PIN.
+        const _admInp = document.getElementById('setAdminPin');
+        const _stfInp = document.getElementById('setStaffPin');
+        _admInp.value = '';
+        _stfInp.value = '';
+        _admInp.placeholder = (state.config.adminPin || state.config.adminPinHash) ? 'PIN set hai - badalne ke liye naya daalein' : 'e.g. 2026';
+        const _hasStfPin = Boolean(state.config.staffPin || state.config.staffPinHash);
+        _stfInp.placeholder = _hasStfPin ? 'PIN set hai - badalne ke liye naya daalein' : 'Optional e.g. 1111';
+        const _wrapClrStf = document.getElementById('wrapClearStaffPin');
+        const _chkClrStf = document.getElementById('chkClearStaffPin');
+        if (_wrapClrStf) _wrapClrStf.classList.toggle('hidden', !_hasStfPin);
+        if (_chkClrStf) _chkClrStf.checked = false;
         const curGs = getGradeScale();
         document.getElementById('setGradeA').value = curGs.a;
         document.getElementById('setGradeB').value = curGs.b;
@@ -4495,7 +4600,7 @@
           showToast('RBSE default grade scale restored (click Save Changes to apply).', 'info');
         });
       }
-      document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      document.getElementById('btnSaveSettings').addEventListener('click', async () => {
         state.config.schoolName = document.getElementById('setSchoolName').value.trim() || 'SCHOOL NAME';
         state.config.schoolAddress = document.getElementById('setSchoolAddress').value.trim();
         state.config.examName = document.getElementById('setExamName').value.trim() || 'REPORT CARD';
@@ -4533,25 +4638,38 @@
         const pinOn = document.getElementById('setPinEnabled').checked;
         const admPin = document.getElementById('setAdminPin').value.trim();
         const stfPin = document.getElementById('setStaffPin').value.trim();
-        const hasSyncedAdmin = Boolean(state.config.adminPinHash);
-        if (pinOn && admPin.length < 4 && !hasSyncedAdmin) {
+        const hasExistingAdmin = Boolean(state.config.adminPinHash || state.config.adminPin);
+        if (pinOn && !admPin && !hasExistingAdmin) {
           showToast('Please enter at least a 4-digit Admin PIN before enabling lock.', 'error');
           return;
         }
-        if (pinOn && stfPin && admPin && stfPin === admPin) {
+        if ((admPin && admPin.length < 4) || (stfPin && stfPin.length < 4)) {
+          showToast('PIN kam se kam 4 digit ka hona chahiye (6+ digit zyada safe hai).', 'error');
+          return;
+        }
+        if (stfPin && admPin && stfPin === admPin) {
           showToast('Staff PIN should be different from Admin PIN.', 'error');
           return;
         }
+        if (stfPin && !admPin && hasExistingAdmin) {
+          const sameAsAdmin = await matchPin(stfPin, state.config.adminPin, state.config.adminPinHash);
+          if (sameAsAdmin.ok) {
+            showToast('Staff PIN should be different from Admin PIN.', 'error');
+            return;
+          }
+        }
         state.config.pinEnabled = pinOn;
         if (admPin) {
-          state.config.adminPin = admPin;
-          state.config.adminPinHash = hashPinSync(admPin);
+          state.config.adminPinHash = await hashPinStrong(admPin);
+          delete state.config.adminPin;
         }
+        const clearStfPin = Boolean(document.getElementById('chkClearStaffPin')?.checked);
         if (stfPin) {
-          state.config.staffPin = stfPin;
-          state.config.staffPinHash = hashPinSync(stfPin);
-        } else if (!state.config.staffPinHash) {
-          state.config.staffPin = '';
+          state.config.staffPinHash = await hashPinStrong(stfPin);
+          delete state.config.staffPin;
+        } else if (clearStfPin) {
+          delete state.config.staffPinHash;
+          delete state.config.staffPin;
         }
         if (typeof applyPinLockUI === 'function') applyPinLockUI();
         saveState();
@@ -4637,6 +4755,7 @@
       document.getElementById('btnConfirmImport').addEventListener('click', () => {
         const raw = document.getElementById('csvPasteArea').value.trim();
         if (!raw) { showToast('Paste CSV rows or upload a file first.', 'error'); return; }
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Excel / CSV Import');
         const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
         const replace = document.getElementById('csvReplaceToggle').checked;
         const imported = [];
@@ -7328,10 +7447,50 @@
         showToast(`Detected ${quickParsedRows.length} student row(s).`, quickParsedRows.length ? 'success' : 'info');
       });
 
+      // ==================== LAZY-LOAD HEAVY SCRIPTS (PDF.js & Tesseract.js) ====================
+      const _lazyScriptPromises = {};
+      function loadExternalScriptOnce(url) {
+        if (_lazyScriptPromises[url]) return _lazyScriptPromises[url];
+        _lazyScriptPromises[url] = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = () => resolve();
+          s.onerror = () => {
+            delete _lazyScriptPromises[url];
+            reject(new Error('Failed to load ' + url));
+          };
+          document.head.appendChild(s);
+        });
+        return _lazyScriptPromises[url];
+      }
+      async function ensureTesseractLoaded() {
+        if (typeof Tesseract !== 'undefined') return true;
+        try {
+          await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+          return typeof Tesseract !== 'undefined';
+        } catch (err) {
+          return false;
+        }
+      }
+      async function ensurePdfJsLoaded() {
+        if (typeof pdfjsLib !== 'undefined') return true;
+        try {
+          await loadExternalScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+          return typeof pdfjsLib !== 'undefined';
+        } catch (err) {
+          return false;
+        }
+      }
+
       async function runOcrOnSource(source, labelPrefix) {
         if (typeof Tesseract === 'undefined') {
-          showToast('OCR engine is still loading. Try again in a moment.', 'error');
-          return '';
+          setQuickProgress(true, `${labelPrefix} Loading OCR engine...`, 5);
+          const ok = await ensureTesseractLoaded();
+          if (!ok) {
+            showToast('OCR engine load nahi ho paya. Internet connection check karein.', 'error');
+            return '';
+          }
         }
         const res = await Tesseract.recognize(source, 'eng', {
           logger: (m) => {
@@ -7359,8 +7518,12 @@
             extracted = XLSX.utils.sheet_to_csv(ws);
           } else if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
             if (typeof pdfjsLib === 'undefined') {
-              showToast('PDF reader is still loading.', 'error');
-              return;
+              setQuickProgress(true, 'Loading PDF reader...', 5);
+              const ok = await ensurePdfJsLoaded();
+              if (!ok) {
+                showToast('PDF reader load nahi ho paya. Internet connection check karein.', 'error');
+                return;
+              }
             }
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
             setQuickProgress(true, 'Reading PDF pages...', 15);
@@ -7948,7 +8111,11 @@
 
           let extracted = '';
           if (file.type === 'application/pdf' || lower.endsWith('.pdf')) {
-            if (typeof pdfjsLib === 'undefined') { showToast('PDF reader loading...', 'error'); return; }
+            if (typeof pdfjsLib === 'undefined') {
+              setSmartProgress(true, 'Loading PDF reader...', 5);
+              const ok = await ensurePdfJsLoaded();
+              if (!ok) { showToast('PDF reader load nahi ho paya. Internet connection check karein.', 'error'); return; }
+            }
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
             setSmartProgress(true, 'Analyzing PDF Table Grid...', 20);
             const buf = await file.arrayBuffer();
@@ -8333,6 +8500,8 @@
             const prevAdmPin = state.config && state.config.adminPin ? state.config.adminPin : '';
             const prevStfPin = state.config && state.config.staffPin ? state.config.staffPin : '';
             const prevPinEn = state.config ? Boolean(state.config.pinEnabled) : false;
+            const prevAdmHash = state.config && state.config.adminPinHash ? state.config.adminPinHash : '';
+            const prevStfHash = state.config && state.config.staffPinHash ? state.config.staffPinHash : '';
             if (!Array.isArray(parsed.students) && parsed.classStore) {
               const firstCls = (parsed.config.className || clsKeys[0] || 'SIXTH').toUpperCase();
               const chosen = parsed.classStore[firstCls] || parsed.classStore[clsKeys[0]];
@@ -8344,7 +8513,10 @@
             parsed.config.adminPin = parsed.config.adminPin || prevAdmPin;
             parsed.config.staffPin = parsed.config.staffPin || prevStfPin;
             if (parsed.config.pinEnabled === undefined) parsed.config.pinEnabled = prevPinEn;
+            parsed.config.adminPinHash = parsed.config.adminPinHash || prevAdmHash;
+            parsed.config.staffPinHash = parsed.config.staffPinHash || prevStfHash;
             state = parsed;
+            migrateLegacyPins();
             activeSubId = state.subjects && state.subjects[0] ? state.subjects[0].id : 'hin';
             selectedReportStudentId = state.students && state.students[0] ? state.students[0].id : '';
             selectedIdCardStudentId = state.students && state.students[0] ? state.students[0].id : '';
@@ -10191,6 +10363,7 @@
         }
 
         saveState();
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot(`Promote to ${targetCls}`, { targetCls });
         const targetPid = CLASS_TO_PATTERN[targetCls] || 'cls_6_8';
         const targetPat = PATTERNS[targetPid];
         if (!state.classStore) state.classStore = {};
@@ -10889,31 +11062,51 @@
         }
       }
 
-      document.getElementById('appLockForm').addEventListener('submit', (e) => {
+      let pinCheckBusy = false;
+      document.getElementById('appLockForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const entered = (document.getElementById('appLockPinInput').value || '').trim();
+        if (pinCheckBusy) return;
+        const inputEl = document.getElementById('appLockPinInput');
+        const entered = (inputEl.value || '').trim();
         const errEl = document.getElementById('appLockError');
-        const enteredHash = entered ? hashPinSync(entered) : '';
-        const isAdminMatch = entered && (
-          (state.config.adminPin && entered === String(state.config.adminPin).trim()) ||
-          (state.config.adminPinHash && enteredHash === state.config.adminPinHash)
-        );
-        const isStaffMatch = entered && (
-          (state.config.staffPin && entered === String(state.config.staffPin).trim()) ||
-          (state.config.staffPinHash && enteredHash === state.config.staffPinHash)
-        );
-        if (isAdminMatch) {
-          setUnlockedRole('admin');
-          applyPinLockUI();
-          showToast('Unlocked as Admin!');
-        } else if (isStaffMatch) {
-          setUnlockedRole('staff');
-          applyPinLockUI();
-          showToast('Unlocked as Staff (Marks & Students Mode)');
-        } else {
-          if (errEl) errEl.classList.remove('hidden');
-          document.getElementById('appLockPinInput').value = '';
-          document.getElementById('appLockPinInput').focus();
+        const defaultErrText = errEl ? (errEl.dataset.defaultText || (errEl.dataset.defaultText = errEl.textContent)) : '';
+        const showErr = (txt) => { if (errEl) { errEl.textContent = txt; errEl.classList.remove('hidden'); } };
+
+        const waitMs = pinLoginThrottle.remainingMs();
+        if (waitMs > 0) {
+          showErr('Bahut zyada galat try. ' + pinWaitText(waitMs) + ' baad dobara try karein.');
+          inputEl.value = '';
+          return;
+        }
+        if (!entered) { showErr(defaultErrText); return; }
+
+        pinCheckBusy = true;
+        try {
+          const cfg = state.config;
+          const adm = await matchPin(entered, cfg.adminPin, cfg.adminPinHash);
+          const stf = adm.ok ? { ok: false, upgrade: false } : await matchPin(entered, cfg.staffPin, cfg.staffPinHash);
+          if (adm.ok || stf.ok) {
+            pinLoginThrottle.clear();
+            // Old-format PIN (plain or h1_ hash)? Re-save it as a salted PBKDF2 hash and drop the plain copy.
+            if ((adm.ok ? adm : stf).upgrade && pinSecureHashAvailable()) {
+              try {
+                const newHash = await hashPinStrong(entered);
+                if (adm.ok) { cfg.adminPinHash = newHash; delete cfg.adminPin; }
+                else { cfg.staffPinHash = newHash; delete cfg.staffPin; }
+                saveState();
+              } catch (err) {}
+            }
+            setUnlockedRole(adm.ok ? 'admin' : 'staff');
+            applyPinLockUI();
+            showToast(adm.ok ? 'Unlocked as Admin!' : 'Unlocked as Staff (Marks & Students Mode)');
+          } else {
+            const f = pinLoginThrottle.fail();
+            showErr(f.waitMs > 0 ? 'Galat PIN! ' + pinWaitText(f.waitMs) + ' baad dobara try karein.' : defaultErrText);
+            inputEl.value = '';
+            inputEl.focus();
+          }
+        } finally {
+          pinCheckBusy = false;
         }
       });
 
@@ -10935,14 +11128,21 @@
           showToast('Cloud Secret Code is not configured on this device. Contact Admin.', 'error');
           return;
         }
+        const resetWaitMs = pinResetThrottle.remainingMs();
+        if (resetWaitMs > 0) {
+          showToast('Bahut zyada galat try. ' + pinWaitText(resetWaitMs) + ' baad dobara try karein.', 'error');
+          return;
+        }
         if (enteredSecret && enteredSecret === validSecret) {
+          pinResetThrottle.clear();
           state.config.pinEnabled = false;
           setUnlockedRole('admin');
           saveState();
           applyPinLockUI();
           showToast('PIN Lock reset! You can set a new PIN in Setup anytime.');
         } else {
-          showToast('Secret Code match nahi hua!', 'error');
+          const rf = pinResetThrottle.fail();
+          showToast(rf.waitMs > 0 ? 'Secret Code match nahi hua! ' + pinWaitText(rf.waitMs) + ' baad dobara try karein.' : 'Secret Code match nahi hua!', 'error');
         }
       });
 
@@ -11454,20 +11654,28 @@
         }
       }
 
-      document.getElementById('btnToggleMarksLock').addEventListener('click', () => {
+      document.getElementById('btnToggleMarksLock').addEventListener('click', async () => {
         const clsKey = (state.config.className || 'SIXTH').toUpperCase();
         if (!state.config.lockedClasses || typeof state.config.lockedClasses !== 'object') {
           state.config.lockedClasses = {};
         }
         const currentlyLocked = Boolean(state.config.lockedClasses[clsKey]);
         if (currentlyLocked) {
-          if (state.config.pinEnabled && state.config.adminPin) {
+          if (state.config.pinEnabled && (state.config.adminPin || state.config.adminPinHash)) {
+            const lockWaitMs = pinLoginThrottle.remainingMs();
+            if (lockWaitMs > 0) {
+              showToast('Bahut zyada galat try. ' + pinWaitText(lockWaitMs) + ' baad dobara try karein.', 'error');
+              return;
+            }
             const entered = prompt(`Class ${clsKey} ke locked marks kholne ke liye Admin PIN daalein:`);
             if (entered === null) return;
-            if (entered.trim() !== String(state.config.adminPin).trim()) {
+            const chk = await matchPin(entered, state.config.adminPin, state.config.adminPinHash);
+            if (!chk.ok) {
+              pinLoginThrottle.fail();
               showToast('Galat Admin PIN! Marks locked rahenge.', 'error');
               return;
             }
+            pinLoginThrottle.clear();
           }
           state.config.lockedClasses[clsKey] = false;
           logAuditAction('Marks Unlocked', `Class ${clsKey} marks unlocked for editing`);
@@ -11788,6 +11996,7 @@
         const startColIdx = rowInputs0.indexOf(target);
         if (startColIdx < 0) return;
 
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Paste Marks');
         let applied = 0;
         for (let r = 0; r < pastedRows.length; r++) {
           const tr = trs[startRowIdx + r];
@@ -12462,7 +12671,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.02-v23';
+      const APP_VERSION = '2026.12.02-v24';
       function showPwaUpdateBanner(newVer) {
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
@@ -12517,7 +12726,7 @@
 
       // ==================== ADVANCED: 1-CLICK UNDO STACK (Ctrl+Z) ====================
       const undoStack = [];
-      function pushUndoSnapshot(label) {
+      function pushUndoSnapshot(label, opts) {
         try {
           const snap = {
             label: label || 'Change',
@@ -12526,8 +12735,14 @@
             students: JSON.parse(JSON.stringify(state.students || [])),
             subjects: JSON.parse(JSON.stringify(state.subjects || []))
           };
+          if (opts && opts.targetCls) {
+            snap.targetCls = opts.targetCls;
+            snap.targetClassBackup = (state.classStore && state.classStore[opts.targetCls])
+              ? JSON.parse(JSON.stringify(state.classStore[opts.targetCls]))
+              : null;
+          }
           undoStack.push(snap);
-          if (undoStack.length > 12) undoStack.shift();
+          if (undoStack.length > 15) undoStack.shift();
           const uBtn = document.getElementById('btnQuickUndo');
           if (uBtn) { uBtn.classList.remove('hidden'); uBtn.title = `Undo: ${snap.label} (Ctrl+Z)`; }
         } catch (e) {}
@@ -12536,6 +12751,11 @@
       function performQuickUndo() {
         if (!undoStack.length) { showToast('Nothing to undo.', 'info'); return; }
         const snap = undoStack.pop();
+        if (snap.targetCls) {
+          if (!state.classStore) state.classStore = {};
+          if (snap.targetClassBackup) state.classStore[snap.targetCls] = snap.targetClassBackup;
+          else delete state.classStore[snap.targetCls];
+        }
         if (snap.className && snap.className !== state.config.className) switchToExactClass(snap.className);
         state.students = snap.students;
         state.subjects = snap.subjects;
@@ -12554,6 +12774,17 @@
           pushUndoSnapshot('Delete Student');
         }
       }, true);
+
+      // Hook Undo snapshot before marks cell edits (throttled per 4s burst so typing doesn't spam stack)
+      let _lastMarksUndoTs = 0;
+      document.getElementById('marksTableBody')?.addEventListener('beforeinput', (e) => {
+        if (!e.target || e.target.tagName !== 'INPUT') return;
+        const now = Date.now();
+        if (now - _lastMarksUndoTs > 4000) {
+          _lastMarksUndoTs = now;
+          pushUndoSnapshot('Marks Edit');
+        }
+      });
 
       // ==================== ADVANCED: LIVE SYSTEM HEALTH CHECK ====================
       function refreshSystemHealthUI() {
@@ -12587,11 +12818,16 @@
         const box = document.getElementById('globalSearchResults');
         if (!box) return;
         const q = String(query || '').trim().toLowerCase();
-        saveState();
+        // Read-only search: no saveState() here (it triggered an IndexedDB write + cloud push on every keystroke).
+        // The active class is read live from state.students; other classes come from classStore.
         const matches = [];
+        const activeKey = String(state.config.className || 'SIXTH').toUpperCase();
         const allCls = Object.keys(state.classStore || {});
+        if (!allCls.includes(activeKey)) allCls.push(activeKey);
         allCls.forEach((clsKey) => {
-          const list = (state.classStore[clsKey] && Array.isArray(state.classStore[clsKey].students)) ? state.classStore[clsKey].students : [];
+          const list = clsKey === activeKey
+            ? (Array.isArray(state.students) ? state.students : [])
+            : ((state.classStore[clsKey] && Array.isArray(state.classStore[clsKey].students)) ? state.classStore[clsKey].students : []);
           list.forEach((st) => {
             const hay = `${st.name || ''} ${st.father || ''} ${st.sr || ''} ${st.roll || ''} ${st.nic || ''} ${st.mobile || ''} ${clsKey}`.toLowerCase();
             if (!q || hay.includes(q)) matches.push({ clsKey, st });
@@ -12687,6 +12923,7 @@
         refreshBackupReminderUI();
         populateCloudSetupInputs();
         applyPinLockUI();
+        migrateLegacyPins();
         if (getCloudConfig().connected && getCloudConfig().auto) {
           setTimeout(checkCloudForUpdatesSilent, 1200);
         }
