@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.01-v7" />
+  <meta name="app-version" content="2026.12.02-v10" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -4770,8 +4770,51 @@
         polishExcelSheet(ws1, { orientation: 'landscape' });
         XLSX.utils.book_append_sheet(wb, ws1, 'Result Sheet');
 
-        const ws2 = XLSX.utils.aoa_to_sheet(sheet2);
-        polishExcelSheet(ws2, { orientation: 'landscape' });
+        const wbPat = getPattern();
+        const wbCoList = wbPat.coScholastic || [];
+        const _nVal = (v) => { const s = String(v ?? '').trim(); if (s === '') return ''; const n = Number(s); return isNaN(n) ? s : n; };
+        const { ws: ws2 } = buildResult26GroupedSheet({
+          title: String(state.config.schoolName || '').toUpperCase(),
+          subtitle: `CLASS: ${state.config.className} | DETAILED TERM MARKS (UNIT TESTS + HALF YEARLY + YEARLY + CO-SCHOLASTIC) | SESSION ${state.config.session}`,
+          pat: wbPat,
+          subjects: state.subjects,
+          coList: wbCoList,
+          idCols: [
+            { label: 'SR.\nNO.', wch: 9, align: 'center' },
+            { label: 'NIC CODE', wch: 13, align: 'center' },
+            { label: 'ROLL\nNO.', wch: 8.5, align: 'center' },
+            { label: 'NAME OF STUDENT', wch: 23, align: 'left' }
+          ],
+          extraEndCols: [
+            { label: `TOTAL\n(${grandMax})`, wch: 10.5, kind: 'grand' },
+            { label: 'PERCENT\n(%)', wch: 10, kind: 'hy_tot' },
+            { label: 'GRADE', wch: 8, kind: 'grade' },
+            { label: 'DIVISION', wch: 10, kind: 'calc' },
+            { label: 'RESULT', wch: 9, kind: 'calc' },
+            { label: 'RANK', wch: 7.5, kind: 'calc' }
+          ],
+          dataRows: computed.map((st) => {
+            const rRow = [st.sr || '', st.nic || '', st.roll, st.name];
+            state.subjects.forEach((s) => {
+              const sr = st.subResults[s.id];
+              const m = sr.m || {};
+              if (wbPat.hasTests) rRow.push(_nVal(m.t1), _nVal(m.t2), _nVal(m.t3), sr.testTotal);
+              if (wbPat.hyOralMax > 0) rRow.push(_nVal(m.hyO));
+              rRow.push(_nVal(m.hyW));
+              if (wbPat.hyOralMax > 0) rRow.push(sr.hyTotal);
+              rRow.push(sr.totalAtHy);
+              if (wbPat.yrOralMax > 0) rRow.push(_nVal(m.yrO));
+              rRow.push(_nVal(m.yrW), sr.yrTotal, sr.grandTotal, sr.grade);
+            });
+            wbCoList.forEach((item) => {
+              const ci = computeCoItem(st, item);
+              rRow.push(...ci.arr.map(_nVal), ci.total === '' ? '' : ci.total, ci.grade);
+            });
+            rRow.push(st.total, Number(st.pct.toFixed(2)), st.grade, st.division, st.status, st.rank ?? '-');
+            return rRow;
+          }),
+          colL: (ci) => XLSX.utils.encode_col(ci)
+        });
         XLSX.utils.book_append_sheet(wb, ws2, 'Detailed Term Marks');
 
         const ws3 = XLSX.utils.aoa_to_sheet(sheet3);
@@ -5024,6 +5067,230 @@
         return ws;
       }
 
+      // Universal RESULT-26 Style 3-Row Hierarchical Grouped Register Sheet Builder
+      // Exact Subject -> Term (TEST / HALF YEARLY / TOTAL AT HY / YEARLY / GRAND TOTAL / GRADE) -> Sub-Component layout
+      // with crisp borders, alternating subject header tints, editable input cell highlights, live formulas & A4 Landscape fit!
+      function buildResult26GroupedSheet({ title, subtitle, pat, subjects, coList, idCols, dataRows, extraEndCols, colL }) {
+        const bThin = {
+          top: { style: 'thin', color: { rgb: '334155' } },
+          bottom: { style: 'thin', color: { rgb: '334155' } },
+          left: { style: 'thin', color: { rgb: '334155' } },
+          right: { style: 'thin', color: { rgb: '334155' } }
+        };
+        const bMed = {
+          top: { style: 'medium', color: { rgb: '0F172A' } },
+          bottom: { style: 'medium', color: { rgb: '0F172A' } },
+          left: { style: 'medium', color: { rgb: '0F172A' } },
+          right: { style: 'medium', color: { rgb: '0F172A' } }
+        };
+
+        const ws = {};
+        const merges = [];
+        const colsMeta = [];
+        const rowsMeta = [];
+
+        const setC = (r, c, val, style) => {
+          const addr = XLSX.utils.encode_cell({ r, c });
+          if (val && typeof val === 'object' && val.f) ws[addr] = { f: val.f, s: style };
+          else if (typeof val === 'number') ws[addr] = { t: 'n', v: val, s: style };
+          else ws[addr] = { t: 's', v: val === undefined || val === null ? '' : String(val), s: style };
+        };
+        const fillS = (r1, c1, r2, c2, style) => {
+          for (let r = r1; r <= r2; r++) {
+            for (let c = c1; c <= c2; c++) {
+              const addr = XLSX.utils.encode_cell({ r, c });
+              if (!ws[addr]) ws[addr] = { t: 's', v: '', s: style };
+              else ws[addr].s = style;
+            }
+          }
+        };
+        const addM = (r1, c1, r2, c2) => {
+          if (r1 !== r2 || c1 !== c2) merges.push({ s: { r: r1, c: c1 }, e: { r: r2, c: c2 } });
+        };
+
+        const idHdrS = { font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '1B365D' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bThin };
+        const subTints = ['DBEAFE', 'DCFCE7', 'FEF3C7', 'FCE7F3', 'E0E7FF', 'CCFBF1', 'F3E8FF', 'FFEDD5'];
+        const termS = { font: { name: 'Calibri', sz: 9.5, bold: true, color: { rgb: '0F172A' } }, fill: { fgColor: { rgb: 'E2E8F0' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bThin };
+        const subCompS = { font: { name: 'Calibri', sz: 9, bold: true, color: { rgb: '1E293B' } }, fill: { fgColor: { rgb: 'F1F5F9' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bThin };
+        const hyHiS = { font: { name: 'Calibri', sz: 9.5, bold: true, color: { rgb: '1E1B4B' } }, fill: { fgColor: { rgb: 'E0E7FF' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bThin };
+        const grdHiS = { font: { name: 'Calibri', sz: 9.5, bold: true, color: { rgb: '0F172A' } }, fill: { fgColor: { rgb: 'CBD5E1' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bThin };
+        const coHdrS = { font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: '4C1D95' } }, fill: { fgColor: { rgb: 'EDE9FE' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bThin };
+        const sumHdrS = { font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '0F766E' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bThin };
+
+        // Header rows are r=3 (Subject), r=4 (Term), r=5 (Sub-Component) -> Data starts at r=6 (Excel Row 7)
+        const rL1 = 3, rL2 = 4, rL3 = 5;
+        let c = 0;
+
+        // 1. Identity columns (merged vertically across rL1..rL3)
+        idCols.forEach((ic) => {
+          setC(rL1, c, ic.label, idHdrS);
+          fillS(rL1, c, rL3, c, idHdrS);
+          addM(rL1, c, rL3, c);
+          colsMeta.push({ wch: ic.wch || 12, kind: 'id', align: ic.align || 'center' });
+          c++;
+        });
+
+        // 2. Subject Grouped Columns
+        const subColMap = {};
+        const tSumMax = (pat.t1Max || 0) + (pat.t2Max || 0) + (pat.t3Max || 0);
+        const hySumMax = (pat.hyOralMax || 0) + (pat.hyWrittenMax || 0);
+        const hyTotMax = pat.hyTotalMax || 100;
+        const yrTotMax = pat.yrTotalMax || 100;
+        const subMax = pat.subjectMax || 200;
+
+        subjects.forEach((sub, sIdx) => {
+          const sStart = c;
+          const info = {};
+          const tint = subTints[sIdx % subTints.length];
+          const sHdrStyle = { font: { name: 'Calibri', sz: 10.5, bold: true, color: { rgb: '0F172A' } }, fill: { fgColor: { rgb: tint } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bThin };
+
+          if (pat.hasTests) {
+            const tStart = c;
+            info.t1 = c++; setC(rL3, info.t1, `1st\n(${pat.t1Max})`, subCompS); colsMeta.push({ wch: 7.5, kind: 'input' });
+            info.t2 = c++; setC(rL3, info.t2, `2nd\n(${pat.t2Max})`, subCompS); colsMeta.push({ wch: 7.5, kind: 'input' });
+            info.t3 = c++; setC(rL3, info.t3, `3rd\n(${pat.t3Max})`, subCompS); colsMeta.push({ wch: 7.5, kind: 'input' });
+            info.tTot = c++; setC(rL3, info.tTot, `TOTAL\n(${tSumMax})`, termS); colsMeta.push({ wch: 8.5, kind: 'calc' });
+            setC(rL2, tStart, 'TEST', termS); fillS(rL2, tStart, rL2, info.tTot, termS); addM(rL2, tStart, rL2, info.tTot);
+          }
+
+          const hyStart = c;
+          if (pat.hyOralMax > 0) {
+            info.hyO = c++; setC(rL3, info.hyO, `ORAL\n(${pat.hyOralMax})`, subCompS); colsMeta.push({ wch: 8, kind: 'input' });
+          }
+          info.hyW = c++; setC(rL3, info.hyW, `WRITTEN\n(${pat.hyWrittenMax})`, subCompS); colsMeta.push({ wch: 9.5, kind: 'input' });
+          if (pat.hyOralMax > 0) {
+            info.hyTot = c++; setC(rL3, info.hyTot, `TOTAL\n(${hySumMax})`, termS); colsMeta.push({ wch: 8.5, kind: 'calc' });
+          }
+          setC(rL2, hyStart, `HALF YEARLY`, termS); fillS(rL2, hyStart, rL2, c - 1, termS); addM(rL2, hyStart, rL2, c - 1);
+
+          info.totAtHy = c++;
+          setC(rL2, info.totAtHy, `TOTAL AT HY\n(${hyTotMax})`, hyHiS);
+          fillS(rL2, info.totAtHy, rL3, info.totAtHy, hyHiS);
+          addM(rL2, info.totAtHy, rL3, info.totAtHy);
+          colsMeta.push({ wch: 10.5, kind: 'hy_tot' });
+
+          const yrStart = c;
+          if (pat.yrOralMax > 0) {
+            info.yrO = c++; setC(rL3, info.yrO, `ORAL\n(${pat.yrOralMax})`, subCompS); colsMeta.push({ wch: 8, kind: 'input' });
+          }
+          info.yrW = c++; setC(rL3, info.yrW, `WRITTEN\n(${pat.yrWrittenMax})`, subCompS); colsMeta.push({ wch: 9.5, kind: 'input' });
+          info.yrTot = c++; setC(rL3, info.yrTot, `TOTAL\n(${yrTotMax})`, termS); colsMeta.push({ wch: 8.5, kind: 'calc' });
+          setC(rL2, yrStart, 'YEARLY', termS); fillS(rL2, yrStart, rL2, info.yrTot, termS); addM(rL2, yrStart, rL2, info.yrTot);
+
+          info.grand = c++;
+          setC(rL2, info.grand, `GRAND TOTAL\n(${subMax})`, grdHiS);
+          fillS(rL2, info.grand, rL3, info.grand, grdHiS);
+          addM(rL2, info.grand, rL3, info.grand);
+          colsMeta.push({ wch: 11, kind: 'grand' });
+
+          info.grade = c++;
+          setC(rL2, info.grade, 'GRADE', termS);
+          fillS(rL2, info.grade, rL3, info.grade, termS);
+          addM(rL2, info.grade, rL3, info.grade);
+          colsMeta.push({ wch: 7.5, kind: 'grade' });
+
+          setC(rL1, sStart, sub.name.toUpperCase(), sHdrStyle);
+          fillS(rL1, sStart, rL1, c - 1, sHdrStyle);
+          addM(rL1, sStart, rL1, c - 1);
+          subColMap[sub.id] = info;
+        });
+
+        // 3. Co-Scholastic Evaluation Grouped Columns
+        const coColMap = {};
+        coList.forEach((item) => {
+          const coStart = c;
+          const ci = { vals: [] };
+          ['I', 'II', 'III', 'IV', 'V'].forEach((rom) => {
+            ci.vals.push(c);
+            setC(rL2, c, rom, subCompS);
+            fillS(rL2, c, rL3, c, subCompS);
+            addM(rL2, c, rL3, c);
+            colsMeta.push({ wch: 6.5, kind: 'input' });
+            c++;
+          });
+          ci.tot = c++;
+          setC(rL2, ci.tot, 'TOTAL', hyHiS); fillS(rL2, ci.tot, rL3, ci.tot, hyHiS); addM(rL2, ci.tot, rL3, ci.tot);
+          colsMeta.push({ wch: 8, kind: 'hy_tot' });
+          ci.grade = c++;
+          setC(rL2, ci.grade, 'GRADE', termS); fillS(rL2, ci.grade, rL3, ci.grade, termS); addM(rL2, ci.grade, rL3, ci.grade);
+          colsMeta.push({ wch: 7.5, kind: 'grade' });
+
+          setC(rL1, coStart, item.toUpperCase(), coHdrS);
+          fillS(rL1, coStart, rL1, c - 1, coHdrS);
+          addM(rL1, coStart, rL1, c - 1);
+          coColMap[item] = ci;
+        });
+
+        // 4. Optional Overall Summary Columns (used in All-Classes Master Excel)
+        if (Array.isArray(extraEndCols) && extraEndCols.length > 0) {
+          const exStart = c;
+          extraEndCols.forEach((ec) => {
+            setC(rL2, c, ec.label, sumHdrS);
+            fillS(rL2, c, rL3, c, sumHdrS);
+            addM(rL2, c, rL3, c);
+            colsMeta.push({ wch: ec.wch || 11, kind: ec.kind || 'calc', align: ec.align || 'center' });
+            c++;
+          });
+          setC(rL1, exStart, 'OVERALL RESULT SUMMARY', sumHdrS);
+          fillS(rL1, exStart, rL1, c - 1, sumHdrS);
+          addM(rL1, exStart, rL1, c - 1);
+        }
+
+        const totalCols = c;
+
+        // Top Navy Banner (Row 0 & Row 1)
+        const banTitleS = { font: { name: 'Calibri', sz: 14, bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '1B365D' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bMed };
+        const banSubS = { font: { name: 'Calibri', sz: 10, bold: false, color: { rgb: 'DCE6F2' } }, fill: { fgColor: { rgb: '1B365D' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bThin };
+        setC(0, 0, title, banTitleS); fillS(0, 1, 0, totalCols - 1, banTitleS); addM(0, 0, 0, totalCols - 1);
+        setC(1, 0, subtitle, banSubS); fillS(1, 1, 1, totalCols - 1, banSubS); addM(1, 0, 1, totalCols - 1);
+        rowsMeta[0] = { hpt: 28 };
+        rowsMeta[1] = { hpt: 20 };
+        rowsMeta[2] = { hpt: 8 };
+        rowsMeta[rL1] = { hpt: 23 };
+        rowsMeta[rL2] = { hpt: 21 };
+        rowsMeta[rL3] = { hpt: 26 };
+
+        // 5. Write Data Rows (starting at r=6 -> Excel Row 7)
+        const rowsList = typeof dataRows === 'function' ? dataRows(subColMap, coColMap, 7) : dataRows;
+        rowsList.forEach((rowArr, idx) => {
+          const r = 6 + idx;
+          const isZebra = idx % 2 === 1;
+          rowArr.forEach((val, ci) => {
+            const cm = colsMeta[ci] || { kind: 'calc', align: 'center' };
+            let bg = isZebra ? 'F8FAFC' : 'FFFFFF';
+            let fg = '0F172A';
+            let bold = false;
+            if (cm.kind === 'input') { bg = isZebra ? 'FEFCE8' : 'FFFBEB'; }
+            else if (cm.kind === 'hy_tot') { bg = 'EEF2FF'; fg = '1E1B4B'; bold = true; }
+            else if (cm.kind === 'grand') { bg = 'F1F5F9'; fg = '0F172A'; bold = true; }
+            else if (cm.kind === 'grade') { fg = '047857'; bold = true; }
+            else if (cm.kind === 'calc') { bold = true; }
+            else if (cm.kind === 'id' && ci === 0) { bold = true; }
+
+            const strVal = (val && typeof val === 'object') ? '' : String(val ?? '').trim().toUpperCase();
+            if (strVal === 'PASS') { fg = '15803D'; bold = true; }
+            else if (strVal === 'FAIL' || strVal === 'F') { fg = 'B91C1C'; bold = true; }
+
+            setC(r, ci, val, {
+              font: { name: 'Calibri', sz: 10, bold, color: { rgb: fg } },
+              fill: { fgColor: { rgb: bg } },
+              alignment: { horizontal: cm.align || 'center', vertical: 'center' },
+              border: bThin
+            });
+          });
+          rowsMeta[r] = { hpt: 20 };
+        });
+
+        ws['!ref'] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: Math.max(5, 5 + rowsList.length), c: totalCols - 1 } });
+        ws['!merges'] = merges;
+        ws['!cols'] = colsMeta.map((cm) => ({ wch: cm.wch }));
+        ws['!rows'] = rowsMeta;
+        ws['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 0, horizontalCentered: true };
+        ws['!margins'] = { left: 0.25, right: 0.25, top: 0.35, bottom: 0.35, header: 0.15, footer: 0.15 };
+
+        return { ws, subColMap, coColMap, dataStartRow: 7 };
+      }
+
       // Export ALL Saved Classes into ONE Combined School Excel Workbook!
       function exportAllClassesExcel() {
         if (typeof XLSX === 'undefined') { showToast('Excel library is loading...', 'error'); return; }
@@ -5092,28 +5359,61 @@
             ]);
           });
 
-          const resRows = [
-            [state.config.schoolName],
-            [`Class: ${clsKey} | Session ${state.config.session} | Total Students: ${computed.length}`],
-            [],
-            [
-              'SR No', 'NIC Code', 'Roll No', 'Student Name', "Father's Name", "Mother's Name", 'DOB', 'Mobile No.', 'Address',
-              ...state.subjects.map((s) => `${s.name} (${getPattern().subjectMax || 200})`),
-              `Total (${grandMax})`, 'Percentage (%)', 'Grade', 'Division', 'Result', 'Rank', 'Attendance'
-            ]
-          ];
-          computed.forEach((st) => {
-            resRows.push([
-              st.sr || '', st.nic || '', st.roll, st.name, st.father || '', st.mother || '', st.dob || '', st.mobile || '', st.address || '',
-              ...state.subjects.map((s) => st.subResults[s.id].grandTotal),
-              st.total, Number(st.pct.toFixed(2)), st.grade, st.division, st.status, st.rank ?? '-', st.attendance || ''
-            ]);
+          const clsPat = getPattern();
+          const clsCoList = clsPat.coScholastic || [];
+          const _numVal = (v) => {
+            const s = String(v ?? '').trim();
+            if (s === '') return '';
+            const n = Number(s);
+            return isNaN(n) ? s : n;
+          };
+          const { ws } = buildResult26GroupedSheet({
+            title: String(state.config.schoolName || '').toUpperCase(),
+            subtitle: `CLASS: ${clsKey} | COMPLETE RESULT REGISTER (UNIT TESTS + HALF YEARLY + YEARLY + CO-SCHOLASTIC) | SESSION ${state.config.session} | TOTAL: ${computed.length} STUDENTS`,
+            pat: clsPat,
+            subjects: state.subjects,
+            coList: clsCoList,
+            idCols: [
+              { label: 'SR.\nNO.', wch: 9, align: 'center' },
+              { label: 'NIC CODE', wch: 13, align: 'center' },
+              { label: 'ROLL\nNO.', wch: 8.5, align: 'center' },
+              { label: 'NAME OF STUDENT', wch: 23, align: 'left' },
+              { label: "FATHER'S NAME", wch: 21, align: 'left' },
+              { label: "MOTHER'S NAME", wch: 20, align: 'left' },
+              { label: 'DATE OF\nBIRTH', wch: 12, align: 'center' }
+            ],
+            extraEndCols: [
+              { label: `TOTAL\n(${grandMax})`, wch: 10.5, kind: 'grand' },
+              { label: 'PERCENT\n(%)', wch: 10, kind: 'hy_tot' },
+              { label: 'GRADE', wch: 8, kind: 'grade' },
+              { label: 'DIVISION', wch: 10, kind: 'calc' },
+              { label: 'RESULT', wch: 9, kind: 'calc' },
+              { label: 'RANK', wch: 7.5, kind: 'calc' },
+              { label: 'ATTENDANCE', wch: 12, kind: 'calc' }
+            ],
+            dataRows: computed.map((st) => {
+              const rRow = [st.sr || '', st.nic || '', st.roll, st.name, st.father || '', st.mother || '', st.dob || ''];
+              state.subjects.forEach((s) => {
+                const sr = st.subResults[s.id];
+                const m = sr.m || {};
+                if (clsPat.hasTests) rRow.push(_numVal(m.t1), _numVal(m.t2), _numVal(m.t3), sr.testTotal);
+                if (clsPat.hyOralMax > 0) rRow.push(_numVal(m.hyO));
+                rRow.push(_numVal(m.hyW));
+                if (clsPat.hyOralMax > 0) rRow.push(sr.hyTotal);
+                rRow.push(sr.totalAtHy);
+                if (clsPat.yrOralMax > 0) rRow.push(_numVal(m.yrO));
+                rRow.push(_numVal(m.yrW), sr.yrTotal, sr.grandTotal, sr.grade);
+              });
+              clsCoList.forEach((item) => {
+                const ci = computeCoItem(st, item);
+                rRow.push(...ci.arr.map(_numVal), ci.total === '' ? '' : ci.total, ci.grade);
+              });
+              rRow.push(st.total, Number(st.pct.toFixed(2)), st.grade, st.division, st.status, st.rank ?? '-', st.attendance || '');
+              return rRow;
+            }),
+            colL: (ci) => XLSX.utils.encode_col(ci)
           });
-
           const safeTabName = clsKey.replace(/[\\/?*[\]:]/g, '_').slice(0, 31);
-          const ws = XLSX.utils.aoa_to_sheet(resRows);
-          ws['!cols'] = [{ wch: 9 }, { wch: 15 }, { wch: 9 }, { wch: 22 }, { wch: 20 }, { wch: 20 }, { wch: 12 }, { wch: 13 }, { wch: 18 }];
-          polishExcelSheet(ws, { orientation: 'landscape' });
           classSheets.push({ name: safeTabName, ws });
         });
 
@@ -5173,46 +5473,7 @@
         polishExcelSheet(ws1, { orientation: 'landscape' });
         XLSX.utils.book_append_sheet(wb, ws1, 'Students Details');
 
-        // ==================== SHEET 2: MARKING SHEET (EDITABLE MARKS + LIVE FORMULAS) ====================
-        const mHeader = ['SR NO.', 'NIC CODE', 'ROLL NO.', 'STUDENT NAME'];
-        const subColMap = {}; // track exact column indices for each subject's components & grand total
-        let cIdx = 4;
-        state.subjects.forEach((sub) => {
-          const info = {};
-          if (pat.hasTests) {
-            info.t1 = cIdx++; mHeader.push(`${sub.name} T1 (${pat.t1Max})`);
-            info.t2 = cIdx++; mHeader.push(`${sub.name} T2 (${pat.t2Max})`);
-            info.t3 = cIdx++; mHeader.push(`${sub.name} T3 (${pat.t3Max})`);
-            info.tTot = cIdx++; mHeader.push(`${sub.name} Test Tot (30)`);
-          }
-          if (pat.hyOralMax > 0) { info.hyO = cIdx++; mHeader.push(`${sub.name} HY Oral (${pat.hyOralMax})`); }
-          info.hyW = cIdx++; mHeader.push(`${sub.name} HY Written (${pat.hyWrittenMax})`);
-          if (pat.hyOralMax > 0) { info.hyTot = cIdx++; mHeader.push(`${sub.name} HY Tot (${pat.hyOralMax + pat.hyWrittenMax})`); }
-          info.totAtHy = cIdx++; mHeader.push(`${sub.name} Total HY (${getPattern().hyTotalMax || 100})`);
-          if (pat.yrOralMax > 0) { info.yrO = cIdx++; mHeader.push(`${sub.name} Yr Oral (${pat.yrOralMax})`); }
-          info.yrW = cIdx++; mHeader.push(`${sub.name} Yr Written (${pat.yrWrittenMax})`);
-          info.yrTot = cIdx++; mHeader.push(`${sub.name} Yr Tot (${getPattern().yrTotalMax || 100})`);
-          info.grand = cIdx++; mHeader.push(`${sub.name} Grand (${getPattern().subjectMax || 200})`);
-          info.grade = cIdx++; mHeader.push(`${sub.name} Grade`);
-          subColMap[sub.id] = info;
-        });
-
-        const coColMap = {};
-        coList.forEach((item) => {
-          const ci = { vals: [] };
-          for (let k = 1; k <= 5; k++) { ci.vals.push(cIdx++); mHeader.push(`${item} ${['I','II','III','IV','V'][k-1]}`); }
-          ci.tot = cIdx++; mHeader.push(`${item} Total`);
-          ci.grade = cIdx++; mHeader.push(`${item} Grade`);
-          coColMap[item] = ci;
-        });
-
-        const s2 = [
-          [state.config.schoolName],
-          [`MARKING SHEET (EDITABLE) | CLASS: ${state.config.className} | SESSION: ${state.config.session}`],
-          ['Edit yellow/input marks below — Totals, Grades, Master Sheet & Report Card recalculate automatically!'],
-          mHeader
-        ];
-
+        // ==================== SHEET 2: MARKING SHEET (EXACT RESULT-26 3-ROW GROUPED LAYOUT + LIVE FORMULAS!) ====================
         const numOrRaw = (v) => {
           const str = String(v ?? '').trim();
           if (str === '') return '';
@@ -5220,80 +5481,110 @@
           return isNaN(n) ? str : n;
         };
 
-        sorted.forEach((st, idx) => {
-          const r = dataStartRow + idx;
-          const row = [
-            { f: `'Students Details'!A${r}` },
-            { f: `'Students Details'!B${r}` },
-            { f: `'Students Details'!D${r}` },
-            { f: `'Students Details'!E${r}` }
-          ];
-          state.subjects.forEach((sub) => {
-            const m = ensureSubjectMarks(st, sub.id);
-            const info = subColMap[sub.id];
-            if (pat.hasTests) {
-              row.push(numOrRaw(m.t1), numOrRaw(m.t2), numOrRaw(m.t3));
-              row.push({ f: `SUM(${colL(info.t1)}${r}:${colL(info.t3)}${r})` });
-            }
-            if (pat.hyOralMax > 0) row.push(numOrRaw(m.hyO));
-            row.push(numOrRaw(m.hyW));
-            if (pat.hyOralMax > 0) {
-              row.push({ f: `SUM(${colL(info.hyO)}${r},${colL(info.hyW)}${r})` });
-            }
-            // Total at HY (100)
-            const hyRef = pat.hyOralMax > 0 ? `${colL(info.hyTot)}${r}` : `${colL(info.hyW)}${r}`;
-            row.push({ f: pat.hasTests ? `${colL(info.tTot)}${r}+${hyRef}` : `${hyRef}` });
+        const _gsS2 = getGradeScale();
+        const _smS2 = pat.subjectMax || 200;
+        const _aCutS2 = Number(((_gsS2.a / 200) * _smS2).toFixed(2));
+        const _bCutS2 = Number(((_gsS2.b / 200) * _smS2).toFixed(2));
+        const _cCutS2 = Number(((_gsS2.c / 200) * _smS2).toFixed(2));
+        const _dCutS2 = Number(((_gsS2.d / 200) * _smS2).toFixed(2));
 
-            if (pat.yrOralMax > 0) row.push(numOrRaw(m.yrO));
-            row.push(numOrRaw(m.yrW));
-            row.push({ f: pat.yrOralMax > 0 ? `SUM(${colL(info.yrO)}${r},${colL(info.yrW)}${r})` : `${colL(info.yrW)}${r}` });
+        const builtMk = buildResult26GroupedSheet({
+          title: String(state.config.schoolName || '').toUpperCase(),
+          subtitle: `MARKING SHEET (EDIT YELLOW CELLS) | CLASS: ${state.config.className} | SESSION: ${state.config.session} — Totals, Grades, Master Sheet & Report Card auto-update!`,
+          pat,
+          subjects: state.subjects,
+          coList,
+          idCols: [
+            { label: 'SR.\nNO.', wch: 9, align: 'center' },
+            { label: 'NIC CODE', wch: 14, align: 'center' },
+            { label: 'ROLL\nNO.', wch: 9, align: 'center' },
+            { label: 'NAME OF STUDENT', wch: 24, align: 'left' }
+          ],
+          extraEndCols: [],
+          dataRows: (subMap, coMap, mkStart) => sorted.map((st, idx) => {
+            const sdR = dataStartRow + idx;
+            const r = mkStart + idx;
+            const row = [
+              { f: `'Students Details'!A${sdR}` },
+              { f: `'Students Details'!B${sdR}` },
+              { f: `'Students Details'!D${sdR}` },
+              { f: `'Students Details'!E${sdR}` }
+            ];
+            state.subjects.forEach((sub) => {
+              const m = ensureSubjectMarks(st, sub.id);
+              const info = subMap[sub.id];
+              if (pat.hasTests) {
+                row.push(numOrRaw(m.t1), numOrRaw(m.t2), numOrRaw(m.t3));
+                row.push({ f: `SUM(${colL(info.t1)}${r}:${colL(info.t3)}${r})` });
+              }
+              if (pat.hyOralMax > 0) row.push(numOrRaw(m.hyO));
+              row.push(numOrRaw(m.hyW));
+              if (pat.hyOralMax > 0) {
+                row.push({ f: `SUM(${colL(info.hyO)}${r},${colL(info.hyW)}${r})` });
+              }
+              const hyRef = pat.hyOralMax > 0 ? `${colL(info.hyTot)}${r}` : `${colL(info.hyW)}${r}`;
+              row.push({ f: pat.hasTests ? `${colL(info.tTot)}${r}+${hyRef}` : `${hyRef}` });
 
-            // Grand Total (200) & Grade
-            row.push({ f: `${colL(info.totAtHy)}${r}+${colL(info.yrTot)}${r}` });
-            const gCell = `${colL(info.grand)}${r}`;
-            const _gs = getGradeScale(); const _sm = getPattern().subjectMax || 200; const _aCut = Number(((_gs.a / 200) * _sm).toFixed(2)); const _bCut = Number(((_gs.b / 200) * _sm).toFixed(2)); const _cCut = Number(((_gs.c / 200) * _sm).toFixed(2)); const _dCut = Number(((_gs.d / 200) * _sm).toFixed(2)); row.push({ f: `IF(${gCell}>=${_aCut},"A",IF(${gCell}>=${_bCut},"B",IF(${gCell}>=${_cCut},"C",IF(${gCell}>=${_dCut},"D","F"))))` });
-          });
+              if (pat.yrOralMax > 0) row.push(numOrRaw(m.yrO));
+              row.push(numOrRaw(m.yrW));
+              row.push({ f: pat.yrOralMax > 0 ? `SUM(${colL(info.yrO)}${r},${colL(info.yrW)}${r})` : `${colL(info.yrW)}${r}` });
 
-          coList.forEach((item) => {
-            const arr = ensureCoMarks(st, item);
-            const ci = coColMap[item];
-            arr.forEach((v) => row.push(numOrRaw(v)));
-            row.push({ f: `SUM(${colL(ci.vals[0])}${r}:${colL(ci.vals[4])}${r})` });
-            const tCell = `${colL(ci.tot)}${r}`;
-            row.push({ f: `IF(${tCell}>=90,"A+",IF(${tCell}>=75,"A",IF(${tCell}>=60,"B",IF(${tCell}>=45,"C","D"))))` });
-          });
-          s2.push(row);
+              row.push({ f: `${colL(info.totAtHy)}${r}+${colL(info.yrTot)}${r}` });
+              const gCell = `${colL(info.grand)}${r}`;
+              row.push({ f: `IF(${gCell}>=${_aCutS2},"A",IF(${gCell}>=${_bCutS2},"B",IF(${gCell}>=${_cCutS2},"C",IF(${gCell}>=${_dCutS2},"D","F"))))` });
+            });
+            coList.forEach((item) => {
+              const arr = ensureCoMarks(st, item);
+              const ci = coMap[item];
+              arr.forEach((v) => row.push(numOrRaw(v)));
+              row.push({ f: `IF(COUNT(${colL(ci.vals[0])}${r}:${colL(ci.vals[4])}${r})=0,"",SUM(${colL(ci.vals[0])}${r}:${colL(ci.vals[4])}${r}))` });
+              const tCell = `${colL(ci.tot)}${r}`;
+              row.push({ f: `IF(${tCell}="","—",IF(${tCell}>=90,"A+",IF(${tCell}>=75,"A",IF(${tCell}>=60,"B",IF(${tCell}>=45,"C","D")))))` });
+            });
+            return row;
+          }),
+          colL
         });
-
-        const ws2 = XLSX.utils.aoa_to_sheet(s2);
-        ws2['!cols'] = [{ wch: 9 }, { wch: 14 }, { wch: 9 }, { wch: 22 }, ...mHeader.slice(4).map(() => ({ wch: 13 }))];
-        polishExcelSheet(ws2, { orientation: 'landscape' });
+        const ws2 = builtMk.ws;
+        const subColMap = builtMk.subColMap;
+        const coColMap = builtMk.coColMap;
+        const mkStartRow = builtMk.dataStartRow; // 7
+        const mkEndRow = mkStartRow + nSt - 1;
         XLSX.utils.book_append_sheet(wb, ws2, 'Marking Sheet');
 
-        // ==================== SHEET 3: MASTER SHEET (AUTO-CALCULATED BROADSHEET) ====================
-        const msHeader = [
-          'SR NO.', 'NIC CODE', 'ROLL NO.', 'STUDENT NAME', "FATHER'S NAME", "MOTHER'S NAME", 'DOB',
-          ...state.subjects.map((sub) => `${sub.name} (${getPattern().subjectMax || 200})`),
-          'TOTAL OBTAINED', 'MAX MARKS', 'PERCENTAGE (%)', 'GRADE', 'DIVISION', 'RESULT', 'RANK', 'ATTENDANCE'
-        ];
-        const firstSubCol = 7;
-        const lastSubCol = firstSubCol + state.subjects.length - 1;
-        const totObtCol = lastSubCol + 1;
-        const maxCol = totObtCol + 1;
-        const pctCol = maxCol + 1;
-        const grdCol = pctCol + 1;
-        const divCol = grdCol + 1;
-        const resCol = divCol + 1;
-        const rnkCol = resCol + 1;
-        const attCol = rnkCol + 1;
+        // ==================== SHEET 3: MASTER SHEET (FULL UNIT + HY + YEARLY + CO-SCHOLASTIC + SUMMARY) ====================
+        const msHeader = ['SR NO.', 'NIC CODE', 'ROLL NO.', 'STUDENT NAME', "FATHER'S NAME", "MOTHER'S NAME", 'DOB'];
+        const msGrandCols = [];
+        let msCol = 7;
+        state.subjects.forEach((sub) => {
+          if (pat.hasTests) { msHeader.push(`${sub.name} Tests (${pat.t1Max + pat.t2Max + pat.t3Max})`); msCol++; }
+          msHeader.push(`${sub.name} HY (${pat.hyTotalMax || 100})`); msCol++;
+          msHeader.push(`${sub.name} Yearly (${pat.yrTotalMax || 100})`); msCol++;
+          msHeader.push(`${sub.name} Total (${pat.subjectMax || 200})`); msGrandCols.push(msCol); msCol++;
+          msHeader.push(`${sub.name} Grade`); msCol++;
+        });
+        coList.forEach((item) => {
+          msHeader.push(`${item} Total`); msCol++;
+          msHeader.push(`${item} Grade`); msCol++;
+        });
+        const totObtCol = msCol++; msHeader.push('TOTAL OBTAINED');
+        const maxCol = msCol++; msHeader.push('MAX MARKS');
+        const pctCol = msCol++; msHeader.push('PERCENTAGE (%)');
+        const grdCol = msCol++; msHeader.push('GRADE');
+        const divCol = msCol++; msHeader.push('DIVISION');
+        const resCol = msCol++; msHeader.push('RESULT');
+        const rnkCol = msCol++; msHeader.push('RANK');
+        const attCol = msCol++; msHeader.push('ATTENDANCE');
 
         const s3 = [
           [state.config.schoolName],
-          [`${state.config.schoolAddress} | MASTER RESULT SHEET | CLASS: ${state.config.className} | SESSION: ${state.config.session}`],
-          ['Fully auto-linked to Students Details & Marking Sheet — edits anywhere update this Master Sheet automatically!'],
+          [`${state.config.schoolAddress} | MASTER RESULT SHEET (UNIT TESTS + HALF YEARLY + YEARLY + CO-SCHOLASTIC) | CLASS: ${state.config.className} | SESSION: ${state.config.session}`],
+          ['Fully auto-linked to Students Details & Marking Sheet — edits anywhere update this Master Sheet & Report Card automatically!'],
           msHeader
         ];
 
+        const _gsPassPct = getGradeScale().d / 2;
+        const _gsPct = getGradeScale();
         sorted.forEach((_, idx) => {
           const r = dataStartRow + idx;
           const row = [
@@ -5305,25 +5596,37 @@
             { f: `'Students Details'!G${r}` },
             { f: `'Students Details'!H${r}` }
           ];
+          const mkR = mkStartRow + idx;
           state.subjects.forEach((sub) => {
-            row.push({ f: `'Marking Sheet'!${colL(subColMap[sub.id].grand)}${r}` });
+            const info = subColMap[sub.id];
+            if (pat.hasTests) row.push({ f: `'Marking Sheet'!${colL(info.tTot)}${mkR}` });
+            row.push({ f: `'Marking Sheet'!${colL(info.totAtHy)}${mkR}` });
+            row.push({ f: `'Marking Sheet'!${colL(info.yrTot)}${mkR}` });
+            row.push({ f: `'Marking Sheet'!${colL(info.grand)}${mkR}` });
+            row.push({ f: `'Marking Sheet'!${colL(info.grade)}${mkR}` });
           });
-          row.push({ f: `SUM(${colL(firstSubCol)}${r}:${colL(lastSubCol)}${r})` });
+          coList.forEach((item) => {
+            const ci = coColMap[item];
+            row.push({ f: `'Marking Sheet'!${colL(ci.tot)}${mkR}` });
+            row.push({ f: `'Marking Sheet'!${colL(ci.grade)}${mkR}` });
+          });
+          const sumExpr = msGrandCols.map((c) => `${colL(c)}${r}`).join('+');
+          row.push({ f: sumExpr || '0' });
           row.push(grandMax);
           row.push({ f: `ROUND(${colL(totObtCol)}${r}/${colL(maxCol)}${r}*100,2)` });
           const pRef = `${colL(pctCol)}${r}`;
-          const _gsPct = getGradeScale(); row.push({ f: `IF(${pRef}>=${_gsPct.a / 2},"A",IF(${pRef}>=${_gsPct.b / 2},"B",IF(${pRef}>=${_gsPct.c / 2},"C",IF(${pRef}>=${_gsPct.d / 2},"D","F"))))` });
-          row.push({ f: `IF(${pRef}>=60,"FIRST",IF(${pRef}>=50,"SECOND",IF(${pRef}>=${getGradeScale().d / 2},"THIRD","FAIL")))` });
-          row.push({ f: `IF(${pRef}>=31,"PASS","FAIL")` });
+          row.push({ f: `IF(${pRef}>=${_gsPct.a / 2},"A",IF(${pRef}>=${_gsPct.b / 2},"B",IF(${pRef}>=${_gsPct.c / 2},"C",IF(${pRef}>=${_gsPct.d / 2},"D","F"))))` });
+          row.push({ f: `IF(${pRef}>=60,"FIRST",IF(${pRef}>=50,"SECOND",IF(${pRef}>=${_gsPassPct},"THIRD","FAIL")))` });
+          row.push({ f: `IF(${pRef}>=${_gsPassPct},"PASS","FAIL")` });
           row.push({ f: `RANK(${colL(totObtCol)}${r},$${colL(totObtCol)}$${dataStartRow}:$${colL(totObtCol)}$${dataEndRow})` });
           row.push({ f: `'Students Details'!I${r}` });
           s3.push(row);
         });
 
-        // Class Average Footer Row
         const avgRow = ['', '', '', 'CLASS AVERAGE', '', '', ''];
-        for (let c = firstSubCol; c <= lastSubCol; c++) {
-          avgRow.push({ f: `ROUND(AVERAGE(${colL(c)}${dataStartRow}:${colL(c)}${dataEndRow}),1)` });
+        for (let c = 7; c < totObtCol; c++) {
+          if (msGrandCols.includes(c)) avgRow.push({ f: `ROUND(AVERAGE(${colL(c)}${dataStartRow}:${colL(c)}${dataEndRow}),1)` });
+          else avgRow.push('');
         }
         avgRow.push({ f: `ROUND(AVERAGE(${colL(totObtCol)}${dataStartRow}:${colL(totObtCol)}${dataEndRow}),1)` });
         avgRow.push(grandMax);
@@ -5332,151 +5635,391 @@
         s3.push(avgRow);
 
         const ws3 = XLSX.utils.aoa_to_sheet(s3);
-        ws3['!cols'] = [
-          { wch: 9 }, { wch: 14 }, { wch: 9 }, { wch: 22 }, { wch: 20 }, { wch: 20 }, { wch: 13 },
-          ...state.subjects.map(() => ({ wch: 13 })),
-          { wch: 14 }, { wch: 11 }, { wch: 14 }, { wch: 8 }, { wch: 11 }, { wch: 10 }, { wch: 8 }, { wch: 13 }
-        ];
         polishExcelSheet(ws3, { orientation: 'landscape' });
         XLSX.utils.book_append_sheet(wb, ws3, 'Master Sheet');
 
-        // ==================== SHEET 4: DYNAMIC REPORT CARD (CHANGE ROLL NO. IN E6!) ====================
+        // ==================== EXACT REPORT CARD SECTION DESIGN HELPER (A4 LANDSCAPE) ====================
+        function buildStyledReportCardSheet(cardSpecs, isSingleDynamic) {
+          const bAll = {
+            top: { style: 'thin', color: { rgb: '000000' } },
+            bottom: { style: 'thin', color: { rgb: '000000' } },
+            left: { style: 'thin', color: { rgb: '000000' } },
+            right: { style: 'thin', color: { rgb: '000000' } }
+          };
+          const bMed = {
+            top: { style: 'medium', color: { rgb: '000000' } },
+            bottom: { style: 'medium', color: { rgb: '000000' } },
+            left: { style: 'medium', color: { rgb: '000000' } },
+            right: { style: 'medium', color: { rgb: '000000' } }
+          };
+
+          const colsMeta = [{ key: 'sub', wch: 20 }];
+          if (pat.hasTests) {
+            colsMeta.push({ key: 't1', wch: 10 }, { key: 't2', wch: 10 }, { key: 't3', wch: 10 }, { key: 'tTot', wch: 12 });
+          }
+          if (pat.hyOralMax > 0) colsMeta.push({ key: 'hyO', wch: 11 });
+          colsMeta.push({ key: 'hyW', wch: 12 });
+          if (pat.hyOralMax > 0) colsMeta.push({ key: 'hyTot', wch: 12 });
+          colsMeta.push({ key: 'totAtHy', wch: 13 });
+          if (pat.yrOralMax > 0) colsMeta.push({ key: 'yrO', wch: 11 });
+          colsMeta.push({ key: 'yrW', wch: 12 });
+          if (pat.yrOralMax > 0) colsMeta.push({ key: 'yrTot', wch: 12 });
+          colsMeta.push({ key: 'grand', wch: 14 }, { key: 'grade', wch: 10 });
+          while (colsMeta.length < 9) colsMeta.push({ key: 'pad' + colsMeta.length, wch: 11 });
+          const N = colsMeta.length;
+
+          const ws = {};
+          const merges = [];
+          const rowsMeta = [];
+          let curR = 0;
+
+          const setCell = (r, c, val, style) => {
+            const addr = XLSX.utils.encode_cell({ r, c });
+            if (val && typeof val === 'object' && val.f) {
+              ws[addr] = { f: val.f, s: style };
+            } else if (typeof val === 'number') {
+              ws[addr] = { t: 'n', v: val, s: style };
+            } else {
+              ws[addr] = { t: 's', v: val === undefined || val === null ? '' : String(val), s: style };
+            }
+          };
+
+          const fillRangeStyle = (r1, c1, r2, c2, style) => {
+            for (let r = r1; r <= r2; r++) {
+              for (let c = c1; c <= c2; c++) {
+                const addr = XLSX.utils.encode_cell({ r, c });
+                if (!ws[addr]) ws[addr] = { t: 's', v: '', s: style };
+                else ws[addr].s = style;
+              }
+            }
+          };
+
+          const addMerge = (r1, c1, r2, c2) => {
+            if (r1 !== r2 || c1 !== c2) merges.push({ s: { r: r1, c: c1 }, e: { r: r2, c: c2 } });
+          };
+
+          cardSpecs.forEach((spec, cardIdx) => {
+            const { sdRef, mkRef, msRef, rollInputVal, cardLabel } = spec;
+
+            const rSchool = curR++;
+            setCell(rSchool, 0, String(state.config.schoolName || '').toUpperCase(), {
+              font: { name: 'Calibri', sz: 18, bold: true, color: { rgb: '000000' } },
+              fill: { fgColor: { rgb: 'FFFFFF' } },
+              alignment: { horizontal: 'center', vertical: 'center' },
+              border: { top: { style: 'medium', color: { rgb: '000000' } }, left: { style: 'medium', color: { rgb: '000000' } }, right: { style: 'medium', color: { rgb: '000000' } } }
+            });
+            fillRangeStyle(rSchool, 1, rSchool, N - 1, ws[XLSX.utils.encode_cell({ r: rSchool, c: 0 })].s);
+            addMerge(rSchool, 0, rSchool, N - 1);
+            rowsMeta[rSchool] = { hpt: 30 };
+
+            const rAddr = curR++;
+            setCell(rAddr, 0, String(state.config.schoolAddress || '').toUpperCase(), {
+              font: { name: 'Calibri', sz: 12.5, bold: true, color: { rgb: '000000' } },
+              fill: { fgColor: { rgb: 'FFFFFF' } },
+              alignment: { horizontal: 'center', vertical: 'center' },
+              border: { left: { style: 'medium', color: { rgb: '000000' } }, right: { style: 'medium', color: { rgb: '000000' } } }
+            });
+            fillRangeStyle(rAddr, 1, rAddr, N - 1, ws[XLSX.utils.encode_cell({ r: rAddr, c: 0 })].s);
+            addMerge(rAddr, 0, rAddr, N - 1);
+            rowsMeta[rAddr] = { hpt: 22 };
+
+            const rPill = curR++;
+            const pillTxt = `${String(state.config.examName || 'PROGRESS REPORT CARD').toUpperCase()}  ·  SESSION ${String(state.config.session || '').toUpperCase()}${cardLabel ? '  (' + cardLabel + ')' : ''}`;
+            setCell(rPill, 0, pillTxt, {
+              font: { name: 'Calibri', sz: 12, bold: true, color: { rgb: 'FFFFFF' } },
+              fill: { fgColor: { rgb: '1E1B4B' } },
+              alignment: { horizontal: 'center', vertical: 'center' },
+              border: bMed
+            });
+            fillRangeStyle(rPill, 1, rPill, N - 1, ws[XLSX.utils.encode_cell({ r: rPill, c: 0 })].s);
+            addMerge(rPill, 0, rPill, N - 1);
+            rowsMeta[rPill] = { hpt: 25 };
+
+            rowsMeta[curR++] = { hpt: 6 };
+
+            const cL1End = 1;
+            const cV1Start = 2;
+            const cV1End = Math.max(4, Math.floor((N - 2) * 0.55));
+            const cL2Start = cV1End + 1;
+            const cL2End = Math.min(N - 3, cL2Start + 1);
+            const cV2Start = cL2End + 1;
+            const cV2End = N - 2;
+            const cPhoto = N - 1;
+
+            const lblS = {
+              font: { name: 'Calibri', sz: 10.5, bold: true, color: { rgb: '000000' } },
+              fill: { fgColor: { rgb: 'F1F5F9' } },
+              alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+              border: bAll
+            };
+            const valS = {
+              font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '000000' } },
+              fill: { fgColor: { rgb: 'FFFFFF' } },
+              alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+              border: bAll
+            };
+            const rollEditS = {
+              font: { name: 'Calibri', sz: 12, bold: true, color: { rgb: '1E1B4B' } },
+              fill: { fgColor: { rgb: 'FEF08A' } },
+              alignment: { horizontal: 'center', vertical: 'center' },
+              border: bMed
+            };
+
+            const infoRows = [
+              ['NAME OF STUDENT', sdRef('E'), 'SR. NO.', sdRef('A')],
+              ["FATHER'S NAME", sdRef('F'), 'CLASS', sdRef('C')],
+              ["MOTHER'S NAME", sdRef('G'), isSingleDynamic ? 'ROLL NO. (EDIT)' : 'ROLL NO.', isSingleDynamic ? rollInputVal : sdRef('D')],
+              ['DATE OF BIRTH', sdRef('H'), 'RESULT DATE', state.config.resultDate || '—']
+            ];
+            const rInfoStart = curR;
+            infoRows.forEach((ir, idx) => {
+              const r = curR++;
+              setCell(r, 0, ir[0], lblS); fillRangeStyle(r, 0, r, cL1End, lblS); addMerge(r, 0, r, cL1End);
+              setCell(r, cV1Start, ir[1], valS); fillRangeStyle(r, cV1Start, r, cV1End, valS); addMerge(r, cV1Start, r, cV1End);
+              setCell(r, cL2Start, ir[2], lblS); fillRangeStyle(r, cL2Start, r, cL2End, lblS); addMerge(r, cL2Start, r, cL2End);
+              const isRollCell = isSingleDynamic && idx === 2;
+              const useS = isRollCell ? rollEditS : valS;
+              setCell(r, cV2Start, ir[3], useS); fillRangeStyle(r, cV2Start, r, cV2End, useS); addMerge(r, cV2Start, r, cV2End);
+              rowsMeta[r] = { hpt: 22 };
+            });
+            const photoBoxS = {
+              font: { name: 'Calibri', sz: 9.5, bold: true, color: { rgb: '64748B' } },
+              fill: { fgColor: { rgb: 'F8FAFC' } },
+              alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+              border: bAll
+            };
+            setCell(rInfoStart, cPhoto, 'STUDENT\nPHOTO', photoBoxS);
+            fillRangeStyle(rInfoStart, cPhoto, rInfoStart + 3, cPhoto, photoBoxS);
+            addMerge(rInfoStart, cPhoto, rInfoStart + 3, cPhoto);
+
+            rowsMeta[curR++] = { hpt: 6 };
+
+            const rGrp = curR++;
+            const rSub = curR++;
+            const grpS = { font: { name: 'Calibri', sz: 10.5, bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'E2E8F0' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bAll };
+            const subS = { font: { name: 'Calibri', sz: 9.5, bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'F1F5F9' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bAll };
+            const hyHiHdr = { font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'E0E7FF' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bAll };
+            const grdHiHdr = { font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'CBD5E1' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: bAll };
+
+            let c = 0;
+            setCell(rGrp, c, 'SUBJECT', grpS); setCell(rSub, c, 'NAME', grpS); c++;
+            if (pat.hasTests) {
+              const tSum = pat.t1Max + pat.t2Max + pat.t3Max;
+              setCell(rGrp, c, `TESTS (${tSum})`, grpS); fillRangeStyle(rGrp, c, rGrp, c + 3, grpS); addMerge(rGrp, c, rGrp, c + 3);
+              setCell(rSub, c, `1st (${pat.t1Max})`, subS);
+              setCell(rSub, c + 1, `2nd (${pat.t2Max})`, subS);
+              setCell(rSub, c + 2, `3rd (${pat.t3Max})`, subS);
+              setCell(rSub, c + 3, `TOTAL (${tSum})`, subS);
+              c += 4;
+            }
+            const hySpan = pat.hyOralMax > 0 ? 3 : 1;
+            setCell(rGrp, c, `HALF YEARLY (${pat.hyOralMax + pat.hyWrittenMax})`, grpS);
+            fillRangeStyle(rGrp, c, rGrp, c + hySpan - 1, grpS);
+            addMerge(rGrp, c, rGrp, c + hySpan - 1);
+            if (pat.hyOralMax > 0) {
+              setCell(rSub, c, `ORAL (${pat.hyOralMax})`, subS);
+              setCell(rSub, c + 1, `WRITTEN (${pat.hyWrittenMax})`, subS);
+              setCell(rSub, c + 2, `TOTAL (${pat.hyOralMax + pat.hyWrittenMax})`, subS);
+            } else {
+              setCell(rSub, c, `WRITTEN (${pat.hyWrittenMax})`, subS);
+            }
+            c += hySpan;
+
+            setCell(rGrp, c, 'TOTAL AT HY', hyHiHdr);
+            setCell(rSub, c, `(${pat.hyTotalMax || 100})`, hyHiHdr);
+            c++;
+
+            const yrSpan = pat.yrOralMax > 0 ? 3 : 1;
+            setCell(rGrp, c, `YEARLY (${pat.yrTotalMax || 100})`, grpS);
+            fillRangeStyle(rGrp, c, rGrp, c + yrSpan - 1, grpS);
+            addMerge(rGrp, c, rGrp, c + yrSpan - 1);
+            if (pat.yrOralMax > 0) {
+              setCell(rSub, c, `ORAL (${pat.yrOralMax})`, subS);
+              setCell(rSub, c + 1, `WRITTEN (${pat.yrWrittenMax})`, subS);
+              setCell(rSub, c + 2, `TOTAL (${pat.yrTotalMax || 100})`, subS);
+            } else {
+              setCell(rSub, c, `WRITTEN (${pat.yrWrittenMax})`, subS);
+            }
+            c += yrSpan;
+
+            setCell(rGrp, c, 'GRAND TOTAL', grdHiHdr); setCell(rSub, c, `(${pat.subjectMax || 200})`, grdHiHdr); c++;
+            setCell(rGrp, c, 'GRADE', grpS); setCell(rSub, c, '(A–F)', grpS); c++;
+            rowsMeta[rGrp] = { hpt: 22 };
+            rowsMeta[rSub] = { hpt: 20 };
+
+            const mkCellS = { font: { name: 'Calibri', sz: 10.5, bold: false, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'FFFFFF' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
+            const mkBoldS = { font: { name: 'Calibri', sz: 10.5, bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'FFFFFF' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
+            const hyTotCellS = { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '1E1B4B' } }, fill: { fgColor: { rgb: 'EEF2FF' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
+            const grdTotCellS = { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '000000' } }, fill: { fgColor: { rgb: 'F8FAFC' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
+            const gradeCellS = { font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: '047857' } }, fill: { fgColor: { rgb: 'FFFFFF' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: bAll };
+
+            state.subjects.forEach((sub) => {
+              const info = subColMap[sub.id];
+              const r = curR++;
+              let sc = 0;
+              setCell(r, sc++, sub.name.toUpperCase(), mkBoldS);
+              if (pat.hasTests) {
+                setCell(r, sc++, mkRef(colL(info.t1)), mkCellS);
+                setCell(r, sc++, mkRef(colL(info.t2)), mkCellS);
+                setCell(r, sc++, mkRef(colL(info.t3)), mkCellS);
+                setCell(r, sc++, mkRef(colL(info.tTot)), mkBoldS);
+              }
+              if (pat.hyOralMax > 0) setCell(r, sc++, mkRef(colL(info.hyO)), mkCellS);
+              setCell(r, sc++, mkRef(colL(info.hyW)), mkCellS);
+              if (pat.hyOralMax > 0) setCell(r, sc++, mkRef(colL(info.hyTot)), mkBoldS);
+              setCell(r, sc++, mkRef(colL(info.totAtHy)), hyTotCellS);
+              if (pat.yrOralMax > 0) setCell(r, sc++, mkRef(colL(info.yrO)), mkCellS);
+              setCell(r, sc++, mkRef(colL(info.yrW)), mkCellS);
+              if (pat.yrOralMax > 0) setCell(r, sc++, mkRef(colL(info.yrTot)), mkBoldS);
+              setCell(r, sc++, mkRef(colL(info.grand)), grdTotCellS);
+              setCell(r, sc++, mkRef(colL(info.grade)), gradeCellS);
+              rowsMeta[r] = { hpt: 21 };
+            });
+
+            rowsMeta[curR++] = { hpt: 6 };
+
+            const rCoHdr = curR++;
+            const coLabelEnd = Math.max(1, N - 8);
+            const coCols = [
+              { s: 0, e: coLabelEnd, lbl: 'EVALUATION', style: grpS },
+              { s: coLabelEnd + 1, e: coLabelEnd + 1, lbl: 'I', style: grpS },
+              { s: coLabelEnd + 2, e: coLabelEnd + 2, lbl: 'II', style: grpS },
+              { s: coLabelEnd + 3, e: coLabelEnd + 3, lbl: 'III', style: grpS },
+              { s: coLabelEnd + 4, e: coLabelEnd + 4, lbl: 'IV', style: grpS },
+              { s: coLabelEnd + 5, e: coLabelEnd + 5, lbl: 'V', style: grpS },
+              { s: coLabelEnd + 6, e: coLabelEnd + 6, lbl: 'TOTAL', style: hyHiHdr },
+              { s: coLabelEnd + 7, e: N - 1, lbl: 'GRADE', style: grpS }
+            ];
+            coCols.forEach((cc) => {
+              setCell(rCoHdr, cc.s, cc.lbl, cc.style);
+              fillRangeStyle(rCoHdr, cc.s, rCoHdr, cc.e, cc.style);
+              addMerge(rCoHdr, cc.s, rCoHdr, cc.e);
+            });
+            rowsMeta[rCoHdr] = { hpt: 21 };
+
+            coList.forEach((item) => {
+              const ci = coColMap[item];
+              const r = curR++;
+              const vals = [
+                { v: item, st: mkBoldS },
+                { v: mkRef(colL(ci.vals[0])), st: mkCellS },
+                { v: mkRef(colL(ci.vals[1])), st: mkCellS },
+                { v: mkRef(colL(ci.vals[2])), st: mkCellS },
+                { v: mkRef(colL(ci.vals[3])), st: mkCellS },
+                { v: mkRef(colL(ci.vals[4])), st: mkCellS },
+                { v: mkRef(colL(ci.tot)), st: hyTotCellS },
+                { v: mkRef(colL(ci.grade)), st: gradeCellS }
+              ];
+              coCols.forEach((cc, idx) => {
+                setCell(r, cc.s, vals[idx].v, vals[idx].st);
+                fillRangeStyle(r, cc.s, r, cc.e, vals[idx].st);
+                addMerge(r, cc.s, r, cc.e);
+              });
+              rowsMeta[r] = { hpt: 20 };
+            });
+
+            rowsMeta[curR++] = { hpt: 6 };
+
+            const rOvHdr = curR++;
+            const rOvVal = curR++;
+            const ovFirstEnd = Math.max(0, N - 9);
+            const ovCols = [
+              { s: 0, e: ovFirstEnd, lbl: 'OVERALL', val: 'RESULT', hs: grdHiHdr, vs: grdHiHdr },
+              { s: ovFirstEnd + 1, e: ovFirstEnd + 1, lbl: 'RESULT', val: msRef(colL(resCol)), hs: grpS, vs: gradeCellS },
+              { s: ovFirstEnd + 2, e: ovFirstEnd + 2, lbl: 'TOTAL MARKS', val: msRef(colL(maxCol)), hs: grpS, vs: mkBoldS },
+              { s: ovFirstEnd + 3, e: ovFirstEnd + 3, lbl: 'OBTAINED', val: msRef(colL(totObtCol)), hs: grpS, vs: mkBoldS },
+              { s: ovFirstEnd + 4, e: ovFirstEnd + 4, lbl: 'PERCENTAGE', val: msRef(colL(pctCol)), hs: grpS, vs: hyTotCellS },
+              { s: ovFirstEnd + 5, e: ovFirstEnd + 5, lbl: 'RANK', val: msRef(colL(rnkCol)), hs: grpS, vs: mkBoldS },
+              { s: ovFirstEnd + 6, e: ovFirstEnd + 6, lbl: 'DIVISION', val: msRef(colL(divCol)), hs: grpS, vs: mkBoldS },
+              { s: ovFirstEnd + 7, e: ovFirstEnd + 7, lbl: 'GRADE', val: msRef(colL(grdCol)), hs: grpS, vs: gradeCellS },
+              { s: ovFirstEnd + 8, e: N - 1, lbl: 'ATTENDANCE', val: msRef(colL(attCol)), hs: grpS, vs: mkBoldS }
+            ];
+            ovCols.forEach((oc) => {
+              setCell(rOvHdr, oc.s, oc.lbl, oc.hs); fillRangeStyle(rOvHdr, oc.s, rOvHdr, oc.e, oc.hs); addMerge(rOvHdr, oc.s, rOvHdr, oc.e);
+              setCell(rOvVal, oc.s, oc.val, oc.vs); fillRangeStyle(rOvVal, oc.s, rOvVal, oc.e, oc.vs); addMerge(rOvVal, oc.s, rOvVal, oc.e);
+            });
+            rowsMeta[rOvHdr] = { hpt: 21 };
+            rowsMeta[rOvVal] = { hpt: 24 };
+
+            rowsMeta[curR++] = { hpt: 6 };
+
+            const rSigBox = curR++;
+            const rSigLbl = curR++;
+            const q1 = Math.floor(N / 4);
+            const q2 = Math.floor(N / 2);
+            const q3 = Math.floor((3 * N) / 4);
+            const sigSpans = [
+              { s: 0, e: q1 - 1, lbl: state.config.principalName || 'Signature of Principal' },
+              { s: q1, e: q2 - 1, lbl: 'Signature of Exam Incharge' },
+              { s: q2, e: q3 - 1, lbl: state.config.teacherName || 'Signature of Class Teacher' },
+              { s: q3, e: N - 1, lbl: 'Signature of Parent' }
+            ];
+            const sigBoxS = { fill: { fgColor: { rgb: 'FFFFFF' } }, border: bAll };
+            sigSpans.forEach((ss) => {
+              setCell(rSigBox, ss.s, '', sigBoxS); fillRangeStyle(rSigBox, ss.s, rSigBox, ss.e, sigBoxS); addMerge(rSigBox, ss.s, rSigBox, ss.e);
+              setCell(rSigLbl, ss.s, ss.lbl, lblS); fillRangeStyle(rSigLbl, ss.s, rSigLbl, ss.e, lblS); addMerge(rSigLbl, ss.s, rSigLbl, ss.e);
+            });
+            rowsMeta[rSigBox] = { hpt: 54 };
+            rowsMeta[rSigLbl] = { hpt: 22 };
+
+            if (cardIdx < cardSpecs.length - 1) {
+              rowsMeta[curR++] = { hpt: 18 };
+              rowsMeta[curR++] = { hpt: 18 };
+            }
+          });
+
+          ws['!ref'] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: Math.max(0, curR - 1), c: N - 1 } });
+          ws['!merges'] = merges;
+          ws['!cols'] = colsMeta.map((cm) => ({ wch: cm.wch }));
+          ws['!rows'] = rowsMeta;
+          ws['!pageSetup'] = {
+            orientation: 'landscape',
+            paperSize: 9,
+            fitToWidth: 1,
+            fitToHeight: isSingleDynamic ? 1 : 0,
+            horizontalCentered: true
+          };
+          ws['!margins'] = { left: 0.3, right: 0.3, top: 0.35, bottom: 0.35, header: 0.15, footer: 0.15 };
+          return ws;
+        }
+
+        // ==================== SHEET 4: DYNAMIC REPORT CARD (EXACT REPORT CARD SECTION DESIGN — EDIT ROLL NO. IN YELLOW BOX!) ====================
         const firstRoll = sorted[0] ? (isNaN(Number(sorted[0].roll)) ? sorted[0].roll : Number(sorted[0].roll)) : 601;
-        const mRollRng = `'Marking Sheet'!$C$${dataStartRow}:$C$${dataEndRow}`;
+        const _rcColCount = (() => {
+          let k = 1;
+          if (pat.hasTests) k += 4;
+          k += (pat.hyOralMax > 0 ? 3 : 1) + 1 + (pat.yrOralMax > 0 ? 3 : 1) + 2;
+          return Math.max(9, k);
+        })();
+        const _cV1End = Math.max(4, Math.floor((_rcColCount - 2) * 0.55));
+        const _cL2End = Math.min(_rcColCount - 3, _cV1End + 2);
+        const _rollCellAddr = `$${colL(_cL2End + 1)}$7`;
+
+        const mRollRng = `'Marking Sheet'!$C$${mkStartRow}:$C$${mkEndRow}`;
         const sdRollRng = `'Students Details'!$D$${dataStartRow}:$D$${dataEndRow}`;
         const msRollRng = `'Master Sheet'!$C$${dataStartRow}:$C$${dataEndRow}`;
-        const idxSd = (col) => ({ f: `IFERROR(INDEX('Students Details'!${col}$${dataStartRow}:${col}$${dataEndRow},MATCH($E$6,${sdRollRng},0)),"")` });
-        const idxMk = (col) => ({ f: `IFERROR(INDEX('Marking Sheet'!${col}$${dataStartRow}:${col}$${dataEndRow},MATCH($E$6,${mRollRng},0)),"")` });
-        const idxMs = (col) => ({ f: `IFERROR(INDEX('Master Sheet'!${col}$${dataStartRow}:${col}$${dataEndRow},MATCH($E$6,${msRollRng},0)),"")` });
+        const idxSd = (col) => ({ f: `IFERROR(INDEX('Students Details'!${col}$${dataStartRow}:${col}$${dataEndRow},MATCH(${_rollCellAddr},${sdRollRng},0)),"")` });
+        const idxMk = (col) => ({ f: `IFERROR(INDEX('Marking Sheet'!${col}$${mkStartRow}:${col}$${mkEndRow},MATCH(${_rollCellAddr},${mRollRng},0)),"")` });
+        const idxMs = (col) => ({ f: `IFERROR(INDEX('Master Sheet'!${col}$${dataStartRow}:${col}$${dataEndRow},MATCH(${_rollCellAddr},${msRollRng},0)),"")` });
 
-        const s4 = [
-          [state.config.schoolName],
-          [state.config.schoolAddress],
-          [`${state.config.examName} · SESSION ${state.config.session}`],
-          [],
-          ['NAME OF STUDENT', idxSd('E'), '', 'SR. NO.', idxSd('A'), '', 'NIC CODE', idxSd('B')],
-          ["FATHER'S NAME", idxSd('F'), '', 'ROLL NO. (EDIT HERE →)', firstRoll, '', 'CLASS', idxSd('C')],
-          ["MOTHER'S NAME", idxSd('G'), '', 'DATE OF BIRTH', idxSd('H'), '', 'RESULT DATE', state.config.resultDate || ''],
-          []
-        ];
-
-        // Marks table headers on Report Card
-        const rcMarksHdr = ['SUBJECT'];
-        if (pat.hasTests) rcMarksHdr.push('TEST 1 (10)', 'TEST 2 (10)', 'TEST 3 (10)', 'TEST TOTAL (30)');
-        if (pat.hyOralMax > 0) rcMarksHdr.push(`HY ORAL (${pat.hyOralMax})`);
-        rcMarksHdr.push(`HY WRITTEN (${pat.hyWrittenMax})`);
-        if (pat.hyOralMax > 0) rcMarksHdr.push(`HY TOTAL (${pat.hyOralMax + pat.hyWrittenMax})`);
-        rcMarksHdr.push(`TOTAL AT HY (${getPattern().hyTotalMax || 100})`);
-        if (pat.yrOralMax > 0) rcMarksHdr.push(`YR ORAL (${pat.yrOralMax})`);
-        rcMarksHdr.push(`YR WRITTEN (${pat.yrWrittenMax})`, `YR TOTAL (${getPattern().yrTotalMax || 100})`, `GRAND TOTAL (${getPattern().subjectMax || 200})`, 'GRADE');
-        s4.push(rcMarksHdr);
-
-        state.subjects.forEach((sub) => {
-          const info = subColMap[sub.id];
-          const rRow = [sub.name.toUpperCase()];
-          if (pat.hasTests) rRow.push(idxMk(colL(info.t1)), idxMk(colL(info.t2)), idxMk(colL(info.t3)), idxMk(colL(info.tTot)));
-          if (pat.hyOralMax > 0) rRow.push(idxMk(colL(info.hyO)));
-          rRow.push(idxMk(colL(info.hyW)));
-          if (pat.hyOralMax > 0) rRow.push(idxMk(colL(info.hyTot)));
-          rRow.push(idxMk(colL(info.totAtHy)));
-          if (pat.yrOralMax > 0) rRow.push(idxMk(colL(info.yrO)));
-          rRow.push(idxMk(colL(info.yrW)), idxMk(colL(info.yrTot)), idxMk(colL(info.grand)), idxMk(colL(info.grade)));
-          s4.push(rRow);
-        });
-
-        s4.push([]);
-        s4.push(['EVALUATION', 'I', 'II', 'III', 'IV', 'V', 'TOTAL', 'GRADE']);
-        coList.forEach((item) => {
-          const ci = coColMap[item];
-          s4.push([
-            item,
-            idxMk(colL(ci.vals[0])), idxMk(colL(ci.vals[1])), idxMk(colL(ci.vals[2])),
-            idxMk(colL(ci.vals[3])), idxMk(colL(ci.vals[4])),
-            idxMk(colL(ci.tot)), idxMk(colL(ci.grade))
-          ]);
-        });
-
-        s4.push([]);
-        s4.push(['OVERALL RESULT', 'RESULT', 'TOTAL MARKS', 'OBTAINED MARKS', 'PERCENTAGE (%)', 'RANK', 'DIVISION', 'GRADE', 'ATTENDANCE']);
-        s4.push([
-          'SUMMARY',
-          idxMs(colL(resCol)), idxMs(colL(maxCol)), idxMs(colL(totObtCol)),
-          idxMs(colL(pctCol)), idxMs(colL(rnkCol)), idxMs(colL(divCol)),
-          idxMs(colL(grdCol)), idxMs(colL(attCol))
-        ]);
-
-        s4.push([], [], []);
-        s4.push([state.config.principalName, '', 'Signature of Exam Incharge', '', state.config.teacherName, '', 'Signature of Parent']);
-
-        const ws4 = XLSX.utils.aoa_to_sheet(s4);
-        ws4['!cols'] = [
-          { wch: 20 }, { wch: 15 }, { wch: 14 }, { wch: 22 }, { wch: 16 },
-          { wch: 14 }, { wch: 14 }, { wch: 15 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 16 }, { wch: 10 }
-        ];
-        ws4['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 1 };
-        polishExcelSheet(ws4, { orientation: 'portrait', autoFilter: false });
+        const ws4 = buildStyledReportCardSheet([
+          { sdRef: idxSd, mkRef: idxMk, msRef: idxMs, rollInputVal: firstRoll, cardLabel: '' }
+        ], true);
         XLSX.utils.book_append_sheet(wb, ws4, 'Report Card');
 
-        // ==================== SHEET 5: ALL REPORT CARDS (PRINT-READY FOR ALL STUDENTS OF THIS CLASS!) ====================
-        const s5 = [];
-        sorted.forEach((st, idx) => {
+        // ==================== SHEET 5: ALL REPORT CARDS (EXACT REPORT CARD SECTION DESIGN FOR EVERY STUDENT!) ====================
+        const allCardSpecs = sorted.map((st, idx) => {
           const r = dataStartRow + idx;
-          const sdRef = (col) => ({ f: `'Students Details'!${col}${r}` });
-          const mkRef = (col) => ({ f: `'Marking Sheet'!${col}${r}` });
-          const msRef = (col) => ({ f: `'Master Sheet'!${col}${r}` });
-
-          s5.push([state.config.schoolName]);
-          s5.push([state.config.schoolAddress]);
-          s5.push([`${state.config.examName} · SESSION ${state.config.session} — CLASS: ${state.config.className} (CARD ${idx + 1} OF ${sorted.length})`]);
-          s5.push(['NAME OF STUDENT', sdRef('E'), '', 'SR. NO.', sdRef('A'), '', 'NIC CODE', sdRef('B')]);
-          s5.push(["FATHER'S NAME", sdRef('F'), '', 'ROLL NO.', sdRef('D'), '', 'CLASS', sdRef('C')]);
-          s5.push(["MOTHER'S NAME", sdRef('G'), '', 'DATE OF BIRTH', sdRef('H'), '', 'RESULT DATE', state.config.resultDate || '']);
-          s5.push(rcMarksHdr);
-
-          state.subjects.forEach((sub) => {
-            const info = subColMap[sub.id];
-            const rRow = [sub.name.toUpperCase()];
-            if (pat.hasTests) rRow.push(mkRef(colL(info.t1)), mkRef(colL(info.t2)), mkRef(colL(info.t3)), mkRef(colL(info.tTot)));
-            if (pat.hyOralMax > 0) rRow.push(mkRef(colL(info.hyO)));
-            rRow.push(mkRef(colL(info.hyW)));
-            if (pat.hyOralMax > 0) rRow.push(mkRef(colL(info.hyTot)));
-            rRow.push(mkRef(colL(info.totAtHy)));
-            if (pat.yrOralMax > 0) rRow.push(mkRef(colL(info.yrO)));
-            rRow.push(mkRef(colL(info.yrW)), mkRef(colL(info.yrTot)), mkRef(colL(info.grand)), mkRef(colL(info.grade)));
-            s5.push(rRow);
-          });
-
-          s5.push(['EVALUATION', 'I', 'II', 'III', 'IV', 'V', 'TOTAL', 'GRADE']);
-          coList.forEach((item) => {
-            const ci = coColMap[item];
-            s5.push([
-              item,
-              mkRef(colL(ci.vals[0])), mkRef(colL(ci.vals[1])), mkRef(colL(ci.vals[2])),
-              mkRef(colL(ci.vals[3])), mkRef(colL(ci.vals[4])),
-              mkRef(colL(ci.tot)), mkRef(colL(ci.grade))
-            ]);
-          });
-
-          s5.push(['OVERALL RESULT', 'RESULT', 'TOTAL MARKS', 'OBTAINED MARKS', 'PERCENTAGE (%)', 'RANK', 'DIVISION', 'GRADE', 'ATTENDANCE']);
-          s5.push([
-            'SUMMARY',
-            msRef(colL(resCol)), msRef(colL(maxCol)), msRef(colL(totObtCol)),
-            msRef(colL(pctCol)), msRef(colL(rnkCol)), msRef(colL(divCol)),
-            msRef(colL(grdCol)), msRef(colL(attCol))
-          ]);
-          s5.push([], []);
-          s5.push([state.config.principalName, '', 'Signature of Exam Incharge', '', state.config.teacherName, '', 'Signature of Parent']);
-          s5.push([], ['----------------------------------------------------------------------------------------------------'], []);
+          const mkR = mkStartRow + idx;
+          return {
+            sdRef: (col) => ({ f: `'Students Details'!${col}${r}` }),
+            mkRef: (col) => ({ f: `'Marking Sheet'!${col}${mkR}` }),
+            msRef: (col) => ({ f: `'Master Sheet'!${col}${r}` }),
+            rollInputVal: st.roll,
+            cardLabel: `CARD ${idx + 1} OF ${sorted.length}`
+          };
         });
-
-        const ws5 = XLSX.utils.aoa_to_sheet(s5);
-        ws5['!cols'] = [
-          { wch: 20 }, { wch: 15 }, { wch: 14 }, { wch: 18 }, { wch: 15 },
-          { wch: 14 }, { wch: 14 }, { wch: 15 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 16 }, { wch: 10 }
-        ];
-        ws5['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
-        ws3['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
-        polishExcelSheet(ws5, { orientation: 'portrait', autoFilter: false });
+        const ws5 = buildStyledReportCardSheet(allCardSpecs, false);
         XLSX.utils.book_append_sheet(wb, ws5, 'All Report Cards');
 
         // ==================== SHEET 6: SUBJECT-WISE SUMMARY & TOPPERS ====================
@@ -7401,13 +7944,48 @@
             }
           }
 
-          // Step B: Sync Marking Sheet (all Term-wise + Co-Scholastic marks!)
+          // Step B: Sync Marking Sheet (supports both new 3-row RESULT-26 grouped header AND legacy 1-row header!)
           if (wb.Sheets['Marking Sheet']) {
             const aoa = XLSX.utils.sheet_to_json(wb.Sheets['Marking Sheet'], { header: 1, raw: true, defval: '' });
-            const hdr = (aoa[3] || []).map((c) => String(c || '').trim().toUpperCase());
+            const isGrouped3Row = aoa[4] && aoa[5] && (
+              aoa[4].some((v) => /HALF YEARLY|YEARLY|TEST/i.test(String(v || ''))) ||
+              aoa[5].some((v) => /1ST|ORAL|WRITTEN/i.test(String(v || '')))
+            );
+            let hdr = [];
+            let mkLoopStart = 4;
+            if (isGrouped3Row) {
+              mkLoopStart = 6;
+              const r1 = aoa[3] || [], r2 = aoa[4] || [], r3 = aoa[5] || [];
+              let curL1 = '', curL2 = '';
+              const maxC = Math.max(r1.length, r2.length, r3.length);
+              for (let c = 0; c < maxC; c++) {
+                const v1 = String(r1[c] || '').replace(/\s+/g, ' ').trim().toUpperCase();
+                const v2 = String(r2[c] || '').replace(/\s+/g, ' ').trim().toUpperCase();
+                const v3 = String(r3[c] || '').replace(/\s+/g, ' ').trim().toUpperCase();
+                if (v1) curL1 = v1;
+                if (v2) curL2 = v2;
+                let tag = `${curL1} ${curL2} ${v3}`.trim();
+                if (curL2 === 'TEST') {
+                  if (v3.startsWith('1ST')) tag = `${curL1} T1`;
+                  else if (v3.startsWith('2ND')) tag = `${curL1} T2`;
+                  else if (v3.startsWith('3RD')) tag = `${curL1} T3`;
+                } else if (curL2 === 'HALF YEARLY') {
+                  if (v3.startsWith('ORAL')) tag = `${curL1} HY ORAL`;
+                  else if (v3.startsWith('WRITTEN')) tag = `${curL1} HY WRITTEN`;
+                } else if (curL2 === 'YEARLY') {
+                  if (v3.startsWith('ORAL')) tag = `${curL1} YR ORAL`;
+                  else if (v3.startsWith('WRITTEN')) tag = `${curL1} YR WRITTEN`;
+                } else if (/^(I|II|III|IV|V)$/.test(v2)) {
+                  tag = `${curL1} ${v2}`;
+                }
+                hdr.push(tag);
+              }
+            } else {
+              hdr = (aoa[3] || []).map((c) => String(c || '').trim().toUpperCase());
+            }
             const findH = (substr) => hdr.findIndex((h) => h.includes(substr.toUpperCase()));
 
-            for (let r = 4; r < aoa.length; r++) {
+            for (let r = mkLoopStart; r < aoa.length; r++) {
               const row = aoa[r];
               const roll = String(row[2] || '').trim();
               const name = String(row[3] || '').trim();
@@ -11345,7 +11923,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.01-v7';
+      const APP_VERSION = '2026.12.02-v10';
       function showPwaUpdateBanner(newVer) {
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
