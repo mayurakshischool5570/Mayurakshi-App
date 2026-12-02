@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.02-v12" />
+  <meta name="app-version" content="2026.12.02-v13" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -5710,7 +5710,7 @@
           if (pat.yrOralMax > 0) colsMeta.push({ key: 'yrO', wch: 11 });
           colsMeta.push({ key: 'yrW', wch: 12 });
           if (pat.yrOralMax > 0) colsMeta.push({ key: 'yrTot', wch: 12 });
-          colsMeta.push({ key: 'grand', wch: 14 }, { key: 'grade', wch: 10 });
+          colsMeta.push({ key: 'grand', wch: 14 }, { key: 'grade', wch: 16 });
           while (colsMeta.length < 9) colsMeta.push({ key: 'pad' + colsMeta.length, wch: 11 });
           const N = colsMeta.length;
 
@@ -5828,7 +5828,7 @@
               const isRollCell = isSingleDynamic && idx === 2;
               const useS = isRollCell ? rollEditS : valS;
               setCell(r, cV2Start, ir[3], useS); fillRangeStyle(r, cV2Start, r, cV2End, useS); addMerge(r, cV2Start, r, cV2End);
-              rowsMeta[r] = { hpt: 22 };
+              rowsMeta[r] = { hpt: 28 };
             });
             const photoBoxS = {
               font: { name: 'Calibri', sz: 9.5, bold: true, color: { rgb: '64748B' } },
@@ -6281,7 +6281,42 @@
               return ejWb.addImage({ base64: m[2], extension: ext });
             };
 
-            const logoImgId = addDataUrlImg(SCHOOL_LOGO_SRC);
+            // Aspect-ratio-safe passport photo cropper (exact object-fit: cover + center top like Report Card section!)
+            const makeFittedPhoto = (src, targetW, targetH, mode) => new Promise((resolve) => {
+              if (!src) { resolve(null); return; }
+              const img = new Image();
+              img.crossOrigin = 'anonymous';
+              img.onload = () => {
+                const cv = document.createElement('canvas');
+                cv.width = targetW; cv.height = targetH;
+                const ctx = cv.getContext('2d');
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                if (mode === 'cover') {
+                  ctx.fillStyle = '#FFFFFF';
+                  ctx.fillRect(0, 0, targetW, targetH);
+                  const scale = Math.max(targetW / img.width, targetH / img.height);
+                  const sw = targetW / scale;
+                  const sh = targetH / scale;
+                  const sx = (img.width - sw) / 2;
+                  const sy = Math.max(0, (img.height - sh) * 0.12); // center-top so head is never cropped!
+                  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+                  resolve(cv.toDataURL('image/jpeg', 0.92));
+                } else {
+                  ctx.clearRect(0, 0, targetW, targetH);
+                  const scale = Math.min(targetW / img.width, targetH / img.height);
+                  const dw = img.width * scale;
+                  const dh = img.height * scale;
+                  ctx.drawImage(img, (targetW - dw) / 2, (targetH - dh) / 2, dw, dh);
+                  resolve(cv.toDataURL('image/png'));
+                }
+              };
+              img.onerror = () => resolve(null);
+              img.src = src;
+            });
+
+            const logoPng = await makeFittedPhoto(SCHOOL_LOGO_SRC, 180, 180, 'contain');
+            const logoImgId = addDataUrlImg(logoPng || SCHOOL_LOGO_SRC);
             const hdrBgPng = await makeAlphaPng(RC_HEADER_BG_SRC, 0.16, 1200, 180, 0);
             const hdrBgImgId = addDataUrlImg(hdrBgPng);
             const wmPng = (state.config.showWatermark !== false) ? await makeAlphaPng(SCHOOL_LOGO_SRC, 0.08, 420, 420, 0.1) : null;
@@ -6291,6 +6326,18 @@
             const sigExamId = addDataUrlImg(safePhotoSrc(state.config.sigExam));
             const sigTeachId = addDataUrlImg(safePhotoSrc(state.config.sigTeacher));
 
+            // Pre-crop all unique student photos to exact 3:4 passport ratio (224x288) so ZERO stretching in Excel!
+            const croppedPhotoIds = new Map();
+            const allLays = [...(ws4._cardLayouts || []), ...(ws5._cardLayouts || [])];
+            for (const lay of allLays) {
+              const rawP = safePhotoSrc(lay.studentPhoto);
+              if (rawP && !croppedPhotoIds.has(rawP)) {
+                const fitted = await makeFittedPhoto(rawP, 224, 288, 'cover');
+                const pid = addDataUrlImg(fitted || rawP);
+                if (pid !== null) croppedPhotoIds.set(rawP, pid);
+              }
+            }
+
             const applyVisualsToSheet = (sheetName, layouts, isMulti) => {
               const eWs = ejWb.getWorksheet(sheetName);
               if (!eWs || !Array.isArray(layouts) || !layouts.length) return;
@@ -6299,18 +6346,23 @@
                   eWs.addImage(hdrBgImgId, { tl: { col: 0, row: lay.startRow }, br: { col: lay.N, row: lay.startRow + 2.95 }, editAs: 'oneCell' });
                 }
                 if (logoImgId !== null) {
-                  eWs.addImage(logoImgId, { tl: { col: 0.12, row: lay.startRow + 0.08 }, br: { col: 1.35, row: lay.startRow + 2.88 }, editAs: 'oneCell' });
+                  eWs.addImage(logoImgId, { tl: { col: 0.08, row: lay.startRow + 0.08 }, ext: { width: 88, height: 88 }, editAs: 'oneCell' });
                 }
-                // Printable faded watermark centered over card marks area (clean native drawing, zero XML corruption!)
                 if (wmImgId !== null) {
                   const midC = Math.max(2, Math.floor(lay.N / 2) - 2);
-                  eWs.addImage(wmImgId, { tl: { col: midC, row: lay.rInfoStart + 5 }, br: { col: midC + 4, row: lay.rSigBox - 1 }, editAs: 'oneCell' });
+                  eWs.addImage(wmImgId, { tl: { col: midC, row: lay.rInfoStart + 5 }, ext: { width: 220, height: 220 }, editAs: 'oneCell' });
                 }
-                const stPhotoId = addDataUrlImg(safePhotoSrc(lay.studentPhoto));
-                if (stPhotoId !== null) {
+                const rawP = safePhotoSrc(lay.studentPhoto);
+                const stPhotoId = rawP ? croppedPhotoIds.get(rawP) : null;
+                if (stPhotoId !== null && stPhotoId !== undefined) {
                   const pCell = eWs.getCell(lay.rInfoStart + 1, lay.cPhoto + 1);
                   if (pCell) pCell.value = '';
-                  eWs.addImage(stPhotoId, { tl: { col: lay.cPhoto + 0.06, row: lay.rInfoStart + 0.08 }, br: { col: lay.cPhoto + 0.94, row: lay.rInfoStart + 3.92 }, editAs: 'oneCell' });
+                  // Exact centered 3:4 passport dimensions (104x136 px) inside 118x149 px cell box — ZERO distortion!
+                  eWs.addImage(stPhotoId, {
+                    tl: { col: lay.cPhoto + 0.06, row: lay.rInfoStart + 0.14 },
+                    ext: { width: 104, height: 136 },
+                    editAs: 'oneCell'
+                  });
                 }
                 if (stampId !== null) {
                   eWs.addImage(stampId, { tl: { col: 0.1, row: lay.rSigBox + 0.08 }, br: { col: Math.max(0.9, lay.q1 * 0.55), row: lay.rSigBox + 0.92 }, editAs: 'oneCell' });
@@ -12228,7 +12280,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.02-v12';
+      const APP_VERSION = '2026.12.02-v13';
       function showPwaUpdateBanner(newVer) {
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
