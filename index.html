@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.02-v11" />
+  <meta name="app-version" content="2026.12.02-v12" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -4798,7 +4798,8 @@
             { label: 'GRADE', wch: 8, kind: 'grade' },
             { label: 'DIVISION', wch: 10, kind: 'calc' },
             { label: 'RESULT', wch: 9, kind: 'calc' },
-            { label: 'RANK', wch: 7.5, kind: 'calc' }
+            { label: 'RANK', wch: 7.5, kind: 'calc' },
+            { label: 'ATTENDANCE', wch: 12, kind: 'calc' }
           ],
           dataRows: computed.map((st) => {
             const rRow = [st.sr || '', st.nic || '', st.roll, st.name];
@@ -4817,7 +4818,7 @@
               const ci = computeCoItem(st, item);
               rRow.push(...ci.arr.map(_nVal), ci.total === '' ? '' : ci.total, ci.grade);
             });
-            rRow.push(st.total, Number(st.pct.toFixed(2)), st.grade, st.division, st.status, st.rank ?? '-');
+            rRow.push(st.total, Number(st.pct.toFixed(2)), st.grade, st.division, st.status, st.rank ?? '-', st.attendance || '');
             return rRow;
           }),
           colL: (ci) => XLSX.utils.encode_col(ci)
@@ -5507,8 +5508,34 @@
             { label: 'ROLL\nNO.', wch: 9, align: 'center' },
             { label: 'NAME OF STUDENT', wch: 24, align: 'left' }
           ],
-          extraEndCols: [],
-          dataRows: (subMap, coMap, mkStart) => sorted.map((st, idx) => {
+          extraEndCols: [
+            { label: 'TOTAL\nOBTAINED', wch: 11, kind: 'grand' },
+            { label: 'MAX\nMARKS', wch: 9.5, kind: 'calc' },
+            { label: 'PERCENT\n(%)', wch: 10.5, kind: 'hy_tot' },
+            { label: 'GRADE', wch: 8, kind: 'grade' },
+            { label: 'DIVISION', wch: 10.5, kind: 'calc' },
+            { label: 'RESULT', wch: 9, kind: 'calc' },
+            { label: 'RANK', wch: 7.5, kind: 'calc' },
+            { label: 'ATTENDANCE', wch: 12.5, kind: 'calc' }
+          ],
+          dataRows: (subMap, coMap, mkStart) => {
+            const mkEnd = mkStart + Math.max(sorted.length, 1) - 1;
+            const _passPctS2 = _gsS2.d / 2;
+            // Compute exact column index of TOTAL OBTAINED (right after all subjects & co-scholastic)
+            let _endBase = 4;
+            state.subjects.forEach((sb) => {
+              const inf = subMap[sb.id];
+              _endBase = Math.max(_endBase, inf.grade + 1);
+            });
+            coList.forEach((it) => {
+              const ci = coMap[it];
+              _endBase = Math.max(_endBase, ci.grade + 1);
+            });
+            const _totC = _endBase;
+            const _maxC = _endBase + 1;
+            const _pctC = _endBase + 2;
+
+            return sorted.map((st, idx) => {
             const sdR = dataStartRow + idx;
             const r = mkStart + idx;
             const row = [
@@ -5546,10 +5573,22 @@
               arr.forEach((v) => row.push(numOrRaw(v)));
               row.push({ f: `IF(COUNT(${colL(ci.vals[0])}${r}:${colL(ci.vals[4])}${r})=0,"",SUM(${colL(ci.vals[0])}${r}:${colL(ci.vals[4])}${r}))` });
               const tCell = `${colL(ci.tot)}${r}`;
-              row.push({ f: `IF(${tCell}="","—",IF(${tCell}>=90,"A+",IF(${tCell}>=75,"A",IF(${tCell}>=60,"B",IF(${tCell}>=45,"C","D")))))` });
+              row.push({ f: `IF(${tCell}="","-",IF(${tCell}>=90,"A+",IF(${tCell}>=75,"A",IF(${tCell}>=60,"B",IF(${tCell}>=45,"C","D")))))` });
             });
+            // Overall Result Summary (Total, Max, %, Grade, Division, Result, Rank, Attendance) on Marking Sheet!
+            const grandRefs = state.subjects.map((sb) => `${colL(subMap[sb.id].grand)}${r}`).join('+');
+            const pCell = `${colL(_pctC)}${r}`;
+            row.push({ f: grandRefs || '0' });
+            row.push(grandMax);
+            row.push({ f: `ROUND(${colL(_totC)}${r}/${colL(_maxC)}${r}*100,2)` });
+            row.push({ f: `IF(${pCell}>=${_gsS2.a / 2},"A",IF(${pCell}>=${_gsS2.b / 2},"B",IF(${pCell}>=${_gsS2.c / 2},"C",IF(${pCell}>=${_gsS2.d / 2},"D","F"))))` });
+            row.push({ f: `IF(${pCell}>=60,"FIRST",IF(${pCell}>=50,"SECOND",IF(${pCell}>=${_passPctS2},"THIRD","FAIL")))` });
+            row.push({ f: `IF(${pCell}>=${_passPctS2},"PASS","FAIL")` });
+            row.push({ f: `RANK(${colL(_totC)}${r},$${colL(_totC)}$${mkStart}:$${colL(_totC)}$${mkEnd})` });
+            row.push({ f: `'Students Details'!I${sdR}` });
             return row;
-          }),
+          });
+          },
           colL
         });
         const ws2 = builtMk.ws;
@@ -6090,12 +6129,127 @@
         const outFileName = `${getSafeFileBase('Complete_Editable_Master')}.xlsx`;
         if (window.ExcelJS) {
           try {
-            showToast('Embedding School Logo, Watermark, Background & Photos into Excel...', 'info');
-            const ab = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+            showToast('Building corrupt-free Master Excel with Logo, Watermark & Photos...', 'info');
+            // Build a 100% NATIVE ExcelJS workbook from scratch (ZERO SheetJS->ExcelJS load round-trip corruption!)
             const ejWb = new window.ExcelJS.Workbook();
-            await ejWb.xlsx.load(ab);
+            ejWb.creator = 'Mayurakshi Result Sheet Maker';
+            ejWb.created = new Date();
+            ejWb.calcProperties = { fullCalcOnLoad: true };
 
-            // Helper: render blended transparent PNG (for soft Header BG & subtle Watermark)
+            const toArgb = (rgb) => {
+              const s = String(rgb || '').replace(/^#/, '').trim().toUpperCase();
+              if (s.length === 8) return s;
+              if (s.length === 6) return 'FF' + s;
+              return 'FF000000';
+            };
+            const mapBorderSide = (b) => b ? { style: b.style || 'thin', color: { argb: toArgb((b.color && b.color.rgb) || 'CBD5E1') } } : undefined;
+
+            wb.SheetNames.forEach((sName) => {
+              const srcWs = wb.Sheets[sName];
+              if (!srcWs || !srcWs['!ref']) return;
+              const rng = XLSX.utils.decode_range(srcWs['!ref']);
+              const eWs = ejWb.addWorksheet(sName, {
+                views: [{ showGridLines: true }],
+                pageSetup: {
+                  orientation: (srcWs['!pageSetup'] && srcWs['!pageSetup'].orientation) || 'landscape',
+                  paperSize: 9,
+                  fitToPage: true,
+                  fitToWidth: (srcWs['!pageSetup'] && srcWs['!pageSetup'].fitToWidth !== undefined) ? srcWs['!pageSetup'].fitToWidth : 1,
+                  fitToHeight: (srcWs['!pageSetup'] && srcWs['!pageSetup'].fitToHeight !== undefined) ? srcWs['!pageSetup'].fitToHeight : 0,
+                  horizontalCentered: true,
+                  margins: { left: 0.28, right: 0.28, top: 0.35, bottom: 0.35, header: 0.15, footer: 0.15 }
+                }
+              });
+
+              // Column widths
+              if (Array.isArray(srcWs['!cols'])) {
+                srcWs['!cols'].forEach((colObj, ci) => {
+                  if (colObj && colObj.wch) eWs.getColumn(ci + 1).width = Math.max(6, Number(colObj.wch));
+                });
+              }
+              // Row heights
+              if (Array.isArray(srcWs['!rows'])) {
+                srcWs['!rows'].forEach((rowObj, ri) => {
+                  if (rowObj && rowObj.hpt) eWs.getRow(ri + 1).height = Number(rowObj.hpt);
+                });
+              }
+
+              // Cells (values, formulas & styles)
+              for (let r = rng.s.r; r <= rng.e.r; r++) {
+                for (let c = rng.s.c; c <= rng.e.c; c++) {
+                  const addr = XLSX.utils.encode_cell({ r, c });
+                  const sc = srcWs[addr];
+                  if (!sc) continue;
+                  const ec = eWs.getCell(r + 1, c + 1);
+                  if (sc.f) {
+                    ec.value = { formula: String(sc.f).replace(/^=/, '') };
+                  } else if (sc.t === 'n' && typeof sc.v === 'number') {
+                    ec.value = sc.v;
+                  } else if (sc.v !== undefined && sc.v !== null) {
+                    ec.value = sc.v;
+                  }
+                  if (sc.s) {
+                    if (sc.s.font) {
+                      ec.font = {
+                        name: sc.s.font.name || 'Calibri',
+                        size: sc.s.font.sz || 10,
+                        bold: Boolean(sc.s.font.bold),
+                        italic: Boolean(sc.s.font.italic),
+                        color: sc.s.font.color && sc.s.font.color.rgb ? { argb: toArgb(sc.s.font.color.rgb) } : undefined
+                      };
+                    }
+                    if (sc.s.fill && sc.s.fill.fgColor && sc.s.fill.fgColor.rgb) {
+                      ec.fill = {
+                        type: 'pattern',
+                        pattern: 'solid',
+                        fgColor: { argb: toArgb(sc.s.fill.fgColor.rgb) }
+                      };
+                    }
+                    if (sc.s.alignment) {
+                      ec.alignment = {
+                        horizontal: sc.s.alignment.horizontal || 'center',
+                        vertical: sc.s.alignment.vertical || 'middle',
+                        wrapText: Boolean(sc.s.alignment.wrapText)
+                      };
+                    }
+                    if (sc.s.border) {
+                      const bd = {};
+                      if (sc.s.border.top) bd.top = mapBorderSide(sc.s.border.top);
+                      if (sc.s.border.bottom) bd.bottom = mapBorderSide(sc.s.border.bottom);
+                      if (sc.s.border.left) bd.left = mapBorderSide(sc.s.border.left);
+                      if (sc.s.border.right) bd.right = mapBorderSide(sc.s.border.right);
+                      ec.border = bd;
+                    }
+                  }
+                }
+              }
+
+              // Safe non-overlapping merges
+              if (Array.isArray(srcWs['!merges'])) {
+                const used = new Set();
+                srcWs['!merges'].forEach((m) => {
+                  let conflict = false;
+                  for (let rr = m.s.r; rr <= m.e.r && !conflict; rr++) {
+                    for (let cc = m.s.c; cc <= m.e.c; cc++) {
+                      if (used.has(rr + ':' + cc)) { conflict = true; break; }
+                    }
+                  }
+                  if (!conflict && (m.s.r !== m.e.r || m.s.c !== m.e.c)) {
+                    for (let rr = m.s.r; rr <= m.e.r; rr++) {
+                      for (let cc = m.s.c; cc <= m.e.c; cc++) used.add(rr + ':' + cc);
+                    }
+                    try { eWs.mergeCells(m.s.r + 1, m.s.c + 1, m.e.r + 1, m.e.c + 1); } catch (e) {}
+                  }
+                });
+              }
+
+              // AutoFilter (skip on Report Card sheets)
+              if (srcWs['!autofilter'] && srcWs['!autofilter'].ref && sName !== 'Report Card' && sName !== 'All Report Cards') {
+                eWs.autoFilter = srcWs['!autofilter'].ref;
+              }
+            });
+
+            // Helper: generate crisp blended PNG for Header Background & printable Watermark
             const makeAlphaPng = (src, alpha, w, h, padRatio) => new Promise((resolve) => {
               if (!src) { resolve(null); return; }
               const img = new Image();
@@ -6130,7 +6284,7 @@
             const logoImgId = addDataUrlImg(SCHOOL_LOGO_SRC);
             const hdrBgPng = await makeAlphaPng(RC_HEADER_BG_SRC, 0.16, 1200, 180, 0);
             const hdrBgImgId = addDataUrlImg(hdrBgPng);
-            const wmPng = (state.config.showWatermark !== false) ? await makeAlphaPng(SCHOOL_LOGO_SRC, 0.08, 420, 420, 0.18) : null;
+            const wmPng = (state.config.showWatermark !== false) ? await makeAlphaPng(SCHOOL_LOGO_SRC, 0.08, 420, 420, 0.1) : null;
             const wmImgId = addDataUrlImg(wmPng);
             const sigPrinId = addDataUrlImg(safePhotoSrc(state.config.sigPrincipal));
             const stampId = addDataUrlImg(safePhotoSrc(state.config.schoolStamp));
@@ -6140,81 +6294,40 @@
             const applyVisualsToSheet = (sheetName, layouts, isMulti) => {
               const eWs = ejWb.getWorksheet(sheetName);
               if (!eWs || !Array.isArray(layouts) || !layouts.length) return;
-              // Add subtle sheet-wide School Logo Watermark matching Report Card section
-              if (wmImgId !== null) {
-                try { eWs.addBackgroundImage(wmImgId); } catch (e) {}
-              }
               layouts.forEach((lay, idx) => {
-                // Header Background artwork across rows 0..2 of card
                 if (hdrBgImgId !== null) {
-                  eWs.addImage(hdrBgImgId, {
-                    tl: { col: 0, row: lay.startRow },
-                    br: { col: lay.N, row: lay.startRow + 2.95 },
-                    editAs: 'oneCell'
-                  });
+                  eWs.addImage(hdrBgImgId, { tl: { col: 0, row: lay.startRow }, br: { col: lay.N, row: lay.startRow + 2.95 }, editAs: 'oneCell' });
                 }
-                // School Logo in top-left of card header
                 if (logoImgId !== null) {
-                  eWs.addImage(logoImgId, {
-                    tl: { col: 0.12, row: lay.startRow + 0.08 },
-                    br: { col: 1.35, row: lay.startRow + 2.88 },
-                    editAs: 'oneCell'
-                  });
+                  eWs.addImage(logoImgId, { tl: { col: 0.12, row: lay.startRow + 0.08 }, br: { col: 1.35, row: lay.startRow + 2.88 }, editAs: 'oneCell' });
                 }
-                // Student Passport Photo inside STUDENT PHOTO box
+                // Printable faded watermark centered over card marks area (clean native drawing, zero XML corruption!)
+                if (wmImgId !== null) {
+                  const midC = Math.max(2, Math.floor(lay.N / 2) - 2);
+                  eWs.addImage(wmImgId, { tl: { col: midC, row: lay.rInfoStart + 5 }, br: { col: midC + 4, row: lay.rSigBox - 1 }, editAs: 'oneCell' });
+                }
                 const stPhotoId = addDataUrlImg(safePhotoSrc(lay.studentPhoto));
                 if (stPhotoId !== null) {
                   const pCell = eWs.getCell(lay.rInfoStart + 1, lay.cPhoto + 1);
                   if (pCell) pCell.value = '';
-                  eWs.addImage(stPhotoId, {
-                    tl: { col: lay.cPhoto + 0.06, row: lay.rInfoStart + 0.08 },
-                    br: { col: lay.cPhoto + 0.94, row: lay.rInfoStart + 3.92 },
-                    editAs: 'oneCell'
-                  });
+                  eWs.addImage(stPhotoId, { tl: { col: lay.cPhoto + 0.06, row: lay.rInfoStart + 0.08 }, br: { col: lay.cPhoto + 0.94, row: lay.rInfoStart + 3.92 }, editAs: 'oneCell' });
                 }
-                // Official Signatures & School Stamp inside 4 signature boxes
                 if (stampId !== null) {
-                  eWs.addImage(stampId, {
-                    tl: { col: 0.1, row: lay.rSigBox + 0.08 },
-                    br: { col: Math.max(0.9, lay.q1 * 0.55), row: lay.rSigBox + 0.92 },
-                    editAs: 'oneCell'
-                  });
+                  eWs.addImage(stampId, { tl: { col: 0.1, row: lay.rSigBox + 0.08 }, br: { col: Math.max(0.9, lay.q1 * 0.55), row: lay.rSigBox + 0.92 }, editAs: 'oneCell' });
                 }
                 if (sigPrinId !== null) {
-                  eWs.addImage(sigPrinId, {
-                    tl: { col: Math.max(0.25, lay.q1 * 0.25), row: lay.rSigBox + 0.12 },
-                    br: { col: Math.max(1.1, lay.q1 - 0.15), row: lay.rSigBox + 0.88 },
-                    editAs: 'oneCell'
-                  });
+                  eWs.addImage(sigPrinId, { tl: { col: Math.max(0.25, lay.q1 * 0.25), row: lay.rSigBox + 0.12 }, br: { col: Math.max(1.1, lay.q1 - 0.15), row: lay.rSigBox + 0.88 }, editAs: 'oneCell' });
                 }
                 if (sigExamId !== null) {
-                  eWs.addImage(sigExamId, {
-                    tl: { col: lay.q1 + 0.2, row: lay.rSigBox + 0.12 },
-                    br: { col: Math.max(lay.q1 + 1, lay.q2 - 0.2), row: lay.rSigBox + 0.88 },
-                    editAs: 'oneCell'
-                  });
+                  eWs.addImage(sigExamId, { tl: { col: lay.q1 + 0.2, row: lay.rSigBox + 0.12 }, br: { col: Math.max(lay.q1 + 1, lay.q2 - 0.2), row: lay.rSigBox + 0.88 }, editAs: 'oneCell' });
                 }
                 if (sigTeachId !== null) {
-                  eWs.addImage(sigTeachId, {
-                    tl: { col: lay.q2 + 0.2, row: lay.rSigBox + 0.12 },
-                    br: { col: Math.max(lay.q2 + 1, lay.q3 - 0.2), row: lay.rSigBox + 0.88 },
-                    editAs: 'oneCell'
-                  });
+                  eWs.addImage(sigTeachId, { tl: { col: lay.q2 + 0.2, row: lay.rSigBox + 0.12 }, br: { col: Math.max(lay.q2 + 1, lay.q3 - 0.2), row: lay.rSigBox + 0.88 }, editAs: 'oneCell' });
                 }
-                // Clean A4 Landscape page break after each card in All Report Cards
                 if (isMulti && idx < layouts.length - 1) {
                   try { eWs.getRow(lay.endRow + 1).addPageBreak(); } catch (e) {}
                 }
               });
-              eWs.pageSetup = {
-                orientation: 'landscape',
-                paperSize: 9,
-                fitToPage: true,
-                fitToWidth: 1,
-                fitToHeight: isMulti ? 0 : 1,
-                horizontalCentered: true,
-                margins: { left: 0.28, right: 0.28, top: 0.3, bottom: 0.3, header: 0.15, footer: 0.15 }
-              };
             };
 
             applyVisualsToSheet('Report Card', ws4._cardLayouts, false);
@@ -6230,10 +6343,10 @@
             a.click();
             a.remove();
             URL.revokeObjectURL(url);
-            showToast('6-Sheet Master Excel downloaded with School Logo, Watermark, Header BG & Student Photos!');
+            showToast('6-Sheet Master Excel downloaded cleanly (with Marking Summary, Logo, Watermark & Photos)!');
             return;
           } catch (ejErr) {
-            console.warn('ExcelJS visual pass fallback to XLSX:', ejErr);
+            console.warn('Native ExcelJS export fallback:', ejErr);
           }
         }
 
@@ -12115,7 +12228,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.02-v11';
+      const APP_VERSION = '2026.12.02-v12';
       function showPwaUpdateBanner(newVer) {
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
