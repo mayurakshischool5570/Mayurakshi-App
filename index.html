@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.02-v10" />
+  <meta name="app-version" content="2026.12.02-v11" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.3/dist/jspdf.plugin.autotable.min.js"></script>
@@ -890,6 +891,12 @@
           </button>
           <button id="btnPrintBroadsheet" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
             <i data-lucide="printer" class="w-4 h-4"></i> Print Result Sheet
+          </button>
+          <button id="btnBroadsheetAllCardsPdf" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Download ALL Report Cards of this class as one A4 Landscape PDF (with Logo, Watermark & Photos)">
+            <i data-lucide="file-stack" class="w-4 h-4"></i> Class Report Cards PDF
+          </button>
+          <button id="btnBroadsheetPrintAllCards" class="px-3 py-1.5 rounded-lg border border-purple-300 bg-purple-50 hover:bg-purple-100 text-purple-900 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Print ALL Report Cards of this class directly (A4 Landscape, with Logo, Watermark & Photos)">
+            <i data-lucide="printer" class="w-4 h-4"></i> Print All Cards
           </button>
         </div>
       </div>
@@ -5442,7 +5449,7 @@
 
       // Complete 4-Sheet Formula-Linked Editable Master Excel Workbook:
       // Sheet 1: Students Details | Sheet 2: Marking Sheet | Sheet 3: Master Sheet | Sheet 4: Report Card (Live INDEX/MATCH!)
-      function exportCompleteMasterExcel() {
+      async function exportCompleteMasterExcel() {
         if (typeof XLSX === 'undefined') { showToast('Excel library is loading...', 'error'); return; }
         const pat = getPattern();
         const coList = pat.coScholastic || [];
@@ -5698,8 +5705,10 @@
             if (r1 !== r2 || c1 !== c2) merges.push({ s: { r: r1, c: c1 }, e: { r: r2, c: c2 } });
           };
 
+          const cardLayouts = [];
           cardSpecs.forEach((spec, cardIdx) => {
-            const { sdRef, mkRef, msRef, rollInputVal, cardLabel } = spec;
+            const { sdRef, mkRef, msRef, rollInputVal, cardLabel, studentPhoto } = spec;
+            const cardStartRow = curR;
 
             const rSchool = curR++;
             setCell(rSchool, 0, String(state.config.schoolName || '').toUpperCase(), {
@@ -5962,9 +5971,19 @@
             rowsMeta[rSigBox] = { hpt: 54 };
             rowsMeta[rSigLbl] = { hpt: 22 };
 
+            cardLayouts.push({
+              startRow: cardStartRow,
+              endRow: rSigLbl,
+              rInfoStart,
+              rSigBox,
+              cPhoto,
+              N,
+              q1, q2, q3,
+              studentPhoto: studentPhoto || ''
+            });
+
             if (cardIdx < cardSpecs.length - 1) {
-              rowsMeta[curR++] = { hpt: 18 };
-              rowsMeta[curR++] = { hpt: 18 };
+              rowsMeta[curR++] = { hpt: 12 };
             }
           });
 
@@ -5980,6 +5999,7 @@
             horizontalCentered: true
           };
           ws['!margins'] = { left: 0.3, right: 0.3, top: 0.35, bottom: 0.35, header: 0.15, footer: 0.15 };
+          ws._cardLayouts = cardLayouts;
           return ws;
         }
 
@@ -6003,7 +6023,7 @@
         const idxMs = (col) => ({ f: `IFERROR(INDEX('Master Sheet'!${col}$${dataStartRow}:${col}$${dataEndRow},MATCH(${_rollCellAddr},${msRollRng},0)),"")` });
 
         const ws4 = buildStyledReportCardSheet([
-          { sdRef: idxSd, mkRef: idxMk, msRef: idxMs, rollInputVal: firstRoll, cardLabel: '' }
+          { sdRef: idxSd, mkRef: idxMk, msRef: idxMs, rollInputVal: firstRoll, cardLabel: '', studentPhoto: (sorted[0] && sorted[0].photo) || '' }
         ], true);
         XLSX.utils.book_append_sheet(wb, ws4, 'Report Card');
 
@@ -6016,7 +6036,8 @@
             mkRef: (col) => ({ f: `'Marking Sheet'!${col}${mkR}` }),
             msRef: (col) => ({ f: `'Master Sheet'!${col}${r}` }),
             rollInputVal: st.roll,
-            cardLabel: `CARD ${idx + 1} OF ${sorted.length}`
+            cardLabel: `CARD ${idx + 1} OF ${sorted.length}`,
+            studentPhoto: st.photo || ''
           };
         });
         const ws5 = buildStyledReportCardSheet(allCardSpecs, false);
@@ -6066,13 +6087,184 @@
         polishExcelSheet(ws6, { orientation: 'landscape', autoFilter: false });
         XLSX.utils.book_append_sheet(wb, ws6, 'Summary & Toppers');
 
-        XLSX.writeFile(wb, `${getSafeFileBase('Complete_Editable_Master')}.xlsx`);
+        const outFileName = `${getSafeFileBase('Complete_Editable_Master')}.xlsx`;
+        if (window.ExcelJS) {
+          try {
+            showToast('Embedding School Logo, Watermark, Background & Photos into Excel...', 'info');
+            const ab = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+            const ejWb = new window.ExcelJS.Workbook();
+            await ejWb.xlsx.load(ab);
+
+            // Helper: render blended transparent PNG (for soft Header BG & subtle Watermark)
+            const makeAlphaPng = (src, alpha, w, h, padRatio) => new Promise((resolve) => {
+              if (!src) { resolve(null); return; }
+              const img = new Image();
+              img.crossOrigin = 'anonymous';
+              img.onload = () => {
+                const cv = document.createElement('canvas');
+                cv.width = w; cv.height = h;
+                const ctx = cv.getContext('2d');
+                ctx.clearRect(0, 0, w, h);
+                ctx.globalAlpha = alpha;
+                if (padRatio > 0) {
+                  const s = Math.min((w * (1 - padRatio * 2)) / img.width, (h * (1 - padRatio * 2)) / img.height);
+                  const dw = img.width * s, dh = img.height * s;
+                  ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+                } else {
+                  ctx.drawImage(img, 0, 0, w, h);
+                }
+                resolve(cv.toDataURL('image/png'));
+              };
+              img.onerror = () => resolve(null);
+              img.src = src;
+            });
+
+            const addDataUrlImg = (dataUrl) => {
+              const s = String(dataUrl || '');
+              const m = s.match(/^data:image\/(png|jpeg|jpg);base64,(.+)$/i);
+              if (!m) return null;
+              const ext = m[1].toLowerCase() === 'jpg' ? 'jpeg' : m[1].toLowerCase();
+              return ejWb.addImage({ base64: m[2], extension: ext });
+            };
+
+            const logoImgId = addDataUrlImg(SCHOOL_LOGO_SRC);
+            const hdrBgPng = await makeAlphaPng(RC_HEADER_BG_SRC, 0.16, 1200, 180, 0);
+            const hdrBgImgId = addDataUrlImg(hdrBgPng);
+            const wmPng = (state.config.showWatermark !== false) ? await makeAlphaPng(SCHOOL_LOGO_SRC, 0.08, 420, 420, 0.18) : null;
+            const wmImgId = addDataUrlImg(wmPng);
+            const sigPrinId = addDataUrlImg(safePhotoSrc(state.config.sigPrincipal));
+            const stampId = addDataUrlImg(safePhotoSrc(state.config.schoolStamp));
+            const sigExamId = addDataUrlImg(safePhotoSrc(state.config.sigExam));
+            const sigTeachId = addDataUrlImg(safePhotoSrc(state.config.sigTeacher));
+
+            const applyVisualsToSheet = (sheetName, layouts, isMulti) => {
+              const eWs = ejWb.getWorksheet(sheetName);
+              if (!eWs || !Array.isArray(layouts) || !layouts.length) return;
+              // Add subtle sheet-wide School Logo Watermark matching Report Card section
+              if (wmImgId !== null) {
+                try { eWs.addBackgroundImage(wmImgId); } catch (e) {}
+              }
+              layouts.forEach((lay, idx) => {
+                // Header Background artwork across rows 0..2 of card
+                if (hdrBgImgId !== null) {
+                  eWs.addImage(hdrBgImgId, {
+                    tl: { col: 0, row: lay.startRow },
+                    br: { col: lay.N, row: lay.startRow + 2.95 },
+                    editAs: 'oneCell'
+                  });
+                }
+                // School Logo in top-left of card header
+                if (logoImgId !== null) {
+                  eWs.addImage(logoImgId, {
+                    tl: { col: 0.12, row: lay.startRow + 0.08 },
+                    br: { col: 1.35, row: lay.startRow + 2.88 },
+                    editAs: 'oneCell'
+                  });
+                }
+                // Student Passport Photo inside STUDENT PHOTO box
+                const stPhotoId = addDataUrlImg(safePhotoSrc(lay.studentPhoto));
+                if (stPhotoId !== null) {
+                  const pCell = eWs.getCell(lay.rInfoStart + 1, lay.cPhoto + 1);
+                  if (pCell) pCell.value = '';
+                  eWs.addImage(stPhotoId, {
+                    tl: { col: lay.cPhoto + 0.06, row: lay.rInfoStart + 0.08 },
+                    br: { col: lay.cPhoto + 0.94, row: lay.rInfoStart + 3.92 },
+                    editAs: 'oneCell'
+                  });
+                }
+                // Official Signatures & School Stamp inside 4 signature boxes
+                if (stampId !== null) {
+                  eWs.addImage(stampId, {
+                    tl: { col: 0.1, row: lay.rSigBox + 0.08 },
+                    br: { col: Math.max(0.9, lay.q1 * 0.55), row: lay.rSigBox + 0.92 },
+                    editAs: 'oneCell'
+                  });
+                }
+                if (sigPrinId !== null) {
+                  eWs.addImage(sigPrinId, {
+                    tl: { col: Math.max(0.25, lay.q1 * 0.25), row: lay.rSigBox + 0.12 },
+                    br: { col: Math.max(1.1, lay.q1 - 0.15), row: lay.rSigBox + 0.88 },
+                    editAs: 'oneCell'
+                  });
+                }
+                if (sigExamId !== null) {
+                  eWs.addImage(sigExamId, {
+                    tl: { col: lay.q1 + 0.2, row: lay.rSigBox + 0.12 },
+                    br: { col: Math.max(lay.q1 + 1, lay.q2 - 0.2), row: lay.rSigBox + 0.88 },
+                    editAs: 'oneCell'
+                  });
+                }
+                if (sigTeachId !== null) {
+                  eWs.addImage(sigTeachId, {
+                    tl: { col: lay.q2 + 0.2, row: lay.rSigBox + 0.12 },
+                    br: { col: Math.max(lay.q2 + 1, lay.q3 - 0.2), row: lay.rSigBox + 0.88 },
+                    editAs: 'oneCell'
+                  });
+                }
+                // Clean A4 Landscape page break after each card in All Report Cards
+                if (isMulti && idx < layouts.length - 1) {
+                  try { eWs.getRow(lay.endRow + 1).addPageBreak(); } catch (e) {}
+                }
+              });
+              eWs.pageSetup = {
+                orientation: 'landscape',
+                paperSize: 9,
+                fitToPage: true,
+                fitToWidth: 1,
+                fitToHeight: isMulti ? 0 : 1,
+                horizontalCentered: true,
+                margins: { left: 0.28, right: 0.28, top: 0.3, bottom: 0.3, header: 0.15, footer: 0.15 }
+              };
+            };
+
+            applyVisualsToSheet('Report Card', ws4._cardLayouts, false);
+            applyVisualsToSheet('All Report Cards', ws5._cardLayouts, true);
+
+            const outBuf = await ejWb.xlsx.writeBuffer();
+            const blob = new Blob([outBuf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = outFileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('6-Sheet Master Excel downloaded with School Logo, Watermark, Header BG & Student Photos!');
+            return;
+          } catch (ejErr) {
+            console.warn('ExcelJS visual pass fallback to XLSX:', ejErr);
+          }
+        }
+
+        XLSX.writeFile(wb, outFileName);
         showToast('6-Sheet Master Excel downloaded (includes Summary & Toppers + All Report Cards)!');
       }
 
       document.getElementById('btnExportExcel').addEventListener('click', exportCompleteMasterExcel);
       document.getElementById('btnBroadsheetExcel').addEventListener('click', exportCompleteMasterExcel);
       document.getElementById('btnBroadsheetAllClassesExcel').addEventListener('click', exportAllClassesExcel);
+
+      // 1-Click Class-Wise All Report Cards (PDF & Print) directly from Master Sheet tab!
+      document.getElementById('btnBroadsheetAllCardsPdf').addEventListener('click', () => {
+        const allToggle = document.getElementById('printAllCardsToggle');
+        if (allToggle) allToggle.checked = true;
+        switchTab('reportcard');
+        setTimeout(() => {
+          const cards = Array.from(document.querySelectorAll('#reportCardsContainer .sheet-outer-frame'));
+          if (!cards.length) { showToast('No report cards found for this class.', 'error'); return; }
+          downloadElementsAsPdf(cards, 'landscape', `${getSafeFileBase('All_Report_Cards')}.pdf`);
+        }, 180);
+      });
+
+      document.getElementById('btnBroadsheetPrintAllCards').addEventListener('click', () => {
+        const allToggle = document.getElementById('printAllCardsToggle');
+        if (allToggle) allToggle.checked = true;
+        switchTab('reportcard');
+        setTimeout(() => {
+          document.getElementById('btnPrintReportCard').click();
+        }, 180);
+      });
 
       // Photo & PDF Capture Helpers (Uses fixed 1120px A4-Landscape offscreen stage so mobile exports NEVER clip!)
       // Compensate for html2canvas vertical text-baseline downward shift inside colored pills AND all table cells
@@ -11923,7 +12115,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.02-v10';
+      const APP_VERSION = '2026.12.02-v11';
       function showPwaUpdateBanner(newVer) {
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
