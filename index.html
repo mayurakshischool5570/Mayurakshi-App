@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.02-v24" />
+  <meta name="app-version" content="2026.12.03-v25" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=24" />
-  <link rel="icon" href="favicon.ico?v=24" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=24" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=24" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=24" />
+    <link rel="manifest" href="manifest.json?v=25" />
+  <link rel="icon" href="favicon.ico?v=25" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=25" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=25" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=25" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -1653,11 +1653,11 @@
         <div class="border-2 border-dashed border-amber-300 bg-amber-50/30 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="text-center sm:text-left">
             <div class="font-semibold text-slate-800 text-sm">Upload Excel (.xlsx / .csv), PDF, ya Register Photo (JPG/PNG)</div>
-            <div class="text-xs text-slate-500 mt-0.5">School Excel sheets (multiple tabs) bhi directly analyze ho jayengi!</div>
+            <div class="text-xs text-slate-500 mt-0.5">Excel sheets, multi-page PDFs, ya ek saath kai Register Photos upload karein — auto contrast &amp; table-grid OCR se accurate scan!</div>
           </div>
           <label class="cursor-pointer shrink-0 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="upload-cloud" class="w-4 h-4"></i> Choose File
-            <input id="smartDetailsFileInput" type="file" accept=".xlsx,.xls,.csv,.pdf,image/*,application/pdf,text/csv" class="hidden" />
+            <input id="smartDetailsFileInput" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,image/*,application/pdf,text/csv" class="hidden" />
           </label>
         </div>
 
@@ -1675,6 +1675,7 @@
             <div><label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Father's Name</label><select id="mapColFather" class="w-full px-2 py-1 border border-emerald-200 rounded bg-white text-xs"></select></div>
             <div><label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Mother's Name</label><select id="mapColMother" class="w-full px-2 py-1 border border-emerald-200 rounded bg-white text-xs"></select></div>
             <div><label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Date of Birth</label><select id="mapColDob" class="w-full px-2 py-1 border border-emerald-200 rounded bg-white text-xs"></select></div>
+            <div><label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Mobile No.</label><select id="mapColMobile" class="w-full px-2 py-1 border border-emerald-200 rounded bg-white text-xs"></select></div>
             <div><label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Attendance</label><select id="mapColAttendance" class="w-full px-2 py-1 border border-emerald-200 rounded bg-white text-xs"></select></div>
           </div>
         </div>
@@ -1704,7 +1705,7 @@
         <!-- Preview Table -->
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <span class="text-xs font-bold text-slate-700">Detected Students Preview (<span id="smartDetailsCount">0</span> students)</span>
+            <div class="flex items-center gap-2"><span class="text-xs font-bold text-slate-700">Detected Students Preview (<span id="smartDetailsCount">0</span> students)</span><button id="btnAddSmartRow" type="button" class="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold border border-indigo-200">+ Row</button></div>
             <div class="flex items-center gap-3 text-xs text-slate-600">
               <label class="inline-flex items-center gap-1.5 cursor-pointer">
                 <input id="smartDetailsReplaceToggle" type="checkbox" class="rounded border-slate-300 text-indigo-600" />
@@ -1723,12 +1724,13 @@
                   <th class="py-2 px-2 text-left min-w-[125px]">Father's Name</th>
                   <th class="py-2 px-2 text-left min-w-[125px]">Mother's Name</th>
                   <th class="py-2 px-1.5 text-center w-24">DOB</th>
+                  <th class="py-2 px-1.5 text-center w-24">Mobile</th>
                   <th class="py-2 px-1.5 text-center w-20">Attend.</th>
                   <th class="py-2 px-1 text-center w-8"></th>
                 </tr>
               </thead>
               <tbody id="smartDetailsPreviewBody" class="divide-y divide-slate-100">
-                <tr><td colspan="8" class="py-6 text-center text-slate-400">Upload an Excel, PDF, or Photo file to auto-detect student details.</td></tr>
+                <tr><td colspan="10" class="py-6 text-center text-slate-400">Upload an Excel, PDF, or Photo file to auto-detect student details.</td></tr>
               </tbody>
             </table>
           </div>
@@ -7832,7 +7834,7 @@
         document.getElementById('smartDetailsCount').textContent = smartDetailsRows.length;
         const body = document.getElementById('smartDetailsPreviewBody');
         if (smartDetailsRows.length === 0) {
-          body.innerHTML = '<tr><td colspan="9" class="py-6 text-center text-slate-400">No student details detected yet. Upload a file or paste rows and click <strong>Analyze Text</strong>.</td></tr>';
+          body.innerHTML = '<tr><td colspan="10" class="py-6 text-center text-slate-400">No student details detected yet. Upload a file or paste rows and click <strong>Analyze Text</strong>.</td></tr>';
           return;
         }
         body.innerHTML = smartDetailsRows.map((r, idx) => `
@@ -7844,15 +7846,27 @@
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="father" value="${escapeHtml(r.father || '')}" class="w-full px-1.5 py-1 border border-slate-200 rounded bg-white" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="mother" value="${escapeHtml(r.mother || '')}" class="w-full px-1.5 py-1 border border-slate-200 rounded bg-white" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="dob" value="${escapeHtml(r.dob || '')}" class="w-24 text-center px-1 py-1 border border-slate-200 rounded bg-white" /></td>
+            <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="mobile" value="${escapeHtml(r.mobile || '')}" class="w-24 text-center px-1 py-1 font-mono border border-slate-200 rounded bg-white" placeholder="10-digit" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="attendance" value="${escapeHtml(r.attendance || '')}" class="w-20 text-center px-1 py-1 border border-slate-200 rounded bg-white" /></td>
-            <td class="p-1 text-center"><button type="button" data-sm-del="${idx}" class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></td>
+            <td class="p-1 text-center"><button type="button" aria-label="Remove row" data-sm-del="${idx}" class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></td>
           </tr>
         `).join('');
         if (window.lucide) lucide.createIcons();
       }
 
+      document.getElementById('btnAddSmartRow')?.addEventListener('click', () => {
+        smartDetailsRows.push({
+          sr: '', nic: '', roll: String(601 + smartDetailsRows.length),
+          name: '', father: '', mother: '', dob: '', mobile: '', attendance: ''
+        });
+        renderSmartDetailsPreview();
+      });
+
       function applyExcelColumnMapping() {
-        const getIdx = (id) => Number(document.getElementById(id).value);
+        const getIdx = (id) => {
+          const el = document.getElementById(id);
+          return el ? Number(el.value) : -1;
+        };
         const colMap = {
           sr: getIdx('mapColSr'),
           nic: getIdx('mapColNic'),
@@ -7861,6 +7875,7 @@
           father: getIdx('mapColFather'),
           mother: getIdx('mapColMother'),
           dob: getIdx('mapColDob'),
+          mobile: getIdx('mapColMobile'),
           attendance: getIdx('mapColAttendance')
         };
 
@@ -7883,6 +7898,7 @@
             father: colMap.father >= 0 ? String(row[colMap.father] || '').trim() : '',
             mother: colMap.mother >= 0 ? String(row[colMap.mother] || '').trim() : '',
             dob: colMap.dob >= 0 ? formatExcelDateCell(row[colMap.dob]) : '',
+            mobile: colMap.mobile >= 0 ? String(row[colMap.mobile] || '').replace(/\D/g, '').slice(-10) : '',
             attendance: colMap.attendance >= 0 ? String(row[colMap.attendance] || '').trim() : ''
           });
         }
@@ -7906,7 +7922,7 @@
           if (row.some((c) => c.includes('FATHER') || c.includes('FAHTER'))) score += 2;
           if (row.some((c) => c.includes('MOTHER'))) score += 2;
           if (row.some((c) => c.includes('SR') || c.includes('SCHOLAR') || c.includes('NIC'))) score += 2;
-          if (row.some((c) => c.includes('ROLL') || c.includes('DOB') || c.includes('BIRTH'))) score += 1;
+          if (row.some((c) => c.includes('ROLL') || c.includes('DOB') || c.includes('BIRTH') || c.includes('MOBILE'))) score += 1;
           if (score > bestScore && score >= 3) {
             bestScore = score;
             loadedSmartHeaderIdx = r;
@@ -7922,7 +7938,6 @@
           colLabels.push({ idx: c, upper: hText.toUpperCase(), label: hText ? `${colLetter}: ${hText}` : `Col ${colLetter}` });
         }
 
-        // Strict priority matching (never confuses Father's/Mother's Name with Student Name!)
         const findCol = (pred) => {
           const found = colLabels.find(pred);
           return found ? found.idx : -1;
@@ -7932,18 +7947,20 @@
           mapColName: findCol((c) => (c.upper.includes('STUDENT') && c.upper.includes('NAME')) || c.upper === 'NAME' || c.upper.includes('PUPIL') || c.upper.includes('CANDIDATE')) !== -1
             ? findCol((c) => (c.upper.includes('STUDENT') && c.upper.includes('NAME')) || c.upper === 'NAME' || c.upper.includes('PUPIL') || c.upper.includes('CANDIDATE'))
             : findCol((c) => c.upper.includes('NAME') && !c.upper.includes('FATHER') && !c.upper.includes('FAHTER') && !c.upper.includes('MOTHER') && !c.upper.includes('SCHOOL')),
-          mapColFather: findCol((c) => c.upper.includes('FATHER') || c.upper.includes('FAHTER') || c.upper === 'F.NAME'),
+          mapColFather: findCol((c) => c.upper.includes('FATHER') || c.upper.includes('FAHTER') || c.upper === 'F.NAME' || c.upper.includes('GUARDIAN')),
           mapColMother: findCol((c) => c.upper.includes('MOTHER') || c.upper === 'M.NAME'),
           mapColNic: findCol((c) => c.upper.includes('NIC') || c.upper.includes('SHALA') || c.upper.includes('SD ID') || c.upper.includes('PEN') || c.upper.includes('APAAR') || c.upper.includes('STUDENT ID')),
           mapColSr: findCol((c) => (c.upper.includes('SR') && !c.upper.includes('SANSKRIT')) || c.upper.includes('SCHOLAR') || c.upper.includes('ADM')),
           mapColRoll: findCol((c) => c.upper.includes('ROLL')),
           mapColDob: findCol((c) => c.upper.includes('BIRTH') || c.upper === 'DOB' || c.upper === 'D.O.B' || c.upper.includes('D.O.B')),
+          mapColMobile: findCol((c) => c.upper.includes('MOBILE') || c.upper.includes('PHONE') || c.upper.includes('CONTACT') || c.upper === 'MOB'),
           mapColAttendance: findCol((c) => c.upper.includes('ATTEND') || c.upper.includes('PRESENT'))
         };
 
         const optionsHtml = '<option value="-1">— None —</option>' + colLabels.map((c) => `<option value="${c.idx}">${escapeHtml(c.label)}</option>`).join('');
         Object.keys(autoMap).forEach((selId) => {
           const sel = document.getElementById(selId);
+          if (!sel) return;
           sel.innerHTML = optionsHtml;
           sel.value = String(autoMap[selId]);
         });
@@ -7953,26 +7970,440 @@
         showToast(`Analyzed ${smartDetailsRows.length} student(s)! Adjust column dropdowns above if needed.`, smartDetailsRows.length ? 'success' : 'info');
       }
 
-      ['mapColSr', 'mapColNic', 'mapColRoll', 'mapColName', 'mapColFather', 'mapColMother', 'mapColDob', 'mapColAttendance'].forEach((selId) => {
-        document.getElementById(selId).addEventListener('change', applyExcelColumnMapping);
+      ['mapColSr', 'mapColNic', 'mapColRoll', 'mapColName', 'mapColFather', 'mapColMother', 'mapColDob', 'mapColMobile', 'mapColAttendance'].forEach((selId) => {
+        document.getElementById(selId)?.addEventListener('change', applyExcelColumnMapping);
       });
 
+      // ==================== UPGRADED SMART STUDENT SCANNER ENGINE (v25) ====================
+      const SMART_MONTH_MAP = {
+        JAN: '01', FEB: '02', MAR: '03', APR: '04', MAY: '05', JUN: '06',
+        JUL: '07', AUG: '08', SEP: '09', SEPT: '09', OCT: '10', NOV: '11', DEC: '12'
+      };
+      const SMART_COMMON_SURNAMES = new Set([
+        'SHARMA', 'SINGH', 'KUMAR', 'KUMARI', 'DEVI', 'RAM', 'LAL', 'CHAND', 'PATEL', 'CHOUDHARY', 'CHAUDHARY',
+        'BISHNOI', 'JAT', 'RAJPUROHIT', 'PUROHIT', 'MEENA', 'MALI', 'PRAJAPAT', 'PRAJAPATI', 'SUTHAR', 'LOHAR',
+        'VERMA', 'GUPTA', 'YADAV', 'KHAN', 'BANO', 'KANWAR', 'KUNWAR', 'DEORA', 'RATHORE', 'SOLANKI', 'CHAUHAN',
+        'PARIHAR', 'GEHLOT', 'VYAS', 'JOSHI', 'TIWARI', 'PANWAR', 'SONI', 'JAIN', 'AGARWAL', 'SEN', 'NAYAK',
+        'BHIL', 'GARASIA', 'MEGHWAL', 'KUMHAR', 'DARJI', 'VAISHNAV', 'SWAMI', 'GIRI', 'PURI', 'GOSWAMI',
+        'DAN', 'CHARAN', 'BAIRWA', 'REGAR', 'KHATIK', 'GURJAR', 'GUJJAR', 'RAWAL', 'THAKUR', 'BHATI', 'SISODIYA',
+        'SHEKHAWAT', 'KUMAWAT', 'SAINI', 'DEVASI', 'REBASI', 'RABARI', 'KALBI', 'BHAMBHI', 'SARGARA', 'RAO'
+      ]);
+
+      function normalizeSmartDob(raw) {
+        if (!raw) return '';
+        let s = String(raw).trim();
+        // Fix common OCR digit typos inside date-like strings
+        s = s.replace(/[oO](?=\d|[\/\-.])/g, '0').replace(/(?<=\d|[\/\-.])[oO]/g, '0')
+             .replace(/[lI](?=\d|[\/\-.])/g, '1').replace(/(?<=\d|[\/\-.])[lI]/g, '1');
+        // DD-MMM-YYYY or DD MMM YYYY
+        const mAlpha = s.match(/^(\d{1,2})[\s\/\-.]+([A-Za-z]{3,4})[\s\/\-.]+(\d{2,4})$/);
+        if (mAlpha) {
+          const mm = SMART_MONTH_MAP[mAlpha[2].toUpperCase()];
+          if (mm) {
+            const dd = mAlpha[1].padStart(2, '0');
+            let yy = mAlpha[3];
+            if (yy.length === 2) yy = (Number(yy) > 35 ? '19' : '20') + yy;
+            return `${dd}/${mm}/${yy}`;
+          }
+        }
+        // YYYY-MM-DD -> DD/MM/YYYY
+        const mIso = s.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);
+        if (mIso) {
+          return `${mIso[3].padStart(2, '0')}/${mIso[2].padStart(2, '0')}/${mIso[1]}`;
+        }
+        // DD/MM/YYYY or DD-MM-YY
+        const mDmy = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+        if (mDmy) {
+          let yy = mDmy[3];
+          if (yy.length === 2) yy = (Number(yy) > 35 ? '19' : '20') + yy;
+          return `${mDmy[1].padStart(2, '0')}/${mDmy[2].padStart(2, '0')}/${yy}`;
+        }
+        return s;
+      }
+
+      function cleanPersonName(raw) {
+        return String(raw || '')
+          .replace(/\b(SHRI|SH\.|SMT\.|MR\.|MRS\.|MS\.|KU\.|KM\.|MASTER|LATE)\b\.?/gi, ' ')
+          .replace(/^[^A-Za-z]+|[^A-Za-z.\s]+$/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function splitGluedIndianNames(fullText) {
+        const cleaned = cleanPersonName(fullText);
+        if (!cleaned) return [];
+        // Handle explicit S/O, D/O, W/O markers
+        const relMatch = cleaned.match(/^(.+?)\s+(?:S\/O|D\/O|W\/O|C\/O)\s+(.+)$/i);
+        if (relMatch) {
+          const first = cleanPersonName(relMatch[1]);
+          const rest = cleanPersonName(relMatch[2]);
+          const restSplit = splitGluedIndianNames(rest);
+          return [first, ...restSplit].filter(Boolean);
+        }
+        const toks = cleaned.split(/\s+/).filter(Boolean);
+        if (toks.length <= 3) return [cleaned];
+        // Split after known surnames when 4+ words are glued together in a single OCR column
+        const groups = [];
+        let cur = [];
+        for (let i = 0; i < toks.length; i++) {
+          cur.push(toks[i]);
+          const up = toks[i].toUpperCase().replace(/[^A-Z]/g, '');
+          const remaining = toks.length - 1 - i;
+          if (cur.length >= 2 && SMART_COMMON_SURNAMES.has(up) && remaining >= 2 && groups.length < 2) {
+            groups.push(cur.join(' '));
+            cur = [];
+          }
+        }
+        if (cur.length) {
+          if (cur.length === 1 && groups.length > 0) groups[groups.length - 1] += ' ' + cur[0];
+          else groups.push(cur.join(' '));
+        }
+        return groups.filter(Boolean);
+      }
+
+      // Canvas image preprocessor: upscale small camera photos, grayscale, contrast stretch & clean background
+      async function preprocessImageForOcr(fileOrCanvas) {
+        let srcCanvas;
+        if (fileOrCanvas instanceof HTMLCanvasElement) {
+          srcCanvas = fileOrCanvas;
+        } else {
+          const imgUrl = URL.createObjectURL(fileOrCanvas);
+          try {
+            const img = await new Promise((resolve, reject) => {
+              const el = new Image();
+              el.onload = () => resolve(el);
+              el.onerror = reject;
+              el.src = imgUrl;
+            });
+            const maxDim = 2400;
+            const minTargetW = 1600;
+            let scale = 1;
+            if (img.naturalWidth < minTargetW) scale = Math.min(2.2, minTargetW / Math.max(img.naturalWidth, 1));
+            if (Math.max(img.naturalWidth, img.naturalHeight) * scale > maxDim) {
+              scale = maxDim / Math.max(img.naturalWidth, img.naturalHeight);
+            }
+            srcCanvas = document.createElement('canvas');
+            srcCanvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            srcCanvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            const ctx0 = srcCanvas.getContext('2d');
+            ctx0.fillStyle = '#ffffff';
+            ctx0.fillRect(0, 0, srcCanvas.width, srcCanvas.height);
+            ctx0.imageSmoothingEnabled = true;
+            ctx0.imageSmoothingQuality = 'high';
+            ctx0.drawImage(img, 0, 0, srcCanvas.width, srcCanvas.height);
+          } finally {
+            URL.revokeObjectURL(imgUrl);
+          }
+        }
+
+        const cv = document.createElement('canvas');
+        cv.width = srcCanvas.width;
+        cv.height = srcCanvas.height;
+        const ctx = cv.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(srcCanvas, 0, 0);
+
+        try {
+          const imgData = ctx.getImageData(0, 0, cv.width, cv.height);
+          const d = imgData.data;
+          // Sample histogram for percentile contrast stretch (removes yellow paper tint & camera shadows)
+          const hist = new Uint32Array(256);
+          const step = Math.max(1, Math.floor((d.length / 4) / 60000));
+          let samples = 0;
+          for (let i = 0; i < d.length; i += 4 * step) {
+            const g = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+            hist[g]++;
+            samples++;
+          }
+          let low = 0, high = 255, acc = 0;
+          for (let v = 0; v < 256; v++) {
+            acc += hist[v];
+            if (acc >= samples * 0.02) { low = v; break; }
+          }
+          acc = 0;
+          for (let v = 255; v >= 0; v--) {
+            acc += hist[v];
+            if (acc >= samples * 0.05) { high = v; break; }
+          }
+          const span = Math.max(30, high - low);
+          for (let i = 0; i < d.length; i += 4) {
+            const g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            let v = ((g - low) * 255) / span;
+            // Push bright paper background to pure white while keeping ink crisp
+            if (v > 215) v = 255;
+            else if (v < 40) v = Math.max(0, v * 0.6);
+            else v = Math.max(0, Math.min(255, v));
+            d[i] = d[i + 1] = d[i + 2] = v;
+          }
+          ctx.putImageData(imgData, 0, 0);
+        } catch (err) {}
+        return cv;
+      }
+
+      // Detailed OCR returning BOTH text and word bounding boxes for Table-Grid Column Mapping
+      async function runOcrDetailed(source, labelPrefix) {
+        if (typeof Tesseract === 'undefined') {
+          setSmartProgress(true, `${labelPrefix} Loading OCR engine...`, 5);
+          const ok = await ensureTesseractLoaded();
+          if (!ok) {
+            showToast('OCR engine load nahi ho paya. Internet connection check karein.', 'error');
+            return { text: '', words: [], height: 0 };
+          }
+        }
+        const preCanvas = await preprocessImageForOcr(source);
+        const res = await Tesseract.recognize(preCanvas, 'eng', {
+          logger: (m) => {
+            if (m.status === 'recognizing text') {
+              setSmartProgress(true, `${labelPrefix} Scanning text...`, 15 + (m.progress || 0) * 75);
+            } else if (m.status) {
+              setSmartProgress(true, `${labelPrefix} ${m.status}...`, 15);
+            }
+          }
+        });
+        const data = (res && res.data) ? res.data : {};
+        const words = (Array.isArray(data.words) ? data.words : [])
+          .filter((w) => w && w.text && w.text.trim() && (w.confidence === undefined || w.confidence >= 25))
+          .map((w) => {
+            const b = w.bbox || { x0: 0, y0: 0, x1: 0, y1: 0 };
+            return {
+              x0: b.x0, x1: b.x1, cx: (b.x0 + b.x1) / 2,
+              y: (b.y0 + b.y1) / 2,
+              str: w.text.trim()
+            };
+          });
+        return { text: data.text || '', words, height: preCanvas.height || 1000 };
+      }
+
+      // Unified Coordinate Table-Grid Parser (works for BOTH Digital PDFs AND Photo/Scanned-PDF OCR!)
+      function parseWordBoxesToStudents(words, pageH, prevColBounds) {
+        if (!Array.isArray(words) || words.length === 0) return { students: [], colBounds: prevColBounds || null };
+
+        const hdrKeywords = [
+          'FATHER', 'FAHTER', 'MOTHER', 'NIC', 'PEN', 'APAAR', 'DOB', 'BIRTH', 'ADMISSION',
+          'SR', 'SCHOLAR', 'ROLL', 'AADHAR', 'CASTE', 'GENDER', 'MEDIUM', 'MOBILE', 'PHONE', 'STUDENT', 'PUPIL', 'ATTENDANCE'
+        ];
+        const hdrHits = words.filter((w) => {
+          const k = w.str.toUpperCase().replace(/[^A-Z]/g, '');
+          return hdrKeywords.includes(k) && w.y < pageH * 0.45;
+        });
+
+        let colBounds = null;
+        let hdrMaxY = 0;
+
+        if (hdrHits.length >= 3) {
+          // Cluster header hits around the densest Y-band so stray title words don't skew hdrMaxY
+          const sortedY = hdrHits.map((w) => w.y).sort((a, b) => a - b);
+          const medHdrY = sortedY[Math.floor(sortedY.length / 2)];
+          const bandHits = hdrHits.filter((w) => Math.abs(w.y - medHdrY) <= Math.max(36, pageH * 0.045));
+          const hdrMinY = Math.min(...bandHits.map((w) => w.y)) - Math.max(12, pageH * 0.015);
+          hdrMaxY = Math.max(...bandHits.map((w) => w.y)) + Math.max(10, pageH * 0.012);
+          const hdrWords = words.filter((w) => w.y >= hdrMinY && w.y <= hdrMaxY);
+
+          const findHdrX = (pred) => {
+            const m = hdrWords.filter(pred);
+            return m.length ? m.reduce((s, w) => s + w.cx, 0) / m.length : null;
+          };
+
+          const colAnchors = [];
+          const addAnchor = (key, xVal) => {
+            if (xVal !== null && !colAnchors.some((c) => c.key === key)) colAnchors.push({ key, x: xVal });
+          };
+
+          addAnchor('sno', findHdrX((w) => /^S\.?NO\.?$|^SL\.?NO\.?$/i.test(w.str)));
+          addAnchor('nic', findHdrX((w) => /^(NIC|PEN|APAAR|SHALA)$/i.test(w.str.replace(/[^A-Za-z]/g, ''))));
+          addAnchor('father', findHdrX((w) => /^FATHER|^FAHTER|^F\.?NAME|^GUARDIAN/i.test(w.str)));
+          addAnchor('mother', findHdrX((w) => /^MOTHER|^M\.?NAME/i.test(w.str)));
+          addAnchor('aadhar', findHdrX((w) => /^AADHAR|^VERIFIED/i.test(w.str)));
+          addAnchor('cls', findHdrX((w) => /^CLASS$/i.test(w.str)));
+          addAnchor('medium', findHdrX((w) => /^MEDIUM$/i.test(w.str)));
+          addAnchor('sr', findHdrX((w) => /^(ADMISSION|ADM|SR|SRNO|SCHOLAR|REG)$/i.test(w.str.replace(/[^A-Za-z]/g, ''))));
+          addAnchor('roll', findHdrX((w) => /^ROLL/i.test(w.str)));
+          addAnchor('caste', findHdrX((w) => /^CASTE|^CAT/i.test(w.str)));
+          addAnchor('gender', findHdrX((w) => /^GENDER|^SEX/i.test(w.str)));
+          addAnchor('dob', findHdrX((w) => /^(DOB|BIRTH|DATEOFBIRTH)$/i.test(w.str.replace(/[^A-Za-z]/g, ''))));
+          addAnchor('mobile', findHdrX((w) => /^MOBILE|^PHONE|^MOB|^CONTACT/i.test(w.str)));
+          addAnchor('attendance', findHdrX((w) => /^ATTEND|^PRESENT/i.test(w.str)));
+          addAnchor('address', findHdrX((w) => /^ADDRESS/i.test(w.str)));
+
+          // Student Name header sits between NIC/SR/S.No and Father
+          const nicObj = colAnchors.find((c) => c.key === 'nic');
+          const srObj = colAnchors.find((c) => c.key === 'sr');
+          const fatObj = colAnchors.find((c) => c.key === 'father');
+          const leftRef = nicObj || srObj;
+          const minNameX = leftRef ? leftRef.x + 12 : 20;
+          const maxNameX = fatObj ? fatObj.x - 10 : pageH * 0.6;
+          const stuNameX = findHdrX((w) => /^(STUDENT|NAME|PUPIL|CANDIDATE)$/i.test(w.str.replace(/[^A-Za-z]/g, '')) && w.cx > minNameX && w.cx < maxNameX);
+          if (stuNameX !== null) addAnchor('name', stuNameX);
+          else if (leftRef && fatObj) addAnchor('name', (leftRef.x + fatObj.x) / 2);
+
+          if (colAnchors.length >= 3) {
+            colAnchors.sort((a, b) => a.x - b.x);
+            colBounds = colAnchors.map((c, idx) => ({
+              key: c.key,
+              minX: idx === 0 ? 0 : (colAnchors[idx - 1].x + c.x) / 2,
+              maxX: idx === colAnchors.length - 1 ? 999999 : (c.x + colAnchors[idx + 1].x) / 2
+            }));
+          }
+        } else if (prevColBounds && prevColBounds.length >= 3) {
+          // Multi-page continuation: reuse Page 1 column boundaries!
+          colBounds = prevColBounds;
+          hdrMaxY = 0;
+        }
+
+        if (!colBounds) return { students: [], colBounds: null };
+
+        const bodyWords = words.filter((w) => w.y > hdrMaxY);
+        const findColKey = (cx) => {
+          const found = colBounds.find((b) => cx >= b.minX && cx < b.maxX);
+          return found ? found.key : '';
+        };
+
+        // 4-tier smart row anchors: NIC -> DOB -> SR/Roll/S.No -> Y-line clusters in Name column
+        let rowAnchors = bodyWords.filter((w) => findColKey(w.cx) === 'nic' && /^\d{6,15}$/.test(w.str.replace(/\D/g, '')));
+        if (rowAnchors.length < 2) {
+          rowAnchors = bodyWords.filter((w) => /^\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}$/.test(w.str));
+        }
+        if (rowAnchors.length < 2) {
+          const firstKey = colBounds[0].key;
+          rowAnchors = bodyWords.filter((w) => {
+            const k = findColKey(w.cx);
+            return (k === 'sr' || k === 'roll' || k === 'sno' || k === firstKey) && /^\d{1,6}$/.test(w.str.replace(/[^0-9]/g, ''));
+          });
+        }
+        if (rowAnchors.length < 2) {
+          // Deduplicate Y-bands from Name column
+          const nameWords = bodyWords.filter((w) => findColKey(w.cx) === 'name' && /[A-Za-z]{2,}/.test(w.str)).sort((a, b) => a.y - b.y);
+          rowAnchors = [];
+          nameWords.forEach((w) => {
+            if (!rowAnchors.length || Math.abs(w.y - rowAnchors[rowAnchors.length - 1].y) > Math.max(12, pageH * 0.018)) {
+              rowAnchors.push(w);
+            }
+          });
+        }
+
+        // Deduplicate anchors that sit on the same Y row
+        rowAnchors.sort((a, b) => a.y - b.y);
+        const dedupAnchors = [];
+        rowAnchors.forEach((a) => {
+          if (!dedupAnchors.length || Math.abs(a.y - dedupAnchors[dedupAnchors.length - 1].y) > 8) {
+            dedupAnchors.push(a);
+          }
+        });
+
+        const students = [];
+        if (dedupAnchors.length >= 1) {
+          const diffs = [];
+          for (let i = 1; i < dedupAnchors.length; i++) diffs.push(dedupAnchors[i].y - dedupAnchors[i - 1].y);
+          const medStep = diffs.length ? diffs.sort((a, b) => a - b)[Math.floor(diffs.length / 2)] : Math.max(42, pageH * 0.048);
+          const halfBand = Math.max(16, medStep * 0.54);
+          const lastRowBotPad = Math.max(halfBand, medStep * 0.75);
+          const lineTol = Math.max(4, medStep * 0.16);
+
+          dedupAnchors.forEach((anchor, i) => {
+            const yTop = i === 0 ? Math.max(hdrMaxY, anchor.y - halfBand) : (dedupAnchors[i - 1].y + anchor.y) / 2;
+            const yBot = i === dedupAnchors.length - 1 ? anchor.y + lastRowBotPad : (anchor.y + dedupAnchors[i + 1].y) / 2;
+
+            const rowWords = bodyWords.filter((w) => w.y >= yTop && w.y < yBot);
+            const buckets = {};
+            rowWords.forEach((w) => {
+              const k = findColKey(w.cx);
+              if (!k) return;
+              if (!buckets[k]) buckets[k] = [];
+              buckets[k].push(w);
+            });
+
+            const joinCol = (k) => {
+              if (!buckets[k]) return '';
+              return buckets[k]
+                .sort((a, b) => (Math.abs(a.y - b.y) > lineTol ? a.y - b.y : a.x0 - b.x0))
+                .map((w) => w.str)
+                .join(' ')
+                .trim();
+            };
+
+            const name = cleanPersonName(joinCol('name'));
+            const nic = joinCol('nic').replace(/\D/g, '');
+            const mobileRaw = joinCol('mobile').replace(/\D/g, '');
+            const mobile = mobileRaw.length >= 10 ? mobileRaw.slice(-10) : mobileRaw;
+            if (!name && !nic) return;
+            if (/^(STUDENT NAME|NAME OF STUDENT|FATHER|MOTHER|TOTAL)$/i.test(name)) return;
+
+            students.push({
+              sr: joinCol('sr').replace(/[^0-9A-Za-z\/-]/g, ''),
+              nic,
+              roll: joinCol('roll').replace(/[^0-9A-Za-z-]/g, '') || joinCol('sno').replace(/\D/g, '') || '',
+              name,
+              father: cleanPersonName(joinCol('father')),
+              mother: cleanPersonName(joinCol('mother')),
+              dob: normalizeSmartDob(joinCol('dob')),
+              mobile,
+              address: joinCol('address'),
+              attendance: joinCol('attendance')
+            });
+          });
+        }
+        return { students, colBounds };
+      }
+
       function parseTextToStudentDetails(rawText) {
-        const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 2);
-        const skipWords = ['MAYURAKSHI', 'STUDENT NAME', 'NAME OF STUDENT', 'FATHER', 'ROLL NO', 'SR. NO', 'NIC CODE', 'SESSION', 'REPORT CARD', 'SIGNATURE', 'RESULT SHEET', 'SHALADARPAN'];
-        const noiseTokenRe = /^(MALE|FEMALE|M|F|BOY|GIRL|GEN|GENERAL|OBC|SC|ST|EWS|MBC|SBC|HINDU|MUSLIM|SIKH|JAIN|PP\.?\d\+?|FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|NINETH|TENTH|I|II|III|IV|V|VI|VII|VIII|IX|X|CLASS\s*\d+)$/i;
+        const rawLines = String(rawText || '').split(/\r?\n/).map((l) => l.trim());
+        const nonEmpty = rawLines.filter((l) => l.length > 1);
+
+        // Mode A: Key-Value / Labeled Form Mode (e.g. Admission Form / WhatsApp Bio-data)
+        const kvFieldRe = /^(?:SR\.?\s*NO\.?|SCHOLAR\s*NO\.?|ADM\.?\s*NO\.?|ROLL\s*NO\.?|NIC(?:\s*CODE|\s*ID)?|PEN|STUDENT(?:'S)?\s*NAME|PUPIL\s*NAME|NAME|FATHER(?:'S)?\s*NAME|FATHER|F\.?\s*NAME|MOTHER(?:'S)?\s*NAME|MOTHER|M\.?\s*NAME|D\.?O\.?B\.?|DATE\s*OF\s*BIRTH|BIRTH\s*DATE|MOBILE(?:\s*NO\.?)?|PHONE(?:\s*NO\.?)?|CONTACT|ATTENDANCE|ADDRESS)\s*[:=\-]\s*(.+)$/i;
+        const kvHits = nonEmpty.filter((l) => kvFieldRe.test(l)).length;
+        if (kvHits >= 2 && kvHits >= nonEmpty.length * 0.45) {
+          const cards = [];
+          let cur = null;
+          const flushCur = () => {
+            if (cur && (cur.name || cur.sr || cur.nic)) {
+              if (!cur.roll) cur.roll = String(601 + cards.length);
+              cards.push(cur);
+            }
+            cur = null;
+          };
+          rawLines.forEach((line) => {
+            if (!line) { flushCur(); return; }
+            const m = line.match(/^([^:=\-]{2,28})\s*[:=\-]\s*(.+)$/);
+            if (!m) return;
+            const key = m[1].trim().toUpperCase().replace(/[^A-Z]/g, '');
+            const val = m[2].trim();
+            if (!val) return;
+            const isNameKey = (key === 'NAME' || key === 'STUDENTNAME' || key === 'PUPILNAME' || key === 'CANDIDATENAME');
+            if (isNameKey && cur && cur.name) flushCur();
+            if (!cur) cur = { sr: '', nic: '', roll: '', name: '', father: '', mother: '', dob: '', mobile: '', attendance: '', address: '' };
+            if (isNameKey) cur.name = cleanPersonName(val);
+            else if (key.includes('FATHER') || key === 'FNAME') cur.father = cleanPersonName(val);
+            else if (key.includes('MOTHER') || key === 'MNAME') cur.mother = cleanPersonName(val);
+            else if (key.includes('SR') || key.includes('SCHOLAR') || key.includes('ADM')) cur.sr = val.replace(/[^0-9A-Za-z\/-]/g, '');
+            else if (key.includes('ROLL')) cur.roll = val.replace(/[^0-9A-Za-z-]/g, '');
+            else if (key.includes('NIC') || key === 'PEN' || key.includes('APAAR')) cur.nic = val.replace(/\D/g, '');
+            else if (key.includes('DOB') || key.includes('BIRTH')) cur.dob = normalizeSmartDob(val);
+            else if (key.includes('MOBILE') || key.includes('PHONE') || key.includes('CONTACT')) cur.mobile = val.replace(/\D/g, '').slice(-10);
+            else if (key.includes('ATTEND')) cur.attendance = val;
+            else if (key.includes('ADDRESS')) cur.address = val;
+          });
+          flushCur();
+          if (cards.length > 0) {
+            smartDetailsRows = cards;
+            renderSmartDetailsPreview();
+            return;
+          }
+        }
+
+        // Mode B: Tabular / Line-by-Line Register Parser
+        const skipHeaderRe = /\b(MAYURAKSHI|STUDENT NAME|NAME OF STUDENT|FATHER'?S? NAME|MOTHER'?S? NAME|ROLL NO|SR\.?\s*NO|NIC CODE|SESSION\s*20|REPORT CARD|SIGNATURE|RESULT SHEET|SHALADARPAN|PAGE\s*\d+)\b/i;
+        const noiseTokenRe = /^(MALE|FEMALE|M|F|BOY|GIRL|GEN|GENERAL|OBC|SC|ST|EWS|MBC|SBC|HINDU|MUSLIM|SIKH|JAIN|YES|NO|VERIFIED|HINDI|ENGLISH|PP\.?\d\+?|FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|NINETH|TENTH|I|II|III|IV|V|VI|VII|VIII|IX|X|CLASS\s*\d+)$/i;
         const parsed = [];
 
-        lines.forEach((line) => {
-          const up = line.toUpperCase();
-          if (skipWords.some((kw) => up.includes(kw))) return;
-
-          // 1. Extract DOB anywhere in line
-          let dob = '';
-          const dobMatch = line.match(/\b(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}|\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2})\b/);
+        nonEmpty.forEach((line) => {
+          if (skipHeaderRe.test(line)) return;
           let work = line;
+
+          // 1. Extract DOB (numeric, ISO, month-name, or OCR-typo date)
+          let dob = '';
+          const dobMatch = work.match(/\b(\d{1,2}[\s\/\-.](?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|SEPT|OCT|NOV|DEC)[A-Za-z]*[\s\/\-.]\d{2,4}|\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}|\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}|[0-3O][0-9OlI][\/\-.][01O][0-9OlI][\/\-.][12][09O][0-9OlI]{2})\b/i);
           if (dobMatch) {
-            dob = dobMatch[1];
+            dob = normalizeSmartDob(dobMatch[1]);
             work = work.replace(dobMatch[0], ' | ');
           }
 
@@ -7980,19 +8411,27 @@
           let attendance = '';
           const attMatch = work.match(/\b(\d{2,3}\s*\/\s*\d{2,3})\b/);
           if (attMatch) {
-            attendance = attMatch[1];
+            attendance = attMatch[1].replace(/\s+/g, '');
             work = work.replace(attMatch[0], ' | ');
           }
 
-          // 3. Extract NIC Code (6 to 14 digit ID, e.g., ShalaDarpan NIC ID)
+          // 3. Extract 10-digit Indian Mobile FIRST (so it is NEVER mistaken for NIC Code!)
+          let mobile = '';
+          const mobMatch = work.match(/(?:\+91[\s\-]?|\b91[\s\-])?([6-9]\d{9})\b/);
+          if (mobMatch) {
+            mobile = mobMatch[1];
+            work = work.replace(mobMatch[0], ' | ');
+          }
+
+          // 4. Extract NIC / PEN Code (6 to 15 digits, excluding already-extracted mobile)
           let nic = '';
-          const nicMatch = work.match(/\b(\d{6,14})\b/);
+          const nicMatch = work.match(/\b(\d{6,15})\b/);
           if (nicMatch) {
             nic = nicMatch[1];
             work = work.replace(nicMatch[0], ' | ');
           }
 
-          // 4. Split columns cleanly by pipe, tab, comma, or wide spaces
+          // 5. Split columns cleanly by pipe, tab, comma, or wide spaces
           let parts = work.includes('|')
             ? work.split('|').map((p) => p.trim()).filter(Boolean)
             : work.includes('\t')
@@ -8001,45 +8440,76 @@
                 ? work.split(',').map((p) => p.trim()).filter(Boolean)
                 : work.split(/\s{2,}/).map((p) => p.trim()).filter(Boolean);
 
-          let sr = '', roll = '';
+          const nums = [];
           const textCols = [];
 
           parts.forEach((p) => {
-            const clean = p.replace(/^[:\-]+|[:\-]+$/g, '').trim();
+            const clean = p.replace(/^[:\-–—•]+|[:\-–—•]+$/g, '').trim();
             if (!clean || noiseTokenRe.test(clean)) return;
             if (/^\d{1,5}$/.test(clean)) {
-              if (!sr) sr = clean;
-              else if (!roll) roll = clean;
+              nums.push(clean);
             } else if (/[a-zA-Z]/.test(clean)) {
-              // Strip leading serial/roll numbers if glued with single space
-              const mLead = clean.match(/^(\d{1,5})\s+(.+)$/);
-              if (mLead) {
-                if (!sr) sr = mLead[1];
-                else if (!roll) roll = mLead[1];
-                const rest = mLead[2].trim();
-                if (rest && !noiseTokenRe.test(rest)) textCols.push(rest);
-              } else {
-                textCols.push(clean);
+              // Strip leading serial/SR numbers glued with single space (e.g. "1 501 AARAV SHARMA")
+              let rest = clean;
+              while (true) {
+                const mLead = rest.match(/^(\d{1,5})[.)]?\s+(.+)$/);
+                if (!mLead) break;
+                nums.push(mLead[1]);
+                rest = mLead[2].trim();
               }
+              // Remove trailing standalone noise tokens (Gender/Category)
+              const cleanWords = rest.split(/\s+/).filter((t) => !noiseTokenRe.test(t));
+              const joined = cleanPersonName(cleanWords.join(' '));
+              if (joined) textCols.push(joined);
             }
           });
 
-          // If only 1 number was found and it looks like a Roll No (e.g. 601), keep it as roll
-          if (sr && !roll) {
-            roll = sr;
-            sr = '';
+          if (textCols.length === 0) return;
+
+          // Smartly split glued single-space OCR names (e.g. "AARAV SHARMA RAMESH SHARMA SUNITA DEVI")
+          let finalNames = textCols;
+          if (textCols.length === 1) {
+            finalNames = splitGluedIndianNames(textCols[0]);
+          } else if (textCols.length === 2 && textCols[1].split(/\s+/).length >= 4) {
+            const split2 = splitGluedIndianNames(textCols[1]);
+            if (split2.length >= 2) finalNames = [textCols[0], split2[0], split2[1]];
           }
 
-          if (textCols.length === 0) return;
+          // Smart S.No / SR / Roll disambiguation
+          let sr = '', roll = '';
+          if (nums.length >= 3) {
+            // Usually: S.No, SR, Roll
+            sr = nums[1];
+            roll = nums[2];
+          } else if (nums.length === 2) {
+            const n0 = Number(nums[0]);
+            const n1 = Number(nums[1]);
+            // If first number looks like sequential S.No (1..99) and second is larger (e.g. 501), treat first as S.No and second as SR
+            if (n0 === parsed.length + 1 && n1 >= 100 && n0 < 100) {
+              sr = nums[1];
+              roll = '';
+            } else {
+              sr = nums[0];
+              roll = nums[1];
+            }
+          } else if (nums.length === 1) {
+            const n0 = Number(nums[0]);
+            if (n0 === parsed.length + 1 && n0 <= 80) {
+              roll = nums[0];
+            } else {
+              sr = nums[0];
+            }
+          }
 
           parsed.push({
             sr: sr || '',
             nic,
             roll: roll || String(601 + parsed.length),
-            name: textCols[0] || '',
-            father: textCols[1] || '',
-            mother: textCols[2] || '',
+            name: finalNames[0] || '',
+            father: finalNames[1] || '',
+            mother: finalNames[2] || '',
             dob,
+            mobile,
             attendance
           });
         });
@@ -8087,13 +8557,14 @@
       });
 
       document.getElementById('smartDetailsFileInput').addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const file = files[0];
         const lower = file.name.toLowerCase();
         document.getElementById('smartExcelSheetWrap').classList.add('hidden');
 
         try {
-          if (lower.endsWith('.xlsx') || lower.endsWith('.xls') || lower.endsWith('.csv')) {
+          if (files.length === 1 && (lower.endsWith('.xlsx') || lower.endsWith('.xls') || lower.endsWith('.csv'))) {
             if (typeof XLSX === 'undefined') { showToast('Excel reader loading...', 'error'); return; }
             setSmartProgress(true, 'Reading Excel / CSV file...', 45);
             const buf = await file.arrayBuffer();
@@ -8110,23 +8581,24 @@
           }
 
           let extracted = '';
-          if (file.type === 'application/pdf' || lower.endsWith('.pdf')) {
+          const gridParsedStudents = [];
+          let lastColBounds = null;
+
+          if (files.length === 1 && (file.type === 'application/pdf' || lower.endsWith('.pdf'))) {
             if (typeof pdfjsLib === 'undefined') {
               setSmartProgress(true, 'Loading PDF reader...', 5);
               const ok = await ensurePdfJsLoaded();
               if (!ok) { showToast('PDF reader load nahi ho paya. Internet connection check karein.', 'error'); return; }
             }
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-            setSmartProgress(true, 'Analyzing PDF Table Grid...', 20);
+            setSmartProgress(true, 'Analyzing PDF Table Grid...', 15);
             const buf = await file.arrayBuffer();
             const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-            const maxP = Math.min(pdf.numPages, 8);
-            const gridParsedStudents = [];
+            const maxP = Math.min(pdf.numPages, 20);
             const allLines = [];
 
-            // Smart Table-Grid Parser (handles Adobe Scan & ShalaDarpan 11-column multi-line wrapped names!)
             for (let p = 1; p <= maxP; p++) {
-              setSmartProgress(true, `Analyzing PDF page ${p}/${maxP}...`, (p / maxP) * 70);
+              setSmartProgress(true, `Analyzing PDF page ${p}/${maxP}...`, 15 + (p / maxP) * 65);
               const page = await pdf.getPage(p);
               const vp = page.getViewport({ scale: 1 });
               const pageH = vp.height;
@@ -8137,9 +8609,8 @@
                 const raw = (it.str || '').trim();
                 if (!raw) return;
                 const x = it.transform[4];
-                const y = pageH - it.transform[5]; // top-down Y
+                const y = pageH - it.transform[5];
                 const w = it.width || (raw.length * 5);
-                // Split multi-word chunks if pdf.js glued words together
                 const parts = raw.split(/\s+/).filter(Boolean);
                 const charW = w / Math.max(raw.length, 1);
                 let curX = x;
@@ -8150,119 +8621,11 @@
                 });
               });
 
-              // 1. Detect header band (find top-most row containing Father/Mother/NIC/DOB/Student)
-              const hdrKeywords = ['FATHER', 'MOTHER', 'NIC', 'DOB', 'ADMISSION', 'SR', 'AADHAR', 'CASTE', 'GENDER', 'MEDIUM'];
-              const hdrHits = words.filter((w) => hdrKeywords.includes(w.str.toUpperCase().replace(/[^A-Z]/g, '')) && w.y < pageH * 0.25);
+              const pageRes = parseWordBoxesToStudents(words, pageH, lastColBounds);
+              if (pageRes.colBounds) lastColBounds = pageRes.colBounds;
+              if (pageRes.students.length) gridParsedStudents.push(...pageRes.students);
 
-              if (hdrHits.length >= 3) {
-                const hdrMaxY = Math.max(...hdrHits.map((w) => w.y)) + 8;
-                const hdrWords = words.filter((w) => w.y <= hdrMaxY);
-
-                // Find X-centers of key columns from header words
-                const findHdrX = (pred) => {
-                  const m = hdrWords.filter(pred);
-                  return m.length ? m.reduce((s, w) => s + w.cx, 0) / m.length : null;
-                };
-
-                const colAnchors = [];
-                const addAnchor = (key, xVal) => { if (xVal !== null) colAnchors.push({ key, x: xVal }); };
-
-                addAnchor('sno', findHdrX((w) => /^S\.?NO\.?$/i.test(w.str)));
-                addAnchor('nic', findHdrX((w) => /^NIC$/i.test(w.str)));
-                addAnchor('father', findHdrX((w) => /^FATHER/i.test(w.str)));
-                addAnchor('mother', findHdrX((w) => /^MOTHER/i.test(w.str)));
-                addAnchor('aadhar', findHdrX((w) => /^AADHAR|VERIFIED/i.test(w.str)));
-                addAnchor('cls', findHdrX((w) => /^CLASS$/i.test(w.str)));
-                addAnchor('medium', findHdrX((w) => /^MEDIUM$/i.test(w.str)));
-                addAnchor('sr', findHdrX((w) => /^ADMISSION$|^SR$/i.test(w.str.replace(/[^A-Za-z]/g, ''))));
-                addAnchor('roll', findHdrX((w) => /^ROLL/i.test(w.str)));
-                addAnchor('caste', findHdrX((w) => /^CASTE$/i.test(w.str)));
-                addAnchor('gender', findHdrX((w) => /^GENDER$/i.test(w.str)));
-                addAnchor('dob', findHdrX((w) => /^DOB$|^BIRTH$/i.test(w.str.replace(/[^A-Za-z]/g, ''))));
-                addAnchor('mobile', findHdrX((w) => /^MOBILE|^PHONE/i.test(w.str)));
-                addAnchor('address', findHdrX((w) => /^ADDRESS/i.test(w.str)));
-
-                // Student Name header is the 'Student'/'Name' word situated between NIC (or S.No) and Father
-                const nicObj = colAnchors.find((c) => c.key === 'nic');
-                const fatObj = colAnchors.find((c) => c.key === 'father');
-                const minNameX = nicObj ? nicObj.x + 15 : 30;
-                const maxNameX = fatObj ? fatObj.x - 10 : 250;
-                const stuNameX = findHdrX((w) => /^(STUDENT|NAME|PUPIL)$/i.test(w.str) && w.cx > minNameX && w.cx < maxNameX);
-                if (stuNameX !== null) addAnchor('name', stuNameX);
-                else if (nicObj && fatObj) addAnchor('name', (nicObj.x + fatObj.x) / 2);
-
-                colAnchors.sort((a, b) => a.x - b.x);
-
-                // Compute X-interval [minX, maxX) for every column
-                const colBounds = colAnchors.map((c, idx) => ({
-                  key: c.key,
-                  minX: idx === 0 ? 0 : (colAnchors[idx - 1].x + c.x) / 2,
-                  maxX: idx === colAnchors.length - 1 ? 99999 : (c.x + colAnchors[idx + 1].x) / 2
-                }));
-
-                const bodyWords = words.filter((w) => w.y > hdrMaxY);
-                const findColKey = (cx) => {
-                  const found = colBounds.find((b) => cx >= b.minX && cx < b.maxX);
-                  return found ? found.key : '';
-                };
-
-                // 2. Find row Y-anchors (NIC IDs or DOBs, sorted top to bottom)
-                let rowAnchors = bodyWords.filter((w) => findColKey(w.cx) === 'nic' && /^\d{6,14}$/.test(w.str));
-                if (rowAnchors.length < 2) {
-                  rowAnchors = bodyWords.filter((w) => /^\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}$/.test(w.str));
-                }
-                rowAnchors.sort((a, b) => a.y - b.y);
-
-                if (rowAnchors.length >= 1) {
-                  const diffs = [];
-                  for (let i = 1; i < rowAnchors.length; i++) diffs.push(rowAnchors[i].y - rowAnchors[i - 1].y);
-                  const medStep = diffs.length ? diffs.sort((a, b) => a - b)[Math.floor(diffs.length / 2)] : 30;
-                  const halfBand = Math.max(14, medStep * 0.52);
-
-                  rowAnchors.forEach((anchor, i) => {
-                    const yTop = i === 0 ? Math.max(hdrMaxY, anchor.y - halfBand) : (rowAnchors[i - 1].y + anchor.y) / 2;
-                    const yBot = i === rowAnchors.length - 1 ? anchor.y + halfBand : (anchor.y + rowAnchors[i + 1].y) / 2;
-
-                    const rowWords = bodyWords.filter((w) => w.y >= yTop && w.y < yBot);
-                    const buckets = {};
-                    rowWords.forEach((w) => {
-                      const k = findColKey(w.cx);
-                      if (!k) return;
-                      if (!buckets[k]) buckets[k] = [];
-                      buckets[k].push(w);
-                    });
-
-                    const joinCol = (k) => {
-                      if (!buckets[k]) return '';
-                      // Sort multi-line words top-to-bottom (4px line tolerance), then left-to-right!
-                      return buckets[k]
-                        .sort((a, b) => (Math.abs(a.y - b.y) > 4 ? a.y - b.y : a.x0 - b.x0))
-                        .map((w) => w.str)
-                        .join(' ')
-                        .trim();
-                    };
-
-                    const name = joinCol('name');
-                    const nic = joinCol('nic').replace(/\D/g, '');
-                    if (!name && !nic) return;
-
-                    gridParsedStudents.push({
-                      sr: joinCol('sr').replace(/[^0-9A-Za-z\/-]/g, ''),
-                      nic,
-                      roll: joinCol('roll') || joinCol('sno') || String(gridParsedStudents.length + 1),
-                      name,
-                      father: joinCol('father'),
-                      mother: joinCol('mother'),
-                      dob: joinCol('dob'),
-                      mobile: joinCol('mobile'),
-                      address: joinCol('address'),
-                      attendance: ''
-                    });
-                  });
-                }
-              }
-
-              // Also build readable fallback text lines
+              // Readable fallback text lines
               const rowsMap = new Map();
               tc.items.forEach((it) => {
                 if (!it.str || !it.str.trim()) return;
@@ -8282,31 +8645,68 @@
             }
 
             if (gridParsedStudents.length > 0) {
+              gridParsedStudents.forEach((r, idx) => { if (!r.roll) r.roll = String(601 + idx); });
               setSmartProgress(true, 'Done!', 100);
               setTimeout(() => setSmartProgress(false, '', 0), 500);
               smartDetailsRows = gridParsedStudents;
-              document.getElementById('smartDetailsTextArea').value = gridParsedStudents.map((r) => `${r.sr} | ${r.nic} | ${r.roll} | ${r.name} | ${r.father} | ${r.mother} | ${r.dob}`).join('\n');
+              document.getElementById('smartDetailsTextArea').value = gridParsedStudents.map((r) => `${r.sr} | ${r.nic} | ${r.roll} | ${r.name} | ${r.father} | ${r.mother} | ${r.dob} | ${r.mobile || ''}`).join('\n');
               renderSmartDetailsPreview();
-              showToast(`Smart Grid PDF Parser detected ${gridParsedStudents.length} student(s) with multi-line names!`);
+              showToast(`Smart Grid PDF Parser detected ${gridParsedStudents.length} student(s) across ${maxP} page(s)!`);
               return;
             }
+
             extracted = allLines.join('\n').trim();
             if (extracted.length < 25) {
-              setSmartProgress(true, 'Scanned PDF detected — running OCR...', 30);
-              const ocrLines = [];
-              for (let p = 1; p <= Math.min(pdf.numPages, 3); p++) {
+              setSmartProgress(true, 'Scanned PDF detected — running HD OCR...', 20);
+              const ocrTexts = [];
+              const ocrPages = Math.min(pdf.numPages, 8);
+              for (let p = 1; p <= ocrPages; p++) {
                 const page = await pdf.getPage(p);
-                const vp = page.getViewport({ scale: 2 });
+                const vp = page.getViewport({ scale: 2.3 });
                 const cv = document.createElement('canvas');
                 cv.width = vp.width; cv.height = vp.height;
                 await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
-                ocrLines.push(await runOcrOnSource(cv, `PDF OCR Page ${p}:`));
+                const ocrRes = await runOcrDetailed(cv, `PDF OCR ${p}/${ocrPages}:`);
+                ocrTexts.push(ocrRes.text);
+                const gRes = parseWordBoxesToStudents(ocrRes.words, ocrRes.height, lastColBounds);
+                if (gRes.colBounds) lastColBounds = gRes.colBounds;
+                if (gRes.students.length) gridParsedStudents.push(...gRes.students);
               }
-              extracted = ocrLines.join('\n').trim();
+              if (gridParsedStudents.length > 0) {
+                gridParsedStudents.forEach((r, idx) => { if (!r.roll) r.roll = String(601 + idx); });
+                setSmartProgress(true, 'Done!', 100);
+                setTimeout(() => setSmartProgress(false, '', 0), 500);
+                smartDetailsRows = gridParsedStudents;
+                document.getElementById('smartDetailsTextArea').value = gridParsedStudents.map((r) => `${r.sr} | ${r.nic} | ${r.roll} | ${r.name} | ${r.father} | ${r.mother} | ${r.dob} | ${r.mobile || ''}`).join('\n');
+                renderSmartDetailsPreview();
+                showToast(`Smart OCR Table Parser detected ${gridParsedStudents.length} student(s)!`);
+                return;
+              }
+              extracted = ocrTexts.join('\n').trim();
             }
           } else {
-            setSmartProgress(true, 'Scanning Photo with OCR...', 15);
-            extracted = await runOcrOnSource(file, 'Photo OCR:');
+            // One or multiple Register Photos with HD contrast preprocessing + Coordinate Grid OCR
+            const ocrTexts = [];
+            for (let fi = 0; fi < files.length; fi++) {
+              const lbl = files.length > 1 ? `Photo ${fi + 1}/${files.length}:` : 'Photo OCR:';
+              setSmartProgress(true, `${lbl} Enhancing image contrast...`, 10 + (fi / files.length) * 80);
+              const ocrRes = await runOcrDetailed(files[fi], lbl);
+              ocrTexts.push(ocrRes.text);
+              const gRes = parseWordBoxesToStudents(ocrRes.words, ocrRes.height, lastColBounds);
+              if (gRes.colBounds) lastColBounds = gRes.colBounds;
+              if (gRes.students.length) gridParsedStudents.push(...gRes.students);
+            }
+            if (gridParsedStudents.length > 0) {
+              gridParsedStudents.forEach((r, idx) => { if (!r.roll) r.roll = String(601 + idx); });
+              setSmartProgress(true, 'Done!', 100);
+              setTimeout(() => setSmartProgress(false, '', 0), 500);
+              smartDetailsRows = gridParsedStudents;
+              document.getElementById('smartDetailsTextArea').value = gridParsedStudents.map((r) => `${r.sr} | ${r.nic} | ${r.roll} | ${r.name} | ${r.father} | ${r.mother} | ${r.dob} | ${r.mobile || ''}`).join('\n');
+              renderSmartDetailsPreview();
+              showToast(`Smart Photo Table OCR detected ${gridParsedStudents.length} student(s)!`);
+              return;
+            }
+            extracted = ocrTexts.join('\n').trim();
           }
 
           setSmartProgress(true, 'Done!', 100);
@@ -8330,6 +8730,7 @@
         if (targetCls && targetCls.toUpperCase() !== (state.config.className || '').toUpperCase()) {
           switchToExactClass(targetCls);
         }
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Smart Student Scan');
         const replace = document.getElementById('smartDetailsReplaceToggle').checked;
         let updatedCount = 0;
         let addedCount = 0;
@@ -8348,6 +8749,8 @@
               father: r.father || '',
               mother: r.mother || '',
               dob: r.dob || '',
+              mobile: r.mobile || '',
+              address: r.address || '',
               attendance: r.attendance || '',
               remark: '',
               photo: '',
@@ -8359,8 +8762,9 @@
           smartDetailsRows.forEach((r, idx) => {
             const existing = state.students.find((st) =>
               (r.nic && String(st.nic || '').trim() === String(r.nic).trim()) ||
-              (r.roll && String(st.roll).trim() === String(r.roll).trim()) ||
-              (r.sr && String(st.sr || '').trim() === String(r.sr).trim())
+              (r.sr && String(st.sr || '').trim() === String(r.sr).trim()) ||
+              (r.roll && String(st.roll || '').trim() === String(r.roll).trim()) ||
+              (r.name && r.father && String(st.name || '').trim().toUpperCase() === String(r.name).trim().toUpperCase() && String(st.father || '').trim().toUpperCase() === String(r.father).trim().toUpperCase())
             );
             if (existing) {
               if (r.sr) existing.sr = r.sr;
@@ -8370,6 +8774,8 @@
               if (r.father) existing.father = r.father;
               if (r.mother) existing.mother = r.mother;
               if (r.dob) existing.dob = r.dob;
+              if (r.mobile) existing.mobile = r.mobile;
+              if (r.address) existing.address = r.address;
               if (r.attendance) existing.attendance = r.attendance;
               updatedCount++;
             } else {
@@ -8384,6 +8790,8 @@
                 father: r.father || '',
                 mother: r.mother || '',
                 dob: r.dob || '',
+                mobile: r.mobile || '',
+                address: r.address || '',
                 attendance: r.attendance || '',
                 remark: '',
                 photo: '',
@@ -12671,7 +13079,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.02-v24';
+      const APP_VERSION = '2026.12.03-v25';
       function showPwaUpdateBanner(newVer) {
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
