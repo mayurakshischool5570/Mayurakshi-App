@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.05-v29" />
+  <meta name="app-version" content="2026.12.05-v30" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=29" />
-  <link rel="icon" href="favicon.ico?v=29" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=29" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=29" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=29" />
+    <link rel="manifest" href="manifest.json?v=30" />
+  <link rel="icon" href="favicon.ico?v=30" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=30" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=30" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=30" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -221,7 +221,7 @@
 <body class="min-h-screen flex flex-col dashboard-bg">
 
   <!-- SCHOOL ACCESS PIN LOCK SCREEN (Protects App & Student Data) -->
-  <div id="appLockOverlay" class="no-print fixed inset-0 z-[999] hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 flex items-center justify-center p-4">
+  <div id="appLockOverlay" class="no-print fixed inset-0 z-[999] hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-indigo-200 w-full max-w-sm p-6 text-center space-y-4">
       <div class="w-16 h-16 rounded-full bg-indigo-50 border-2 border-indigo-200 p-1 mx-auto flex items-center justify-center">
         <img id="lockScreenLogo" src="" alt="School Logo" class="w-full h-full object-contain rounded-full" />
@@ -311,7 +311,7 @@
         </button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v29</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v30</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -1051,7 +1051,7 @@
   </main>
 
   <!-- MODAL: SCHOOL & EXAM SETUP -->
-  <div role="dialog" aria-modal="true" id="modalSettings" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalSettings" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">School &amp; Examination Setup</h3>
@@ -1387,7 +1387,7 @@
   </div>
 
   <!-- MODAL: MANAGE SUBJECTS -->
-  <div role="dialog" aria-modal="true" id="modalSubjects" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalSubjects" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">Manage Subjects</h3>
@@ -1410,7 +1410,7 @@
   </div>
 
   <!-- MODAL: IMPORT CSV / EXCEL -->
-  <div role="dialog" aria-modal="true" id="modalImport" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalImport" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">Import Students (CSV or Excel .xlsx)</h3>
@@ -1440,7 +1440,7 @@
   </div>
 
   <!-- MODAL: RESET / CLEAR CONFIRMATION -->
-  <div role="dialog" aria-modal="true" id="modalReset" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalReset" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
       <div class="p-5 space-y-3">
         <h3 class="text-base font-bold text-slate-900">Reset or Clear Sheet</h3>
@@ -1456,7 +1456,7 @@
   </div>
 
   <!-- MODAL: SHARE & EXPORT -->
-  <div role="dialog" aria-modal="true" id="modalShare" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalShare" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 id="shareModalTitle" class="text-base font-bold text-slate-900">Share Result</h3>
@@ -1503,7 +1503,7 @@
   </div>
 
   <!-- MODAL: SAVE AS (CHOOSE FORMAT) -->
-  <div role="dialog" aria-modal="true" id="modalSaveAs" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalSaveAs" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">Save File — Choose Format</h3>
@@ -1560,7 +1560,7 @@
   </div>
 
   <!-- MODAL: QUICK ADD FROM PHOTO OR PDF (OCR + TEXT PARSER) -->
-  <div role="dialog" aria-modal="true" id="modalQuickAdd" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalQuickAdd" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-amber-50/50">
         <div class="flex items-center gap-2">
@@ -1645,7 +1645,7 @@
   </div>
 
   <!-- MODAL: SMART STUDENT DETAILS AUTO-FILL (PHOTO / PDF / EXCEL) -->
-  <div role="dialog" aria-modal="true" id="modalSmartDetails" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalSmartDetails" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-amber-50/60">
         <div class="flex items-center gap-2.5">
@@ -1795,7 +1795,7 @@
   </div>
 
   <!-- MODAL: TOP 3 MERIT CERTIFICATES & CLASS TOPPERS POSTER STUDIO -->
-  <div role="dialog" aria-modal="true" id="modalCertificates" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+  <div id="modalCertificates" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[94vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-amber-50 to-indigo-50">
         <div class="flex items-center gap-2.5">
@@ -1852,7 +1852,7 @@
   </div>
 
   <!-- MODAL: BLANK HANDWRITTEN MARKS ENTRY FORMATS (ALL SUBJECTS + SUBJECT-WISE) -->
-  <div role="dialog" aria-modal="true" id="modalBlankSheet" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+  <div id="modalBlankSheet" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[94vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-teal-50/70">
         <div class="flex items-center gap-2.5">
@@ -1978,7 +1978,7 @@
   </div>
 
   <!-- FULL-SCREEN A4 PREVIEW OVERLAY FOR BLANK MARKS ENTRY SHEETS -->
-  <div role="dialog" aria-modal="true" id="modalBlankFullPreview" class="no-print fixed inset-0 z-[60] hidden bg-slate-950/90 backdrop-blur-sm flex flex-col">
+  <div id="modalBlankFullPreview" class="no-print fixed inset-0 z-[60] hidden bg-slate-950/90 backdrop-blur-sm flex flex-col" role="dialog" aria-modal="true">
     <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-700 text-white flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-teal-300">
@@ -2010,7 +2010,7 @@
   <div id="blankPrintHost" class="hidden"></div>
 
   <!-- MODAL: NEXT SESSION AUTO-PROMOTE CLASS -->
-  <div role="dialog" aria-modal="true" id="modalPromoteClass" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalPromoteClass" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-teal-50/70">
         <div class="flex items-center gap-2.5">
@@ -2084,7 +2084,7 @@
   </div>
 
   <!-- MODAL: BONAFIDE & CHARACTER CERTIFICATE GENERATOR (NO TC) -->
-  <div role="dialog" aria-modal="true" id="modalSchoolCert" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+  <div id="modalSchoolCert" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[94vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-purple-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2170,7 +2170,7 @@
   </div>
 
   <!-- MODAL 1: 1-CLICK CO-SCHOLASTIC AUTO-FILL -->
-  <div role="dialog" aria-modal="true" id="modalCoAutoFill" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalCoAutoFill" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-violet-50/70">
         <div class="flex items-center gap-2">
@@ -2215,7 +2215,7 @@
   </div>
 
   <!-- MODAL 2: MISSING MARKS & MISSING PHOTO CHECKER -->
-  <div role="dialog" aria-modal="true" id="modalMissingCheck" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+  <div id="modalMissingCheck" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-rose-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2237,7 +2237,7 @@
   </div>
 
   <!-- MODAL 3: 1-CLICK PARENT WHATSAPP RESULT LIST -->
-  <div role="dialog" aria-modal="true" id="modalParentWaList" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+  <div id="modalParentWaList" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-emerald-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2283,7 +2283,7 @@
   </div>
 
   <!-- MODAL: SAFE 2-MODE AUTO ROLL NO. GENERATOR -->
-  <div role="dialog" aria-modal="true" id="modalAutoRoll" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalAutoRoll" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-indigo-50/70">
         <div class="flex items-center gap-2">
@@ -2328,7 +2328,7 @@
   </div>
 
   <!-- MODAL: FILE READY TO SHARE ON WHATSAPP (0ms Fresh User Gesture for Mobile Android/iOS!) -->
-  <div role="dialog" aria-modal="true" id="modalReadyToShare" class="no-print fixed inset-0 z-[80] hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalReadyToShare" class="no-print fixed inset-0 z-[80] hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-emerald-200 w-full max-w-sm p-5 text-center space-y-4">
       <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
         <i data-lucide="share-2" class="w-6 h-6"></i>
@@ -2358,7 +2358,7 @@
   </div>
 
   <!-- MODAL: STUDENT PROFILE 360° & DOCUMENT CENTER -->
-  <div role="dialog" aria-modal="true" id="modalStudentProfile360" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+  <div id="modalStudentProfile360" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-purple-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2379,7 +2379,7 @@
   </div>
 
   <!-- MODAL: PREVIOUS SESSION ARCHIVE -->
-  <div role="dialog" aria-modal="true" id="modalSessionArchive" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+  <div id="modalSessionArchive" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-teal-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2406,7 +2406,7 @@
   </div>
 
   <!-- MODAL: CHANGE HISTORY / AUDIT LOG -->
-  <div role="dialog" aria-modal="true" id="modalAuditLog" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+  <div id="modalAuditLog" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-100 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2427,7 +2427,7 @@
   </div>
 
   <!-- MODAL: UNIFIED SR REGISTER DETAILS EXCEL (ALL CLASSES · SR. NO. WISE) -->
-  <div role="dialog" aria-modal="true" id="modalSrRegister" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+  <div id="modalSrRegister" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-indigo-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2489,7 +2489,7 @@
   </div>
 
   <!-- MODAL: GLOBAL SMART SEARCH & QUICK COMMANDS (Ctrl+K) -->
-  <div role="dialog" aria-modal="true" id="modalGlobalSearch" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-start justify-center pt-12 sm:pt-20 p-3">
+  <div id="modalGlobalSearch" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-start justify-center pt-12 sm:pt-20 p-3" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[78vh] flex flex-col overflow-hidden">
       <div class="px-4 py-3 border-b border-slate-200 flex items-center gap-2.5 bg-slate-50">
         <i data-lucide="search" class="w-4 h-4 text-indigo-600 shrink-0"></i>
@@ -7201,7 +7201,7 @@
         const computed = computeAllResults();
         const st = computed.find((x) => x.id === selectedReportStudentId) || computed[0];
         let base = getSafeFileBase('Result_Sheet');
-        if (what === 'reportcard') base = `Report_Card_${(st ? st.name : 'Student').replace(/[^a-z0-9]+/gi, '_')}`;
+        if (what === 'reportcard') base = `Report_Card_${(st ? st.name : 'Student').replace(/[^\p{L}\p{M}\p{N}]+/gu, '_')}`;
         else if (what === 'all_reportcards') base = getSafeFileBase('All_Report_Cards');
         else if (what === 'analytics') base = getSafeFileBase('Class_Analytics');
         else if (what === 'data') base = getSafeFileBase('Class_Data');
@@ -9772,7 +9772,7 @@
         const st = state.students.find((x) => x.id === selectedIdCardStudentId) || state.students[0];
         const a = document.createElement('a');
         a.href = cv.toDataURL('image/png');
-        a.download = `ID_Card_${(st ? st.name : 'Student').replace(/[^a-z0-9]+/gi, '_')}.png`;
+        a.download = `ID_Card_${(st ? st.name : 'Student').replace(/[^\p{L}\p{M}\p{N}]+/gu, '_')}.png`;
         document.body.appendChild(a); a.click(); a.remove();
         cv.width = 0; cv.height = 0;
         showToast('HD ID Card Photo (PNG) saved!');
@@ -9795,7 +9795,7 @@
           pdf.addImage(cv.toDataURL('image/png'), 'PNG', (210 - cardW) / 2, 20, cardW, cardH, undefined, 'FAST');
           cv.width = 0; cv.height = 0;
           const st = state.students.find((x) => x.id === selectedIdCardStudentId) || state.students[0];
-          pdf.save(`ID_Card_${(st ? st.name : 'Student').replace(/[^a-z0-9]+/gi, '_')}.pdf`);
+          pdf.save(`ID_Card_${(st ? st.name : 'Student').replace(/[^\p{L}\p{M}\p{N}]+/gu, '_')}.pdf`);
           showToast('ID Card PDF downloaded!');
           return;
         }
@@ -9842,7 +9842,7 @@
         const cv = await captureIdCardCanvas(card);
         if (!cv) return;
         const st = state.students.find((s) => s.id === selectedIdCardStudentId);
-        const safeName = st ? st.name.replace(/[^a-z0-9]+/gi, '_') : 'Student';
+        const safeName = st ? st.name.replace(/[^\p{L}\p{M}\p{N}]+/gu, '_') : 'Student';
         cv.toBlob(async (blob) => {
           cv.width = 0; cv.height = 0;
           if (!blob) return;
@@ -9872,7 +9872,7 @@
           pdf.addImage(cv.toDataURL('image/png'), 'PNG', (pw - cardW) / 2, (ph - cardH) / 2, cardW, cardH, undefined, 'FAST');
           cv.width = 0; cv.height = 0;
           const st = state.students.find((s) => s.id === selectedIdCardStudentId);
-          const safeName = st ? st.name.replace(/[^a-z0-9]+/gi, '_') : 'Student';
+          const safeName = st ? st.name.replace(/[^\p{L}\p{M}\p{N}]+/gu, '_') : 'Student';
           const fileName = `ID_Card_${safeName}.pdf`;
           const file = new File([pdf.output('blob')], fileName, { type: 'application/pdf' });
           const caption = `${state.config.schoolName} — Student ID Card (${st ? st.name : ''}, Class ${state.config.className})`;
@@ -10675,7 +10675,7 @@
           }
           const cls = document.getElementById('blankClassSelect').value;
           const fmt = document.getElementById('blankFormatType').value;
-          const subName = fmt === 'single_subject' ? '_' + (document.getElementById('blankSubjectSelect').selectedOptions[0]?.text || 'Subject').replace(/[^a-z0-9]+/gi, '_') : '';
+          const subName = fmt === 'single_subject' ? '_' + (document.getElementById('blankSubjectSelect').selectedOptions[0]?.text || 'Subject').replace(/[^\p{L}\p{M}\p{N}]+/gu, '_') : '';
           pdf.save(`Blank_Marks_Entry_${cls}_${fmt}_${rps}perSheet${subName}.pdf`);
           showToast(`Printable Blank Marks Entry PDF downloaded (${units.length} sheet${units.length > 1 ? 's' : ''}, ${rps}/sheet)!`);
         } finally {
@@ -11045,7 +11045,7 @@
 
       function getSchoolCertFileBase() {
         const type = document.getElementById('scCertType').value === 'character' ? 'Character_Certificate' : 'Bonafide_Certificate';
-        const stTxt = (document.getElementById('scStudentSelect').selectedOptions[0]?.text || 'Student').replace(/[^a-z0-9]+/gi, '_');
+        const stTxt = (document.getElementById('scStudentSelect').selectedOptions[0]?.text || 'Student').replace(/[^\p{L}\p{M}\p{N}]+/gu, '_');
         return `${type}_${stTxt}`;
       }
 
@@ -11370,6 +11370,10 @@
         showToast('Cloud account se Logout ho gaye.', 'info');
       });
 
+      // v29: mark-cell keys are taken from makeTermMarks() itself, so the sync merge can never drift from the real names
+      // (it used to look for hyOral/hyWritten/yrOral/yrWritten, which don't exist -> blanks overwrote entered HY/Yearly marks).
+      const MARK_FIELD_KEYS = Object.keys(makeTermMarks('', '', '', '', '', '', ''));
+
       function mergeClassDataSmart(localCls, remoteCls) {
         if (!remoteCls) return localCls;
         if (!localCls) return remoteCls;
@@ -11383,7 +11387,7 @@
         const hasVal = (v) => v !== undefined && v !== null && String(v).trim() !== '';
         const countFilledMarkFields = (m) => {
           if (!m || typeof m !== 'object') return 0;
-          return ['t1', 't2', 't3', 'hyO', 'hyW', 'yrO', 'yrW'].reduce((acc, k) => acc + (hasVal(m[k]) ? 1 : 0), 0);
+          return MARK_FIELD_KEYS.reduce((acc, k) => acc + (hasVal(m[k]) ? 1 : 0), 0);
         };
 
         function mergeOneStudent(ls, rs) {
@@ -11408,7 +11412,7 @@
               const win = rmTs > lmTs ? rm : lm;
               const lose = rmTs > lmTs ? lm : rm;
               const comb = { ...lose, ...win };
-              ['t1', 't2', 't3', 'hyO', 'hyW', 'yrO', 'yrW'].forEach((k) => {
+              MARK_FIELD_KEYS.forEach((k) => {
                 if (!hasVal(comb[k]) && hasVal(lose[k])) comb[k] = lose[k];
               });
               mergedMarks[sid] = comb;
@@ -11418,7 +11422,7 @@
               const win = rFill > lFill ? rm : (lFill > rFill ? lm : (rTs > lTs ? rm : lm));
               const lose = win === rm ? lm : rm;
               const comb = { ...lose, ...win };
-              ['t1', 't2', 't3', 'hyO', 'hyW', 'yrO', 'yrW'].forEach((k) => {
+              MARK_FIELD_KEYS.forEach((k) => {
                 if (!hasVal(comb[k]) && hasVal(lose[k])) comb[k] = lose[k];
               });
               mergedMarks[sid] = comb;
@@ -11500,9 +11504,14 @@
               if (!rObj) return;
               const remoteTs = entry.updatedAt || rObj.updatedAt || 0;
               const localTs = (state.classStore[rk] && state.classStore[rk].updatedAt) ? state.classStore[rk].updatedAt : 0;
-              if (!state.classStore[rk] || remoteTs > localTs) {
+              if (!state.classStore[rk]) {
                 rObj.updatedAt = remoteTs || nowTs;
                 state.classStore[rk] = rObj;
+                mergedFromRemoteCount++;
+              } else if (remoteTs > localTs) {
+                // v29: merge instead of replacing, so marks typed here but not yet synced are not thrown away
+                rObj.updatedAt = remoteTs || nowTs;
+                state.classStore[rk] = mergeClassDataSmart(state.classStore[rk], rObj);
                 mergedFromRemoteCount++;
               }
             });
@@ -12700,7 +12709,7 @@
         const st = state.students.find((s) => s.id === selectedReportStudentId) || state.students[0];
         if (!st) return `Class_${cls}_Report_Card`;
         const roll = String(st.roll || '0').replace(/[^a-z0-9]+/gi, '_');
-        const name = String(st.name || 'Student').trim().replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '');
+        const name = String(st.name || 'Student').trim().replace(/[^\p{L}\p{M}\p{N}]+/gu, '_').replace(/^_|_$/g, '');
         return `Class_${cls}_Roll_${roll}_${name}`;
       }
 
@@ -13410,7 +13419,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.05-v29';
+      const APP_VERSION = '2026.12.05-v30';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -13460,6 +13469,34 @@
         });
       }
 
+      // v29: the update check used to download the whole index.html (~1.6 MB) every 10 min / on focus.
+      // The version tag sits in the first few hundred bytes, so read just that and cancel the download.
+      // Returns the remote version string ('' if the tag is missing) or null if the server answered with an error.
+      async function readRemoteAppVersion(url) {
+        const re = /<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i;
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) return null;
+        if (!res.body || !res.body.getReader || typeof TextDecoder === 'undefined') {
+          const m = (await res.text()).match(re);
+          return m ? m[1] : '';
+        }
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let buf = '';
+        try {
+          while (buf.length < 32768) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            const m = buf.match(re);
+            if (m) return m[1];
+          }
+        } finally {
+          try { const p = reader.cancel(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+        }
+        return '';
+      }
+
       let _lastUpdateCheckTs = 0;
       async function checkForLiveAppUpdate(manual) {
         if (!navigator.onLine) {
@@ -13475,17 +13512,15 @@
         _lastUpdateCheckTs = now;
         try {
           const checkUrl = `./index.html?_ver=${now}`;
-          let res = await fetch(checkUrl, { cache: 'no-store' });
-          if (!res.ok) res = await fetch(`${window.location.pathname}?_ver=${now}`, { cache: 'no-store' });
-          if (!res.ok) {
+          let remoteVer = await readRemoteAppVersion(checkUrl);
+          if (remoteVer === null) remoteVer = await readRemoteAppVersion(`${window.location.pathname}?_ver=${now}`);
+          if (remoteVer === null) {
             if (manual) showToast('Update check nahi ho paya, thodi der baad try karein.', 'error');
             return false;
           }
-          const text = await res.text();
-          const m = text.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
-          if (m && m[1] && m[1] !== APP_VERSION) {
-            showPwaUpdateBanner(m[1]);
-            if (manual) showToast(`Naya Update (${shortVerTag(m[1])}) mil gaya! Upar Update Now dabaiye.`);
+          if (remoteVer && remoteVer !== APP_VERSION) {
+            showPwaUpdateBanner(remoteVer);
+            if (manual) showToast(`Naya Update (${shortVerTag(remoteVer)}) mil gaya! Upar Update Now dabaiye.`);
             return true;
           } else {
             if (manual) showToast(`App bilkul latest version (${shortVerTag(APP_VERSION)}) par hai!`, 'success');
