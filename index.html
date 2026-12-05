@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.05-v30" />
+  <meta name="app-version" content="2026.12.05-v32" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=30" />
-  <link rel="icon" href="favicon.ico?v=30" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=30" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=30" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=30" />
+    <link rel="manifest" href="manifest.json?v=32" />
+  <link rel="icon" href="favicon.ico?v=32" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=32" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=32" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=32" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -311,7 +311,7 @@
         </button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v30</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v32</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -628,6 +628,9 @@
             </button>
             <button aria-label="Auto-fill Co-Scholastic (I-V) marks for the whole class in 1 click" id="btnOpenCoAutoFill" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Auto-fill Co-Scholastic (I-V) marks for the whole class in 1 click">
               <i data-lucide="wand-2" class="w-4 h-4"></i> Auto-Fill Co-Scholastic
+            </button>
+            <button aria-label="Voice Marks Entry using Microphone (Hindi &amp; English)" id="btnOpenVoiceMarks" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Bol kar fast marks entry karein (Hindi / English Mic Mode)">
+              <i data-lucide="mic" class="w-4 h-4"></i> Voice Marks
             </button>
             <button aria-label="Check missing photos, empty marks, missing DOB/SR, or duplicate roll numbers before printing" id="btnOpenMissingCheck" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Check missing photos, empty marks, missing DOB/SR, or duplicate roll numbers before printing">
               <i data-lucide="check-circle-2" class="w-4 h-4"></i> Check Missing Data
@@ -950,6 +953,9 @@
           </select>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="btnOpenSchoolOverview" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="View all classes (PP3 to 10th) strength, Pass %, Avg % &amp; Marks Completion in one place">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i> All Classes Overview
+          </button>
           <button id="btnOpenCertStudio" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="award" class="w-4 h-4"></i> Merit Certificates &amp; Poster
           </button>
@@ -2483,6 +2489,143 @@
             <thead id="srRegPreviewHead" class="bg-indigo-950 text-white"></thead>
             <tbody id="srRegPreviewBody" class="divide-y divide-slate-100 bg-white"></tbody>
           </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ALL-CLASSES SCHOOL OVERVIEW DASHBOARD (v31) -->
+  <div id="modalSchoolOverview" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-indigo-50 to-sky-50 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="layout-grid" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">All-Classes School Overview Dashboard</h3>
+            <p id="schoolOverviewSub" class="text-[11px] text-slate-600">PP3 se 10th tak strength, Pass %, Avg % aur Marks Entry progress</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btnWaSchoolOverview" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1 shadow-xs transition">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Summary
+          </button>
+          <button id="btnPrintSchoolOverview" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1 shadow-xs transition">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print A4
+          </button>
+          <button aria-label="Close modal" data-close-modal="modalSchoolOverview" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div id="schoolOverviewKpis" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead class="bg-slate-100 text-slate-700 text-[11px] uppercase">
+              <tr>
+                <th class="py-2.5 px-3 text-left font-bold">Class</th>
+                <th class="py-2.5 px-2 text-center font-bold">Students</th>
+                <th class="py-2.5 px-2 text-center font-bold">Pass / Supp / Fail</th>
+                <th class="py-2.5 px-2 text-center font-bold">Pass %</th>
+                <th class="py-2.5 px-2 text-center font-bold">Avg %</th>
+                <th class="py-2.5 px-2 text-center font-bold">Marks Filled</th>
+                <th class="py-2.5 px-2 text-center font-bold">No Photo</th>
+                <th class="py-2.5 px-2 text-left font-bold">Class Topper</th>
+                <th class="py-2.5 px-2 text-center font-bold">Action</th>
+              </tr>
+            </thead>
+            <tbody id="schoolOverviewTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VOICE MARKS ENTRY (MIC MODE · v31) -->
+  <div id="modalVoiceMarks" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-emerald-50 to-teal-50 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="mic" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Voice Marks Entry (Mic Mode)</h3>
+            <p class="text-[11px] text-slate-600">Bol kar fast marks bharein — "18", "16.5", "Absent", "Skip", "Back", "Stop"</p>
+          </div>
+        </div>
+        <button aria-label="Close modal" id="btnCloseVoiceMarks" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div id="voiceUnsupportedBanner" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-semibold">
+          Is browser mein Voice Recognition supported nahi hai. Chrome (Android ya Desktop) par open karein.
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="voiceSubjectSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Subject</label>
+            <select id="voiceSubjectSelect" class="w-full px-2.5 py-2 text-xs sm:text-sm font-bold border border-slate-300 rounded-lg bg-white text-slate-900"></select>
+          </div>
+          <div>
+            <label for="voiceColSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Exam Column</label>
+            <select id="voiceColSelect" class="w-full px-2.5 py-2 text-xs sm:text-sm font-bold border border-slate-300 rounded-lg bg-white text-slate-900"></select>
+          </div>
+          <div>
+            <label for="voiceLangSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Voice Language</label>
+            <select id="voiceLangSelect" class="w-full px-2.5 py-2 text-xs sm:text-sm font-bold border border-slate-300 rounded-lg bg-white text-slate-900">
+              <option value="en-IN">English / Hinglish (IN)</option>
+              <option value="hi-IN">Hindi (हिन्दी)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white shadow-md">
+          <div class="flex items-center justify-between text-[11px] text-indigo-200 mb-1.5">
+            <span id="voiceProgressText">Student 1 of 1</span>
+            <span id="voiceMaxBadge" class="px-2 py-0.5 rounded-full bg-white/15 font-bold text-white">Max: 20</span>
+          </div>
+          <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden mb-3">
+            <div id="voiceProgressBar" class="h-full bg-emerald-400 transition-all duration-200" style="width:0%"></div>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div id="voiceStudentRoll" class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Roll No. —</div>
+              <div id="voiceStudentName" class="text-lg sm:text-xl font-extrabold truncate">No Students</div>
+              <div id="voiceStudentFather" class="text-xs text-slate-300 truncate"></div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-[10px] uppercase tracking-wider text-slate-300">Current Mark</div>
+              <div id="voiceCurrentMark" class="text-2xl sm:text-3xl font-black text-amber-300">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-2.5">
+          <button id="btnVoiceToggleMic" class="w-full sm:flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition">
+            <i data-lucide="mic" class="w-5 h-5"></i> <span id="voiceMicBtnText">Start Mic Listening</span>
+          </button>
+          <div class="flex items-center gap-1.5 w-full sm:w-auto justify-center">
+            <button id="btnVoicePrev" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold" title="Previous Student">Prev</button>
+            <button id="btnVoiceMarkAb" class="px-3 py-2.5 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold" title="Mark Absent">AB</button>
+            <button id="btnVoiceClear" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold" title="Clear Mark">Clear</button>
+            <button id="btnVoiceNext" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold" title="Skip / Next Student">Next</button>
+          </div>
+        </div>
+
+        <div id="voiceStatusBox" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 flex items-center justify-between gap-2">
+          <span id="voiceHeardText" class="font-medium truncate">Mic band hai. "Start Mic Listening" dabakar number bolein (jaise: 18, 16, Absent, 20).</span>
+          <span id="voiceStatePill" class="shrink-0 px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold text-[10px]">IDLE</span>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="px-3 py-2 bg-slate-100 text-[11px] font-bold text-slate-600 flex items-center justify-between">
+            <span>Students List (tap kisi bhi roll no. par jump karne ke liye)</span>
+            <span id="voiceFilledSummary" class="text-emerald-700"></span>
+          </div>
+          <div id="voiceStudentMiniList" class="max-h-44 overflow-y-auto divide-y divide-slate-100 bg-white text-xs"></div>
         </div>
       </div>
     </div>
@@ -4682,6 +4825,7 @@
         const gC = Math.min(gB - 1, Math.max(1, Number(document.getElementById('setGradeC').value) || 101));
         const gD = Math.min(gC - 1, Math.max(1, Number(document.getElementById('setGradeD').value) || 62));
         state.config.gradeScale = { a: gA, b: gB, c: gC, d: gD };
+        state.config.updatedAt = Date.now();
         const mT1 = Math.max(0, Number(document.getElementById('setMaxT1').value) || 0);
         const mT2 = Math.max(0, Number(document.getElementById('setMaxT2').value) || 0);
         const mT3 = Math.max(0, Number(document.getElementById('setMaxT3').value) || 0);
@@ -11471,11 +11615,13 @@
           const activeCls = (state.config.className || 'SIXTH').toUpperCase();
           const nowTs = Date.now();
           if (!state.classStore) state.classStore = {};
+          const prevActiveDeletedIds = (state.classStore[activeCls] && state.classStore[activeCls].deletedIds) ? state.classStore[activeCls].deletedIds : {};
           state.classStore[activeCls] = {
             patternId: state.patternId,
             className: state.config.className,
             subjects: state.subjects,
             students: state.students,
+            deletedIds: prevActiveDeletedIds,
             updatedAt: nowTs
           };
 
@@ -11488,12 +11634,29 @@
             } catch (e) {}
           }
 
-          const configRes = await fbFetch(`${base}/config.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ updatedAt: state.config.updatedAt || nowTs, json: JSON.stringify(sanitizeConfigForExport(state.config)) })
-          });
-          if (!configRes.ok) throw new Error(`Config HTTP ${configRes.status}`);
+          // v32: Check remote config.json timestamp before PUT so a stale device never overwrites newer PIN/Settings/Marks Lock
+          let remoteCfgObj = null;
+          try {
+            const rCfgCheck = await fbFetch(`${base}/config.json`);
+            if (rCfgCheck.ok) remoteCfgObj = await rCfgCheck.json();
+          } catch (e) {}
+          const remoteCfgParsed = (remoteCfgObj && typeof remoteCfgObj.json === 'string') ? JSON.parse(remoteCfgObj.json) : remoteCfgObj;
+          const remoteCfgTs = Number((remoteCfgObj && remoteCfgObj.updatedAt) || (remoteCfgParsed && remoteCfgParsed.updatedAt)) || 0;
+          const localCfgTs = Number(state.config && state.config.updatedAt) || 0;
+          if (remoteCfgParsed && remoteCfgTs > localCfgTs) {
+            const _locAdmPin = state.config.adminPin;
+            const _locStfPin = state.config.staffPin;
+            state.config = { ...state.config, ...remoteCfgParsed, updatedAt: remoteCfgTs, adminPin: _locAdmPin || remoteCfgParsed.adminPin || '', staffPin: _locStfPin || remoteCfgParsed.staffPin || '' };
+          } else {
+            const pushCfgTs = localCfgTs || nowTs;
+            state.config.updatedAt = pushCfgTs;
+            const configRes = await fbFetch(`${base}/config.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ updatedAt: pushCfgTs, json: JSON.stringify(sanitizeConfigForExport(state.config)) })
+            });
+            if (!configRes.ok) throw new Error(`Config HTTP ${configRes.status}`);
+          }
 
           if (remoteClassesMap && typeof remoteClassesMap === 'object') {
             Object.values(remoteClassesMap).forEach((entry) => {
@@ -12433,6 +12596,7 @@
           logAuditAction('Marks Locked', `Class ${clsKey} verified marks locked`);
           showToast(`Class ${clsKey} marks LOCKED safely!`);
         }
+        state.config.updatedAt = Date.now();
         saveState();
         applyMarksLockUI();
       });
@@ -13419,7 +13583,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.05-v30';
+      const APP_VERSION = '2026.12.05-v32';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -13723,6 +13887,664 @@
         } else if (e.key === 'Escape') {
           closeModal('modalGlobalSearch');
         }
+      });
+
+
+      // ==================== v31 FEATURE 2: ALL-CLASSES SCHOOL OVERVIEW DASHBOARD ====================
+      function getPatternForClassKey(clsKey) {
+        const pid = CLASS_TO_PATTERN[clsKey] || 'cls_6_8';
+        const base = PATTERNS[pid] || PATTERNS.cls_6_8;
+        const ov = (state.config && state.config.customMaxMarks && state.config.customMaxMarks[pid]) || null;
+        return ov ? {
+          ...base,
+          t1Max: Number(ov.t1Max) >= 0 ? Number(ov.t1Max) : base.t1Max,
+          t2Max: Number(ov.t2Max) >= 0 ? Number(ov.t2Max) : base.t2Max,
+          t3Max: Number(ov.t3Max) >= 0 ? Number(ov.t3Max) : base.t3Max,
+          hyOralMax: Number(ov.hyOralMax) >= 0 ? Number(ov.hyOralMax) : base.hyOralMax,
+          hyWrittenMax: Number(ov.hyWrittenMax) >= 0 ? Number(ov.hyWrittenMax) : base.hyWrittenMax,
+          yrOralMax: Number(ov.yrOralMax) >= 0 ? Number(ov.yrOralMax) : base.yrOralMax,
+          yrWrittenMax: Number(ov.yrWrittenMax) >= 0 ? Number(ov.yrWrittenMax) : base.yrWrittenMax
+        } : base;
+      }
+
+      function computeAllClassesSchoolOverview() {
+        const activeCls = (state.config && state.config.className ? String(state.config.className) : 'SIXTH').toUpperCase();
+        const store = state.classStore || {};
+        const allKeys = [];
+        CLASS_SEQUENCE.forEach((k) => allKeys.push(k));
+        Object.keys(store).forEach((k) => {
+          const up = String(k).toUpperCase();
+          if (!allKeys.includes(up)) allKeys.push(up);
+        });
+        if (!allKeys.includes(activeCls)) allKeys.push(activeCls);
+
+        const rows = [];
+        let totalStudents = 0, totalPass = 0, totalSupp = 0, totalFail = 0;
+        let totalExpectedCells = 0, totalFilledCells = 0, totalMissingPhotos = 0;
+        let pctSumAll = 0, activeClassCount = 0;
+
+        allKeys.forEach((clsKey) => {
+          const isCurrent = clsKey === activeCls;
+          const bucket = isCurrent
+            ? { students: state.students || [], subjects: state.subjects || [] }
+            : (store[clsKey] || null);
+          const students = bucket && Array.isArray(bucket.students) ? bucket.students : [];
+          const subjects = bucket && Array.isArray(bucket.subjects) && bucket.subjects.length ? bucket.subjects : (state.subjects || []);
+          const pat = getPatternForClassKey(clsKey);
+          const grandMax = subjects.length * (pat.subjectMax || 200);
+
+          const activeFields = [];
+          if (pat.hasTests) activeFields.push('t1', 't2', 't3');
+          if (pat.hyOralMax > 0) activeFields.push('hyO');
+          activeFields.push('hyW');
+          if (pat.yrOralMax > 0) activeFields.push('yrO');
+          activeFields.push('yrW');
+
+          let pass = 0, supp = 0, fail = 0, missingPhotos = 0;
+          let filledCells = 0, expectedCells = students.length * subjects.length * activeFields.length;
+          let clsPctSum = 0;
+          let topper = null;
+
+          students.forEach((st) => {
+            if (!st.photo) missingPhotos++;
+            let total = 0, failedSubs = 0;
+            subjects.forEach((sub) => {
+              const m = (st.marks && st.marks[sub.id]) ? st.marks[sub.id] : {};
+              activeFields.forEach((f) => {
+                const v = m[f];
+                if (v !== undefined && v !== null && String(v).trim() !== '') filledCells++;
+              });
+              const safeSt = { ...st, marks: st.marks ? { ...st.marks } : {} };
+              const sr = computeSubjectResult(safeSt, sub.id, pat);
+              total += sr.grandTotal;
+              if (sr.isFail) failedSubs++;
+            });
+            const pct = grandMax > 0 ? (total / grandMax) * 100 : 0;
+            clsPctSum += pct;
+            let status = 'Pass';
+            if (failedSubs > 2 || pct < (getGradeScale().d / 2)) status = 'Fail';
+            else if (failedSubs > 0) status = 'Supp.';
+            if (status === 'Pass') pass++;
+            else if (status === 'Supp.') supp++;
+            else fail++;
+
+            if (!topper || total > topper.total) {
+              topper = { name: st.name || '—', total, pct };
+            }
+          });
+
+          if (students.length > 0) {
+            activeClassCount++;
+            totalStudents += students.length;
+            totalPass += pass;
+            totalSupp += supp;
+            totalFail += fail;
+            totalExpectedCells += expectedCells;
+            totalFilledCells += filledCells;
+            totalMissingPhotos += missingPhotos;
+            pctSumAll += clsPctSum;
+          }
+
+          rows.push({
+            clsKey,
+            isCurrent,
+            count: students.length,
+            pass,
+            supp,
+            fail,
+            passPct: students.length ? (pass / students.length) * 100 : 0,
+            avgPct: students.length ? (clsPctSum / students.length) : 0,
+            fillPct: expectedCells ? (filledCells / expectedCells) * 100 : 0,
+            missingPhotos,
+            topper
+          });
+        });
+
+        return {
+          rows,
+          summary: {
+            activeClassCount,
+            totalStudents,
+            totalPass,
+            totalSupp,
+            totalFail,
+            overallPassPct: totalStudents ? (totalPass / totalStudents) * 100 : 0,
+            overallAvgPct: totalStudents ? (pctSumAll / totalStudents) : 0,
+            overallFillPct: totalExpectedCells ? (totalFilledCells / totalExpectedCells) * 100 : 0,
+            totalMissingPhotos
+          }
+        };
+      }
+
+      function renderSchoolOverviewModal() {
+        const data = computeAllClassesSchoolOverview();
+        const s = data.summary;
+        const subEl = document.getElementById('schoolOverviewSub');
+        if (subEl) {
+          subEl.textContent = `${state.config.schoolName || 'School'} · Session ${state.config.session || ''} · ${s.activeClassCount} active classes`;
+        }
+        const kpis = document.getElementById('schoolOverviewKpis');
+        if (kpis) {
+          kpis.innerHTML = `
+            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+              <div class="text-[10px] font-bold uppercase text-indigo-700">Total Strength</div>
+              <div class="text-xl font-black text-indigo-950">${s.totalStudents}</div>
+              <div class="text-[10px] text-indigo-600">${s.activeClassCount} Classes</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[10px] font-bold uppercase text-emerald-700">Overall Pass %</div>
+              <div class="text-xl font-black text-emerald-900">${s.overallPassPct.toFixed(1)}%</div>
+              <div class="text-[10px] text-emerald-700">${s.totalPass} Pass · ${s.totalSupp} Supp · ${s.totalFail} Fail</div>
+            </div>
+            <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+              <div class="text-[10px] font-bold uppercase text-sky-700">School Avg %</div>
+              <div class="text-xl font-black text-sky-900">${s.overallAvgPct.toFixed(1)}%</div>
+              <div class="text-[10px] text-sky-700">All students mean</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="text-[10px] font-bold uppercase text-amber-700">Marks Filled</div>
+              <div class="text-xl font-black text-amber-900">${s.overallFillPct.toFixed(1)}%</div>
+              <div class="text-[10px] text-amber-700">Across all terms</div>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 col-span-2 sm:col-span-1">
+              <div class="text-[10px] font-bold uppercase text-rose-700">Missing Photos</div>
+              <div class="text-xl font-black text-rose-900">${s.totalMissingPhotos}</div>
+              <div class="text-[10px] text-rose-700">Need photo upload</div>
+            </div>
+          `;
+        }
+        const tbody = document.getElementById('schoolOverviewTableBody');
+        if (tbody) {
+          tbody.innerHTML = data.rows.map((r) => {
+            const fillCls = r.count === 0
+              ? 'bg-slate-100 text-slate-500'
+              : (r.fillPct >= 99.5 ? 'bg-emerald-100 text-emerald-800' : (r.fillPct >= 50 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'));
+            const passCls = r.count === 0 ? 'text-slate-400' : (r.passPct >= 80 ? 'text-emerald-700 font-bold' : (r.passPct >= 50 ? 'text-amber-700 font-bold' : 'text-rose-700 font-bold'));
+            const topperHtml = r.topper ? `<span class="font-semibold text-slate-800">${escapeHtml(r.topper.name)}</span> <span class="text-[11px] text-indigo-700 font-bold">(${r.topper.pct.toFixed(1)}%)</span>` : '<span class="text-slate-400">—</span>';
+            return `
+              <tr class="${r.isCurrent ? 'bg-indigo-50/50' : 'hover:bg-slate-50'}">
+                <td class="py-2 px-3 font-extrabold text-slate-900 whitespace-nowrap">
+                  ${escapeHtml(r.clsKey)} ${r.isCurrent ? '<span class="ml-1 px-1.5 py-0.5 text-[9px] rounded bg-indigo-600 text-white">ACTIVE</span>' : ''}
+                </td>
+                <td class="py-2 px-2 text-center font-bold ${r.count ? 'text-slate-800' : 'text-slate-400'}">${r.count}</td>
+                <td class="py-2 px-2 text-center whitespace-nowrap text-[11px]">
+                  ${r.count ? `<span class="text-emerald-700 font-bold">${r.pass}</span> / <span class="text-amber-700 font-bold">${r.supp}</span> / <span class="text-rose-700 font-bold">${r.fail}</span>` : '<span class="text-slate-400">—</span>'}
+                </td>
+                <td class="py-2 px-2 text-center ${passCls}">${r.count ? r.passPct.toFixed(1) + '%' : '—'}</td>
+                <td class="py-2 px-2 text-center text-slate-700 font-semibold">${r.count ? r.avgPct.toFixed(1) + '%' : '—'}</td>
+                <td class="py-2 px-2 text-center">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${fillCls}">${r.count ? r.fillPct.toFixed(0) + '%' : 'Empty'}</span>
+                </td>
+                <td class="py-2 px-2 text-center font-bold ${r.missingPhotos > 0 ? 'text-rose-600' : 'text-slate-400'}">${r.count ? r.missingPhotos : '—'}</td>
+                <td class="py-2 px-2 text-left">${topperHtml}</td>
+                <td class="py-2 px-2 text-center">
+                  <button type="button" data-open-overview-cls="${escapeHtml(r.clsKey)}" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-600 hover:text-white text-indigo-700 text-[11px] font-bold transition">Open</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      document.getElementById('btnOpenSchoolOverview')?.addEventListener('click', () => {
+        renderSchoolOverviewModal();
+        openModal('modalSchoolOverview');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('schoolOverviewTableBody')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-overview-cls]');
+        if (!btn) return;
+        const clsKey = btn.dataset.openOverviewCls;
+        switchToExactClass(clsKey);
+        renderAll();
+        closeModal('modalSchoolOverview');
+        showToast(`Switched to Class ${clsKey} (${state.students.length} students).`);
+      });
+
+      document.getElementById('btnWaSchoolOverview')?.addEventListener('click', () => {
+        const { rows, summary: s } = computeAllClassesSchoolOverview();
+        const activeRows = rows.filter((r) => r.count > 0);
+        const lines = [
+          `🏫 *${state.config.schoolName || 'School'}*`,
+          `📊 *All-Classes Overview (Session ${state.config.session || ''})*`,
+          `Total Students: *${s.totalStudents}* (${s.activeClassCount} Classes)`,
+          `Overall Pass: *${s.overallPassPct.toFixed(1)}%* (${s.totalPass} Pass, ${s.totalSupp} Supp, ${s.totalFail} Fail)`,
+          `Marks Entry Filled: *${s.overallFillPct.toFixed(1)}%* | Missing Photos: *${s.totalMissingPhotos}*`,
+          `------------------------`,
+          ...activeRows.map((r) => `• *${r.clsKey}*: ${r.count} st | Pass ${r.passPct.toFixed(0)}% | Marks ${r.fillPct.toFixed(0)}%`)
+        ];
+        window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('btnPrintSchoolOverview')?.addEventListener('click', () => {
+        const { rows, summary: s } = computeAllClassesSchoolOverview();
+        const w = window.open('', '_blank');
+        if (!w) { showToast('Pop-up blocked — allow pop-ups to print.', 'error'); return; }
+        const trs = rows.filter((r) => r.count > 0).map((r) => `
+          <tr>
+            <td><strong>${escapeHtml(r.clsKey)}</strong></td>
+            <td style="text-align:center">${r.count}</td>
+            <td style="text-align:center">${r.pass} / ${r.supp} / ${r.fail}</td>
+            <td style="text-align:center"><strong>${r.passPct.toFixed(1)}%</strong></td>
+            <td style="text-align:center">${r.avgPct.toFixed(1)}%</td>
+            <td style="text-align:center">${r.fillPct.toFixed(0)}%</td>
+            <td style="text-align:center">${r.missingPhotos}</td>
+            <td>${r.topper ? `${escapeHtml(r.topper.name)} (${r.topper.pct.toFixed(1)}%)` : '—'}</td>
+          </tr>
+        `).join('');
+        w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>School Overview</title>
+          <style>
+            @page { size: A4 portrait; margin: 12mm; }
+            body { font-family: Arial, sans-serif; color: #0f172a; font-size: 12px; }
+            h1 { margin: 0 0 4px; font-size: 18px; text-align: center; }
+            p.sub { margin: 0 0 12px; text-align: center; color: #475569; font-size: 11px; }
+            .kpis { display: flex; gap: 8px; margin-bottom: 12px; }
+            .kpi { flex: 1; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; text-align: center; }
+            .kpi b { display: block; font-size: 16px; margin-top: 2px; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { border: 1px solid #cbd5e1; padding: 6px 8px; font-size: 11px; }
+            th { background: #f1f5f9; }
+          </style></head><body>
+          <h1>${escapeHtml(state.config.schoolName || 'School')}</h1>
+          <p class="sub">All-Classes School Overview · Session ${escapeHtml(state.config.session || '')} · Printed ${new Date().toLocaleDateString('en-IN')}</p>
+          <div class="kpis">
+            <div class="kpi">Total Students<b>${s.totalStudents}</b></div>
+            <div class="kpi">Overall Pass %<b>${s.overallPassPct.toFixed(1)}%</b></div>
+            <div class="kpi">School Avg %<b>${s.overallAvgPct.toFixed(1)}%</b></div>
+            <div class="kpi">Marks Filled<b>${s.overallFillPct.toFixed(1)}%</b></div>
+            <div class="kpi">Missing Photos<b>${s.totalMissingPhotos}</b></div>
+          </div>
+          <table><thead><tr><th>Class</th><th>Students</th><th>Pass/Supp/Fail</th><th>Pass %</th><th>Avg %</th><th>Marks Filled</th><th>No Photo</th><th>Class Topper</th></tr></thead>
+          <tbody>${trs}</tbody></table>
+          <script>window.onload=function(){window.print();};<\/script></body></html>`);
+        w.document.close();
+      });
+
+      // ==================== v31 FEATURE 4: VOICE MARKS ENTRY (MIC MODE) ====================
+      const VoiceSpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      let voiceRec = null;
+      let voiceIsListening = false;
+      let voiceStudentIdx = 0;
+      let voiceUndoPushed = false;
+
+      const VOICE_WORD_TO_NUM = {
+        'zero': 0, 'shunya': 0, 'sunya': 0, 'sifar': 0, 'शून्य': 0, 'जीरो': 0,
+        'one': 1, 'ek': 1, 'एक': 1,
+        'two': 2, 'do': 2, 'दो': 2,
+        'three': 3, 'teen': 3, 'तीन': 3,
+        'four': 4, 'char': 4, 'chaar': 4, 'चार': 4,
+        'five': 5, 'panch': 5, 'paanch': 5, 'पांच': 5, 'पाँच': 5,
+        'six': 6, 'chhe': 6, 'che': 6, 'छह': 6, 'छे': 6,
+        'seven': 7, 'saat': 7, 'sat': 7, 'सात': 7,
+        'eight': 8, 'aath': 8, 'ath': 8, 'आठ': 8,
+        'nine': 9, 'nau': 9, 'no': 9, 'नौ': 9,
+        'ten': 10, 'das': 10, 'दस': 10,
+        'eleven': 11, 'gyarah': 11, 'ग्यारह': 11,
+        'twelve': 12, 'barah': 12, 'बारह': 12,
+        'thirteen': 13, 'terah': 13, 'तेरह': 13,
+        'fourteen': 14, 'chaudah': 14, 'चौदह': 14,
+        'fifteen': 15, 'pandrah': 15, 'पंद्रह': 15,
+        'sixteen': 16, 'solah': 16, 'सोलह': 16,
+        'seventeen': 17, 'satrah': 17, 'सत्रह': 17,
+        'eighteen': 18, 'atharah': 18, 'अठारह': 18,
+        'nineteen': 19, 'unnis': 19, 'उन्नीस': 19,
+        'twenty': 20, 'bees': 20, 'बीस': 20,
+        'twenty-one': 21, 'ikkis': 21, 'twenty-two': 22, 'bais': 22,
+        'twenty-three': 23, 'teis': 23, 'twenty-four': 24, 'chaubis': 24,
+        'twenty-five': 25, 'pachis': 25, 'pachchis': 25, 'पच्चीस': 25,
+        'thirty': 30, 'tees': 30, 'तीस': 30,
+        'thirty-five': 35, 'paitis': 35, 'forty': 40, 'chalis': 40, 'चालीस': 40,
+        'forty-five': 45, 'paitalis': 45, 'fifty': 50, 'pachas': 50, 'पचास': 50,
+        'sixty': 60, 'saath': 60, 'साठ': 60, 'seventy': 70, 'sattar': 70, 'सत्तर': 70,
+        'eighty': 80, 'assi': 80, 'अस्सी': 80, 'ninety': 90, 'nabbe': 90, 'नब्बे': 90,
+        'hundred': 100, 'sau': 100, 'सौ': 100
+      };
+
+      function getVoiceExamColumns() {
+        const pat = getPattern();
+        const cols = [];
+        if (pat.hasTests) {
+          cols.push({ key: 't1', label: `Test 1 (Max ${pat.t1Max})`, max: pat.t1Max });
+          cols.push({ key: 't2', label: `Test 2 (Max ${pat.t2Max})`, max: pat.t2Max });
+          cols.push({ key: 't3', label: `Test 3 (Max ${pat.t3Max})`, max: pat.t3Max });
+        }
+        if (pat.hyOralMax > 0) cols.push({ key: 'hyO', label: `Half-Yearly Oral (Max ${pat.hyOralMax})`, max: pat.hyOralMax });
+        cols.push({ key: 'hyW', label: `Half-Yearly Written (Max ${pat.hyWrittenMax})`, max: pat.hyWrittenMax });
+        if (pat.yrOralMax > 0) cols.push({ key: 'yrO', label: `Yearly Oral (Max ${pat.yrOralMax})`, max: pat.yrOralMax });
+        cols.push({ key: 'yrW', label: `Yearly Written (Max ${pat.yrWrittenMax})`, max: pat.yrWrittenMax });
+        return cols;
+      }
+
+      function getVoiceStudentsOrdered() {
+        return [...(state.students || [])].sort((a, b) => String(a.roll || '').localeCompare(String(b.roll || ''), undefined, { numeric: true }));
+      }
+
+      function populateVoiceSelectors() {
+        const subSel = document.getElementById('voiceSubjectSelect');
+        const colSel = document.getElementById('voiceColSelect');
+        if (subSel) {
+          const prevSub = subSel.value || activeSubId;
+          subSel.innerHTML = (state.subjects || []).map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
+          if (state.subjects.some((s) => s.id === prevSub)) subSel.value = prevSub;
+          else if (state.subjects[0]) subSel.value = state.subjects[0].id;
+        }
+        if (colSel) {
+          const cols = getVoiceExamColumns();
+          const prevCol = colSel.value;
+          colSel.innerHTML = cols.map((c) => `<option value="${c.key}" data-max="${c.max}">${escapeHtml(c.label)}</option>`).join('');
+          if (cols.some((c) => c.key === prevCol)) colSel.value = prevCol;
+        }
+      }
+
+      function getActiveVoiceColInfo() {
+        const colSel = document.getElementById('voiceColSelect');
+        const cols = getVoiceExamColumns();
+        return cols.find((c) => c.key === (colSel && colSel.value)) || cols[0];
+      }
+
+      function renderVoiceMarksUI() {
+        const students = getVoiceStudentsOrdered();
+        const subId = document.getElementById('voiceSubjectSelect')?.value || activeSubId;
+        const colInfo = getActiveVoiceColInfo();
+        if (voiceStudentIdx < 0) voiceStudentIdx = 0;
+        if (voiceStudentIdx >= students.length) voiceStudentIdx = Math.max(0, students.length - 1);
+
+        const cur = students[voiceStudentIdx] || null;
+        const pct = students.length ? Math.round(((voiceStudentIdx + 1) / students.length) * 100) : 0;
+        const progTxt = document.getElementById('voiceProgressText');
+        const progBar = document.getElementById('voiceProgressBar');
+        const maxBadge = document.getElementById('voiceMaxBadge');
+        if (progTxt) progTxt.textContent = students.length ? `Student ${voiceStudentIdx + 1} of ${students.length}` : 'No students in class';
+        if (progBar) progBar.style.width = `${pct}%`;
+        if (maxBadge && colInfo) maxBadge.textContent = `Max: ${colInfo.max}`;
+
+        if (cur && colInfo) {
+          const m = ensureSubjectMarks(cur, subId);
+          const val = m[colInfo.key];
+          document.getElementById('voiceStudentRoll').textContent = `Roll No. ${cur.roll || '—'} · SR ${cur.srNo || '—'}`;
+          document.getElementById('voiceStudentName').textContent = cur.name || 'Unnamed Student';
+          document.getElementById('voiceStudentFather').textContent = cur.fatherName ? `S/D/o ${cur.fatherName}` : '';
+          document.getElementById('voiceCurrentMark').textContent = (val !== undefined && val !== null && String(val).trim() !== '') ? String(val) : '—';
+        } else {
+          document.getElementById('voiceStudentRoll').textContent = 'Roll No. —';
+          document.getElementById('voiceStudentName').textContent = 'No Students';
+          document.getElementById('voiceStudentFather').textContent = '';
+          document.getElementById('voiceCurrentMark').textContent = '—';
+        }
+
+        let filledCount = 0;
+        const listEl = document.getElementById('voiceStudentMiniList');
+        if (listEl && colInfo) {
+          listEl.innerHTML = students.map((st, idx) => {
+            const m = ensureSubjectMarks(st, subId);
+            const v = m[colInfo.key];
+            const hasVal = v !== undefined && v !== null && String(v).trim() !== '';
+            if (hasVal) filledCount++;
+            const active = idx === voiceStudentIdx;
+            return `
+              <button type="button" data-voice-idx="${idx}" class="w-full px-3 py-2 flex items-center justify-between text-left transition ${active ? 'bg-emerald-50 font-bold text-emerald-950' : 'hover:bg-slate-50 text-slate-700'}">
+                <span class="truncate"><span class="inline-block w-12 font-mono text-[11px] text-slate-500">#${escapeHtml(st.roll || idx + 1)}</span> ${escapeHtml(st.name || '')}</span>
+                <span class="px-2 py-0.5 rounded-md font-bold text-[11px] ${hasVal ? (String(v).toUpperCase() === 'AB' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-800') : 'bg-slate-100 text-slate-400'}">${hasVal ? escapeHtml(String(v)) : '—'}</span>
+              </button>
+            `;
+          }).join('');
+          const activeRow = listEl.querySelector(`[data-voice-idx="${voiceStudentIdx}"]`);
+          if (activeRow) activeRow.scrollIntoView({ block: 'nearest' });
+        }
+        const sumEl = document.getElementById('voiceFilledSummary');
+        if (sumEl) sumEl.textContent = `${filledCount}/${students.length} filled`;
+      }
+
+      function setVoiceListeningState(listening) {
+        voiceIsListening = listening;
+        const btn = document.getElementById('btnVoiceToggleMic');
+        const txt = document.getElementById('voiceMicBtnText');
+        const pill = document.getElementById('voiceStatePill');
+        if (btn) {
+          btn.className = listening
+            ? 'w-full sm:flex-1 py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md animate-pulse transition'
+            : 'w-full sm:flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition';
+        }
+        if (txt) txt.textContent = listening ? 'Stop Listening (Mic ON)' : 'Start Mic Listening';
+        if (pill) {
+          pill.textContent = listening ? 'LISTENING' : 'IDLE';
+          pill.className = listening
+            ? 'shrink-0 px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-[10px]'
+            : 'shrink-0 px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold text-[10px]';
+        }
+      }
+
+      function stopVoiceRecognition() {
+        setVoiceListeningState(false);
+        if (voiceRec) {
+          try { voiceRec.onend = null; voiceRec.stop(); } catch (e) {}
+          voiceRec = null;
+        }
+      }
+
+      function applyVoiceMarkValue(valStr, advance = true) {
+        if (typeof isCurrentClassMarksLocked === 'function' && isCurrentClassMarksLocked()) {
+          showToast('Marks are locked for this class. Unlock first to edit.', 'error');
+          stopVoiceRecognition();
+          return false;
+        }
+        const students = getVoiceStudentsOrdered();
+        const cur = students[voiceStudentIdx];
+        const subId = document.getElementById('voiceSubjectSelect')?.value || activeSubId;
+        const colInfo = getActiveVoiceColInfo();
+        if (!cur || !colInfo) return false;
+
+        if (!voiceUndoPushed && typeof pushUndoSnapshot === 'function') {
+          pushUndoSnapshot(`Voice Marks (${colInfo.key})`);
+          voiceUndoPushed = true;
+        }
+
+        const m = ensureSubjectMarks(cur, subId);
+        m[colInfo.key] = valStr;
+        activeSubId = subId;
+        saveState();
+        renderAll();
+
+        if (advance) {
+          if (voiceStudentIdx < students.length - 1) voiceStudentIdx++;
+          else {
+            showToast('Class ke sabhi students complete ho gaye!', 'success');
+            stopVoiceRecognition();
+          }
+        }
+        renderVoiceMarksUI();
+        return true;
+      }
+
+      function parseVoiceMarkTokens(transcript) {
+        const devMap = { '०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9' };
+        let clean = String(transcript || '').toLowerCase()
+          .replace(/[०-९]/g, (d) => devMap[d] || d)
+          .replace(/(\d+)\s+(?:point|dot|dashamlav|दशमलव)\s+(\d+)/g, '$1.$2')
+          .replace(/[,;|/]+/g, ' ')
+          .trim();
+
+        const rawTokens = clean.split(/\s+/).filter(Boolean);
+        const actions = [];
+        for (let i = 0; i < rawTokens.length; i++) {
+          const t = rawTokens[i];
+          if (['stop', 'band', 'बंद', 'ruko', 'रुको'].includes(t)) { actions.push({ type: 'stop' }); continue; }
+          if (['back', 'previous', 'peeche', 'piche', 'पीछे'].includes(t)) { actions.push({ type: 'prev' }); continue; }
+          if (['skip', 'next', 'aage', 'age', 'आगे'].includes(t)) { actions.push({ type: 'next' }); continue; }
+          if (['clear', 'blank', 'delete', 'hatao', 'हटाओ'].includes(t)) { actions.push({ type: 'clear' }); continue; }
+          if (['absent', 'ab', 'anupasthit', 'एब्सेंट', 'अनुपस्थित'].includes(t)) { actions.push({ type: 'mark', value: 'AB' }); continue; }
+          if (/^\d+(?:\.\d+)?$/.test(t)) {
+            actions.push({ type: 'num', value: parseFloat(t) });
+            continue;
+          }
+          if (Object.prototype.hasOwnProperty.call(VOICE_WORD_TO_NUM, t)) {
+            actions.push({ type: 'num', value: VOICE_WORD_TO_NUM[t] });
+            continue;
+          }
+        }
+        return actions;
+      }
+
+      function handleVoiceTranscript(transcript) {
+        const heardEl = document.getElementById('voiceHeardText');
+        const colInfo = getActiveVoiceColInfo();
+        const actions = parseVoiceMarkTokens(transcript);
+        if (!actions.length) {
+          if (heardEl) heardEl.textContent = `Heard: "${transcript}" (koi valid number ya command nahi mila)`;
+          return;
+        }
+        const feedback = [];
+        for (const act of actions) {
+          if (act.type === 'stop') {
+            stopVoiceRecognition();
+            feedback.push('Mic stopped');
+            break;
+          } else if (act.type === 'prev') {
+            voiceStudentIdx = Math.max(0, voiceStudentIdx - 1);
+            renderVoiceMarksUI();
+            feedback.push('Back');
+          } else if (act.type === 'next') {
+            const students = getVoiceStudentsOrdered();
+            voiceStudentIdx = Math.min(Math.max(0, students.length - 1), voiceStudentIdx + 1);
+            renderVoiceMarksUI();
+            feedback.push('Skipped');
+          } else if (act.type === 'clear') {
+            applyVoiceMarkValue('', false);
+            feedback.push('Cleared');
+          } else if (act.type === 'mark') {
+            applyVoiceMarkValue(act.value, true);
+            feedback.push(act.value);
+          } else if (act.type === 'num') {
+            if (colInfo && act.value > colInfo.max) {
+              showToast(`Ignored ${act.value} — Max allowed is ${colInfo.max}`, 'error');
+              feedback.push(`⚠ ${act.value} > ${colInfo.max}`);
+            } else {
+              const formatted = Number.isInteger(act.value) ? String(act.value) : String(act.value);
+              applyVoiceMarkValue(formatted, true);
+              feedback.push(`✓ ${formatted}`);
+            }
+          }
+        }
+        if (heardEl) heardEl.textContent = `Heard: "${transcript}" → ${feedback.join(', ')}`;
+      }
+
+      function startVoiceRecognition() {
+        if (!VoiceSpeechAPI) {
+          document.getElementById('voiceUnsupportedBanner')?.classList.remove('hidden');
+          showToast('Voice Recognition is browser mein supported nahi hai.', 'error');
+          return;
+        }
+        if (typeof isCurrentClassMarksLocked === 'function' && isCurrentClassMarksLocked()) {
+          showToast('Marks are locked for this class. Unlock first to use Voice Entry.', 'error');
+          return;
+        }
+        stopVoiceRecognition();
+        const rec = new VoiceSpeechAPI();
+        rec.lang = document.getElementById('voiceLangSelect')?.value || 'en-IN';
+        rec.continuous = true;
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+
+        rec.onresult = (e) => {
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            if (e.results[i].isFinal) {
+              const txt = e.results[i][0]?.transcript || '';
+              if (txt.trim()) handleVoiceTranscript(txt.trim());
+            }
+          }
+        };
+        rec.onerror = (e) => {
+          if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+            showToast('Microphone permission denied. Browser settings mein Mic allow karein.', 'error');
+            stopVoiceRecognition();
+          } else if (e.error !== 'no-speech' && e.error !== 'aborted') {
+            const heardEl = document.getElementById('voiceHeardText');
+            if (heardEl) heardEl.textContent = `Mic note: ${e.error} — dubara bolein.`;
+          }
+        };
+        rec.onend = () => {
+          if (voiceIsListening) {
+            try { rec.start(); } catch (err) { stopVoiceRecognition(); }
+          }
+        };
+
+        voiceRec = rec;
+        setVoiceListeningState(true);
+        const heardEl = document.getElementById('voiceHeardText');
+        if (heardEl) heardEl.textContent = 'Sun raha hai... ab marks bolein (jaise: 18, 16, Absent, Skip).';
+        try {
+          rec.start();
+        } catch (err) {
+          stopVoiceRecognition();
+          showToast('Mic start nahi ho paya. Dubara try karein.', 'error');
+        }
+      }
+
+      document.getElementById('btnOpenVoiceMarks')?.addEventListener('click', () => {
+        if (!state.students || !state.students.length) {
+          showToast('Pehle is class mein students add karein.', 'error');
+          return;
+        }
+        voiceUndoPushed = false;
+        voiceStudentIdx = 0;
+        populateVoiceSelectors();
+        renderVoiceMarksUI();
+        if (!VoiceSpeechAPI) document.getElementById('voiceUnsupportedBanner')?.classList.remove('hidden');
+        else document.getElementById('voiceUnsupportedBanner')?.classList.add('hidden');
+        openModal('modalVoiceMarks');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('btnCloseVoiceMarks')?.addEventListener('click', () => {
+        stopVoiceRecognition();
+        closeModal('modalVoiceMarks');
+      });
+      document.getElementById('modalVoiceMarks')?.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'modalVoiceMarks') {
+          stopVoiceRecognition();
+          closeModal('modalVoiceMarks');
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && voiceIsListening) {
+          stopVoiceRecognition();
+          closeModal('modalVoiceMarks');
+        }
+      });
+
+      document.getElementById('btnVoiceToggleMic')?.addEventListener('click', () => {
+        if (voiceIsListening) stopVoiceRecognition();
+        else startVoiceRecognition();
+      });
+
+      ['voiceSubjectSelect', 'voiceColSelect'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('change', () => {
+          renderVoiceMarksUI();
+        });
+      });
+
+      document.getElementById('voiceLangSelect')?.addEventListener('change', () => {
+        if (voiceIsListening) startVoiceRecognition();
+      });
+
+      document.getElementById('btnVoicePrev')?.addEventListener('click', () => {
+        voiceStudentIdx = Math.max(0, voiceStudentIdx - 1);
+        renderVoiceMarksUI();
+      });
+      document.getElementById('btnVoiceNext')?.addEventListener('click', () => {
+        const students = getVoiceStudentsOrdered();
+        voiceStudentIdx = Math.min(Math.max(0, students.length - 1), voiceStudentIdx + 1);
+        renderVoiceMarksUI();
+      });
+      document.getElementById('btnVoiceMarkAb')?.addEventListener('click', () => applyVoiceMarkValue('AB', true));
+      document.getElementById('btnVoiceClear')?.addEventListener('click', () => applyVoiceMarkValue('', false));
+
+      document.getElementById('voiceStudentMiniList')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-voice-idx]');
+        if (!btn) return;
+        voiceStudentIdx = Number(btn.dataset.voiceIdx) || 0;
+        renderVoiceMarksUI();
       });
 
       // ==================== TRUE OFFLINE PWA SERVICE WORKER REGISTRATION ====================
