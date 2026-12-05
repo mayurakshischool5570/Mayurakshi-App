@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.05-v33" />
+  <meta name="app-version" content="2026.12.05-v34" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=33" />
-  <link rel="icon" href="favicon.ico?v=33" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=33" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=33" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=33" />
+    <link rel="manifest" href="manifest.json?v=34" />
+  <link rel="icon" href="favicon.ico?v=34" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=34" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=34" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=34" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -148,7 +148,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @page { size: 297mm 210mm; size: A4 landscape; margin: 4mm; }
+    @page { size: A4 landscape; margin: 4mm; }
     @media print {
       html, body {
         width: 100% !important;
@@ -217,6 +217,29 @@
     }
       table td, table th { vertical-align: middle; }
   </style>
+  <style>
+    /* v34 Report Card Design Studio Themes, Borders, Density & Watermark Opacity */
+    .sheet-outer-frame[data-rc-theme="royal"] { border-color: #1e3a8a !important; box-shadow: inset 0 0 0 2px #3b82f6; }
+    .sheet-outer-frame[data-rc-theme="royal"] .sheet-border { border-color: #1d4ed8 !important; }
+    .sheet-outer-frame[data-rc-theme="royal"] .rc-school-title { color: #1e3a8a !important; }
+    .sheet-outer-frame[data-rc-theme="maroon"] { border-color: #7f1d1d !important; box-shadow: inset 0 0 0 2px #d97706; }
+    .sheet-outer-frame[data-rc-theme="maroon"] .sheet-border { border-color: #991b1b !important; }
+    .sheet-outer-frame[data-rc-theme="maroon"] .rc-school-title { color: #7f1d1d !important; }
+    .sheet-outer-frame[data-rc-theme="emerald"] { border-color: #065f46 !important; box-shadow: inset 0 0 0 2px #10b981; }
+    .sheet-outer-frame[data-rc-theme="emerald"] .sheet-border { border-color: #047857 !important; }
+    .sheet-outer-frame[data-rc-theme="emerald"] .rc-school-title { color: #065f46 !important; }
+    .sheet-outer-frame[data-rc-theme="navy"] { border-color: #0f172a !important; box-shadow: inset 0 0 0 2px #475569; }
+    .sheet-outer-frame[data-rc-theme="navy"] .sheet-border { border-color: #1e293b !important; }
+    .sheet-outer-frame[data-rc-theme="navy"] .rc-school-title { color: #0f172a !important; }
+
+    .sheet-outer-frame[data-rc-border="double"] .sheet-border { border-style: double !important; border-width: 5px !important; }
+    .sheet-outer-frame[data-rc-border="ornate"] .sheet-border { border-style: ridge !important; border-width: 6px !important; border-radius: 6px !important; }
+    .sheet-outer-frame[data-rc-border="modern"] { border-radius: 12px !important; }
+    .sheet-outer-frame[data-rc-border="modern"] .sheet-border { border-width: 2px !important; border-radius: 10px !important; }
+
+    .sheet-outer-frame[data-rc-density="compact"] table td,
+    .sheet-outer-frame[data-rc-density="compact"] table th { padding-top: 2px !important; padding-bottom: 2px !important; line-height: 1.15 !important; }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col dashboard-bg">
 
@@ -267,7 +290,7 @@
   <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <img id="headerLogoImg" src="" alt="Mayurakshi English Academy Logo" class="w-10 h-10 rounded-full object-contain bg-white border border-indigo-100 shadow-xs shrink-0 p-0.5" />
+        <img id="headerLogoImg" src="" alt="Mayurakshi English Academy Logo" class="w-10 h-10 rounded-full object-contain bg-white border border-indigo-100 shadow-sm shrink-0 p-0.5" />
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Result Sheet Maker</h1>
           <p id="headerSubtitle" class="text-[11px] text-slate-500 truncate">Mayurakshi English Academy Secondary School</p>
@@ -311,7 +334,7 @@
         </button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v33</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v34</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -382,7 +405,7 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
 
     <!-- 7-Day Auto Backup Safety Reminder Banner -->
-    <div id="backupReminderBanner" class="no-print hidden mb-4 rounded-xl bg-amber-50 border border-amber-300 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+    <div id="backupReminderBanner" class="no-print hidden mb-4 rounded-xl bg-amber-50 border border-amber-300 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
       <div class="flex items-center gap-2.5 text-xs sm:text-sm text-amber-950">
         <span class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0">
           <i data-lucide="shield-alert" class="w-4 h-4"></i>
@@ -410,10 +433,10 @@
             <img id="bannerLogoImg" src="" alt="School Logo" class="w-full h-full object-contain rounded-full" />
           </div>
           <div class="min-w-0">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-[11px] font-semibold tracking-wide mb-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-[11px] font-semibold tracking-wide mb-1">
               <span>📚</span> <span>Smart Result &amp; Report Card Studio</span> <span>✏️</span>
             </div>
-            <h2 id="bannerSchoolTitle" class="text-base sm:text-xl font-extrabold leading-tight drop-shadow-xs">MAYURAKSHI ENGLISH ACADEMY SECONDARY SCHOOL</h2>
+            <h2 id="bannerSchoolTitle" class="text-base sm:text-xl font-extrabold leading-tight drop-shadow-sm">MAYURAKSHI ENGLISH ACADEMY SECONDARY SCHOOL</h2>
             <p id="bannerSchoolSub" class="text-xs sm:text-sm text-indigo-100 mt-0.5">Malwara (R), Jalore, Rajasthan · Session 2026–27 🎓</p>
           </div>
         </div>
@@ -507,7 +530,7 @@
             <button aria-label="Promote Pass Students to Next Class for New Session" id="btnOpenPromoteModal" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Promote Pass Students to Next Class for New Session">
               <i data-lucide="arrow-up-circle" class="w-4 h-4"></i> Promote Class
             </button>
-            <button aria-label="Assign Roll Numbers safely (New Admissions Only or Fresh A-Z)" id="btnOpenAutoRollModal" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-2xs transition" title="Assign Roll Numbers safely (New Admissions Only or Fresh A-Z)">
+            <button aria-label="Assign Roll Numbers safely (New Admissions Only or Fresh A-Z)" id="btnOpenAutoRollModal" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Assign Roll Numbers safely (New Admissions Only or Fresh A-Z)">
               <i data-lucide="hash" class="w-4 h-4"></i> Auto Roll No.
             </button>
             <button id="btnAddStudentFromDetails" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
@@ -521,7 +544,7 @@
         <div class="text-xs text-indigo-700 bg-indigo-50/70 border border-indigo-100 rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2">
           <span><strong>Live Connected:</strong> Details automatically <strong>Marking Sheet</strong> &amp; <strong>Report Card</strong> me sync hoti hain. Attendance me sirf present days likhne par class ki Max Attendance apne aap lag jayegi!</span>
           <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex items-center gap-1.5 bg-white border border-indigo-200 rounded-lg px-2 py-1 shadow-2xs">
+            <div class="inline-flex items-center gap-1.5 bg-white border border-indigo-200 rounded-lg px-2 py-1 shadow-sm">
               <label for="classMaxAttendanceInput" class="font-bold text-indigo-900 whitespace-nowrap">Class Max Att.:</label>
               <input id="classMaxAttendanceInput" type="number" min="1" max="366" placeholder="e.g. 352" class="w-16 text-center px-1.5 py-0.5 text-xs font-extrabold border border-indigo-200 rounded bg-indigo-50/50 text-indigo-950 focus:outline-none focus:border-indigo-500" />
               <button id="btnApplyClassMaxAtt" type="button" class="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition">Apply</button>
@@ -635,7 +658,7 @@
             <button aria-label="Check missing photos, empty marks, missing DOB/SR, or duplicate roll numbers before printing" id="btnOpenMissingCheck" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Check missing photos, empty marks, missing DOB/SR, or duplicate roll numbers before printing">
               <i data-lucide="check-circle-2" class="w-4 h-4"></i> Check Missing Data
             </button>
-            <button aria-label="Lock verified marks so nobody edits them accidentally" id="btnToggleMarksLock" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-2xs transition" title="Lock verified marks so nobody edits them accidentally">
+            <button aria-label="Lock verified marks so nobody edits them accidentally" id="btnToggleMarksLock" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="Lock verified marks so nobody edits them accidentally">
               <i data-lucide="lock-open" class="w-4 h-4"></i> <span id="marksLockBtnLabel">Lock Marks</span>
             </button>
             <button aria-label="Re-import edited 5-sheet Master Excel (.xlsx) to update both Details & Term Marks" id="btnSyncMasterExcel" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Re-import edited 5-sheet Master Excel (.xlsx) to update both Details & Term Marks">
@@ -739,6 +762,9 @@
           <button id="btnReportShare" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="share-2" class="w-4 h-4"></i> Share
           </button>
+          <button id="btnOpenDesignStudio" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Customize Report Card Theme, Border, Font Scale, Watermark &amp; Print Density">
+            <i data-lucide="palette" class="w-4 h-4"></i> Design Studio
+          </button>
           <button aria-label="Send results directly to each parent's saved WhatsApp number in 1 click" id="btnOpenParentWaList" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Send results directly to each parent's saved WhatsApp number in 1 click">
             <i data-lucide="message-circle" class="w-4 h-4"></i> Parent WhatsApp List
           </button>
@@ -780,6 +806,34 @@
         <div>
           <label class="block text-[11px] font-semibold text-indigo-900 mb-1">NIC Code</label>
           <input id="rcNicCode" type="text" placeholder="Student NIC ID" class="w-full px-2.5 py-1.5 text-xs sm:text-sm font-mono bg-white border border-indigo-200 rounded-lg focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div class="sm:col-span-2 lg:col-span-2">
+          <label class="block text-[11px] font-semibold text-indigo-900 mb-1">Teacher Remarks (Optional)</label>
+          <div class="flex gap-1.5">
+            <input id="rcRemarks" type="text" placeholder="e.g. Excellent performance! Keep it up." class="flex-1 min-w-0 px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-indigo-200 rounded-lg focus:outline-none focus:border-indigo-500" />
+            <select id="rcRemarksPreset" aria-label="Remarks preset" class="w-28 px-1.5 py-1.5 text-[11px] font-semibold bg-white border border-indigo-200 rounded-lg text-indigo-800">
+              <option value="">Presets...</option>
+              <option value="Excellent performance! Keep it up.">Excellent</option>
+              <option value="Very good progress. Keep working hard.">Very Good</option>
+              <option value="Good effort, can do even better.">Good Effort</option>
+              <option value="Needs regular practice and attention.">Needs Focus</option>
+              <option value="Promoted to next class. Best wishes!">Promoted</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-indigo-900 mb-1">Result Date</label>
+          <input id="rcResultDate" type="text" placeholder="e.g. 30/04/2027" class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-indigo-200 rounded-lg focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3">
+          <label class="block text-[11px] font-semibold text-indigo-900 mb-1">Photo Adjust (Zoom &amp; Face Up/Down)</label>
+          <div class="flex flex-wrap items-center gap-2 bg-white border border-indigo-200 rounded-lg px-2.5 py-1">
+            <span class="text-[10px] font-bold text-slate-500">Zoom</span>
+            <input id="rcPhotoZoom" type="range" min="1" max="1.6" step="0.05" value="1" class="w-20 accent-indigo-600" />
+            <span class="text-[10px] font-bold text-slate-500">Up/Down</span>
+            <input id="rcPhotoPosY" type="range" min="0" max="100" step="5" value="15" class="w-20 accent-indigo-600" />
+            <button id="btnRcResetPhotoPos" type="button" class="ml-auto px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-600">Reset</button>
+          </div>
         </div>
       </div>
 
@@ -856,6 +910,16 @@
         <div>
           <label class="block text-[11px] font-bold text-sky-900 mb-1">Address</label>
           <input id="idEdAddress" type="text" placeholder="e.g. Malwara (R), Jalore" class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-sky-200 rounded-lg focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div class="sm:col-span-2 lg:col-span-5">
+          <div class="flex flex-wrap items-center gap-2 bg-white border border-sky-200 rounded-lg px-3 py-1.5">
+            <span class="text-[11px] font-bold text-sky-900">Photo Adjust:</span>
+            <span class="text-[10px] font-bold text-slate-500">Zoom</span>
+            <input id="idPhotoZoom" type="range" min="1" max="1.6" step="0.05" value="1" class="w-24 accent-sky-600" />
+            <span class="text-[10px] font-bold text-slate-500">Face Up/Down</span>
+            <input id="idPhotoPosY" type="range" min="0" max="100" step="5" value="15" class="w-24 accent-sky-600" />
+            <button id="btnIdResetPhotoPos" type="button" class="ml-auto px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-600">Reset</button>
+          </div>
         </div>
       </div>
 
@@ -1057,7 +1121,7 @@
   </main>
 
   <!-- MODAL: SCHOOL & EXAM SETUP -->
-  <div id="modalSettings" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalSettings" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">School &amp; Examination Setup</h3>
@@ -1393,7 +1457,7 @@
   </div>
 
   <!-- MODAL: MANAGE SUBJECTS -->
-  <div id="modalSubjects" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalSubjects" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">Manage Subjects</h3>
@@ -1416,7 +1480,7 @@
   </div>
 
   <!-- MODAL: IMPORT CSV / EXCEL -->
-  <div id="modalImport" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalImport" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">Import Students (CSV or Excel .xlsx)</h3>
@@ -1446,7 +1510,7 @@
   </div>
 
   <!-- MODAL: RESET / CLEAR CONFIRMATION -->
-  <div id="modalReset" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalReset" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden">
       <div class="p-5 space-y-3">
         <h3 class="text-base font-bold text-slate-900">Reset or Clear Sheet</h3>
@@ -1462,7 +1526,7 @@
   </div>
 
   <!-- MODAL: SHARE & EXPORT -->
-  <div id="modalShare" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalShare" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 id="shareModalTitle" class="text-base font-bold text-slate-900">Share Result</h3>
@@ -1509,7 +1573,7 @@
   </div>
 
   <!-- MODAL: SAVE AS (CHOOSE FORMAT) -->
-  <div id="modalSaveAs" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalSaveAs" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <h3 class="text-base font-bold text-slate-900">Save File — Choose Format</h3>
@@ -1566,7 +1630,7 @@
   </div>
 
   <!-- MODAL: QUICK ADD FROM PHOTO OR PDF (OCR + TEXT PARSER) -->
-  <div id="modalQuickAdd" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalQuickAdd" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-amber-50/50">
         <div class="flex items-center gap-2">
@@ -1651,7 +1715,7 @@
   </div>
 
   <!-- MODAL: SMART STUDENT DETAILS AUTO-FILL (PHOTO / PDF / EXCEL) -->
-  <div id="modalSmartDetails" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalSmartDetails" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-amber-50/60">
         <div class="flex items-center gap-2.5">
@@ -1801,11 +1865,11 @@
   </div>
 
   <!-- MODAL: TOP 3 MERIT CERTIFICATES & CLASS TOPPERS POSTER STUDIO -->
-  <div id="modalCertificates" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
+  <div id="modalCertificates" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[94vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-amber-50 to-indigo-50">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shadow-xs">
+          <div class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shadow-sm">
             <i data-lucide="trophy" class="w-4 h-4"></i>
           </div>
           <div>
@@ -1858,11 +1922,11 @@
   </div>
 
   <!-- MODAL: BLANK HANDWRITTEN MARKS ENTRY FORMATS (ALL SUBJECTS + SUBJECT-WISE) -->
-  <div id="modalBlankSheet" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
+  <div id="modalBlankSheet" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[94vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-teal-50/70">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shadow-xs">
+          <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shadow-sm">
             <i data-lucide="clipboard-list" class="w-4 h-4"></i>
           </div>
           <div>
@@ -2016,11 +2080,11 @@
   <div id="blankPrintHost" class="hidden"></div>
 
   <!-- MODAL: NEXT SESSION AUTO-PROMOTE CLASS -->
-  <div id="modalPromoteClass" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalPromoteClass" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-teal-50/70">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shadow-xs">
+          <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shadow-sm">
             <i data-lucide="arrow-up-circle" class="w-4 h-4"></i>
           </div>
           <div>
@@ -2090,11 +2154,11 @@
   </div>
 
   <!-- MODAL: BONAFIDE & CHARACTER CERTIFICATE GENERATOR (NO TC) -->
-  <div id="modalSchoolCert" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
+  <div id="modalSchoolCert" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[94vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-purple-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center shadow-xs">
+          <div class="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center shadow-sm">
             <i data-lucide="award" class="w-4 h-4"></i>
           </div>
           <div>
@@ -2176,7 +2240,7 @@
   </div>
 
   <!-- MODAL 1: 1-CLICK CO-SCHOLASTIC AUTO-FILL -->
-  <div id="modalCoAutoFill" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalCoAutoFill" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-violet-50/70">
         <div class="flex items-center gap-2">
@@ -2221,7 +2285,7 @@
   </div>
 
   <!-- MODAL 2: MISSING MARKS & MISSING PHOTO CHECKER -->
-  <div id="modalMissingCheck" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
+  <div id="modalMissingCheck" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-rose-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2243,7 +2307,7 @@
   </div>
 
   <!-- MODAL 3: 1-CLICK PARENT WHATSAPP RESULT LIST -->
-  <div id="modalParentWaList" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
+  <div id="modalParentWaList" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-emerald-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2289,7 +2353,7 @@
   </div>
 
   <!-- MODAL: SAFE 2-MODE AUTO ROLL NO. GENERATOR -->
-  <div id="modalAutoRoll" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalAutoRoll" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-indigo-50/70">
         <div class="flex items-center gap-2">
@@ -2334,7 +2398,7 @@
   </div>
 
   <!-- MODAL: FILE READY TO SHARE ON WHATSAPP (0ms Fresh User Gesture for Mobile Android/iOS!) -->
-  <div id="modalReadyToShare" class="no-print fixed inset-0 z-[80] hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+  <div id="modalReadyToShare" class="no-print fixed inset-0 z-[80] hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-emerald-200 w-full max-w-sm p-5 text-center space-y-4">
       <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
         <i data-lucide="share-2" class="w-6 h-6"></i>
@@ -2364,7 +2428,7 @@
   </div>
 
   <!-- MODAL: STUDENT PROFILE 360° & DOCUMENT CENTER -->
-  <div id="modalStudentProfile360" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
+  <div id="modalStudentProfile360" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-purple-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2385,7 +2449,7 @@
   </div>
 
   <!-- MODAL: PREVIOUS SESSION ARCHIVE -->
-  <div id="modalSessionArchive" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
+  <div id="modalSessionArchive" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-teal-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2412,7 +2476,7 @@
   </div>
 
   <!-- MODAL: CHANGE HISTORY / AUDIT LOG -->
-  <div id="modalAuditLog" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
+  <div id="modalAuditLog" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-100 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2433,7 +2497,7 @@
   </div>
 
   <!-- MODAL: UNIFIED SR REGISTER DETAILS EXCEL (ALL CLASSES · SR. NO. WISE) -->
-  <div id="modalSrRegister" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
+  <div id="modalSrRegister" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-indigo-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
@@ -2477,7 +2541,7 @@
 
       <div class="px-4 sm:px-5 pt-2.5 pb-2 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="inline-flex rounded-lg border border-indigo-200 bg-indigo-50/60 p-0.5 text-xs font-bold">
-          <button id="btnSrTabSheet1" type="button" class="px-3 py-1.5 rounded-md bg-indigo-600 text-white shadow-xs transition">Sheet 1: Scholar Register Entry</button>
+          <button id="btnSrTabSheet1" type="button" class="px-3 py-1.5 rounded-md bg-indigo-600 text-white shadow-sm transition">Sheet 1: Scholar Register Entry</button>
           <button id="btnSrTabSheet2" type="button" class="px-3 py-1.5 rounded-md text-indigo-900 hover:bg-indigo-100 transition">Sheet 2: Attendance &amp; Marks %</button>
         </div>
         <span class="text-[11px] text-slate-500 font-medium">Excel download saves <strong>both sheets</strong> as 2 separate tabs inside 1 file</span>
@@ -2494,8 +2558,82 @@
     </div>
   </div>
 
+  <!-- MODAL: REPORT CARD DESIGN STUDIO (v34) -->
+  <div id="modalDesignStudio" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-violet-50 to-indigo-50 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-violet-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="palette" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Report Card Design &amp; Print Studio</h3>
+            <p class="text-[11px] text-slate-600">Theme, Border, Font Scale, Watermark &amp; Print Density customize karein</p>
+          </div>
+        </div>
+        <button aria-label="Close modal" data-close-modal="modalDesignStudio" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs sm:text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="designThemeSelect" class="block text-xs font-bold text-slate-700 mb-1">Color Theme</label>
+            <select id="designThemeSelect" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold bg-white">
+              <option value="classic">Classic Default (Original)</option>
+              <option value="royal">Royal Blue</option>
+              <option value="maroon">Maroon &amp; Gold</option>
+              <option value="emerald">Emerald Green</option>
+              <option value="navy">Classic Navy</option>
+            </select>
+          </div>
+          <div>
+            <label for="designBorderSelect" class="block text-xs font-bold text-slate-700 mb-1">Border Style</label>
+            <select id="designBorderSelect" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold bg-white">
+              <option value="classic">Classic Frame (Original)</option>
+              <option value="double">Double Border</option>
+              <option value="ornate">Royal Ornate</option>
+              <option value="modern">Clean Modern Rounded</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="designFontScaleSelect" class="block text-xs font-bold text-slate-700 mb-1">Text Size / Scale</label>
+            <select id="designFontScaleSelect" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold bg-white">
+              <option value="90">90% (Compact — Long Names)</option>
+              <option value="95">95% (Slightly Compact)</option>
+              <option value="100">100% (Standard)</option>
+              <option value="105">105% (Slightly Larger)</option>
+            </select>
+          </div>
+          <div>
+            <label for="designDensitySelect" class="block text-xs font-bold text-slate-700 mb-1">Table Print Density</label>
+            <select id="designDensitySelect" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold bg-white">
+              <option value="normal">Normal Spacing</option>
+              <option value="compact">Compact (10+ Subjects)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="designWatermarkSelect" class="block text-xs font-bold text-slate-700 mb-1">Watermark Strength</label>
+          <select id="designWatermarkSelect" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold bg-white">
+            <option value="0.08">Normal (Default)</option>
+            <option value="0.04">Very Light</option>
+            <option value="0.14">Medium Strong</option>
+            <option value="0">Off (No Watermark)</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+          <button id="btnResetDesignStudio" type="button" class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold">Reset to Original</button>
+          <button id="btnApplyDesignStudio" type="button" class="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-bold shadow-sm">Apply &amp; Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: ALL-CLASSES SCHOOL OVERVIEW DASHBOARD (v31) -->
-  <div id="modalSchoolOverview" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true">
+  <div id="modalSchoolOverview" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-indigo-50 to-sky-50 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
@@ -2508,10 +2646,10 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="btnWaSchoolOverview" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1 shadow-xs transition">
+          <button id="btnWaSchoolOverview" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1 shadow-sm transition">
             <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp Summary
           </button>
-          <button id="btnPrintSchoolOverview" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1 shadow-xs transition">
+          <button id="btnPrintSchoolOverview" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1 shadow-sm transition">
             <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print A4
           </button>
           <button aria-label="Close modal" data-close-modal="modalSchoolOverview" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
@@ -2544,7 +2682,7 @@
   </div>
 
   <!-- MODAL: VOICE MARKS ENTRY (MIC MODE · v31) -->
-  <div id="modalVoiceMarks" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true">
+  <div id="modalVoiceMarks" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-emerald-50 to-teal-50 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
@@ -2632,7 +2770,7 @@
   </div>
 
   <!-- MODAL: GLOBAL SMART SEARCH & QUICK COMMANDS (Ctrl+K) -->
-  <div id="modalGlobalSearch" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-start justify-center pt-12 sm:pt-20 p-3" role="dialog" aria-modal="true">
+  <div id="modalGlobalSearch" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-start justify-center pt-12 sm:pt-20 p-3" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[78vh] flex flex-col overflow-hidden">
       <div class="px-4 py-3 border-b border-slate-200 flex items-center gap-2.5 bg-slate-50">
         <i data-lucide="search" class="w-4 h-4 text-indigo-600 shrink-0"></i>
@@ -3620,7 +3758,7 @@
 
       function renderPhotoAvatar(st, sizeClass = 'w-9 h-9') {
         if (st.photo) {
-          return `<img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" class="${sizeClass} rounded-full object-cover border border-slate-300 shadow-xs" />`;
+          return `<img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" class="${sizeClass} rounded-full object-cover border border-slate-300 shadow-sm" />`;
         }
         const initials = (st.name || '?').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || '?';
         return `<div class="${sizeClass} rounded-full bg-indigo-50 border border-dashed border-indigo-300 text-indigo-600 flex items-center justify-center text-xs font-bold">${escapeHtml(initials)}</div>`;
@@ -3664,10 +3802,10 @@
         const subBar = document.getElementById('detailedSubjectBar');
 
         btnOv.className = entryMode === 'overview'
-          ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-indigo-700 shadow-xs transition'
+          ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-indigo-700 shadow-sm transition'
           : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition';
         btnDet.className = entryMode === 'detailed'
-          ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-indigo-700 shadow-xs transition'
+          ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-indigo-700 shadow-sm transition'
           : 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition';
 
         if (entryMode === 'detailed') {
@@ -3677,16 +3815,16 @@
           }
           document.getElementById('subjectPillsContainer').innerHTML = state.subjects.map((sub) => `
             <button type="button" data-select-sub="${escapeHtml(sub.id)}"
-              class="px-3 py-1 rounded-full text-xs font-semibold transition ${sub.id === activeSubId ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              class="px-3 py-1 rounded-full text-xs font-semibold transition ${sub.id === activeSubId ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
               ${escapeHtml(sub.name)}
             </button>
           `).join('') + `
             <button type="button" data-select-sub="__coscholastic__"
-              class="px-3 py-1 rounded-full text-xs font-semibold transition ${activeSubId === '__coscholastic__' ? 'bg-amber-500 text-white shadow-xs' : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'}">
+              class="px-3 py-1 rounded-full text-xs font-semibold transition ${activeSubId === '__coscholastic__' ? 'bg-amber-500 text-white shadow-sm' : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'}">
               ★ Co-Scholastic (SUPW / Art / H&amp;P)
             </button>
             <button type="button" data-select-sub="__details__"
-              class="px-3 py-1 rounded-full text-xs font-semibold transition ${activeSubId === '__details__' ? 'bg-sky-600 text-white shadow-xs' : 'bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100'}">
+              class="px-3 py-1 rounded-full text-xs font-semibold transition ${activeSubId === '__details__' ? 'bg-sky-600 text-white shadow-sm' : 'bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100'}">
               👤 Student Details (Father / Mother / DOB)
             </button>
           `;
@@ -3974,17 +4112,22 @@
 
       function buildSingleReportCardHtml(st) {
         const pat = getPattern();
+        const dp = getDesignPrefs();
+        const pZoom = Number(st.photoZoom) || 1;
+        const pPosY = (st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15;
         const photoBoxHtml = st.photo
-          ? `<img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:132px;height:168px;object-fit:cover;object-position:center top;display:block;margin:0 auto;" />`
+          ? `<div style="width:132px;height:168px;overflow:hidden;margin:0 auto;"><img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center ${pPosY}%;transform:scale(${pZoom});transform-origin:center ${pPosY}%;display:block;" /></div>`
           : `<div style="width:132px;height:168px;background:#f8fafc;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:700;color:#94a3b8;line-height:1.35;margin:0 auto;">STUDENT<br/>PHOTO</div>`;
 
         const coList = pat.coScholastic || [];
+        const showWm = state.config.showWatermark !== false && Number(dp.watermarkOpacity) > 0;
+        const scaleStyle = dp.fontScale && dp.fontScale !== 100 ? ` style="zoom:${dp.fontScale / 100};"` : '';
 
         return `
           <div class="page-break bg-white rounded-xl border border-slate-200 shadow-sm p-3 sm:p-5 max-w-6xl mx-auto overflow-x-auto">
-            <div class="sheet-outer-frame min-w-[1060px]">
+            <div class="sheet-outer-frame min-w-[1060px]" data-rc-theme="${escapeHtml(dp.theme)}" data-rc-border="${escapeHtml(dp.border)}" data-rc-density="${escapeHtml(dp.density)}"${scaleStyle}>
               <div class="sheet-border p-4 bg-white">
-                ${state.config.showWatermark !== false ? `<div class="sheet-watermark"><img src="${SCHOOL_LOGO_SRC}" alt="" /></div>` : ''}
+                ${showWm ? `<div class="sheet-watermark"><img src="${SCHOOL_LOGO_SRC}" alt="" style="opacity:${Number(dp.watermarkOpacity)};" /></div>` : ''}
                 <div class="sheet-content">
                   <!-- Big School Logo (128px) + Full-Width Bold School Name (33px) + Centered Session Pill -->
                   <div style="position:relative;overflow:hidden;border:1.5px solid #000000;margin-bottom:10px;background:#ffffff;min-height:166px;">
@@ -4176,6 +4319,7 @@
                       <td style="border:1px solid #000000;text-align:center;vertical-align:middle;padding:6px 6px 9px 6px;">Signature of Parent</td>
                     </tr>
                   </table>
+                  ${(st.remarks || state.config.resultDate) ? `<div style="margin-top:8px;padding:6px 10px;border:1px solid #000000;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;"><div><strong>Remarks:</strong> ${escapeHtml(st.remarks || '—')}</div>${state.config.resultDate ? `<div style="white-space:nowrap;"><strong>Result Date:</strong> ${escapeHtml(state.config.resultDate)}</div>` : ''}</div>` : ''}
                 </div>
               </div>
             </div>
@@ -4214,6 +4358,10 @@
           document.getElementById('rcDob').value = activeStudent.dob || '';
           document.getElementById('rcAttendance').value = activeStudent.attendance || '';
           document.getElementById('rcNicCode').value = activeStudent.nic || '';
+          const rRem = document.getElementById('rcRemarks'); if (rRem) rRem.value = activeStudent.remarks || '';
+          const rDate = document.getElementById('rcResultDate'); if (rDate) rDate.value = state.config.resultDate || '';
+          const rZoom = document.getElementById('rcPhotoZoom'); if (rZoom) rZoom.value = String(Number(activeStudent.photoZoom) || 1);
+          const rPos = document.getElementById('rcPhotoPosY'); if (rPos) rPos.value = String((activeStudent.photoPosY !== undefined && activeStudent.photoPosY !== null && activeStudent.photoPosY !== '') ? Number(activeStudent.photoPosY) : 15);
           container.innerHTML = buildSingleReportCardHtml(activeStudent);
         }
         if (window.lucide) lucide.createIcons();
@@ -4513,7 +4661,7 @@
         document.querySelectorAll('.tab-btn').forEach((btn) => {
           const isActive = btn.dataset.tab === tabName;
           btn.className = isActive
-            ? 'tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-indigo-700 shadow-xs transition-all flex items-center gap-1.5'
+            ? 'tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-indigo-700 shadow-sm transition-all flex items-center gap-1.5'
             : 'tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
         });
 
@@ -5089,7 +5237,7 @@
         }
         styleEl.textContent = orient === 'portrait'
           ? '@page { size: A4 portrait; margin: 8mm; } @media print { .sheet-outer-frame { zoom: 1; } }'
-          : '@page { size: 297mm 210mm; size: A4 landscape; margin: 4mm; }';
+          : '@page { size: A4 landscape; margin: 4mm; }';
         setTimeout(() => window.print(), 60);
       }
 
@@ -9472,7 +9620,7 @@
                   </div>
                   <div style="margin:0 auto 12px auto;width:116px;height:136px;border-radius:10px;overflow:hidden;border:3px solid ${cardBorders[idx] || '#eab308'};background:#f8fafc;">
                     ${st.photo
-                      ? `<img src="${safePhotoSrc(st.photo)}" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />`
+                      ? `<img src="${safePhotoSrc(st.photo)}" style="width:100%;height:100%;object-fit:cover;object-position:center ${(st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15}%;transform:scale(${Number(st.photoZoom) || 1});transform-origin:center ${(st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15}%;display:block;" />`
                       : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#4f46e5;">${escapeHtml((st.name || '?').slice(0, 2).toUpperCase())}</div>`}
                   </div>
                   <div style="font-size:19px;font-weight:900;color:#1e1b4b;text-transform:uppercase;">${escapeHtml(st.name)}</div>
@@ -9842,6 +9990,8 @@
           document.getElementById('idEdDob').value = active.dob || '';
           document.getElementById('idEdMobile').value = active.mobile || '';
           document.getElementById('idEdAddress').value = active.address || '';
+          const iZoom = document.getElementById('idPhotoZoom'); if (iZoom) iZoom.value = String(Number(active.photoZoom) || 1);
+          const iPos = document.getElementById('idPhotoPosY'); if (iPos) iPos.value = String((active.photoPosY !== undefined && active.photoPosY !== null && active.photoPosY !== '') ? Number(active.photoPosY) : 15);
           container.innerHTML = `<div class="py-3 flex justify-center overflow-x-auto">${buildSingleIdCardHtml(active)}</div>`;
         }
         if (window.lucide) lucide.createIcons();
@@ -12309,10 +12459,10 @@
                   class="w-32 text-center px-2 py-1 text-xs font-semibold border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-emerald-500" />
               </td>
               <td class="py-2 px-3 text-right whitespace-nowrap">
-                <button type="button" data-pwa-send-text="${escapeHtml(st.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition mr-1">
+                <button type="button" data-pwa-send-text="${escapeHtml(st.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition mr-1">
                   ${ph ? 'WhatsApp Text' : 'Send (No No.)'}
                 </button>
-                <button type="button" data-pwa-send-pdf="${escapeHtml(st.id)}" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
+                <button type="button" data-pwa-send-pdf="${escapeHtml(st.id)}" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
                   Card PDF
                 </button>
               </td>
@@ -12555,7 +12705,7 @@
         if (btn) {
           btn.className = locked
             ? 'px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition'
-            : 'px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-2xs transition';
+            : 'px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition';
         }
         if (banner) banner.classList.toggle('hidden', !locked);
         const tbody = document.getElementById('marksTableBody');
@@ -12615,7 +12765,7 @@
         if (!body) return;
 
         const photoBlock = st.photo
-          ? `<img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" class="w-24 h-28 object-cover object-top rounded-xl border-2 border-purple-200 shadow-xs shrink-0" />`
+          ? `<img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" class="w-24 h-28 object-cover object-top rounded-xl border-2 border-purple-200 shadow-sm shrink-0" />`
           : `<div class="w-24 h-28 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0">No Photo</div>`;
 
         body.innerHTML = `
@@ -13081,7 +13231,7 @@
         const b1 = document.getElementById('btnSrTabSheet1');
         const b2 = document.getElementById('btnSrTabSheet2');
         if (!b1 || !b2) return;
-        const activeCls = 'px-3 py-1.5 rounded-md bg-indigo-600 text-white shadow-xs transition';
+        const activeCls = 'px-3 py-1.5 rounded-md bg-indigo-600 text-white shadow-sm transition';
         const idleCls = 'px-3 py-1.5 rounded-md text-indigo-900 hover:bg-indigo-100 transition';
         b1.className = activeSrPreviewSheet === 1 ? activeCls : idleCls;
         b2.className = activeSrPreviewSheet === 2 ? activeCls : idleCls;
@@ -13586,7 +13736,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.05-v33';
+      const APP_VERSION = '2026.12.05-v34';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -13892,6 +14042,119 @@
         }
       });
 
+
+      // ==================== v34 DESIGN STUDIO, PHOTO ADJUSTER & INLINE REMARKS ====================
+      function getDesignPrefs() {
+        const d = (state.config && state.config.designPrefs) || {};
+        return {
+          theme: d.theme || 'classic',
+          border: d.border || 'classic',
+          fontScale: Number(d.fontScale) || 100,
+          density: d.density || 'normal',
+          watermarkOpacity: (d.watermarkOpacity !== undefined && d.watermarkOpacity !== null) ? Number(d.watermarkOpacity) : 0.08
+        };
+      }
+
+      document.getElementById('btnOpenDesignStudio')?.addEventListener('click', () => {
+        const dp = getDesignPrefs();
+        const tSel = document.getElementById('designThemeSelect'); if (tSel) tSel.value = dp.theme;
+        const bSel = document.getElementById('designBorderSelect'); if (bSel) bSel.value = dp.border;
+        const fSel = document.getElementById('designFontScaleSelect'); if (fSel) fSel.value = String(dp.fontScale);
+        const dSel = document.getElementById('designDensitySelect'); if (dSel) dSel.value = dp.density;
+        const wSel = document.getElementById('designWatermarkSelect'); if (wSel) wSel.value = String(dp.watermarkOpacity);
+        openModal('modalDesignStudio');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById('btnApplyDesignStudio')?.addEventListener('click', () => {
+        state.config.designPrefs = {
+          theme: document.getElementById('designThemeSelect')?.value || 'classic',
+          border: document.getElementById('designBorderSelect')?.value || 'classic',
+          fontScale: Number(document.getElementById('designFontScaleSelect')?.value) || 100,
+          density: document.getElementById('designDensitySelect')?.value || 'normal',
+          watermarkOpacity: Number(document.getElementById('designWatermarkSelect')?.value ?? 0.08)
+        };
+        state.config.updatedAt = Date.now();
+        saveState();
+        renderAll();
+        closeModal('modalDesignStudio');
+        showToast('Report Card Design settings applied & saved!');
+      });
+
+      document.getElementById('btnResetDesignStudio')?.addEventListener('click', () => {
+        state.config.designPrefs = { theme: 'classic', border: 'classic', fontScale: 100, density: 'normal', watermarkOpacity: 0.08 };
+        state.config.updatedAt = Date.now();
+        saveState();
+        renderAll();
+        closeModal('modalDesignStudio');
+        showToast('Report Card restored to original classic design.');
+      });
+
+      document.getElementById('rcRemarks')?.addEventListener('input', (e) => {
+        const st = state.students.find((s) => s.id === selectedReportStudentId);
+        if (!st) return;
+        st.remarks = e.target.value;
+        saveState();
+        renderReportCards(computeAllResults());
+      });
+
+      document.getElementById('rcRemarksPreset')?.addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const st = state.students.find((s) => s.id === selectedReportStudentId);
+        if (!st) return;
+        st.remarks = e.target.value;
+        const inp = document.getElementById('rcRemarks');
+        if (inp) inp.value = e.target.value;
+        e.target.value = '';
+        saveState();
+        renderReportCards(computeAllResults());
+      });
+
+      document.getElementById('rcResultDate')?.addEventListener('input', (e) => {
+        state.config.resultDate = e.target.value;
+        state.config.updatedAt = Date.now();
+        saveState();
+        renderReportCards(computeAllResults());
+      });
+
+      function updateSelectedPhotoAdjust(studentId, zoomVal, posYVal, rerenderTarget) {
+        const st = state.students.find((s) => s.id === studentId);
+        if (!st) return;
+        st.photoZoom = Number(zoomVal) || 1;
+        st.photoPosY = Number(posYVal);
+        saveState();
+        const computed = computeAllResults();
+        if (rerenderTarget === 'rc') renderReportCards(computed);
+        else renderIdCardsTab(computed);
+      }
+
+      ['rcPhotoZoom', 'rcPhotoPosY'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('input', () => {
+          updateSelectedPhotoAdjust(
+            selectedReportStudentId,
+            document.getElementById('rcPhotoZoom')?.value || 1,
+            document.getElementById('rcPhotoPosY')?.value ?? 15,
+            'rc'
+          );
+        });
+      });
+      document.getElementById('btnRcResetPhotoPos')?.addEventListener('click', () => {
+        updateSelectedPhotoAdjust(selectedReportStudentId, 1, 15, 'rc');
+      });
+
+      ['idPhotoZoom', 'idPhotoPosY'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('input', () => {
+          updateSelectedPhotoAdjust(
+            selectedIdCardStudentId,
+            document.getElementById('idPhotoZoom')?.value || 1,
+            document.getElementById('idPhotoPosY')?.value ?? 15,
+            'id'
+          );
+        });
+      });
+      document.getElementById('btnIdResetPhotoPos')?.addEventListener('click', () => {
+        updateSelectedPhotoAdjust(selectedIdCardStudentId, 1, 15, 'id');
+      });
 
       // ==================== v31 FEATURE 2: ALL-CLASSES SCHOOL OVERVIEW DASHBOARD ====================
       function getPatternForClassKey(clsKey) {
