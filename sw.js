@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.05-v27';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.05-v28';
 const CDN_CACHE = 'mayurakshi-cdn-v1';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
 

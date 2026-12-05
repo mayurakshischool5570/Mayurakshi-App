@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.05-v27" />
+  <meta name="app-version" content="2026.12.05-v28" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=27" />
-  <link rel="icon" href="favicon.ico?v=27" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=27" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=27" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=27" />
+    <link rel="manifest" href="manifest.json?v=28" />
+  <link rel="icon" href="favicon.ico?v=28" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=28" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=28" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=28" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -309,6 +309,10 @@
         <button aria-label="Lock App Now" id="btnLockAppNow" class="hidden whitespace-nowrap px-2.5 py-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold flex items-center gap-1 transition" title="Lock App Now">
           <i data-lucide="lock" class="w-4 h-4"></i>
         </button>
+        <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v28</span>
+        </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
           <span id="cloudSyncTopLabel" class="hidden sm:inline">Cloud Sync</span>
@@ -356,17 +360,18 @@
   </header>
 
   <!-- PWA AUTO-UPDATE BANNER (Shows when newer index.html is live on GitHub Pages) -->
-  <div id="pwaUpdateBanner" class="no-print hidden bg-indigo-700 text-white px-4 py-2 text-xs sm:text-sm font-semibold shadow-md">
+  <div id="pwaUpdateBanner" class="no-print hidden sticky top-0 z-50 bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-700 text-white px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-lg">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <i data-lucide="sparkles" class="w-4 h-4 text-amber-300 shrink-0"></i>
-        <span id="pwaUpdateText">Naya App Update available hai! Latest features ke liye Refresh karein.</span>
+        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-amber-300 animate-ping shrink-0"></span>
+        <i data-lucide="sparkles" class="w-4 h-4 text-amber-200 shrink-0"></i>
+        <span id="pwaUpdateText">Naya App Update available hai! Latest features ke liye Update Now dabaiye.</span>
       </div>
       <div class="flex items-center gap-2">
-        <button id="btnPwaReloadNow" type="button" class="px-3 py-1 rounded-lg bg-white text-indigo-800 hover:bg-indigo-50 text-xs font-extrabold shadow-xs transition">
-          Refresh Now
+        <button id="btnPwaReloadNow" type="button" class="px-3.5 py-1.5 rounded-lg bg-white text-emerald-800 hover:bg-emerald-50 text-xs font-extrabold shadow-sm transition">
+          Update Now
         </button>
-        <button aria-label="Dismiss" id="btnPwaDismissUpdate" type="button" class="p-1 rounded hover:bg-indigo-600 text-indigo-200" title="Dismiss">
+        <button aria-label="Dismiss" id="btnPwaDismissUpdate" type="button" class="p-1 rounded hover:bg-white/20 text-white/80" title="Dismiss">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -13396,13 +13401,28 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.05-v27';
+      const APP_VERSION = '2026.12.05-v28';
+      let _detectedUpdateVer = '';
+      function shortVerTag(v) {
+        const m = String(v || '').match(/(v\d+)$/i);
+        return m ? m[1] : String(v || 'Latest');
+      }
       function showPwaUpdateBanner(newVer) {
+        _detectedUpdateVer = newVer || 'Latest';
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
-        if (!banner) return;
-        if (txt && newVer) txt.textContent = `Naya App Update (${newVer}) live ho gaya hai! Latest features ke liye Refresh karein.`;
-        banner.classList.remove('hidden');
+        if (txt) txt.textContent = `Naya App Update (${shortVerTag(_detectedUpdateVer)}) available hai! Latest features ke liye Update Now dabaiye.`;
+        if (banner) banner.classList.remove('hidden');
+        const hdrBtn = document.getElementById('btnHeaderCheckUpdate');
+        const hdrLbl = document.getElementById('headerUpdateBtnLabel');
+        if (hdrBtn) {
+          hdrBtn.className = 'whitespace-nowrap px-2.5 py-2 rounded-lg border border-emerald-400 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1 shadow-sm animate-pulse transition';
+          hdrBtn.title = `Update Available (${shortVerTag(_detectedUpdateVer)}) — Click to update now`;
+        }
+        if (hdrLbl) {
+          hdrLbl.classList.remove('hidden');
+          hdrLbl.textContent = `Update (${shortVerTag(_detectedUpdateVer)})`;
+        }
         if (window.lucide) lucide.createIcons();
       }
 
@@ -13431,20 +13451,57 @@
         });
       }
 
-      async function checkForLiveAppUpdate() {
-        if (!navigator.onLine) return;
-        if (!/^https?:$/i.test(window.location.protocol)) return;
+      let _lastUpdateCheckTs = 0;
+      async function checkForLiveAppUpdate(manual) {
+        if (!navigator.onLine) {
+          if (manual) showToast('Offline hain — internet on hone par update check karein.', 'info');
+          return false;
+        }
+        if (!/^https?:$/i.test(window.location.protocol)) {
+          if (manual) showToast(`Local file mode (${shortVerTag(APP_VERSION)}) — live update check GitHub Pages par kaam karta hai.`, 'info');
+          return false;
+        }
+        const now = Date.now();
+        if (!manual && (now - _lastUpdateCheckTs < 60000)) return false;
+        _lastUpdateCheckTs = now;
         try {
-          const res = await fetch(`${window.location.pathname}?_ver=${Date.now()}`, { cache: 'no-store' });
-          if (!res.ok) return;
+          const checkUrl = `./index.html?_ver=${now}`;
+          let res = await fetch(checkUrl, { cache: 'no-store' });
+          if (!res.ok) res = await fetch(`${window.location.pathname}?_ver=${now}`, { cache: 'no-store' });
+          if (!res.ok) {
+            if (manual) showToast('Update check nahi ho paya, thodi der baad try karein.', 'error');
+            return false;
+          }
           const text = await res.text();
           const m = text.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
           if (m && m[1] && m[1] !== APP_VERSION) {
             showPwaUpdateBanner(m[1]);
+            if (manual) showToast(`Naya Update (${shortVerTag(m[1])}) mil gaya! Upar Update Now dabaiye.`);
+            return true;
+          } else {
+            if (manual) showToast(`App bilkul latest version (${shortVerTag(APP_VERSION)}) par hai!`, 'success');
+            return false;
           }
-        } catch (e) {}
+        } catch (e) {
+          if (manual) showToast('Update check nahi ho paya. Internet check karein.', 'error');
+          return false;
+        }
       }
-      setTimeout(checkForLiveAppUpdate, 3000);
+
+      document.getElementById('btnHeaderCheckUpdate')?.addEventListener('click', () => {
+        if (_detectedUpdateVer) {
+          document.getElementById('btnPwaReloadNow')?.click();
+        } else {
+          checkForLiveAppUpdate(true);
+        }
+      });
+
+      setTimeout(() => checkForLiveAppUpdate(false), 2500);
+      setInterval(() => checkForLiveAppUpdate(false), 10 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkForLiveAppUpdate(false);
+      });
+      window.addEventListener('online', () => setTimeout(() => checkForLiveAppUpdate(false), 1500));
       const _hadSwControllerAtBoot = Boolean('serviceWorker' in navigator && navigator.serviceWorker.controller);
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.addEventListener('controllerchange', () => {
