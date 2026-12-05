@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.05-v32" />
+  <meta name="app-version" content="2026.12.05-v33" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=32" />
-  <link rel="icon" href="favicon.ico?v=32" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=32" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=32" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=32" />
+    <link rel="manifest" href="manifest.json?v=33" />
+  <link rel="icon" href="favicon.ico?v=33" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=33" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=33" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=33" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -311,7 +311,7 @@
         </button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v32</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v33</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -11640,7 +11640,10 @@
             const rCfgCheck = await fbFetch(`${base}/config.json`);
             if (rCfgCheck.ok) remoteCfgObj = await rCfgCheck.json();
           } catch (e) {}
-          const remoteCfgParsed = (remoteCfgObj && typeof remoteCfgObj.json === 'string') ? JSON.parse(remoteCfgObj.json) : remoteCfgObj;
+          let remoteCfgParsed = null;
+          try {
+            remoteCfgParsed = (remoteCfgObj && typeof remoteCfgObj.json === 'string') ? JSON.parse(remoteCfgObj.json) : remoteCfgObj;
+          } catch (e) { remoteCfgParsed = null; }
           const remoteCfgTs = Number((remoteCfgObj && remoteCfgObj.updatedAt) || (remoteCfgParsed && remoteCfgParsed.updatedAt)) || 0;
           const localCfgTs = Number(state.config && state.config.updatedAt) || 0;
           if (remoteCfgParsed && remoteCfgTs > localCfgTs) {
@@ -13583,7 +13586,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.05-v32';
+      const APP_VERSION = '2026.12.05-v33';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -13895,7 +13898,7 @@
         const pid = CLASS_TO_PATTERN[clsKey] || 'cls_6_8';
         const base = PATTERNS[pid] || PATTERNS.cls_6_8;
         const ov = (state.config && state.config.customMaxMarks && state.config.customMaxMarks[pid]) || null;
-        return ov ? {
+        const merged = ov ? {
           ...base,
           t1Max: Number(ov.t1Max) >= 0 ? Number(ov.t1Max) : base.t1Max,
           t2Max: Number(ov.t2Max) >= 0 ? Number(ov.t2Max) : base.t2Max,
@@ -13904,7 +13907,12 @@
           hyWrittenMax: Number(ov.hyWrittenMax) >= 0 ? Number(ov.hyWrittenMax) : base.hyWrittenMax,
           yrOralMax: Number(ov.yrOralMax) >= 0 ? Number(ov.yrOralMax) : base.yrOralMax,
           yrWrittenMax: Number(ov.yrWrittenMax) >= 0 ? Number(ov.yrWrittenMax) : base.yrWrittenMax
-        } : base;
+        } : { ...base };
+        merged.hasTests = (merged.t1Max + merged.t2Max + merged.t3Max) > 0;
+        merged.hyTotalMax = (merged.hasTests ? (merged.t1Max + merged.t2Max + merged.t3Max) : 0) + merged.hyOralMax + merged.hyWrittenMax;
+        merged.yrTotalMax = merged.yrOralMax + merged.yrWrittenMax;
+        merged.subjectMax = (merged.hyTotalMax + merged.yrTotalMax) || 200;
+        return merged;
       }
 
       function computeAllClassesSchoolOverview() {
@@ -14379,7 +14387,16 @@
             continue;
           }
           if (Object.prototype.hasOwnProperty.call(VOICE_WORD_TO_NUM, t)) {
-            actions.push({ type: 'num', value: VOICE_WORD_TO_NUM[t] });
+            let val = VOICE_WORD_TO_NUM[t];
+            const nextTok = rawTokens[i + 1];
+            if (val >= 20 && val <= 90 && val % 10 === 0 && nextTok && Object.prototype.hasOwnProperty.call(VOICE_WORD_TO_NUM, nextTok)) {
+              const unit = VOICE_WORD_TO_NUM[nextTok];
+              if (unit >= 1 && unit <= 9) {
+                val += unit;
+                i++;
+              }
+            }
+            actions.push({ type: 'num', value: val });
             continue;
           }
         }
