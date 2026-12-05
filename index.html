@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.05-v26" />
+  <meta name="app-version" content="2026.12.05-v27" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=26" />
-  <link rel="icon" href="favicon.ico?v=26" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=26" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=26" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=26" />
+    <link rel="manifest" href="manifest.json?v=27" />
+  <link rel="icon" href="favicon.ico?v=27" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=27" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=27" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=27" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -1166,6 +1166,35 @@
             <p class="text-[11px] text-sky-900/80 leading-relaxed">
               School ka Cloud Server pehle se set hai — staff ko bas <strong>School Secret Code</strong> daal kar <strong>Connect &amp; Sync</strong> dabana hai!
             </p>
+            <!-- 1-Time Firebase Cloud Account Login -->
+            <div id="fbAuthBox" class="bg-white/90 border border-sky-200 rounded-lg p-2.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold text-sky-950 flex items-center gap-1.5">
+                  <i data-lucide="key-round" class="w-3.5 h-3.5 text-sky-600"></i>
+                  <span>Cloud Account Login (1-Time per Device)</span>
+                </span>
+                <span id="fbAuthStatusPill" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Not Signed In</span>
+              </div>
+              <div id="fbAuthLoggedInBar" class="hidden flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+                <span class="text-[11px] font-bold text-emerald-900">✓ Signed in: <span id="fbAuthEmailDisplay" class="font-mono"></span></span>
+                <button id="btnFbLogout" type="button" class="px-2.5 py-1 rounded-md bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-bold transition">Logout</button>
+              </div>
+              <div id="fbAuthLoginForm" class="grid grid-cols-1 sm:grid-cols-5 gap-2 items-end">
+                <div class="sm:col-span-2">
+                  <label for="fbAuthEmail" class="block text-[10px] font-bold text-slate-600 mb-0.5">School Cloud Email</label>
+                  <input id="fbAuthEmail" type="email" autocomplete="username" placeholder="admin@mayurakshischool.in" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="fbAuthPassword" class="block text-[10px] font-bold text-slate-600 mb-0.5">Password</label>
+                  <input id="fbAuthPassword" type="password" autocomplete="current-password" placeholder="Enter password" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+                </div>
+                <div>
+                  <button id="btnFbSignIn" type="button" class="w-full px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                    Sign In
+                  </button>
+                </div>
+              </div>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div class="sm:col-span-2">
                 <label for="cloudDbUrl" class="block text-[11px] font-bold text-sky-900 mb-1">Firebase Realtime Database URL</label>
@@ -11169,6 +11198,170 @@
         else updateCloudSyncBadges('Cloud Sync', 'idle');
       }
 
+      // ==================== FIREBASE EMAIL/PASSWORD AUTH (1-TIME LOGIN + AUTO REFRESH) ====================
+      const FIREBASE_WEB_API_KEY = 'AIzaSyA8D6Gxw2-2WOaYyUFAT0LN7-7Go3pdRGQ';
+      const FB_AUTH_STORAGE_KEY = 'mayurakshi_fb_auth_v1';
+      let _fbRefreshInFlight = null;
+
+      function getFbAuthSession() {
+        try {
+          const raw = localStorage.getItem(FB_AUTH_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : null;
+          return (parsed && typeof parsed === 'object') ? parsed : {};
+        } catch (e) { return {}; }
+      }
+
+      function saveFbAuthSession(sess) {
+        try {
+          if (sess && sess.refreshToken) localStorage.setItem(FB_AUTH_STORAGE_KEY, JSON.stringify(sess));
+          else localStorage.removeItem(FB_AUTH_STORAGE_KEY);
+        } catch (e) {}
+        refreshFbAuthUI();
+      }
+
+      function refreshFbAuthUI() {
+        const sess = getFbAuthSession();
+        const signedIn = Boolean(sess.refreshToken && sess.email);
+        const pill = document.getElementById('fbAuthStatusPill');
+        const loggedInBar = document.getElementById('fbAuthLoggedInBar');
+        const loginForm = document.getElementById('fbAuthLoginForm');
+        const emailDisp = document.getElementById('fbAuthEmailDisplay');
+        if (pill) {
+          pill.textContent = signedIn ? 'Secured ✓' : 'Not Signed In';
+          pill.className = signedIn
+            ? 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold'
+            : 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold';
+        }
+        if (loggedInBar) loggedInBar.classList.toggle('hidden', !signedIn);
+        if (loginForm) loginForm.classList.toggle('hidden', signedIn);
+        if (emailDisp) emailDisp.textContent = sess.email || '';
+      }
+
+      async function firebaseSignInEmailPassword(email, password) {
+        const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(FIREBASE_WEB_API_KEY)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: String(email || '').trim(), password: String(password || ''), returnSecureToken: true })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.idToken) {
+          const code = (data && data.error && data.error.message) ? data.error.message : 'LOGIN_FAILED';
+          throw new Error(code);
+        }
+        const expiresInSec = Number(data.expiresIn) || 3600;
+        const sess = {
+          email: data.email || String(email || '').trim(),
+          uid: data.localId || '',
+          idToken: data.idToken,
+          refreshToken: data.refreshToken,
+          expiresAt: Date.now() + expiresInSec * 1000
+        };
+        saveFbAuthSession(sess);
+        return sess;
+      }
+
+      async function refreshFirebaseIdToken(force) {
+        const sess = getFbAuthSession();
+        if (!sess.refreshToken) return '';
+        if (!force && sess.idToken && sess.expiresAt && Date.now() < (sess.expiresAt - 120000)) {
+          return sess.idToken;
+        }
+        if (_fbRefreshInFlight) return _fbRefreshInFlight;
+        _fbRefreshInFlight = (async () => {
+          try {
+            const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(FIREBASE_WEB_API_KEY)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(sess.refreshToken)}`
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.id_token) {
+              if (res.status === 400 || res.status === 401) {
+                // Token revoked or password changed by Admin
+                saveFbAuthSession(null);
+              }
+              return '';
+            }
+            const expiresInSec = Number(data.expires_in) || 3600;
+            const updated = {
+              email: sess.email || '',
+              uid: data.user_id || sess.uid || '',
+              idToken: data.id_token,
+              refreshToken: data.refresh_token || sess.refreshToken,
+              expiresAt: Date.now() + expiresInSec * 1000
+            };
+            saveFbAuthSession(updated);
+            return updated.idToken;
+          } catch (e) {
+            return sess.idToken || '';
+          } finally {
+            _fbRefreshInFlight = null;
+          }
+        })();
+        return _fbRefreshInFlight;
+      }
+
+      async function getValidFirebaseIdToken() {
+        const sess = getFbAuthSession();
+        if (!sess.refreshToken) return '';
+        if (sess.idToken && sess.expiresAt && Date.now() < (sess.expiresAt - 120000)) return sess.idToken;
+        return refreshFirebaseIdToken(false);
+      }
+
+      function fbAuthedUrl(url, token) {
+        if (!token) return url;
+        return url + (url.includes('?') ? '&' : '?') + 'auth=' + encodeURIComponent(token);
+      }
+
+      async function fbFetch(url, options) {
+        const token = await getValidFirebaseIdToken();
+        let res = await fetch(fbAuthedUrl(url, token), options);
+        if (res.status === 401 && getFbAuthSession().refreshToken) {
+          const fresh = await refreshFirebaseIdToken(true);
+          if (fresh) res = await fetch(fbAuthedUrl(url, fresh), options);
+        }
+        return res;
+      }
+
+      document.getElementById('btnFbSignIn')?.addEventListener('click', async () => {
+        const email = (document.getElementById('fbAuthEmail')?.value || '').trim();
+        const pass = document.getElementById('fbAuthPassword')?.value || '';
+        if (!email || !pass) {
+          showToast('School Cloud Email aur Password dono daalein.', 'error');
+          return;
+        }
+        const btn = document.getElementById('btnFbSignIn');
+        if (btn) { btn.disabled = true; btn.textContent = 'Signing in...'; }
+        try {
+          await firebaseSignInEmailPassword(email, pass);
+          if (document.getElementById('fbAuthPassword')) document.getElementById('fbAuthPassword').value = '';
+          showToast('Cloud Login successful! Ab is device par dobara login nahi karna padega.');
+          const cfg = getCloudConfig();
+          if (cfg.connected) {
+            await cloudPullFromCloud(true);
+          }
+        } catch (err) {
+          const code = String(err && err.message || '');
+          let msg = 'Login fail hua. Email aur Password check karein.';
+          if (code.includes('INVALID_LOGIN_CREDENTIALS') || code.includes('INVALID_PASSWORD') || code.includes('EMAIL_NOT_FOUND')) {
+            msg = 'Galat Email ya Password! Firebase Users wala exact email-password daalein.';
+          } else if (code.includes('TOO_MANY_ATTEMPTS')) {
+            msg = 'Bahut zyada galat try — thodi der baad dobara try karein.';
+          } else if (code.includes('USER_DISABLED')) {
+            msg = 'Ye account Admin dwara disable kar diya gaya hai.';
+          }
+          showToast(msg, 'error');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'Sign In'; }
+        }
+      });
+
+      document.getElementById('btnFbLogout')?.addEventListener('click', () => {
+        saveFbAuthSession(null);
+        updateCloudSyncBadges('Signed Out', 'idle');
+        showToast('Cloud account se Logout ho gaye.', 'info');
+      });
+
       function mergeClassDataSmart(localCls, remoteCls) {
         if (!remoteCls) return localCls;
         if (!localCls) return remoteCls;
@@ -11278,12 +11471,12 @@
           let mergedFromRemoteCount = 0;
           if (!onlyClsKey) {
             try {
-              const rClsRes = await fetch(`${base}/classes.json`);
+              const rClsRes = await fbFetch(`${base}/classes.json`);
               if (rClsRes.ok) remoteClassesMap = await rClsRes.json();
             } catch (e) {}
           }
 
-          const configRes = await fetch(`${base}/config.json`, {
+          const configRes = await fbFetch(`${base}/config.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ json: JSON.stringify(sanitizeConfigForExport(state.config)) })
@@ -11313,7 +11506,7 @@
           for (const ck of keysToPush) {
             if (!state.classStore[ck]) continue;
             try {
-              const remOneRes = await fetch(`${base}/classes/${safeCloudKey(ck)}.json`);
+              const remOneRes = await fbFetch(`${base}/classes/${safeCloudKey(ck)}.json`);
               if (remOneRes.ok) {
                 const remEntry = await remOneRes.json();
                 if (remEntry && remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID && remEntry.updatedAt > cloudLastSyncedTs) {
@@ -11328,7 +11521,7 @@
             } catch (e) {}
             const clsTs = state.classStore[ck].updatedAt || nowTs;
             state.classStore[ck].updatedAt = clsTs;
-            const cRes = await fetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
+            const cRes = await fbFetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
               method: 'PUT',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ rawKey: ck, updatedAt: clsTs, updatedBy: CLOUD_DEVICE_ID, json: JSON.stringify(state.classStore[ck]) })
@@ -11341,7 +11534,7 @@
             classTimestamps[safeCloudKey(k)] = (state.classStore[k] && state.classStore[k].updatedAt) || nowTs;
           });
 
-          await fetch(`${base}/meta.json`, {
+          await fbFetch(`${base}/meta.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ updatedAt: nowTs, updatedBy: CLOUD_DEVICE_ID, activeClass: activeCls, classKeys: Object.keys(state.classStore), classTimestamps })
@@ -11358,7 +11551,7 @@
           return true;
         } catch (err) {
           updateCloudSyncBadges('Sync Error', 'err');
-          if (!silent) showToast(`Cloud Push failed (${err && err.message ? err.message : 'Network error'}).`, 'error');
+          if (!silent) showToast((err && String(err.message).includes('401')) ? 'Cloud Login zaroori hai! Setup → Cloud Account Login mein 1 baar Sign In karein.' : `Cloud Push failed (${err && err.message ? err.message : 'Network error'}).`, 'error');
           return false;
         } finally {
           cloudSyncBusy = false;
@@ -11373,7 +11566,7 @@
         updateCloudSyncBadges('Syncing ↓...', 'busy');
         try {
           const base = `${cfg.url}/mayurakshi_sync/${cfg.key}`;
-          const metaRes = await fetch(`${base}/meta.json`);
+          const metaRes = await fbFetch(`${base}/meta.json`);
           if (!metaRes.ok) throw new Error(`HTTP ${metaRes.status}`);
           const meta = await metaRes.json();
           if (!meta || !meta.updatedAt) {
@@ -11383,8 +11576,8 @@
           }
 
           const [cfgRes, clsRes] = await Promise.all([
-            fetch(`${base}/config.json`),
-            fetch(`${base}/classes.json`)
+            fbFetch(`${base}/config.json`),
+            fbFetch(`${base}/classes.json`)
           ]);
           const remoteCfg = cfgRes.ok ? await cfgRes.json() : null;
           const remoteClasses = clsRes.ok ? await clsRes.json() : null;
@@ -11431,7 +11624,7 @@
           return true;
         } catch (err) {
           updateCloudSyncBadges('Sync Error', 'err');
-          if (!silent) showToast(`Cloud Pull failed (${err && err.message ? err.message : 'Network error'}).`, 'error');
+          if (!silent) showToast((err && String(err.message).includes('401')) ? 'Cloud Login zaroori hai! Setup → Cloud Account Login mein 1 baar Sign In karein.' : `Cloud Pull failed (${err && err.message ? err.message : 'Network error'}).`, 'error');
           return false;
         } finally {
           cloudSyncBusy = false;
@@ -11442,7 +11635,7 @@
         const cfg = getCloudConfig();
         if (!cfg.connected || !cfg.auto || cloudSyncBusy) return;
         try {
-          const res = await fetch(`${cfg.url}/mayurakshi_sync/${cfg.key}/meta.json`);
+          const res = await fbFetch(`${cfg.url}/mayurakshi_sync/${cfg.key}/meta.json`);
           if (!res.ok) return;
           const meta = await res.json();
           if (meta && meta.updatedAt && meta.updatedAt > cloudLastSyncedTs && meta.updatedBy !== CLOUD_DEVICE_ID) {
@@ -11506,7 +11699,7 @@
         saveCloudConfig({ url, key, auto });
         showToast('Connecting to Cloud Sync...', 'info');
         try {
-          const res = await fetch(`${url}/mayurakshi_sync/${key}/meta.json`);
+          const res = await fbFetch(`${url}/mayurakshi_sync/${key}/meta.json`);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const meta = await res.json();
           if (meta && meta.updatedAt) {
@@ -11526,7 +11719,7 @@
         const auto = document.getElementById('cloudAutoSyncToggle').checked;
         if (url) saveCloudConfig({ url, key, auto });
         try {
-          const res = await fetch(`${url}/mayurakshi_sync/${key}/meta.json`);
+          const res = await fbFetch(`${url}/mayurakshi_sync/${key}/meta.json`);
           if (res.ok) {
             const meta = await res.json();
             if (meta && meta.updatedAt && meta.updatedAt > cloudLastSyncedTs && meta.updatedBy !== CLOUD_DEVICE_ID) {
@@ -13203,7 +13396,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.05-v26';
+      const APP_VERSION = '2026.12.05-v27';
       function showPwaUpdateBanner(newVer) {
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
@@ -13463,6 +13656,7 @@
         }
         refreshBackupReminderUI();
         populateCloudSetupInputs();
+        refreshFbAuthUI();
         applyPinLockUI();
         migrateLegacyPins();
         if (getCloudConfig().connected && getCloudConfig().auto) {

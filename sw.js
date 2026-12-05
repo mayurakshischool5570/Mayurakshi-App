@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.05-v26';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.05-v27';
 const CDN_CACHE = 'mayurakshi-cdn-v1';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
 
@@ -25,7 +25,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
-  if (u.hostname.includes('firebasedatabase.app') || u.hostname.includes('firebaseio.com')) return;
+  if (u.hostname.includes('firebasedatabase.app') || u.hostname.includes('firebaseio.com') || u.hostname.includes('identitytoolkit.googleapis.com') || u.hostname.includes('securetoken.googleapis.com')) return;
 
   // Never cache live version-check or forced-refresh fetches (prevents 1.58 MB cache bloat per launch)
   if (u.searchParams.has('_ver') || u.searchParams.has('refresh')) {
