@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.05-v28';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.05-v29';
 const CDN_CACHE = 'mayurakshi-cdn-v1';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
 
@@ -21,22 +21,40 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+function fetchWithTimeout(req, ms) {
+  return new Promise((resolve, reject) => {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = setTimeout(() => {
+      if (ctrl) ctrl.abort();
+      reject(new Error('Network timeout'));
+    }, ms);
+    fetch(req, ctrl ? { signal: ctrl.signal } : undefined)
+      .then((res) => { clearTimeout(timer); resolve(res); })
+      .catch((err) => { clearTimeout(timer); reject(err); });
+  });
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
-  if (u.hostname.includes('firebasedatabase.app') || u.hostname.includes('firebaseio.com') || u.hostname.includes('identitytoolkit.googleapis.com') || u.hostname.includes('securetoken.googleapis.com')) return;
+  if (
+    u.hostname.includes('firebasedatabase.app') ||
+    u.hostname.includes('firebaseio.com') ||
+    u.hostname.includes('identitytoolkit.googleapis.com') ||
+    u.hostname.includes('securetoken.googleapis.com')
+  ) return;
 
-  // Never cache live version-check or forced-refresh fetches (prevents 1.58 MB cache bloat per launch)
+  // Never cache live version-check or forced-refresh fetches
   if (u.searchParams.has('_ver') || u.searchParams.has('refresh')) {
     e.respondWith(fetch(req));
     return;
   }
 
-  // Network-first for navigation / HTML pages; ONLY cache HTTP 200 OK under normalized ./index.html
+  // Network-first with 4s timeout for navigation / HTML; ONLY cache HTTP 200 OK under ./index.html
   if (req.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html')) {
     e.respondWith(
-      fetch(req)
+      fetchWithTimeout(req, 4000)
         .then((res) => {
           if (res && res.ok && res.status === 200) {
             const cp = res.clone();
@@ -44,18 +62,19 @@ self.addEventListener('fetch', (e) => {
           }
           return res;
         })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+        .catch(() => caches.match('./index.html', { ignoreSearch: true }).then((r) => r || caches.match('./', { ignoreSearch: true })))
     );
     return;
   }
 
-  // Cache-first for static & CDN assets (CDN libraries live in persistent CDN_CACHE)
-  const targetCache = (u.origin === self.location.origin) ? CACHE_NAME : CDN_CACHE;
+  // Cache-first for static & CDN assets (ignoreSearch matches ?v=29 icons/manifest)
+  const isSameOrigin = (u.origin === self.location.origin);
+  const targetCache = isSameOrigin ? CACHE_NAME : CDN_CACHE;
   e.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, { ignoreSearch: isSameOrigin }).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
-        if (res && (res.status === 200 || res.type === 'opaque')) {
+        if (res && (res.status === 200 || (!isSameOrigin && res.type === 'opaque'))) {
           const cp = res.clone();
           caches.open(targetCache).then((c) => c.put(req, cp)).catch(() => {});
         }
