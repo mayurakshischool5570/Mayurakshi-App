@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.03-v25" />
+  <meta name="app-version" content="2026.12.05-v26" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=25" />
-  <link rel="icon" href="favicon.ico?v=25" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=25" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=25" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=25" />
+    <link rel="manifest" href="manifest.json?v=26" />
+  <link rel="icon" href="favicon.ico?v=26" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=26" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=26" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=26" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -2848,16 +2848,20 @@
       }
 
       async function loadFromIndexedDB() {
+        if (typeof indexedDB === 'undefined') return { status: 'empty', data: null };
         const db = await openResultDB();
-        if (!db) return null;
+        if (!db) return { status: 'error', data: null };
         return new Promise((resolve) => {
           try {
             const tx = db.transaction(IDB_STORE, 'readonly');
             const req = tx.objectStore(IDB_STORE).get('mainState');
-            req.onsuccess = () => resolve(req.result || null);
-            req.onerror = () => resolve(null);
+            req.onsuccess = () => {
+              if (req.result) resolve({ status: 'ok', data: req.result });
+              else resolve({ status: 'empty', data: null });
+            };
+            req.onerror = () => resolve({ status: 'error', data: null });
           } catch (e) {
-            resolve(null);
+            resolve({ status: 'error', data: null });
           }
         });
       }
@@ -2896,16 +2900,31 @@
         }
       }
 
+      function flushPendingLocalSave() {
+        if (window._idbReadFailed) return;
+        if (window._idbSaveTimer) {
+          clearTimeout(window._idbSaveTimer);
+          window._idbSaveTimer = null;
+          saveToIndexedDB(state);
+          try {
+            const serialized = JSON.stringify(state);
+            if (serialized.length < 3500000) localStorage.setItem(STORAGE_KEY, serialized);
+          } catch (e) {}
+        }
+      }
+
       function saveState() {
         normalizeAllStudentsUpper();
         if (!state.classData) state.classData = {};
         if (!state.classStore) state.classStore = {};
         const clsKey = (state.config.className || 'SIXTH').toUpperCase();
+        const prevDeletedIds = (state.classStore[clsKey] && state.classStore[clsKey].deletedIds) ? state.classStore[clsKey].deletedIds : {};
         state.classStore[clsKey] = {
           patternId: state.patternId,
           className: state.config.className,
           subjects: state.subjects,
           students: state.students,
+          deletedIds: prevDeletedIds,
           updatedAt: Date.now()
         };
         state.classData[state.patternId] = {
@@ -2913,6 +2932,11 @@
           subjects: state.subjects,
           students: state.students
         };
+        if (window._idbReadFailed) {
+          showToast('Storage read error — auto-save paused to protect existing data. Please export JSON backup.', 'error');
+          return;
+        }
+        window._hasPendingCloudChanges = true;
         // Debounced IndexedDB write (350ms) so fast typing with 200+ photos never lags
         if (typeof scheduleCloudAutoPush === 'function') scheduleCloudAutoPush(clsKey);
         if (window._idbSaveTimer) clearTimeout(window._idbSaveTimer);
@@ -2934,13 +2958,10 @@
         }, 350);
       }
 
-      window.addEventListener('beforeunload', () => {
-        if (window._idbSaveTimer) {
-          clearTimeout(window._idbSaveTimer);
-          window._idbSaveTimer = null;
-          if (state.classData) delete state.classData;
-        saveToIndexedDB(state);
-        }
+      window.addEventListener('beforeunload', flushPendingLocalSave);
+      window.addEventListener('pagehide', flushPendingLocalSave);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') flushPendingLocalSave();
       });
 
       function switchToExactClass(targetClassName) {
@@ -3020,6 +3041,11 @@
         const idx = state.students.findIndex((x) => x.id === studentId);
         if (idx === -1) return;
         const removed = state.students.splice(idx, 1)[0];
+        const delClsKey = (state.config.className || 'SIXTH').toUpperCase();
+        if (!state.classStore) state.classStore = {};
+        if (!state.classStore[delClsKey]) state.classStore[delClsKey] = { patternId: state.patternId, className: state.config.className, subjects: state.subjects, students: state.students, deletedIds: {} };
+        if (!state.classStore[delClsKey].deletedIds) state.classStore[delClsKey].deletedIds = {};
+        state.classStore[delClsKey].deletedIds[removed.id] = Date.now();
         lastDeletedRecord = { student: removed, index: idx, className: state.config.className };
         saveState();
         renderAll();
@@ -3033,6 +3059,11 @@
           if (lastDeletedRecord && lastDeletedRecord.student.id === removed.id) {
             if (lastDeletedRecord.className !== state.config.className) {
               switchToExactClass(lastDeletedRecord.className);
+            }
+            lastDeletedRecord.student.updatedAt = Date.now();
+            const undClsKey = (state.config.className || 'SIXTH').toUpperCase();
+            if (state.classStore && state.classStore[undClsKey] && state.classStore[undClsKey].deletedIds) {
+              delete state.classStore[undClsKey].deletedIds[lastDeletedRecord.student.id];
             }
             state.students.splice(Math.min(lastDeletedRecord.index, state.students.length), 0, lastDeletedRecord.student);
             lastDeletedRecord = null;
@@ -4422,6 +4453,7 @@
           const st = state.students.find((s) => s.id === el.dataset.id);
           if (st) {
             st[el.dataset.field] = el.value.trim();
+            st.updatedAt = Date.now();
             if (el.dataset.field === 'roll') checkDuplicateRollWarning(st.roll, st.id);
             saveState();
             renderAll();
@@ -4472,6 +4504,7 @@
             val = String(num);
           }
           m[key] = val;
+          m._ts = Date.now();
           st.updatedAt = Date.now();
           saveState();
           renderAll();
@@ -11136,6 +11169,92 @@
         else updateCloudSyncBadges('Cloud Sync', 'idle');
       }
 
+      function mergeClassDataSmart(localCls, remoteCls) {
+        if (!remoteCls) return localCls;
+        if (!localCls) return remoteCls;
+        const mergedDeleted = { ...(remoteCls.deletedIds || {}), ...(localCls.deletedIds || {}) };
+        Object.keys(remoteCls.deletedIds || {}).forEach((id) => {
+          const rDel = Number(remoteCls.deletedIds[id]) || 0;
+          const lDel = Number(mergedDeleted[id]) || 0;
+          if (rDel > lDel) mergedDeleted[id] = rDel;
+        });
+
+        const hasVal = (v) => v !== undefined && v !== null && String(v).trim() !== '';
+        const countFilledMarkFields = (m) => {
+          if (!m || typeof m !== 'object') return 0;
+          return ['t1', 't2', 't3', 'hyOral', 'hyWritten', 'yrOral', 'yrWritten'].reduce((acc, k) => acc + (hasVal(m[k]) ? 1 : 0), 0);
+        };
+
+        function mergeOneStudent(ls, rs) {
+          const lTs = Number(ls.updatedAt) || 0;
+          const rTs = Number(rs.updatedAt) || 0;
+          const primary = rTs > lTs ? rs : ls;
+          const secondary = rTs > lTs ? ls : rs;
+          const out = { ...secondary, ...primary };
+          ['sr', 'nic', 'roll', 'name', 'father', 'mother', 'dob', 'mobile', 'address', 'attendance', 'remark', 'photo'].forEach((f) => {
+            if (!hasVal(out[f]) && hasVal(secondary[f])) out[f] = secondary[f];
+          });
+          const mergedMarks = {};
+          const subIds = new Set([...Object.keys(secondary.marks || {}), ...Object.keys(primary.marks || {})]);
+          subIds.forEach((sid) => {
+            const lm = ls.marks && ls.marks[sid];
+            const rm = rs.marks && rs.marks[sid];
+            if (lm && !rm) { mergedMarks[sid] = { ...lm }; return; }
+            if (rm && !lm) { mergedMarks[sid] = { ...rm }; return; }
+            const lmTs = Number(lm._ts) || 0;
+            const rmTs = Number(rm._ts) || 0;
+            if (lmTs !== rmTs) {
+              const win = rmTs > lmTs ? rm : lm;
+              const lose = rmTs > lmTs ? lm : rm;
+              const comb = { ...lose, ...win };
+              ['t1', 't2', 't3', 'hyOral', 'hyWritten', 'yrOral', 'yrWritten'].forEach((k) => {
+                if (!hasVal(comb[k]) && hasVal(lose[k])) comb[k] = lose[k];
+              });
+              mergedMarks[sid] = comb;
+            } else {
+              const lFill = countFilledMarkFields(lm);
+              const rFill = countFilledMarkFields(rm);
+              const win = rFill > lFill ? rm : (lFill > rFill ? lm : (rTs > lTs ? rm : lm));
+              const lose = win === rm ? lm : rm;
+              const comb = { ...lose, ...win };
+              ['t1', 't2', 't3', 'hyOral', 'hyWritten', 'yrOral', 'yrWritten'].forEach((k) => {
+                if (!hasVal(comb[k]) && hasVal(lose[k])) comb[k] = lose[k];
+              });
+              mergedMarks[sid] = comb;
+            }
+          });
+          out.marks = mergedMarks;
+          out.coMarks = { ...(secondary.coMarks || {}), ...(primary.coMarks || {}) };
+          out.updatedAt = Math.max(lTs, rTs);
+          return out;
+        }
+
+        const keyOf = (s) => (s.id || (s.sr ? 'sr_' + s.sr : '') || ('roll_' + s.roll + '_' + s.name));
+        const byKey = new Map();
+        (remoteCls.students || []).forEach((rs) => byKey.set(keyOf(rs), rs));
+        (localCls.students || []).forEach((ls) => {
+          const k = keyOf(ls);
+          const rs = byKey.get(k);
+          byKey.set(k, rs ? mergeOneStudent(ls, rs) : ls);
+        });
+
+        const finalStudents = Array.from(byKey.values()).filter((st) => {
+          const delTs = Number(mergedDeleted[st.id]) || 0;
+          if (!delTs) return true;
+          return (Number(st.updatedAt) || 0) > delTs;
+        });
+
+        const lClsTs = Number(localCls.updatedAt) || 0;
+        const rClsTs = Number(remoteCls.updatedAt) || 0;
+        const baseCls = rClsTs > lClsTs ? remoteCls : localCls;
+        return {
+          ...baseCls,
+          students: finalStudents,
+          deletedIds: mergedDeleted,
+          updatedAt: Math.max(lClsTs, rClsTs, Date.now())
+        };
+      }
+
       async function cloudPushAllOrClass(onlyClsKey, silent) {
         const cfg = getCloudConfig();
         if (!cfg.url || !cfg.key) return false;
@@ -11188,20 +11307,7 @@
             });
           }
 
-          function mergeStudentsByLatest(localList, remoteList) {
-            const byKey = new Map();
-            const keyOf = (s) => (s.id || (s.sr ? 'sr_' + s.sr : '') || ('roll_' + s.roll + '_' + s.name));
-            (remoteList || []).forEach((rs) => byKey.set(keyOf(rs), rs));
-            (localList || []).forEach((ls) => {
-              const k = keyOf(ls);
-              const rs = byKey.get(k);
-              if (!rs) { byKey.set(k, ls); return; }
-              const lTs = Number(ls.updatedAt) || 0;
-              const rTs = Number(rs.updatedAt) || 0;
-              byKey.set(k, rTs > lTs ? rs : ls);
-            });
-            return Array.from(byKey.values());
-          }
+          // Uses shared mergeClassDataSmart() for subject-level + tombstone merging
 
           const keysToPush = onlyClsKey ? [onlyClsKey] : Object.keys(state.classStore);
           for (const ck of keysToPush) {
@@ -11213,7 +11319,7 @@
                 if (remEntry && remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID && remEntry.updatedAt > cloudLastSyncedTs) {
                   const remCls = typeof remEntry.json === 'string' ? JSON.parse(remEntry.json) : remEntry.data;
                   if (remCls && Array.isArray(remCls.students)) {
-                    state.classStore[ck].students = mergeStudentsByLatest(state.classStore[ck].students, remCls.students);
+                    state.classStore[ck] = mergeClassDataSmart(state.classStore[ck], remCls);
                     if (ck === activeCls) state.students = state.classStore[ck].students;
                     mergedFromRemoteCount++;
                   }
@@ -11241,6 +11347,7 @@
             body: JSON.stringify({ updatedAt: nowTs, updatedBy: CLOUD_DEVICE_ID, activeClass: activeCls, classKeys: Object.keys(state.classStore), classTimestamps })
           });
           cloudLastSyncedTs = nowTs;
+          window._hasPendingCloudChanges = false;
           if (mergedFromRemoteCount > 0) saveToIndexedDB(state);
           updateCloudSyncBadges('Synced ✓', 'ok');
           if (!silent) {
@@ -11295,9 +11402,11 @@
               if (!clsObj) return;
               const remoteTs = entry.updatedAt || clsObj.updatedAt || meta.updatedAt || 0;
               const localTs = (state.classStore[entry.rawKey] && state.classStore[entry.rawKey].updatedAt) || 0;
-              if (!silent || !state.classStore[entry.rawKey] || remoteTs >= localTs) {
-                clsObj.updatedAt = remoteTs;
+              clsObj.updatedAt = remoteTs;
+              if (!state.classStore[entry.rawKey]) {
                 state.classStore[entry.rawKey] = clsObj;
+              } else {
+                state.classStore[entry.rawKey] = mergeClassDataSmart(state.classStore[entry.rawKey], clsObj);
               }
             });
             const curKey = (state.config.className || curKeyBefore || meta.activeClass || 'SIXTH').toUpperCase();
@@ -11346,12 +11455,27 @@
       function scheduleCloudAutoPush(clsKey) {
         const cfg = getCloudConfig();
         if (!cfg.connected || !cfg.auto) return;
+        if (!navigator.onLine) {
+          updateCloudSyncBadges('Offline (Pending)', 'idle');
+          return;
+        }
         if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
         cloudSyncTimer = setTimeout(() => {
           cloudSyncTimer = null;
           cloudPushAllOrClass(clsKey, true);
         }, 2000);
       }
+
+      window.addEventListener('online', async () => {
+        const cfg = getCloudConfig();
+        if (!cfg.connected || !cfg.auto) return;
+        if (window._hasPendingCloudChanges) {
+          await cloudPushAllOrClass(null, true);
+          showToast('Back online — offline changes synced to Cloud!', 'info');
+        } else {
+          await checkCloudForUpdatesSilent();
+        }
+      });
 
       document.getElementById('btnCloudSyncTop').addEventListener('click', async () => {
         const cfg = getCloudConfig();
@@ -13079,7 +13203,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.03-v25';
+      const APP_VERSION = '2026.12.05-v26';
       function showPwaUpdateBanner(newVer) {
         const banner = document.getElementById('pwaUpdateBanner');
         const txt = document.getElementById('pwaUpdateText');
@@ -13095,7 +13219,7 @@
           try {
             if ('caches' in window) {
               const keys = await caches.keys();
-              await Promise.all(keys.map((k) => caches.delete(k)));
+              await Promise.all(keys.filter((k) => !k.startsWith('mayurakshi-cdn-')).map((k) => caches.delete(k)));
             }
             if ('serviceWorker' in navigator) {
               const regs = await navigator.serviceWorker.getRegistrations();
@@ -13128,8 +13252,11 @@
         } catch (e) {}
       }
       setTimeout(checkForLiveAppUpdate, 3000);
+      const _hadSwControllerAtBoot = Boolean('serviceWorker' in navigator && navigator.serviceWorker.controller);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.addEventListener('controllerchange', () => showPwaUpdateBanner('Latest'));
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (_hadSwControllerAtBoot) showPwaUpdateBanner('Latest');
+        });
       }
 
       // ==================== ADVANCED: 1-CLICK UNDO STACK (Ctrl+Z) ====================
@@ -13316,17 +13443,23 @@
       const bLogo = document.getElementById('bannerLogoImg'); if (bLogo) bLogo.src = SCHOOL_LOGO_SRC;
       const dBanner = document.getElementById('dashboardBannerImg'); if (dBanner) dBanner.src = BANNER_IMG_SRC;
       switchTab('marks');
-      // Hydrate from High-Capacity IndexedDB on load (migrating any older localStorage data seamlessly)
-      loadFromIndexedDB().then((saved) => {
-        if (saved && saved.config && Array.isArray(saved.students)) {
-          state = saved;
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(() => {});
+      }
+      // Hydrate from High-Capacity IndexedDB on load (never overwrite real data if IDB read errors!)
+      loadFromIndexedDB().then((res) => {
+        if (res && res.status === 'ok' && res.data && res.data.config && Array.isArray(res.data.students)) {
+          state = res.data;
           normalizeAllStudentsUpper();
           activeSubId = state.subjects && state.subjects[0] ? state.subjects[0].id : 'hin';
           selectedReportStudentId = state.students && state.students[0] ? state.students[0].id : '';
           refreshGradeRuleBadge();
           renderAll();
-        } else {
+        } else if (res && res.status === 'empty') {
           saveToIndexedDB(state);
+        } else {
+          window._idbReadFailed = true;
+          showToast('Storage read error — auto-save paused to protect your data. Reload page or export JSON backup.', 'error');
         }
         refreshBackupReminderUI();
         populateCloudSetupInputs();

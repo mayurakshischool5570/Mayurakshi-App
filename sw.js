@@ -1,16 +1,66 @@
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.03-v25';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.05-v26';
+const CDN_CACHE = 'mayurakshi-cdn-v1';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
-self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS)).catch(() => {})); });
-self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+
+self.addEventListener('install', (e) => {
+  self.skipWaiting();
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((c) =>
+      Promise.allSettled(CORE_ASSETS.map((asset) => c.add(asset)))
+    )
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((ks) => Promise.all(
+        ks.filter((k) => k !== CACHE_NAME && k !== CDN_CACHE).map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.hostname.includes('firebasedatabase.app') || u.hostname.includes('firebaseio.com')) return;
-  if (req.mode === 'navigate' || url_check(u)) {
-    e.respondWith(fetch(req).then((res) => { const cp = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(req, cp)).catch(() => {}); return res; }).catch(() => caches.match(req).then((r) => r || caches.match('./index.html'))));
+
+  // Never cache live version-check or forced-refresh fetches (prevents 1.58 MB cache bloat per launch)
+  if (u.searchParams.has('_ver') || u.searchParams.has('refresh')) {
+    e.respondWith(fetch(req));
     return;
   }
-  e.respondWith(caches.match(req).then((c) => c || fetch(req).then((res) => { if (res && (res.status === 200 || res.type === 'opaque')) { const cp = res.clone(); caches.open(CACHE_NAME).then((ca) => ca.put(req, cp)).catch(() => {}); } return res; })));
+
+  // Network-first for navigation / HTML pages; ONLY cache HTTP 200 OK under normalized ./index.html
+  if (req.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html')) {
+    e.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok && res.status === 200) {
+            const cp = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put('./index.html', cp)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+    );
+    return;
+  }
+
+  // Cache-first for static & CDN assets (CDN libraries live in persistent CDN_CACHE)
+  const targetCache = (u.origin === self.location.origin) ? CACHE_NAME : CDN_CACHE;
+  e.respondWith(
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        if (res && (res.status === 200 || res.type === 'opaque')) {
+          const cp = res.clone();
+          caches.open(targetCache).then((c) => c.put(req, cp)).catch(() => {});
+        }
+        return res;
+      });
+    })
+  );
 });
-function url_check(u) { return u.pathname.endsWith('/') || u.pathname.endsWith('.html'); }
