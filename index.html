@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.05-v34" />
+  <meta name="app-version" content="2026.12.05-v35" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=34" />
-  <link rel="icon" href="favicon.ico?v=34" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=34" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=34" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=34" />
+    <link rel="manifest" href="manifest.json?v=35" />
+  <link rel="icon" href="favicon.ico?v=35" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=35" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=35" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=35" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -334,7 +334,7 @@
         </button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v34</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v35</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -4121,7 +4121,7 @@
 
         const coList = pat.coScholastic || [];
         const showWm = state.config.showWatermark !== false && Number(dp.watermarkOpacity) > 0;
-        const scaleStyle = dp.fontScale && dp.fontScale !== 100 ? ` style="zoom:${dp.fontScale / 100};"` : '';
+        const scaleStyle = dp.fontScale && dp.fontScale !== 100 ? ` style="font-size:${dp.fontScale}%;"` : '';
 
         return `
           <div class="page-break bg-white rounded-xl border border-slate-200 shadow-sm p-3 sm:p-5 max-w-6xl mx-auto overflow-x-auto">
@@ -4358,8 +4358,8 @@
           document.getElementById('rcDob').value = activeStudent.dob || '';
           document.getElementById('rcAttendance').value = activeStudent.attendance || '';
           document.getElementById('rcNicCode').value = activeStudent.nic || '';
-          const rRem = document.getElementById('rcRemarks'); if (rRem) rRem.value = activeStudent.remarks || '';
-          const rDate = document.getElementById('rcResultDate'); if (rDate) rDate.value = state.config.resultDate || '';
+          const rRem = document.getElementById('rcRemarks'); if (rRem && document.activeElement !== rRem) rRem.value = activeStudent.remarks || '';
+          const rDate = document.getElementById('rcResultDate'); if (rDate && document.activeElement !== rDate) rDate.value = state.config.resultDate || '';
           const rZoom = document.getElementById('rcPhotoZoom'); if (rZoom) rZoom.value = String(Number(activeStudent.photoZoom) || 1);
           const rPos = document.getElementById('rcPhotoPosY'); if (rPos) rPos.value = String((activeStudent.photoPosY !== undefined && activeStudent.photoPosY !== null && activeStudent.photoPosY !== '') ? Number(activeStudent.photoPosY) : 15);
           container.innerHTML = buildSingleReportCardHtml(activeStudent);
@@ -11690,7 +11690,7 @@
           const primary = rTs > lTs ? rs : ls;
           const secondary = rTs > lTs ? ls : rs;
           const out = { ...secondary, ...primary };
-          ['sr', 'nic', 'roll', 'name', 'father', 'mother', 'dob', 'mobile', 'address', 'attendance', 'remark', 'photo'].forEach((f) => {
+          ['sr', 'nic', 'roll', 'name', 'father', 'mother', 'dob', 'mobile', 'address', 'attendance', 'remark', 'remarks', 'photo', 'photoZoom', 'photoPosY'].forEach((f) => {
             if (!hasVal(out[f]) && hasVal(secondary[f])) out[f] = secondary[f];
           });
           const mergedMarks = {};
@@ -13736,7 +13736,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.05-v34';
+      const APP_VERSION = '2026.12.05-v35';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -14094,6 +14094,7 @@
         const st = state.students.find((s) => s.id === selectedReportStudentId);
         if (!st) return;
         st.remarks = e.target.value;
+        st.updatedAt = Date.now();
         saveState();
         renderReportCards(computeAllResults());
       });
@@ -14122,6 +14123,7 @@
         if (!st) return;
         st.photoZoom = Number(zoomVal) || 1;
         st.photoPosY = Number(posYVal);
+        st.updatedAt = Date.now();
         saveState();
         const computed = computeAllResults();
         if (rerenderTarget === 'rc') renderReportCards(computed);
