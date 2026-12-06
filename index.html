@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.05-v35" />
+  <meta name="app-version" content="2026.12.05-v38" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=35" />
-  <link rel="icon" href="favicon.ico?v=35" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=35" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=35" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=35" />
+    <link rel="manifest" href="manifest.json?v=38" />
+  <link rel="icon" href="favicon.ico?v=38" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=38" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=38" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=38" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -239,6 +239,12 @@
 
     .sheet-outer-frame[data-rc-density="compact"] table td,
     .sheet-outer-frame[data-rc-density="compact"] table th { padding-top: 2px !important; padding-bottom: 2px !important; line-height: 1.15 !important; }
+    .sheet-outer-frame[data-rc-scale="90"] table td,
+    .sheet-outer-frame[data-rc-scale="90"] table th { font-size: 12px !important; }
+    .sheet-outer-frame[data-rc-scale="95"] table td,
+    .sheet-outer-frame[data-rc-scale="95"] table th { font-size: 13px !important; }
+    .sheet-outer-frame[data-rc-scale="105"] table td,
+    .sheet-outer-frame[data-rc-scale="105"] table th { font-size: 15.5px !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col dashboard-bg">
@@ -334,7 +340,7 @@
         </button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v35</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v38</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -4121,11 +4127,11 @@
 
         const coList = pat.coScholastic || [];
         const showWm = state.config.showWatermark !== false && Number(dp.watermarkOpacity) > 0;
-        const scaleStyle = dp.fontScale && dp.fontScale !== 100 ? ` style="font-size:${dp.fontScale}%;"` : '';
+        const scaleAttr = dp.fontScale && dp.fontScale !== 100 ? ` data-rc-scale="${dp.fontScale}"` : '';
 
         return `
           <div class="page-break bg-white rounded-xl border border-slate-200 shadow-sm p-3 sm:p-5 max-w-6xl mx-auto overflow-x-auto">
-            <div class="sheet-outer-frame min-w-[1060px]" data-rc-theme="${escapeHtml(dp.theme)}" data-rc-border="${escapeHtml(dp.border)}" data-rc-density="${escapeHtml(dp.density)}"${scaleStyle}>
+            <div class="sheet-outer-frame min-w-[1060px]" data-rc-theme="${escapeHtml(dp.theme)}" data-rc-border="${escapeHtml(dp.border)}" data-rc-density="${escapeHtml(dp.density)}"${scaleAttr}>
               <div class="sheet-border p-4 bg-white">
                 ${showWm ? `<div class="sheet-watermark"><img src="${SCHOOL_LOGO_SRC}" alt="" style="opacity:${Number(dp.watermarkOpacity)};" /></div>` : ''}
                 <div class="sheet-content">
@@ -4319,7 +4325,7 @@
                       <td style="border:1px solid #000000;text-align:center;vertical-align:middle;padding:6px 6px 9px 6px;">Signature of Parent</td>
                     </tr>
                   </table>
-                  ${(st.remarks || state.config.resultDate) ? `<div style="margin-top:8px;padding:6px 10px;border:1px solid #000000;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;"><div><strong>Remarks:</strong> ${escapeHtml(st.remarks || '—')}</div>${state.config.resultDate ? `<div style="white-space:nowrap;"><strong>Result Date:</strong> ${escapeHtml(state.config.resultDate)}</div>` : ''}</div>` : ''}
+                  ${(st.remarks || st.remark || state.config.resultDate) ? `<div style="margin-top:8px;padding:6px 10px;border:1px solid #000000;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;"><div><strong>Remarks:</strong> ${escapeHtml(st.remarks || st.remark || '—')}</div>${state.config.resultDate ? `<div style="white-space:nowrap;"><strong>Result Date:</strong> ${escapeHtml(state.config.resultDate)}</div>` : ''}</div>` : ''}
                 </div>
               </div>
             </div>
@@ -4358,7 +4364,7 @@
           document.getElementById('rcDob').value = activeStudent.dob || '';
           document.getElementById('rcAttendance').value = activeStudent.attendance || '';
           document.getElementById('rcNicCode').value = activeStudent.nic || '';
-          const rRem = document.getElementById('rcRemarks'); if (rRem && document.activeElement !== rRem) rRem.value = activeStudent.remarks || '';
+          const rRem = document.getElementById('rcRemarks'); if (rRem && document.activeElement !== rRem) rRem.value = activeStudent.remarks || activeStudent.remark || '';
           const rDate = document.getElementById('rcResultDate'); if (rDate && document.activeElement !== rDate) rDate.value = state.config.resultDate || '';
           const rZoom = document.getElementById('rcPhotoZoom'); if (rZoom) rZoom.value = String(Number(activeStudent.photoZoom) || 1);
           const rPos = document.getElementById('rcPhotoPosY'); if (rPos) rPos.value = String((activeStudent.photoPosY !== undefined && activeStudent.photoPosY !== null && activeStudent.photoPosY !== '') ? Number(activeStudent.photoPosY) : 15);
@@ -4703,6 +4709,7 @@
             ctx.imageSmoothingQuality = 'high';
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             st.photo = canvas.toDataURL('image/jpeg', 0.90);
+            st.updatedAt = Date.now();
             saveState();
             renderAll();
             showToast(`Photo updated for ${st.name || 'student'}!`);
@@ -5202,6 +5209,7 @@
         const st = state.students.find((s) => s.id === selectedReportStudentId);
         if (!st) return;
         st.photo = '';
+        st.updatedAt = Date.now();
         saveState();
         renderAll();
         showToast('Photo removed.', 'info');
@@ -5218,6 +5226,7 @@
           const st = state.students.find((s) => s.id === selectedReportStudentId);
           if (!st) return;
           st[field] = e.target.value;
+          st.updatedAt = Date.now();
           saveState();
           const computed = computeAllResults();
           const active = computed.find((s) => s.id === selectedReportStudentId);
@@ -9222,6 +9231,7 @@
               bctx.imageSmoothingQuality = 'high';
               bctx.drawImage(img, 0, 0, cv.width, cv.height);
               target.photo = cv.toDataURL('image/jpeg', 0.90);
+              target.updatedAt = Date.now();
               matched++;
               resolve();
             };
@@ -9829,8 +9839,10 @@
       }
 
       function buildSingleIdCardHtml(st) {
+        const idZoom = Number(st.photoZoom) || 1;
+        const idPosY = (st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15;
         const photoHtml = st.photo
-          ? `<img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />`
+          ? `<div style="width:100%;height:100%;overflow:hidden;"><img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center ${idPosY}%;transform:scale(${idZoom});transform-origin:center ${idPosY}%;display:block;" /></div>`
           : `<div style="width:100%;height:100%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;color:#94a3b8;line-height:1.3;">STUDENT<br/>PHOTO</div>`;
 
         const mobileVal = (st.mobile && st.mobile.trim()) ? st.mobile.trim() : '—';
@@ -10037,6 +10049,7 @@
             }
           }
           st[field] = e.target.value;
+          st.updatedAt = Date.now();
           saveState();
           if (!showAllIdCards) {
             document.getElementById('idCardsContainer').innerHTML = `<div class="py-3 flex justify-center overflow-x-auto">${buildSingleIdCardHtml(st)}</div>`;
@@ -13126,6 +13139,7 @@
             if (UPPER_STUDENT_FIELDS.includes(field)) val = val.toUpperCase();
             if (field === 'attendance' && /^\d+$/.test(val) && curMaxAtt) val = `${val} / ${curMaxAtt}`;
             st[field] = val;
+            st.updatedAt = Date.now();
             applied++;
           }
         }
@@ -13736,7 +13750,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.05-v35';
+      const APP_VERSION = '2026.12.05-v38';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -14094,6 +14108,7 @@
         const st = state.students.find((s) => s.id === selectedReportStudentId);
         if (!st) return;
         st.remarks = e.target.value;
+        st.remark = e.target.value;
         st.updatedAt = Date.now();
         saveState();
         renderReportCards(computeAllResults());
@@ -14104,6 +14119,8 @@
         const st = state.students.find((s) => s.id === selectedReportStudentId);
         if (!st) return;
         st.remarks = e.target.value;
+        st.remark = e.target.value;
+        st.updatedAt = Date.now();
         const inp = document.getElementById('rcRemarks');
         if (inp) inp.value = e.target.value;
         e.target.value = '';
@@ -14535,9 +14552,10 @@
         if (cur && colInfo) {
           const m = ensureSubjectMarks(cur, subId);
           const val = m[colInfo.key];
-          document.getElementById('voiceStudentRoll').textContent = `Roll No. ${cur.roll || '—'} · SR ${cur.srNo || '—'}`;
+          document.getElementById('voiceStudentRoll').textContent = `Roll No. ${cur.roll || '—'} · SR ${cur.sr || cur.srNo || '—'}`;
           document.getElementById('voiceStudentName').textContent = cur.name || 'Unnamed Student';
-          document.getElementById('voiceStudentFather').textContent = cur.fatherName ? `S/D/o ${cur.fatherName}` : '';
+          const _vFather = cur.father || cur.fatherName || '';
+          document.getElementById('voiceStudentFather').textContent = _vFather ? `S/D/o ${_vFather}` : '';
           document.getElementById('voiceCurrentMark').textContent = (val !== undefined && val !== null && String(val).trim() !== '') ? String(val) : '—';
         } else {
           document.getElementById('voiceStudentRoll').textContent = 'Roll No. —';
@@ -14615,6 +14633,8 @@
 
         const m = ensureSubjectMarks(cur, subId);
         m[colInfo.key] = valStr;
+        m._ts = Date.now();
+        cur.updatedAt = Date.now();
         activeSubId = subId;
         saveState();
         renderAll();
@@ -14659,6 +14679,18 @@
               if (unit >= 1 && unit <= 9) {
                 val += unit;
                 i++;
+              }
+            }
+            // Handle spoken decimals like "eighteen point five" or "ten point 5"
+            const ptTok = rawTokens[i + 1];
+            const decTok = rawTokens[i + 2];
+            if (ptTok && ['point', 'dot', 'dashamlav', 'दशमलव'].includes(ptTok) && decTok) {
+              let decDigit = null;
+              if (/^\d+$/.test(decTok)) decDigit = decTok;
+              else if (Object.prototype.hasOwnProperty.call(VOICE_WORD_TO_NUM, decTok)) decDigit = String(VOICE_WORD_TO_NUM[decTok]);
+              if (decDigit !== null) {
+                val = parseFloat(`${val}.${decDigit}`);
+                i += 2;
               }
             }
             actions.push({ type: 'num', value: val });
