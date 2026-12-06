@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.05-v39" />
+  <meta name="app-version" content="2026.12.05-v40" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=39" />
-  <link rel="icon" href="favicon.ico?v=39" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=39" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=39" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=39" />
+    <link rel="manifest" href="manifest.json?v=40" />
+  <link rel="icon" href="favicon.ico?v=40" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=40" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=40" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=40" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -340,7 +340,7 @@
         </button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v39</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v40</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -4832,7 +4832,7 @@
           if (val.toUpperCase() === 'AB' || val.toUpperCase() === 'A') {
             val = 'AB';
           } else if (val !== '') {
-            let num = Number(val);
+            let num = Number(val.replace(',', '.'));
             if (isNaN(num) || num < 0) {
               showToast('Enter a valid number or AB.', 'error');
               el.value = m[key] ?? '';
@@ -4846,8 +4846,11 @@
             val = String(num);
           }
           m[key] = val;
-          m._ts = Date.now();
-          st.updatedAt = Date.now();
+          const _nowMk = Date.now();
+          if (!m._fts || typeof m._fts !== 'object') m._fts = {};
+          m._fts[key] = _nowMk;
+          m._ts = _nowMk;
+          st.updatedAt = _nowMk;
           saveState();
           renderAll();
         }
@@ -5139,8 +5142,26 @@
         const replace = document.getElementById('csvReplaceToggle').checked;
         const imported = [];
 
+        function parseCsvLine(line) {
+          const out = [];
+          let cur = '', inQuotes = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (inQuotes) {
+              if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+              else if (ch === '"') { inQuotes = false; }
+              else { cur += ch; }
+            } else {
+              if (ch === '"') { inQuotes = true; }
+              else if (ch === ',') { out.push(cur.trim()); cur = ''; }
+              else { cur += ch; }
+            }
+          }
+          out.push(cur.trim());
+          return out;
+        }
         lines.forEach((line, idx) => {
-          const parts = line.split(',').map((p) => p.trim().replace(/^"|"$/g, ''));
+          const parts = parseCsvLine(line);
           if (idx === 0 && (parts[0].toLowerCase().includes('sr') || parts[0].toLowerCase().includes('roll'))) return;
           if (parts.length < 2) return;
           const marks = {};
@@ -9275,6 +9296,22 @@
               showToast('Invalid backup JSON file.', 'error');
               return;
             }
+            // v40: Guard missing/corrupted subjects array in hand-edited or partial JSON backups
+            const fallbackPid = parsed.patternId || state.patternId || 'cls_6_8';
+            const fallbackSubs = JSON.parse(JSON.stringify((PATTERNS[fallbackPid] || PATTERNS.cls_6_8).subjects));
+            if (!Array.isArray(parsed.subjects) || !parsed.subjects.length) parsed.subjects = fallbackSubs;
+            if (!Array.isArray(parsed.students)) parsed.students = [];
+            if (parsed.classStore && typeof parsed.classStore === 'object') {
+              Object.keys(parsed.classStore).forEach((ck) => {
+                const cObj = parsed.classStore[ck];
+                if (!cObj || typeof cObj !== 'object') return;
+                if (!Array.isArray(cObj.students)) cObj.students = [];
+                if (!Array.isArray(cObj.subjects) || !cObj.subjects.length) {
+                  const cPid = cObj.patternId || CLASS_TO_PATTERN[ck] || 'cls_6_8';
+                  cObj.subjects = JSON.parse(JSON.stringify((PATTERNS[cPid] || PATTERNS.cls_6_8).subjects));
+                }
+              });
+            }
             const clsKeys = parsed.classStore ? Object.keys(parsed.classStore) : [];
             const stuTotal = clsKeys.length
               ? clsKeys.reduce((acc, k) => acc + ((parsed.classStore[k] && Array.isArray(parsed.classStore[k].students)) ? parsed.classStore[k].students.length : 0), 0)
@@ -11734,25 +11771,33 @@
             if (rm && !lm) { mergedMarks[sid] = { ...rm }; return; }
             const lmTs = Number(lm._ts) || 0;
             const rmTs = Number(rm._ts) || 0;
+            const lFts = (lm._fts && typeof lm._fts === 'object') ? lm._fts : {};
+            const rFts = (rm._fts && typeof rm._fts === 'object') ? rm._fts : {};
+            let win, lose;
             if (lmTs !== rmTs) {
-              const win = rmTs > lmTs ? rm : lm;
-              const lose = rmTs > lmTs ? lm : rm;
-              const comb = { ...lose, ...win };
-              MARK_FIELD_KEYS.forEach((k) => {
-                if (!hasVal(comb[k]) && hasVal(lose[k])) comb[k] = lose[k];
-              });
-              mergedMarks[sid] = comb;
+              win = rmTs > lmTs ? rm : lm;
+              lose = rmTs > lmTs ? lm : rm;
             } else {
               const lFill = countFilledMarkFields(lm);
               const rFill = countFilledMarkFields(rm);
-              const win = rFill > lFill ? rm : (lFill > rFill ? lm : (rTs > lTs ? rm : lm));
-              const lose = win === rm ? lm : rm;
-              const comb = { ...lose, ...win };
-              MARK_FIELD_KEYS.forEach((k) => {
-                if (!hasVal(comb[k]) && hasVal(lose[k])) comb[k] = lose[k];
-              });
-              mergedMarks[sid] = comb;
+              win = rFill > lFill ? rm : (lFill > rFill ? lm : (rTs > lTs ? rm : lm));
+              lose = win === rm ? lm : rm;
             }
+            const comb = { ...lose, ...win };
+            const mergedFts = { ...lFts, ...rFts };
+            MARK_FIELD_KEYS.forEach((k) => {
+              const lt = Number(lFts[k]) || 0;
+              const rt = Number(rFts[k]) || 0;
+              if (lt !== rt) {
+                // v40: Per-field timestamp lets intentional mark clears ("") win over stale values without losing other teachers' entries
+                comb[k] = rt > lt ? rm[k] : lm[k];
+                mergedFts[k] = Math.max(lt, rt);
+              } else if (!hasVal(comb[k]) && hasVal(lose[k])) {
+                comb[k] = lose[k];
+              }
+            });
+            if (Object.keys(mergedFts).length) comb._fts = mergedFts;
+            mergedMarks[sid] = comb;
           });
           out.marks = mergedMarks;
           out.coMarks = { ...(secondary.coMarks || {}), ...(primary.coMarks || {}) };
@@ -13769,7 +13814,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.05-v39';
+      const APP_VERSION = '2026.12.05-v40';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -13938,6 +13983,13 @@
         if (snap.className && snap.className !== state.config.className) switchToExactClass(snap.className);
         state.students = snap.students;
         state.subjects = snap.subjects;
+        // v40: Clear deletedIds tombstones for any student restored by Quick Undo so Cloud Sync doesn't re-delete them
+        const undoClsKey = (state.config.className || 'SIXTH').toUpperCase();
+        if (state.classStore && state.classStore[undoClsKey] && state.classStore[undoClsKey].deletedIds) {
+          (state.students || []).forEach((st) => {
+            if (st && st.id) delete state.classStore[undoClsKey].deletedIds[st.id];
+          });
+        }
         saveState();
         renderAll();
         const uBtn = document.getElementById('btnQuickUndo');
@@ -14675,8 +14727,11 @@
 
         const m = ensureSubjectMarks(cur, subId);
         m[colInfo.key] = valStr;
-        m._ts = Date.now();
-        cur.updatedAt = Date.now();
+        const _nowVm = Date.now();
+        if (!m._fts || typeof m._fts !== 'object') m._fts = {};
+        m._fts[colInfo.key] = _nowVm;
+        m._ts = _nowVm;
+        cur.updatedAt = _nowVm;
         activeSubId = subId;
         saveState();
         renderAll();
