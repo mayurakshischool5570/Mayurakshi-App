@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.06-v42';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.07-v43';
 const CDN_CACHE = 'mayurakshi-cdn-v1';
 const NAV_TIMEOUT_MS = 4000; // weak/blocked network: after this long show the saved app and keep updating in the background
 

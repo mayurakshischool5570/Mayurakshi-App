@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.06-v42" />
+  <meta name="app-version" content="2026.12.07-v43" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=42" />
-  <link rel="icon" href="favicon.ico?v=42" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=42" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=42" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=42" />
+    <link rel="manifest" href="manifest.json?v=43" />
+  <link rel="icon" href="favicon.ico?v=43" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=43" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=43" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=43" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -392,7 +392,7 @@
         </button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v42</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v43</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -7826,36 +7826,37 @@
       }
 
       function distributeScoreToTerms(totalVal, pat) {
-        const raw = String(totalVal ?? '').trim();
+        const raw = String(totalVal ?? '').trim().replace(',', '.');
         if (raw.toUpperCase() === 'AB') return makeTermMarks('AB', 'AB', 'AB', 'AB', 'AB', 'AB', 'AB');
         const n = Number(raw);
         if (raw === '' || isNaN(n) || n < 0) return makeTermMarks('', '', '', '', '', '', '');
-        const capped = Math.min(200, Math.round(n));
+        const round2 = (v) => Math.round(v * 100) / 100;
+        const capped = Math.min(200, round2(n));
 
-        // Distribute cleanly so Grand Total matches exact scanned number
+        // Distribute cleanly so Grand Total matches exact scanned number (preserves .5 / half marks)
         let rem = capped;
         let t1 = 0, t2 = 0, t3 = 0, hyO = 0, hyW = 0, yrO = 0, yrW = 0;
 
         if (pat.yrWrittenMax > 0) {
-          yrW = Math.min(pat.yrWrittenMax, rem);
-          rem -= yrW;
+          yrW = round2(Math.min(pat.yrWrittenMax, rem));
+          rem = round2(rem - yrW);
         }
         if (pat.hyWrittenMax > 0 && rem > 0) {
-          hyW = Math.min(pat.hyWrittenMax, rem);
-          rem -= hyW;
+          hyW = round2(Math.min(pat.hyWrittenMax, rem));
+          rem = round2(rem - hyW);
         }
         if (pat.yrOralMax > 0 && rem > 0) {
-          yrO = Math.min(pat.yrOralMax, rem);
-          rem -= yrO;
+          yrO = round2(Math.min(pat.yrOralMax, rem));
+          rem = round2(rem - yrO);
         }
         if (pat.hyOralMax > 0 && rem > 0) {
-          hyO = Math.min(pat.hyOralMax, rem);
-          rem -= hyO;
+          hyO = round2(Math.min(pat.hyOralMax, rem));
+          rem = round2(rem - hyO);
         }
         if (pat.hasTests && rem > 0) {
-          t1 = Math.min(pat.t1Max, rem); rem -= t1;
-          t2 = Math.min(pat.t2Max, rem); rem -= t2;
-          t3 = Math.min(pat.t3Max, rem); rem -= t3;
+          t1 = round2(Math.min(pat.t1Max, rem)); rem = round2(rem - t1);
+          t2 = round2(Math.min(pat.t2Max, rem)); rem = round2(rem - t2);
+          t3 = round2(Math.min(pat.t3Max, rem)); rem = round2(rem - t3);
         }
         return makeTermMarks(
           pat.hasTests ? t1 : '',
@@ -7868,25 +7869,58 @@
         );
       }
 
+      // v43: Normalize common OCR digit confusions (4O->40, l->1, S->5, B->8, Z->2) so marks never shift left
+      function normalizeOcrMarkToken(tok, allowSingleConfusable) {
+        const raw = String(tok ?? '').trim();
+        if (!raw) return null;
+        const clean = raw.replace(/[^0-9a-zA-Z.,|]/g, '').replace(',', '.');
+        if (!clean) return null;
+        const up = clean.toUpperCase();
+        if (up === 'AB' || up === 'ABS') return 'AB';
+        if (/^\d{1,3}(\.\d+)?$/.test(clean)) {
+          const v = Number(clean);
+          return v <= 200 ? clean : null;
+        }
+        // Check OCR-corrupted numeric token: either contains a digit (e.g. 4O, 8S, l5, 42.S) or is a single confusable char in marks zone
+        const hasDigit = /\d/.test(clean);
+        const isSingleConfusable = allowSingleConfusable && /^[OoIl|SsBbZz]$/.test(clean);
+        if ((hasDigit || isSingleConfusable) && clean.length <= 6) {
+          const fixed = clean
+            .replace(/[Oo]/g, '0')
+            .replace(/[Il|]/g, '1')
+            .replace(/[Ss]/g, '5')
+            .replace(/[Bb]/g, '8')
+            .replace(/[Zz]/g, '2');
+          if (/^\d{1,3}(\.\d+)?$/.test(fixed)) {
+            const v = Number(fixed);
+            return v <= 200 ? fixed : null;
+          }
+        }
+        return null;
+      }
+
       function parseExtractedTextToRows(rawText) {
         const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 2);
         const subCount = state.subjects.length;
         const parsed = [];
         const skipKeywords = ['MAYURAKSHI', 'RESULT SHEET', 'STUDENT NAME', 'ROLL NO', 'SUBJECT', 'GRAND TOTAL', 'SIGNATURE', 'AVERAGE', 'SESSION', 'REPORT CARD'];
+        const defaultStart = (typeof getDefaultStartRollForClass === 'function') ? getDefaultStartRollForClass(state.config.className) : 601;
 
         lines.forEach((line, idx) => {
           const upper = line.toUpperCase();
           if (skipKeywords.some((kw) => upper.includes(kw))) return;
 
-          // Split by comma, tab, pipe, or multiple spaces
+          // Split by comma, tab, pipe, or multiple spaces (keep empty slots on comma/tab/pipe so columns never shift)
           let tokens = line.includes(',')
-            ? line.split(',').map((t) => t.trim()).filter(Boolean)
+            ? (typeof parseCsvLine === 'function' ? parseCsvLine(line) : line.split(',')).map((t) => t.trim())
             : line.includes('|')
-              ? line.split('|').map((t) => t.trim()).filter(Boolean)
+              ? line.split('|').map((t) => t.trim())
               : line.split(/\t+|\s{2,}/).map((t) => t.trim()).filter(Boolean);
 
+          const nonEmptyCount = tokens.filter(Boolean).length;
+
           // If single-space OCR line, intelligently extract Roll + Name + trailing numbers/AB
-          if (tokens.length < 3) {
+          if (nonEmptyCount < 3) {
             const parts = line.split(/\s+/).filter(Boolean);
             if (parts.length < 2) return;
             let roll = '';
@@ -7904,26 +7938,26 @@
             const numParts = [];
             let seenMarks = false;
             for (let i = startIdx; i < parts.length; i++) {
-              const clean = parts[i].replace(/[^0-9a-zA-Z.]/g, '');
-              const isMarkToken = /^\d{1,3}(\.\d+)?$/.test(clean) || clean.toUpperCase() === 'AB';
-              if (isMarkToken && (nameParts.length > 0 || seenMarks)) {
+              const norm = normalizeOcrMarkToken(parts[i], seenMarks);
+              if (norm !== null && (nameParts.length > 0 || seenMarks)) {
                 seenMarks = true;
-                if (clean.toUpperCase() === 'AB' || Number(clean) <= 200) {
-                  numParts.push(clean.toUpperCase());
-                }
-              } else if (!seenMarks && /[a-zA-Z]/.test(parts[i])) {
+                numParts.push(norm);
+              } else if (seenMarks) {
+                // Keep placeholder for unreadable dash/symbol in marks zone so later subjects don't shift left
+                if (/^[-–—_?]+$|^N\/?A$/i.test(parts[i])) numParts.push('');
+              } else if (/[a-zA-Z]/.test(parts[i])) {
                 nameParts.push(parts[i].replace(/[^a-zA-Z.]/g, ''));
               }
             }
             if (nameParts.length === 0) return;
             const marksArr = state.subjects.map((_, sIdx) => numParts[sIdx] ?? '');
             parsed.push({
-              roll: roll || String(601 + parsed.length),
+              roll: roll || String(defaultStart + parsed.length),
               name: nameParts.join(' '),
               marks: marksArr
             });
           } else {
-            // Structured comma/tab/spaced columns
+            // Structured comma/tab/spaced columns — preserve column alignment without shifting
             let roll = '';
             let name = '';
             let markStart = 0;
@@ -7936,13 +7970,16 @@
               name = tokens[2];
               markStart = 3;
             } else if (/[a-zA-Z]/.test(tokens[0])) {
-              roll = String(601 + parsed.length);
+              roll = String(defaultStart + parsed.length);
               name = tokens[0];
               markStart = 1;
             } else {
               return;
             }
-            const candidateMarks = tokens.slice(markStart).filter((t) => /^\d{1,3}(\.\d+)?$/.test(t) || t.toUpperCase() === 'AB');
+            const candidateMarks = tokens.slice(markStart).map((t) => {
+              const norm = normalizeOcrMarkToken(t, true);
+              return norm !== null ? norm : '';
+            });
             const marksArr = state.subjects.map((_, sIdx) => candidateMarks[sIdx] ?? '');
             parsed.push({ roll, name, marks: marksArr });
           }
@@ -8089,6 +8126,7 @@
               setQuickProgress(true, 'Loading PDF reader...', 5);
               const ok = await ensurePdfJsLoaded();
               if (!ok) {
+                setQuickProgress(false, '', 0);
                 showToast('PDF reader load nahi ho paya. Internet connection check karein.', 'error');
                 return;
               }
@@ -8096,7 +8134,7 @@
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
             setQuickProgress(true, 'Reading PDF pages...', 15);
             const buf = await file.arrayBuffer();
-            const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            const pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
             const totalPages = Math.min(pdf.numPages, 5);
             const allLines = [];
 
@@ -8119,27 +8157,35 @@
             }
 
             extracted = allLines.join('\n').trim();
+            let pdfTruncatedLimit = pdf.numPages > totalPages ? totalPages : 0;
 
             // Fallback to OCR if scanned PDF has little/no embedded text
             if (extracted.length < 25) {
               setQuickProgress(true, 'Scanned PDF detected — running OCR...', 25);
+              const ocrLimit = Math.min(pdf.numPages, 3);
+              pdfTruncatedLimit = pdf.numPages > ocrLimit ? ocrLimit : 0;
               const ocrPages = [];
-              for (let p = 1; p <= Math.min(pdf.numPages, 3); p++) {
+              for (let p = 1; p <= ocrLimit; p++) {
                 const page = await pdf.getPage(p);
                 const viewport = page.getViewport({ scale: 2 });
                 const canvas = document.createElement('canvas');
                 canvas.width = viewport.width;
                 canvas.height = viewport.height;
                 await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-                const pageText = await runOcrOnSource(canvas, `Page ${p}/${Math.min(pdf.numPages, 3)}:`);
+                const cleanCv = (typeof preprocessImageForOcr === 'function') ? await preprocessImageForOcr(canvas).catch(() => canvas) : canvas;
+                const pageText = await runOcrOnSource(cleanCv, `Page ${p}/${ocrLimit}:`);
                 ocrPages.push(pageText);
               }
               extracted = ocrPages.join('\n').trim();
             }
+            if (pdfTruncatedLimit > 0) {
+              showToast(`PDF mein ${pdf.numPages} pages hain — pehle ${pdfTruncatedLimit} pages hi scan kiye gaye hain.`, 'info');
+            }
           } else {
-            // Image OCR via Tesseract.js
-            setQuickProgress(true, 'Loading OCR engine...', 10);
-            extracted = await runOcrOnSource(file, 'Photo OCR:');
+            // Image OCR via Tesseract.js with contrast/grayscale preprocessing
+            setQuickProgress(true, 'Enhancing photo contrast...', 10);
+            const ocrSource = (typeof preprocessImageForOcr === 'function') ? await preprocessImageForOcr(file).catch(() => file) : file;
+            extracted = await runOcrOnSource(ocrSource, 'Photo OCR:');
           }
 
           setQuickProgress(true, 'Done!', 100);
@@ -8161,8 +8207,10 @@
         }
         const pat = getPattern();
         const replace = document.getElementById('quickAddReplaceToggle').checked;
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot(replace ? 'Quick Add (Replace)' : 'Quick Add Scan');
         const srNums = state.students.map((st) => parseInt(st.sr, 10)).filter((n) => !isNaN(n));
-        let nextSr = srNums.length > 0 ? Math.max(...srNums) + 1 : 501;
+        let nextSr = replace ? 501 : (srNums.length > 0 ? Math.max(...srNums) + 1 : 501);
+        const defaultStartRoll = (typeof getDefaultStartRollForClass === 'function') ? getDefaultStartRollForClass(state.config.className) : 601;
 
         const newStudents = quickParsedRows.map((r, idx) => {
           const marks = {};
@@ -8172,7 +8220,7 @@
           return {
             id: 'qa_' + Date.now() + '_' + idx,
             sr: String(nextSr++),
-            roll: String(r.roll || (601 + idx)).trim(),
+            roll: String(r.roll || (defaultStartRoll + idx)).trim(),
             name: String(r.name || 'Student ' + (idx + 1)).trim(),
             father: '',
             mother: '',
@@ -8180,7 +8228,7 @@
             attendance: '',
             remark: '',
             photo: '',
-            coGrades: {},
+            coMarks: {},
             marks
           };
         });
@@ -8459,7 +8507,7 @@
           extracted.push({
             sr: colMap.sr >= 0 ? String(row[colMap.sr] || '').trim() : '',
             nic: colMap.nic >= 0 ? String(row[colMap.nic] || '').trim() : '',
-            roll: colMap.roll >= 0 ? String(row[colMap.roll] || '').trim() : String(601 + extracted.length),
+            roll: colMap.roll >= 0 ? String(row[colMap.roll] || '').trim() : '',
             name: nameVal,
             father: colMap.father >= 0 ? String(row[colMap.father] || '').trim() : '',
             mother: colMap.mother >= 0 ? String(row[colMap.mother] || '').trim() : '',
@@ -8922,7 +8970,7 @@
           let cur = null;
           const flushCur = () => {
             if (cur && (cur.name || cur.sr || cur.nic)) {
-              if (!cur.roll) cur.roll = String(601 + cards.length);
+              if (!cur.roll) cur.roll = '';
               cards.push(cur);
             }
             cur = null;
@@ -9070,7 +9118,7 @@
           parsed.push({
             sr: sr || '',
             nic,
-            roll: roll || String(601 + parsed.length),
+            roll: roll || '',
             name: finalNames[0] || '',
             father: finalNames[1] || '',
             mother: finalNames[2] || '',
@@ -9150,130 +9198,134 @@
           const gridParsedStudents = [];
           let lastColBounds = null;
 
-          if (files.length === 1 && (file.type === 'application/pdf' || lower.endsWith('.pdf'))) {
-            if (typeof pdfjsLib === 'undefined') {
-              setSmartProgress(true, 'Loading PDF reader...', 5);
-              const ok = await ensurePdfJsLoaded();
-              if (!ok) { showToast('PDF reader load nahi ho paya. Internet connection check karein.', 'error'); return; }
-            }
-            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-            setSmartProgress(true, 'Analyzing PDF Table Grid...', 15);
-            const buf = await file.arrayBuffer();
-            const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-            const maxP = Math.min(pdf.numPages, 20);
-            const allLines = [];
-
-            for (let p = 1; p <= maxP; p++) {
-              setSmartProgress(true, `Analyzing PDF page ${p}/${maxP}...`, 15 + (p / maxP) * 65);
-              const page = await pdf.getPage(p);
-              const vp = page.getViewport({ scale: 1 });
-              const pageH = vp.height;
-              const tc = await page.getTextContent();
-
-              const words = [];
-              tc.items.forEach((it) => {
-                const raw = (it.str || '').trim();
-                if (!raw) return;
-                const x = it.transform[4];
-                const y = pageH - it.transform[5];
-                const w = it.width || (raw.length * 5);
-                const parts = raw.split(/\s+/).filter(Boolean);
-                const charW = w / Math.max(raw.length, 1);
-                let curX = x;
-                parts.forEach((part) => {
-                  const pw = part.length * charW;
-                  words.push({ x0: curX, x1: curX + pw, cx: curX + pw / 2, y, str: part });
-                  curX += pw + charW;
-                });
-              });
-
-              const pageRes = parseWordBoxesToStudents(words, pageH, lastColBounds);
-              if (pageRes.colBounds) lastColBounds = pageRes.colBounds;
-              if (pageRes.students.length) gridParsedStudents.push(...pageRes.students);
-
-              // Readable fallback text lines
-              const rowsMap = new Map();
-              tc.items.forEach((it) => {
-                if (!it.str || !it.str.trim()) return;
-                const y = Math.round(it.transform[5] / 5) * 5;
-                if (!rowsMap.has(y)) rowsMap.set(y, []);
-                rowsMap.get(y).push({ x: it.transform[4], w: it.width || 0, str: it.str.trim() });
-              });
-              Array.from(rowsMap.keys()).sort((a, b) => b - a).forEach((y) => {
-                const items = rowsMap.get(y).sort((a, b) => a.x - b.x);
-                let line = '';
-                for (let i = 0; i < items.length; i++) {
-                  if (i > 0) line += (items[i].x - (items[i - 1].x + items[i - 1].w)) > 14 ? ' | ' : ' ';
-                  line += items[i].str;
-                }
-                if (line.trim()) allLines.push(line.trim());
-              });
-            }
-
-            if (gridParsedStudents.length > 0) {
-              gridParsedStudents.forEach((r, idx) => { if (!r.roll) r.roll = String(601 + idx); });
-              setSmartProgress(true, 'Done!', 100);
-              setTimeout(() => setSmartProgress(false, '', 0), 500);
-              smartDetailsRows = gridParsedStudents;
-              document.getElementById('smartDetailsTextArea').value = gridParsedStudents.map((r) => `${r.sr} | ${r.nic} | ${r.roll} | ${r.name} | ${r.father} | ${r.mother} | ${r.dob} | ${r.mobile || ''}`).join('\n');
-              renderSmartDetailsPreview();
-              showToast(`Smart Grid PDF Parser detected ${gridParsedStudents.length} student(s) across ${maxP} page(s)!`);
+          const allExtractedChunks = [];
+          const hasAnyPdf = files.some((f) => f.type === 'application/pdf' || (f.name || '').toLowerCase().endsWith('.pdf'));
+          if (hasAnyPdf && typeof pdfjsLib === 'undefined') {
+            setSmartProgress(true, 'Loading PDF reader...', 5);
+            const ok = await ensurePdfJsLoaded();
+            if (!ok) {
+              setSmartProgress(false, '', 0);
+              showToast('PDF reader load nahi ho paya. Internet connection check karein.', 'error');
               return;
             }
+          }
+          if (hasAnyPdf) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          }
 
-            extracted = allLines.join('\n').trim();
-            if (extracted.length < 25) {
-              setSmartProgress(true, 'Scanned PDF detected — running HD OCR...', 20);
-              const ocrTexts = [];
-              const ocrPages = Math.min(pdf.numPages, 8);
-              for (let p = 1; p <= ocrPages; p++) {
+          for (let fi = 0; fi < files.length; fi++) {
+            const curFile = files[fi];
+            const curLower = (curFile.name || '').toLowerCase();
+            const isPdf = curFile.type === 'application/pdf' || curLower.endsWith('.pdf');
+            const filePrefix = files.length > 1 ? `File ${fi + 1}/${files.length}: ` : '';
+
+            if (isPdf) {
+              setSmartProgress(true, `${filePrefix}Analyzing PDF Table Grid...`, 15);
+              const buf = await curFile.arrayBuffer();
+              const pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
+              const maxP = Math.min(pdf.numPages, 20);
+              const pdfLines = [];
+              let pdfGridCount = 0;
+
+              for (let p = 1; p <= maxP; p++) {
+                setSmartProgress(true, `${filePrefix}Analyzing PDF page ${p}/${maxP}...`, 15 + (p / maxP) * 65);
                 const page = await pdf.getPage(p);
-                const vp = page.getViewport({ scale: 2.3 });
-                const cv = document.createElement('canvas');
-                cv.width = vp.width; cv.height = vp.height;
-                await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
-                const ocrRes = await runOcrDetailed(cv, `PDF OCR ${p}/${ocrPages}:`);
-                ocrTexts.push(ocrRes.text);
-                const gRes = parseWordBoxesToStudents(ocrRes.words, ocrRes.height, lastColBounds);
-                if (gRes.colBounds) lastColBounds = gRes.colBounds;
-                if (gRes.students.length) gridParsedStudents.push(...gRes.students);
+                const vp = page.getViewport({ scale: 1 });
+                const pageH = vp.height;
+                const tc = await page.getTextContent();
+
+                const words = [];
+                tc.items.forEach((it) => {
+                  const raw = (it.str || '').trim();
+                  if (!raw) return;
+                  const x = it.transform[4];
+                  const y = pageH - it.transform[5];
+                  const w = it.width || (raw.length * 5);
+                  const parts = raw.split(/\s+/).filter(Boolean);
+                  const charW = w / Math.max(raw.length, 1);
+                  let curX = x;
+                  parts.forEach((part) => {
+                    const pw = part.length * charW;
+                    words.push({ x0: curX, x1: curX + pw, cx: curX + pw / 2, y, str: part });
+                    curX += pw + charW;
+                  });
+                });
+
+                const pageRes = parseWordBoxesToStudents(words, pageH, lastColBounds);
+                if (pageRes.colBounds) lastColBounds = pageRes.colBounds;
+                if (pageRes.students.length) {
+                  gridParsedStudents.push(...pageRes.students);
+                  pdfGridCount += pageRes.students.length;
+                }
+
+                // Readable fallback text lines
+                const rowsMap = new Map();
+                tc.items.forEach((it) => {
+                  if (!it.str || !it.str.trim()) return;
+                  const y = Math.round(it.transform[5] / 5) * 5;
+                  if (!rowsMap.has(y)) rowsMap.set(y, []);
+                  rowsMap.get(y).push({ x: it.transform[4], w: it.width || 0, str: it.str.trim() });
+                });
+                Array.from(rowsMap.keys()).sort((a, b) => b - a).forEach((y) => {
+                  const items = rowsMap.get(y).sort((a, b) => a.x - b.x);
+                  let line = '';
+                  for (let i = 0; i < items.length; i++) {
+                    if (i > 0) line += (items[i].x - (items[i - 1].x + items[i - 1].w)) > 14 ? ' | ' : ' ';
+                    line += items[i].str;
+                  }
+                  if (line.trim()) pdfLines.push(line.trim());
+                });
               }
-              if (gridParsedStudents.length > 0) {
-                gridParsedStudents.forEach((r, idx) => { if (!r.roll) r.roll = String(601 + idx); });
-                setSmartProgress(true, 'Done!', 100);
-                setTimeout(() => setSmartProgress(false, '', 0), 500);
-                smartDetailsRows = gridParsedStudents;
-                document.getElementById('smartDetailsTextArea').value = gridParsedStudents.map((r) => `${r.sr} | ${r.nic} | ${r.roll} | ${r.name} | ${r.father} | ${r.mother} | ${r.dob} | ${r.mobile || ''}`).join('\n');
-                renderSmartDetailsPreview();
-                showToast(`Smart OCR Table Parser detected ${gridParsedStudents.length} student(s)!`);
-                return;
+
+              const pdfText = pdfLines.join('\n').trim();
+              let pdfTruncatedLimit = pdf.numPages > maxP ? maxP : 0;
+
+              if (pdfGridCount === 0 && pdfText.length < 25) {
+                setSmartProgress(true, `${filePrefix}Scanned PDF detected — running HD OCR...`, 20);
+                const ocrPages = Math.min(pdf.numPages, 8);
+                pdfTruncatedLimit = pdf.numPages > ocrPages ? ocrPages : 0;
+                const ocrTexts = [];
+                for (let p = 1; p <= ocrPages; p++) {
+                  const page = await pdf.getPage(p);
+                  const vp = page.getViewport({ scale: 2.3 });
+                  const cv = document.createElement('canvas');
+                  cv.width = vp.width; cv.height = vp.height;
+                  await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+                  const ocrRes = await runOcrDetailed(cv, `${filePrefix}PDF OCR ${p}/${ocrPages}:`);
+                  ocrTexts.push(ocrRes.text);
+                  const gRes = parseWordBoxesToStudents(ocrRes.words, ocrRes.height, lastColBounds);
+                  if (gRes.colBounds) lastColBounds = gRes.colBounds;
+                  if (gRes.students.length) gridParsedStudents.push(...gRes.students);
+                }
+                allExtractedChunks.push(ocrTexts.join('\n').trim());
+              } else if (pdfText) {
+                allExtractedChunks.push(pdfText);
               }
-              extracted = ocrTexts.join('\n').trim();
-            }
-          } else {
-            // One or multiple Register Photos with HD contrast preprocessing + Coordinate Grid OCR
-            const ocrTexts = [];
-            for (let fi = 0; fi < files.length; fi++) {
+              if (pdfTruncatedLimit > 0) {
+                showToast(`${curFile.name}: ${pdf.numPages} pages mein se pehle ${pdfTruncatedLimit} pages hi scan hue hain.`, 'info');
+              }
+            } else {
+              // Register Photo with HD contrast preprocessing + Coordinate Grid OCR
               const lbl = files.length > 1 ? `Photo ${fi + 1}/${files.length}:` : 'Photo OCR:';
               setSmartProgress(true, `${lbl} Enhancing image contrast...`, 10 + (fi / files.length) * 80);
-              const ocrRes = await runOcrDetailed(files[fi], lbl);
-              ocrTexts.push(ocrRes.text);
+              const ocrRes = await runOcrDetailed(curFile, lbl);
+              allExtractedChunks.push(ocrRes.text);
               const gRes = parseWordBoxesToStudents(ocrRes.words, ocrRes.height, lastColBounds);
               if (gRes.colBounds) lastColBounds = gRes.colBounds;
               if (gRes.students.length) gridParsedStudents.push(...gRes.students);
             }
-            if (gridParsedStudents.length > 0) {
-              gridParsedStudents.forEach((r, idx) => { if (!r.roll) r.roll = String(601 + idx); });
-              setSmartProgress(true, 'Done!', 100);
-              setTimeout(() => setSmartProgress(false, '', 0), 500);
-              smartDetailsRows = gridParsedStudents;
-              document.getElementById('smartDetailsTextArea').value = gridParsedStudents.map((r) => `${r.sr} | ${r.nic} | ${r.roll} | ${r.name} | ${r.father} | ${r.mother} | ${r.dob} | ${r.mobile || ''}`).join('\n');
-              renderSmartDetailsPreview();
-              showToast(`Smart Photo Table OCR detected ${gridParsedStudents.length} student(s)!`);
-              return;
-            }
-            extracted = ocrTexts.join('\n').trim();
           }
+
+          if (gridParsedStudents.length > 0) {
+            setSmartProgress(true, 'Done!', 100);
+            setTimeout(() => setSmartProgress(false, '', 0), 500);
+            smartDetailsRows = gridParsedStudents;
+            document.getElementById('smartDetailsTextArea').value = gridParsedStudents.map((r) => `${r.sr} | ${r.nic} | ${r.roll} | ${r.name} | ${r.father} | ${r.mother} | ${r.dob} | ${r.mobile || ''}`).join('\n');
+            renderSmartDetailsPreview();
+            showToast(`Smart Table Parser detected ${gridParsedStudents.length} student(s)!`);
+            return;
+          }
+          extracted = allExtractedChunks.filter(Boolean).join('\n').trim();
 
           setSmartProgress(true, 'Done!', 100);
           setTimeout(() => setSmartProgress(false, '', 0), 600);
@@ -9301,6 +9353,7 @@
         let updatedCount = 0;
         let addedCount = 0;
 
+        const defaultStartRoll = (typeof getDefaultStartRollForClass === 'function') ? getDefaultStartRollForClass(state.config.className) : 601;
         if (replace) {
           state.students = smartDetailsRows.map((r, idx) => {
             const marks = {};
@@ -9310,7 +9363,7 @@
               id: 'sd_' + Date.now() + '_' + idx,
               sr: r.sr || '',
               nic: r.nic || '',
-              roll: r.roll || String(601 + idx),
+              roll: String(r.roll || '').trim() || String(defaultStartRoll + idx),
               name: r.name || 'Student ' + (idx + 1),
               father: r.father || '',
               mother: r.mother || '',
@@ -9325,17 +9378,22 @@
             };
           });
         } else {
+          // Track used numeric rolls so new students with blank scanned rolls never collide with existing rolls
+          const existingRollNums = state.students.map((st) => parseInt(st.roll, 10)).filter((n) => !isNaN(n));
+          let nextFreeRoll = existingRollNums.length > 0 ? Math.max(...existingRollNums) + 1 : defaultStartRoll;
+
           smartDetailsRows.forEach((r, idx) => {
+            const cleanRoll = String(r.roll || '').trim();
             const existing = state.students.find((st) =>
               (r.nic && String(st.nic || '').trim() === String(r.nic).trim()) ||
               (r.sr && String(st.sr || '').trim() === String(r.sr).trim()) ||
-              (r.roll && String(st.roll || '').trim() === String(r.roll).trim()) ||
+              (cleanRoll && String(st.roll || '').trim() === cleanRoll) ||
               (r.name && r.father && String(st.name || '').trim().toUpperCase() === String(r.name).trim().toUpperCase() && String(st.father || '').trim().toUpperCase() === String(r.father).trim().toUpperCase())
             );
             if (existing) {
               if (r.sr) existing.sr = r.sr;
               if (r.nic) existing.nic = r.nic;
-              if (r.roll) existing.roll = r.roll;
+              if (cleanRoll) existing.roll = cleanRoll;
               if (r.name) existing.name = r.name;
               if (r.father) existing.father = r.father;
               if (r.mother) existing.mother = r.mother;
@@ -9347,11 +9405,12 @@
             } else {
               const marks = {};
               state.subjects.forEach((sub) => { marks[sub.id] = makeTermMarks('', '', '', '', '', '', ''); });
+              const assignedRoll = cleanRoll || String(nextFreeRoll++);
               state.students.push({
                 id: 'sd_' + Date.now() + '_' + idx,
                 sr: r.sr || '',
                 nic: r.nic || '',
-                roll: r.roll || String(601 + state.students.length),
+                roll: assignedRoll,
                 name: r.name || 'Student ' + (state.students.length + 1),
                 father: r.father || '',
                 mother: r.mother || '',
@@ -14071,7 +14130,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.06-v42';
+      const APP_VERSION = '2026.12.07-v43';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
