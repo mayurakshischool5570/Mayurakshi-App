@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.07-v43" />
+  <meta name="app-version" content="2026.12.07-v44" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=43" />
-  <link rel="icon" href="favicon.ico?v=43" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=43" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=43" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=43" />
+    <link rel="manifest" href="manifest.json?v=44" />
+  <link rel="icon" href="favicon.ico?v=44" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=44" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=44" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=44" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -16,12 +16,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.3/dist/jspdf.plugin.autotable.min.js"></script>
-  <!-- pdf.js and tesseract.js are lazy-loaded on demand when OCR / PDF import is used -->
+  <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -324,12 +319,12 @@
       </form>
       <div class="pt-2 border-t border-slate-100">
         <button id="btnForgotPinToggle" type="button" class="text-[11px] font-semibold text-indigo-600 hover:underline">
-          PIN bhul gaye? Secret Code se reset karein
+          PIN bhul gaye? Recovery / Secret Code se reset karein
         </button>
         <div id="forgotPinBox" class="hidden mt-2.5 space-y-2 text-left bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-          <label class="block text-[11px] font-bold text-slate-600">School Cloud Secret Code daalein:</label>
+          <label class="block text-[11px] font-bold text-slate-600">Admin Recovery Code ya Cloud Secret Code daalein:</label>
           <div class="flex gap-1.5">
-            <input id="forgotSecretInput" type="text" placeholder="Enter School Secret Code" class="flex-1 px-2.5 py-1.5 text-xs font-bold uppercase border border-slate-300 rounded-lg bg-white" />
+            <input id="forgotSecretInput" type="text" placeholder="MEA-XXXX-XXXX-XXXX ya Secret Code" class="flex-1 px-2.5 py-1.5 text-xs font-bold uppercase border border-slate-300 rounded-lg bg-white" />
             <button id="btnResetPinBySecret" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">Reset</button>
           </div>
         </div>
@@ -1403,6 +1398,12 @@
                   <span>Staff PIN hatayein (Remove)</span>
                 </label>
               </div>
+            </div>
+            <div class="pt-1.5 flex items-center justify-between gap-2 border-t border-indigo-200/70">
+              <span class="text-[11px] text-indigo-900/80">Offline PIN Reset ke liye Recovery Code:</span>
+              <button id="btnGenRecoveryCode" type="button" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold transition">
+                🔑 New Recovery Code
+              </button>
             </div>
           </div>
 
@@ -3229,25 +3230,27 @@
       }
 
       function prepareLeanIdbPayload(dataObj) {
-        const dirtyPhotos = [];
+        const dirtyMap = new Map();
         const stripList = (arr) => (Array.isArray(arr) ? arr.map((st) => {
           if (!st || typeof st !== 'object') return st;
           const sid = st.id;
           if (sid && st.photo && typeof st.photo === 'string' && st.photo.length > 64) {
             if (_idbPhotoCache.get(sid) !== st.photo) {
-              dirtyPhotos.push([sid, st.photo]);
+              dirtyMap.set(sid, st.photo);
             }
             const copy = { ...st, _photoRef: sid };
             delete copy.photo;
             return copy;
           }
           if (sid && !st.photo && _idbPhotoCache.has(sid)) {
-            dirtyPhotos.push([sid, '']);
+            dirtyMap.set(sid, '');
           }
           return st;
         }) : arr);
 
         const lean = { ...dataObj, students: stripList(dataObj.students) };
+        // Eliminate legacy 3x classData duplication from persisted storage
+        delete lean.classData;
         if (dataObj.classStore && typeof dataObj.classStore === 'object') {
           const newStore = {};
           Object.keys(dataObj.classStore).forEach((ck) => {
@@ -3258,7 +3261,14 @@
           });
           lean.classStore = newStore;
         }
-        return { lean, dirtyPhotos };
+        return { lean, dirtyPhotos: Array.from(dirtyMap.entries()) };
+      }
+
+      function mirrorLeanToLocalStorage(leanObj) {
+        try {
+          const serialized = JSON.stringify(leanObj);
+          if (serialized.length < 3500000) localStorage.setItem(STORAGE_KEY, serialized);
+        } catch (e) { /* IndexedDB handles large storage */ }
       }
 
       function rehydratePhotosIntoState(dataObj, photoMap) {
@@ -3402,17 +3412,15 @@
           clearTimeout(window._idbSaveTimer);
           window._idbSaveTimer = null;
           saveToIndexedDB(state);
-          try {
-            const serialized = JSON.stringify(state);
-            if (serialized.length < 3500000) localStorage.setItem(STORAGE_KEY, serialized);
-          } catch (e) {}
+          const { lean } = prepareLeanIdbPayload(state);
+          mirrorLeanToLocalStorage(lean);
         }
       }
 
       function saveState() {
         normalizeAllStudentsUpper();
-        if (!state.classData) state.classData = {};
         if (!state.classStore) state.classStore = {};
+        if (state.classData) delete state.classData;
         const clsKey = (state.config.className || 'SIXTH').toUpperCase();
         const prevDeletedIds = (state.classStore[clsKey] && state.classStore[clsKey].deletedIds) ? state.classStore[clsKey].deletedIds : {};
         state.classStore[clsKey] = {
@@ -3423,35 +3431,30 @@
           deletedIds: prevDeletedIds,
           updatedAt: Date.now()
         };
-        state.classData[state.patternId] = {
-          className: state.config.className,
-          subjects: state.subjects,
-          students: state.students
-        };
         if (window._idbReadFailed) {
           showToast('Storage read error — auto-save paused to protect existing data. Please export JSON backup.', 'error');
           return;
         }
         if (!window._idbHydrated) return;
         window._hasPendingCloudChanges = true;
-        // Debounced IndexedDB write (350ms) so fast typing with 200+ photos never lags
+        // Debounced IndexedDB write (350ms) — photos stay separated in studentPhotos store, zero base64 JSON.stringify lag!
         if (typeof scheduleCloudAutoPush === 'function') scheduleCloudAutoPush(clsKey);
         if (window._idbSaveTimer) clearTimeout(window._idbSaveTimer);
         window._idbSaveTimer = setTimeout(() => {
           window._idbSaveTimer = null;
+          const { lean } = prepareLeanIdbPayload(state);
           saveToIndexedDB(state).then((ok) => {
             if (!ok) {
               try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                const serialized = JSON.stringify(lean);
+                if (serialized.length < 3500000) localStorage.setItem(STORAGE_KEY, serialized);
+                else throw new Error('Quota exceeded');
               } catch (e) {
                 showToast('Storage full! Please click Save As → JSON Backup to keep your data safe.', 'error');
               }
             }
           });
-          try {
-            const serialized = JSON.stringify(state);
-            if (serialized.length < 3500000) localStorage.setItem(STORAGE_KEY, serialized);
-          } catch (e) { /* IndexedDB handles large storage */ }
+          mirrorLeanToLocalStorage(lean);
         }, 350);
       }
 
@@ -3701,12 +3704,66 @@
 
       function sanitizeConfigForExport(cfg) {
         const copy = Object.assign({}, cfg || {});
-        // Convert plain-text PINs into secure hashes so Phone -> Laptop Cloud Sync carries the exact same PIN safely!
-        if (copy.adminPin) copy.adminPinHash = hashPinSync(copy.adminPin);
-        if (copy.staffPin) copy.staffPinHash = hashPinSync(copy.staffPin);
+        // Never export plain-text PINs and never downgrade existing PBKDF2 hashes to legacy hashPinSync
         delete copy.adminPin;
         delete copy.staffPin;
         return copy;
+      }
+
+      function generateAdminRecoveryCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const arr = new Uint8Array(12);
+        if (window.crypto && crypto.getRandomValues) {
+          crypto.getRandomValues(arr);
+        } else {
+          for (let i = 0; i < 12; i++) arr[i] = Math.floor(Math.random() * 256);
+        }
+        let raw = '';
+        for (let i = 0; i < 12; i++) raw += chars[arr[i] % chars.length];
+        return 'MEA-' + raw.slice(0, 4) + '-' + raw.slice(4, 8) + '-' + raw.slice(8, 12);
+      }
+
+      function normalizeRecoveryCode(code) {
+        return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      }
+
+      function showRecoveryCodeModal(code) {
+        let modal = document.getElementById('modalRecoveryCode');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'modalRecoveryCode';
+          modal.className = 'no-print fixed inset-0 z-[1000] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4';
+          modal.innerHTML = `
+            <div class="bg-white rounded-2xl shadow-2xl border border-indigo-200 w-full max-w-sm p-5 space-y-3 text-center">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase">
+                🔑 Save Admin Recovery Code
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900">PIN Bhoolne Par Yahi Kaam Aayega</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Yeh code sirf <strong>ek baar</strong> dikh raha hai. Ise copy karke WhatsApp/Diary me safe rakh lein — bina internet ke bhi PIN reset ho jayega.
+              </p>
+              <div id="recoveryCodeDisplay" class="px-3 py-3 rounded-xl bg-indigo-50 border-2 border-dashed border-indigo-300 font-mono text-base font-extrabold tracking-widest text-indigo-950 select-all"></div>
+              <div class="flex gap-2 pt-1">
+                <button id="btnCopyRecoveryCode" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Copy Code</button>
+                <button id="btnCloseRecoveryCode" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">Maine Save Kar Liya</button>
+              </div>
+            </div>`;
+          document.body.appendChild(modal);
+          modal.querySelector('#btnCopyRecoveryCode').addEventListener('click', async () => {
+            const txt = modal.querySelector('#recoveryCodeDisplay').textContent.trim();
+            try {
+              await navigator.clipboard.writeText(txt);
+              showToast('Recovery Code copied! Safe jagah save kar lein.');
+            } catch (e) {
+              showToast('Code select karke manually copy karein.', 'info');
+            }
+          });
+          modal.querySelector('#btnCloseRecoveryCode').addEventListener('click', () => {
+            modal.classList.add('hidden');
+          });
+        }
+        modal.querySelector('#recoveryCodeDisplay').textContent = code;
+        modal.classList.remove('hidden');
       }
 
       function buildLeanBackupObject() {
@@ -4883,7 +4940,7 @@
             ctx.imageSmoothingQuality = 'high';
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             st.photo = canvas.toDataURL('image/jpeg', 0.90);
-            st.updatedAt = Date.now();
+            touchStudentField(st, 'photo');
             saveState();
             renderAll();
             showToast(`Photo updated for ${st.name || 'student'}!`);
@@ -5205,10 +5262,15 @@
             return;
           }
         }
+        let newlyGeneratedRecoveryCode = '';
         state.config.pinEnabled = pinOn;
         if (admPin) {
           state.config.adminPinHash = await hashPinStrong(admPin);
           delete state.config.adminPin;
+        }
+        if (pinOn && (admPin || !state.config.adminRecoveryHash)) {
+          newlyGeneratedRecoveryCode = generateAdminRecoveryCode();
+          state.config.adminRecoveryHash = await hashPinStrong(normalizeRecoveryCode(newlyGeneratedRecoveryCode));
         }
         const clearStfPin = Boolean(document.getElementById('chkClearStaffPin')?.checked);
         if (stfPin) {
@@ -5224,6 +5286,7 @@
         closeModal('modalSettings');
         renderAll();
         showToast('School setup saved.');
+        if (newlyGeneratedRecoveryCode) showRecoveryCodeModal(newlyGeneratedRecoveryCode);
       });
 
       // Subjects Modal
@@ -5280,10 +5343,11 @@
         openModal('modalImport');
       });
 
-      document.getElementById('csvFileInput').addEventListener('change', (e) => {
+      document.getElementById('csvFileInput').addEventListener('change', async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        if (file.name.match(/\.xlsx?$/i) && typeof XLSX !== 'undefined') {
+        if (file.name.match(/\.xlsx?$/i)) {
+          if (!(await ensureXlsxLoaded())) return;
           const reader = new FileReader();
           reader.onload = (ev) => {
             const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
@@ -5404,7 +5468,7 @@
         const st = state.students.find((s) => s.id === selectedReportStudentId);
         if (!st) return;
         st.photo = '';
-        st.updatedAt = Date.now();
+        touchStudentField(st, 'photo');
         saveState();
         renderAll();
         showToast('Photo removed.', 'info');
@@ -5421,7 +5485,7 @@
           const st = state.students.find((s) => s.id === selectedReportStudentId);
           if (!st) return;
           st[field] = e.target.value;
-          st.updatedAt = Date.now();
+          touchStudentField(st, field);
           saveState();
           const computed = computeAllResults();
           const active = computed.find((s) => s.id === selectedReportStudentId);
@@ -5524,8 +5588,8 @@
         return rows;
       }
 
-      function exportExcelWorkbook() {
-        if (typeof XLSX === 'undefined') { showToast('Excel library is loading...', 'error'); return; }
+      async function exportExcelWorkbook() {
+        if (!(await ensureXlsxLoaded())) return;
         const computed = computeAllResults().sort((a, b) => a.roll.localeCompare(b.roll, undefined, { numeric: true }));
         const subStats = computeSubjectStats(computed);
         const grandMax = state.subjects.length * (getPattern().subjectMax || 200);
@@ -6099,8 +6163,8 @@
       }
 
       // Export ALL Saved Classes into ONE Combined School Excel Workbook!
-      function exportAllClassesExcel() {
-        if (typeof XLSX === 'undefined') { showToast('Excel library is loading...', 'error'); return; }
+      async function exportAllClassesExcel() {
+        if (!(await ensureXlsxLoaded())) return;
         saveState();
         const origCls = state.config.className;
         const wb = XLSX.utils.book_new();
@@ -6250,7 +6314,8 @@
       // Complete 4-Sheet Formula-Linked Editable Master Excel Workbook:
       // Sheet 1: Students Details | Sheet 2: Marking Sheet | Sheet 3: Master Sheet | Sheet 4: Report Card (Live INDEX/MATCH!)
       async function exportCompleteMasterExcel() {
-        if (typeof XLSX === 'undefined') { showToast('Excel library is loading...', 'error'); return; }
+        if (!(await ensureXlsxLoaded())) return;
+        await ensureExcelJsLoaded();
         const pat = getPattern();
         const coList = pat.coScholastic || [];
         const sorted = [...state.students].sort((a, b) => String(a.roll).localeCompare(String(b.roll), undefined, { numeric: true }));
@@ -7317,7 +7382,7 @@
       }
 
       async function captureElementAsCanvas(el) {
-        if (typeof html2canvas === 'undefined') { showToast('Photo library is loading...', 'error'); return null; }
+        if (!(await ensureHtml2CanvasLoaded())) return null;
         const isAnalytics = el && el.id === 'analyticsCaptureArea';
         if (isAnalytics) {
           return await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false, onclone: fixHtml2CanvasTextAlignment });
@@ -7363,7 +7428,7 @@
       }
 
       async function generatePdfFromElements(elements, orientation) {
-        if (!window.jspdf || !window.jspdf.jsPDF) { showToast('PDF library is loading...', 'error'); return null; }
+        if (!(await ensureJsPdfLoaded(false))) return null;
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation, unit: 'mm', format: 'a4' });
         const pageW = pdf.internal.pageSize.getWidth();
@@ -7655,7 +7720,7 @@
       });
 
       document.getElementById('btnShareNativeExcel').addEventListener('click', async () => {
-        if (typeof XLSX === 'undefined') { showToast('Excel library loading...', 'error'); return; }
+        if (!(await ensureXlsxLoaded())) return;
         showToast('Preparing Excel (.xlsx) for WhatsApp...', 'info');
         const computed = computeAllResults().sort((a, b) => String(a.roll).localeCompare(String(b.roll), undefined, { numeric: true }));
         const headers = ['SR No', 'NIC Code', 'Roll No', 'Student Name', "Father's Name", "Mother's Name", 'DOB', ...state.subjects.map((s) => `${s.name} (${getPattern().subjectMax || 200})`), 'Grand Total', 'Max Marks', 'Percentage', 'Grade', 'Division', 'Result', 'Rank'];
@@ -8087,6 +8152,58 @@
           return false;
         }
       }
+      async function ensureXlsxLoaded() {
+        if (typeof XLSX !== 'undefined') return true;
+        try {
+          showToast('Loading Excel engine...', 'info');
+          await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js');
+          return typeof XLSX !== 'undefined';
+        } catch (err) {
+          showToast('Excel library load nahi ho payi. Internet connection check karein.', 'error');
+          return false;
+        }
+      }
+      async function ensureExcelJsLoaded() {
+        if (window.ExcelJS) return true;
+        try {
+          await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js');
+          return Boolean(window.ExcelJS);
+        } catch (err) {
+          return false;
+        }
+      }
+      async function ensureHtml2CanvasLoaded() {
+        if (typeof html2canvas !== 'undefined') return true;
+        try {
+          showToast('Loading image capture engine...', 'info');
+          await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
+          return typeof html2canvas !== 'undefined';
+        } catch (err) {
+          showToast('Image library load nahi ho payi. Internet connection check karein.', 'error');
+          return false;
+        }
+      }
+      async function ensureJsPdfLoaded(withAutoTable) {
+        try {
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            showToast('Loading PDF engine...', 'info');
+            await loadExternalScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+          }
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            showToast('PDF library load nahi ho payi. Internet connection check karein.', 'error');
+            return false;
+          }
+          if (withAutoTable && !(window.jspdf.jsPDF.API && window.jspdf.jsPDF.API.autoTable)) {
+            try {
+              await loadExternalScriptOnce('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.3/dist/jspdf.plugin.autotable.min.js');
+            } catch (e) { /* autoTable fallback handled by caller */ }
+          }
+          return true;
+        } catch (err) {
+          showToast('PDF library load nahi ho payi. Internet connection check karein.', 'error');
+          return false;
+        }
+      }
 
       async function runOcrOnSource(source, labelPrefix) {
         if (typeof Tesseract === 'undefined') {
@@ -8115,7 +8232,8 @@
 
         try {
           let extracted = '';
-          if (file.name.match(/\.(xlsx|xls|csv)$/i) && typeof XLSX !== 'undefined') {
+          if (file.name.match(/\.(xlsx|xls|csv)$/i)) {
+            if (!(await ensureXlsxLoaded())) return;
             setQuickProgress(true, 'Reading Excel / CSV marks...', 50);
             const buf = await file.arrayBuffer();
             const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
@@ -8387,6 +8505,7 @@
         }
         el.value = finalVal;
         st[el.dataset.sdField] = finalVal;
+        touchStudentField(st, el.dataset.sdField);
         if (el.dataset.sdField === 'roll') checkDuplicateRollWarning(st.roll, st.id);
         saveState();
         renderHeaderAndKpis(computeAllResults());
@@ -9179,7 +9298,7 @@
 
         try {
           if (files.length === 1 && (lower.endsWith('.xlsx') || lower.endsWith('.xls') || lower.endsWith('.csv'))) {
-            if (typeof XLSX === 'undefined') { showToast('Excel reader loading...', 'error'); return; }
+            if (!(await ensureXlsxLoaded())) return;
             setSmartProgress(true, 'Reading Excel / CSV file...', 45);
             const buf = await file.arrayBuffer();
             const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
@@ -9652,7 +9771,8 @@
 
       document.getElementById('masterExcelSyncInput').addEventListener('change', async (e) => {
         const file = e.target.files && e.target.files[0];
-        if (!file || typeof XLSX === 'undefined') return;
+        if (!file) return;
+        if (!(await ensureXlsxLoaded())) return;
         try {
           const buf = await file.arrayBuffer();
           const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
@@ -9969,6 +10089,7 @@
       document.getElementById('certRankSelect').addEventListener('change', renderCertStudio);
 
       async function captureCertElement(el) {
+        if (!(await ensureHtml2CanvasLoaded())) return null;
         const stage = document.createElement('div');
         stage.style.cssText = 'position:fixed;left:-10000px;top:0;width:1120px;background:#ffffff;padding:14px;z-index:-1;';
         stage.appendChild(el.cloneNode(true));
@@ -9996,7 +10117,7 @@
 
       document.getElementById('btnDownloadCertPdf').addEventListener('click', async () => {
         const target = document.querySelector('#certStudioPreview .cert-export-target');
-        if (!target || !window.jspdf) return;
+        if (!target || !(await ensureJsPdfLoaded(false))) return;
         showToast('Generating A4 PDF...', 'info');
         const cv = await captureCertElement(target);
         if (!cv) return;
@@ -10010,7 +10131,7 @@
       });
 
       document.getElementById('btnDownloadAll3Certs').addEventListener('click', async () => {
-        if (!certTop3.length || !window.jspdf) return;
+        if (!certTop3.length || !(await ensureJsPdfLoaded(false))) return;
         showToast(`Generating all ${certTop3.length} Merit Certificates PDF...`, 'info');
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
@@ -10049,7 +10170,7 @@
 
       document.getElementById('btnShareCertPdfWa').addEventListener('click', async () => {
         const target = document.querySelector('#certStudioPreview .cert-export-target');
-        if (!target || !window.jspdf) return;
+        if (!target || !(await ensureJsPdfLoaded(false))) return;
         showToast('Preparing PDF for WhatsApp...', 'info');
         const cv = await captureCertElement(target);
         if (!cv) return;
@@ -10330,7 +10451,7 @@
             }
           }
           st[field] = e.target.value;
-          st.updatedAt = Date.now();
+          touchStudentField(st, field);
           saveState();
           if (!showAllIdCards) {
             document.getElementById('idCardsContainer').innerHTML = `<div class="py-3 flex justify-center overflow-x-auto">${buildSingleIdCardHtml(st)}</div>`;
@@ -10339,6 +10460,7 @@
       });
 
       async function captureIdCardCanvas(el) {
+        if (!(await ensureHtml2CanvasLoaded())) return null;
         const stage = document.createElement('div');
         stage.style.cssText = 'position:fixed;left:-10000px;top:0;width:448px;background:#ffffff;padding:14px;z-index:-1;';
         stage.appendChild(el.cloneNode(true));
@@ -10368,7 +10490,8 @@
 
       document.getElementById('btnIdCardPdf').addEventListener('click', async () => {
         const cards = Array.from(document.querySelectorAll('#idCardsContainer .id-card-unit'));
-        if (!cards.length || !window.jspdf) { showToast('No ID cards available.', 'error'); return; }
+        if (!cards.length) { showToast('No ID cards available.', 'error'); return; }
+        if (!(await ensureJsPdfLoaded(false))) return;
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
         const progCard = document.getElementById('pdfProgressCard');
@@ -10448,7 +10571,8 @@
 
       document.getElementById('btnShareIdCardPdfWa').addEventListener('click', async () => {
         const cards = Array.from(document.querySelectorAll('#idCardsContainer .id-card-unit'));
-        if (!cards.length || !window.jspdf) { showToast('No ID card available to share.', 'error'); return; }
+        if (!cards.length) { showToast('No ID card available to share.', 'error'); return; }
+        if (!(await ensureJsPdfLoaded(false))) return;
         const { jsPDF } = window.jspdf;
         if (cards.length === 1) {
           showToast('Preparing ID Card PDF for WhatsApp...', 'info');
@@ -11199,6 +11323,7 @@
       });
 
       async function captureBlankSheetUnit(el) {
+        if (!(await ensureHtml2CanvasLoaded())) return null;
         const isPort = el && el.dataset && el.dataset.orient === 'portrait';
         const stageW = isPort ? 980 : 1220;
         const winW = isPort ? 1040 : 1280;
@@ -11232,7 +11357,7 @@
 
       document.getElementById('btnDownloadBlankPdf').addEventListener('click', async () => {
         const units = Array.from(document.querySelectorAll('#blankSheetPreview .blank-export-unit'));
-        if (!units.length || !window.jspdf) return;
+        if (!units.length || !(await ensureJsPdfLoaded(false))) return;
         const { jsPDF } = window.jspdf;
         const blankOrient = units[0]?.dataset?.orient === 'portrait' ? 'portrait' : 'landscape';
         const pdf = new jsPDF({ orientation: blankOrient, unit: 'mm', format: 'a4' });
@@ -11273,7 +11398,7 @@
 
       document.getElementById('btnShareBlankPdfWa').addEventListener('click', async () => {
         const units = Array.from(document.querySelectorAll('#blankSheetPreview .blank-export-unit'));
-        if (!units.length || !window.jspdf) return;
+        if (!units.length || !(await ensureJsPdfLoaded(false))) return;
         const progCard = document.getElementById('pdfProgressCard');
         const progLabel = document.getElementById('pdfProgressLabel');
         const progPct = document.getElementById('pdfProgressPct');
@@ -11619,6 +11744,7 @@
       async function captureSchoolCertUnit() {
         const unit = document.querySelector('#schoolCertPreview .school-cert-export-unit');
         if (!unit) return null;
+        if (!(await ensureHtml2CanvasLoaded())) return null;
         const stage = document.createElement('div');
         stage.style.cssText = 'position:fixed;left:-10000px;top:0;width:1120px;background:#ffffff;padding:12px;z-index:-1;';
         stage.appendChild(unit.cloneNode(true));
@@ -11650,7 +11776,7 @@
       });
 
       document.getElementById('btnScPdf').addEventListener('click', async () => {
-        if (!window.jspdf) return;
+        if (!(await ensureJsPdfLoaded(false))) return;
         showToast('Generating Certificate PDF (A4)...', 'info');
         const cv = await captureSchoolCertUnit();
         if (!cv) return;
@@ -11682,7 +11808,7 @@
       });
 
       document.getElementById('btnScWaPdf').addEventListener('click', async () => {
-        if (!window.jspdf) return;
+        if (!(await ensureJsPdfLoaded(false))) return;
         showToast('Preparing Certificate PDF for WhatsApp...', 'info');
         const cv = await captureSchoolCertUnit();
         if (!cv) return;
@@ -12046,6 +12172,14 @@
       // v29: mark-cell keys are taken from makeTermMarks() itself, so the sync merge can never drift from the real names
       // (it used to look for hyOral/hyWritten/yrOral/yrWritten, which don't exist -> blanks overwrote entered HY/Yearly marks).
       const MARK_FIELD_KEYS = Object.keys(makeTermMarks('', '', '', '', '', '', ''));
+      const PROFILE_FIELD_KEYS = ['sr', 'nic', 'roll', 'name', 'father', 'mother', 'dob', 'mobile', 'address', 'attendance', 'remark', 'remarks', 'photo', 'photoZoom', 'photoPosY'];
+      function touchStudentField(st, field) {
+        if (!st || typeof st !== 'object') return;
+        const now = Date.now();
+        if (!st._pfts || typeof st._pfts !== 'object') st._pfts = {};
+        if (field) st._pfts[field] = now;
+        st.updatedAt = now;
+      }
 
       function mergeClassDataSmart(localCls, remoteCls) {
         if (!remoteCls) return localCls;
@@ -12069,9 +12203,21 @@
           const primary = rTs > lTs ? rs : ls;
           const secondary = rTs > lTs ? ls : rs;
           const out = { ...secondary, ...primary };
-          ['sr', 'nic', 'roll', 'name', 'father', 'mother', 'dob', 'mobile', 'address', 'attendance', 'remark', 'remarks', 'photo', 'photoZoom', 'photoPosY'].forEach((f) => {
-            if (!hasVal(out[f]) && hasVal(secondary[f])) out[f] = secondary[f];
+          const lPfts = (ls._pfts && typeof ls._pfts === 'object') ? ls._pfts : {};
+          const rPfts = (rs._pfts && typeof rs._pfts === 'object') ? rs._pfts : {};
+          const mergedPfts = { ...lPfts, ...rPfts };
+          PROFILE_FIELD_KEYS.forEach((f) => {
+            const lt = Number(lPfts[f]) || 0;
+            const rt = Number(rPfts[f]) || 0;
+            if (lt !== rt) {
+              // v44: Per-field profile timestamp lets intentional clears (deleted photo/mobile/remark) win over stale remote values
+              out[f] = rt > lt ? rs[f] : ls[f];
+              mergedPfts[f] = Math.max(lt, rt);
+            } else if (!hasVal(out[f]) && hasVal(secondary[f])) {
+              out[f] = secondary[f];
+            }
           });
+          if (Object.keys(mergedPfts).length) out._pfts = mergedPfts;
           const mergedMarks = {};
           const subIds = new Set([...Object.keys(secondary.marks || {}), ...Object.keys(primary.marks || {})]);
           subIds.forEach((sid) => {
@@ -12377,17 +12523,33 @@
         } catch (e) {}
       }
 
+      const _pendingCloudPushClasses = new Set();
+      let _pendingCloudPushAll = false;
       function scheduleCloudAutoPush(clsKey) {
         const cfg = getCloudConfig();
         if (!cfg.connected || !cfg.auto) return;
+        if (clsKey) _pendingCloudPushClasses.add(String(clsKey).toUpperCase());
+        else _pendingCloudPushAll = true;
         if (!navigator.onLine) {
           updateCloudSyncBadges('Offline (Pending)', 'idle');
           return;
         }
         if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
-        cloudSyncTimer = setTimeout(() => {
+        cloudSyncTimer = setTimeout(async () => {
           cloudSyncTimer = null;
-          cloudPushAllOrClass(clsKey, true);
+          if (cloudSyncBusy) {
+            scheduleCloudAutoPush(null);
+            return;
+          }
+          const pushAll = _pendingCloudPushAll || _pendingCloudPushClasses.size > 1;
+          const queued = Array.from(_pendingCloudPushClasses);
+          _pendingCloudPushClasses.clear();
+          _pendingCloudPushAll = false;
+          if (pushAll) {
+            await cloudPushAllOrClass(null, true);
+          } else if (queued.length === 1) {
+            await cloudPushAllOrClass(queued[0], true);
+          }
         }, 2000);
       }
 
@@ -12577,12 +12739,24 @@
         document.getElementById('forgotPinBox').classList.toggle('hidden');
       });
 
-      document.getElementById('btnResetPinBySecret').addEventListener('click', () => {
-        const enteredSecret = (document.getElementById('forgotSecretInput').value || '').trim().toUpperCase();
+      document.getElementById('btnGenRecoveryCode')?.addEventListener('click', async () => {
+        if (!requireAdminAccess('generate a new Recovery Code')) return;
+        const code = generateAdminRecoveryCode();
+        state.config.adminRecoveryHash = await hashPinStrong(normalizeRecoveryCode(code));
+        state.config.updatedAt = Date.now();
+        saveState();
+        showRecoveryCodeModal(code);
+      });
+
+      document.getElementById('btnResetPinBySecret').addEventListener('click', async () => {
+        const rawInput = (document.getElementById('forgotSecretInput').value || '').trim();
+        const enteredSecret = rawInput.toUpperCase();
+        const normRecovery = normalizeRecoveryCode(rawInput);
         const cfg = getCloudConfig();
         const validSecret = (cfg.key || '').trim().toUpperCase();
-        if (!validSecret) {
-          showToast('Cloud Secret Code is not configured on this device. Contact Admin.', 'error');
+        const hasRecoveryHash = Boolean(state.config && state.config.adminRecoveryHash);
+        if (!validSecret && !hasRecoveryHash) {
+          showToast('Recovery Code ya Cloud Secret Code set nahi hai. Admin se contact karein.', 'error');
           return;
         }
         const resetWaitMs = pinResetThrottle.remainingMs();
@@ -12590,16 +12764,25 @@
           showToast('Bahut zyada galat try. ' + pinWaitText(resetWaitMs) + ' baad dobara try karein.', 'error');
           return;
         }
-        if (enteredSecret && enteredSecret === validSecret) {
+        let matched = false;
+        if (hasRecoveryHash && normRecovery) {
+          const recRes = await matchPin(normRecovery, '', state.config.adminRecoveryHash);
+          if (recRes && recRes.ok) matched = true;
+        }
+        if (!matched && validSecret && enteredSecret && pinSafeEqual(enteredSecret, validSecret)) {
+          matched = true;
+        }
+        if (matched) {
           pinResetThrottle.clear();
           state.config.pinEnabled = false;
           setUnlockedRole('admin');
           saveState();
           applyPinLockUI();
-          showToast('PIN Lock reset! You can set a new PIN in Setup anytime.');
+          document.getElementById('forgotSecretInput').value = '';
+          showToast('PIN Lock reset! Setup me jakar naya Admin PIN set kar lein.');
         } else {
           const rf = pinResetThrottle.fail();
-          showToast(rf.waitMs > 0 ? 'Secret Code match nahi hua! ' + pinWaitText(rf.waitMs) + ' baad dobara try karein.' : 'Secret Code match nahi hua!', 'error');
+          showToast(rf.waitMs > 0 ? 'Code match nahi hua! ' + pinWaitText(rf.waitMs) + ' baad dobara try karein.' : 'Recovery / Secret Code match nahi hua!', 'error');
         }
       });
 
@@ -12876,6 +13059,7 @@
         const st = state.students.find((s) => s.id === inp.dataset.pwaPhoneId);
         if (!st) return;
         st.mobile = inp.value.trim();
+        touchStudentField(st, 'mobile');
         saveState();
         renderParentWaListModal();
       });
@@ -13310,7 +13494,7 @@
         Object.values(classesCopy).forEach((c) => {
           if (c && Array.isArray(c.students)) {
             totalSt += c.students.length;
-            c.students.forEach((s) => { s.photo = ''; });
+            c.students.forEach((s) => { s.photo = ''; touchStudentField(s, 'photo'); });
           }
         });
         state.archivedSessions.unshift({
@@ -13519,7 +13703,7 @@
             if (UPPER_STUDENT_FIELDS.includes(field)) val = val.toUpperCase();
             if (field === 'attendance' && /^\d+$/.test(val) && curMaxAtt) val = `${val} / ${curMaxAtt}`;
             st[field] = val;
-            st.updatedAt = Date.now();
+            touchStudentField(st, field);
             applied++;
           }
         }
@@ -13800,10 +13984,7 @@
       }
 
       async function generateSrRegisterPdf(sheetModes) {
-        if (!window.jspdf || !window.jspdf.jsPDF) {
-          showToast('PDF library is loading...', 'error');
-          return;
-        }
+        if (!(await ensureJsPdfLoaded(true))) return;
         const entryDate = document.getElementById('srRegEntryDate').value.trim();
         const passDate = document.getElementById('srRegPassDate').value.trim();
         state.config.srEntryDate = entryDate;
@@ -13959,10 +14140,7 @@
         }
 
         // Fallback to html2canvas if autoTable plugin is unavailable offline
-        if (typeof html2canvas === 'undefined') {
-          showToast('PDF libraries are loading...', 'error');
-          return;
-        }
+        if (!(await ensureHtml2CanvasLoaded())) return;
         showToast(`Generating A4 Portrait PDF (${pageSpecs.length} page${pageSpecs.length > 1 ? 's' : ''}, 30 students/page)...`);
         const host = document.createElement('div');
         host.style.cssText = 'position:fixed;left:-99999px;top:0;width:794px;background:#ffffff;z-index:-1;';
@@ -14026,8 +14204,8 @@
         generateSrRegisterPdf([1, 2]);
       });
 
-      document.getElementById('btnDownloadSrRegisterExcel').addEventListener('click', () => {
-        if (typeof XLSX === 'undefined') { showToast('Excel library is loading...', 'error'); return; }
+      document.getElementById('btnDownloadSrRegisterExcel').addEventListener('click', async () => {
+        if (!(await ensureXlsxLoaded())) return;
         const entryDate = document.getElementById('srRegEntryDate').value.trim();
         const passDate = document.getElementById('srRegPassDate').value.trim();
         state.config.srEntryDate = entryDate;
@@ -14130,7 +14308,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.07-v43';
+      const APP_VERSION = '2026.12.07-v44';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -14609,7 +14787,8 @@
         if (!st) return;
         st.remarks = e.target.value;
         st.remark = e.target.value;
-        st.updatedAt = Date.now();
+        touchStudentField(st, 'remarks');
+        touchStudentField(st, 'remark');
         saveState();
         renderReportCards(computeAllResults());
       });
@@ -14620,7 +14799,8 @@
         if (!st) return;
         st.remarks = e.target.value;
         st.remark = e.target.value;
-        st.updatedAt = Date.now();
+        touchStudentField(st, 'remarks');
+        touchStudentField(st, 'remark');
         const inp = document.getElementById('rcRemarks');
         if (inp) inp.value = e.target.value;
         e.target.value = '';
@@ -14640,7 +14820,8 @@
         if (!st) return;
         st.photoZoom = Number(zoomVal) || 1;
         st.photoPosY = Number(posYVal);
-        st.updatedAt = Date.now();
+        touchStudentField(st, 'photoZoom');
+        touchStudentField(st, 'photoPosY');
         saveState();
         const computed = computeAllResults();
         if (rerenderTarget === 'rc') renderReportCards(computed);
