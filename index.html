@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.08-v47" />
+  <meta name="app-version" content="2026.12.08-v48" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=47" />
-  <link rel="icon" href="favicon.ico?v=47" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=47" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=47" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=47" />
+    <link rel="manifest" href="manifest.json?v=48" />
+  <link rel="icon" href="favicon.ico?v=48" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=48" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=48" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=48" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    @media screen { html[data-fontsize="lg"] { font-size: 18px; } }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -389,9 +390,10 @@
           <i data-lucide="smartphone" class="w-4 h-4"></i>
           <span>Install</span>
         </button>
+        <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v47</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v48</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -1360,8 +1362,12 @@
                 <button aria-label="Download latest data from Cloud" id="btnCloudPullNow" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition" title="Download latest data from Cloud">
                   ↓ Pull
                 </button>
+                <button aria-label="Test Cloud ETag Zero-Overwrite Lock" id="btnTestCloudLock" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold border border-amber-300 transition" title="Test Zero-Overwrite Cloud ETag Lock">
+                  🔍 Test Lock
+                </button>
               </div>
             </div>
+            <div id="cloudLockTestResult" class="hidden mt-2 text-[11px] font-bold rounded-lg px-2.5 py-1.5"></div>
             <div class="mt-2.5 pt-2.5 border-t border-sky-200/80 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-[11px] font-bold text-sky-900">Weekly Cloud Snapshots (Last 4 Auto-Saved)</span>
@@ -2423,6 +2429,9 @@
           <option value="exam">Exam Schedule / Admit Reminder</option>
           <option value="doc_ready">Certificate / ID Card Ready Notice</option>
         </select>
+        <button id="btnExportClassVcf" type="button" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition shrink-0" title="Export Class Parent Contacts (.vcf) for 1-Tap Phone & WhatsApp Group Import">
+          📇 Contacts (.vcf)
+        </button>
       </div>
       <div class="flex-1 overflow-y-auto p-3 sm:p-4">
         <div class="overflow-x-auto">
@@ -9805,7 +9814,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => {
+        reader.onload = async () => {
           try {
             const parsed = JSON.parse(String(reader.result || ''));
             if (!parsed || !parsed.config || (!Array.isArray(parsed.students) && !parsed.classStore)) {
@@ -12406,6 +12415,17 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           PROFILE_FIELD_KEYS.forEach((f) => {
             const lt = Number(lPfts[f]) || 0;
             const rt = Number(rPfts[f]) || 0;
+            if (f === 'photo') {
+              // v48: Separated Cloud Photo Sync — if remote stripped photo but _photoRev matches local photo, keep local photo intact!
+              const lRev = Number(ls._photoRev) || 0;
+              const rRev = Number(rs._photoRev) || 0;
+              if (!rs.photo && rRev > 0 && ls.photo && rRev === lRev) {
+                out.photo = ls.photo;
+                out._photoRev = lRev;
+                mergedPfts.photo = Math.max(lt, rt);
+                return;
+              }
+            }
             if (lt !== rt) {
               // v44: Per-field profile timestamp lets intentional clears (deleted photo/mobile/remark) win over stale remote values
               out[f] = rt > lt ? rs[f] : ls[f];
@@ -12565,6 +12585,89 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
           // Uses shared mergeClassDataSmart() for subject-level + tombstone merging
 
+          const PHOTO_REV_MAP_KEY = 'mayurakshi_cloud_photo_rev_v1';
+          const readPhotoRevMap = () => { try { return JSON.parse(localStorage.getItem(PHOTO_REV_MAP_KEY) || '{}') || {}; } catch (e) { return {}; } };
+          const writePhotoRevMap = (m) => { try { localStorage.setItem(PHOTO_REV_MAP_KEY, JSON.stringify(m)); } catch (e) {} };
+          const stripClassPhotosForCloud = (clsObj) => {
+            if (!clsObj || !Array.isArray(clsObj.students)) return clsObj;
+            return {
+              ...clsObj,
+              students: clsObj.students.map((st) => {
+                if (!st || typeof st !== 'object') return st;
+                const copy = { ...st };
+                if (copy.photo && typeof copy.photo === 'string' && copy.photo.length > 64) {
+                  const rev = Number(copy._photoRev) || (copy._pfts && Number(copy._pfts.photo)) || Number(copy.updatedAt) || syncedNow();
+                  st._photoRev = rev;
+                  copy._photoRev = rev;
+                  copy.photo = '';
+                } else if (!copy.photo) {
+                  copy._photoRev = 0;
+                  st._photoRev = 0;
+                }
+                return copy;
+              })
+            };
+          };
+          const preserveLocalPhotosBeforeMerge = (localCls, remCls) => {
+            if (!localCls || !Array.isArray(localCls.students) || !remCls || !Array.isArray(remCls.students)) return remCls;
+            const localById = new Map(localCls.students.map((s) => [s.id, s]));
+            return {
+              ...remCls,
+              students: remCls.students.map((rs) => {
+                if (!rs || rs.photo) return rs;
+                const ls = localById.get(rs.id);
+                if (ls && ls.photo && rs._photoRev && rs._photoRev === ls._photoRev) {
+                  return { ...rs, photo: ls.photo };
+                }
+                return rs;
+              })
+            };
+          };
+          const syncClassPhotosSeparate = async (clsKeysList) => {
+            const revMap = readPhotoRevMap();
+            let revChanged = false;
+            let pulledAny = false;
+            for (const ck of clsKeysList) {
+              const cls = state.classStore[ck];
+              if (!cls || !Array.isArray(cls.students)) continue;
+              for (const st of cls.students) {
+                if (!st || !st.id) continue;
+                const pid = String(st.id).replace(/[^a-zA-Z0-9_-]/g, '_');
+                const pUrl = `${base}/photos/${encodeURIComponent(pid)}.json`;
+                if (st.photo && st.photo.length > 64) {
+                  const rev = Number(st._photoRev) || (st._pfts && Number(st._pfts.photo)) || Number(st.updatedAt) || syncedNow();
+                  st._photoRev = rev;
+                  if (revMap[pid] !== rev) {
+                    try {
+                      const pr = await fbFetch(pUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: st.photo, updatedAt: rev }) });
+                      if (pr && pr.ok) { revMap[pid] = rev; revChanged = true; }
+                    } catch (e) {}
+                  }
+                } else if (st._photoRev && Number(st._photoRev) > 0) {
+                  try {
+                    const pr = await fbFetch(pUrl);
+                    if (pr && pr.ok) {
+                      const pd = await pr.json().catch(() => null);
+                      if (pd && pd.data && typeof pd.data === 'string' && pd.data.startsWith('data:image/')) {
+                        st.photo = pd.data;
+                        revMap[pid] = Number(st._photoRev);
+                        revChanged = true;
+                        pulledAny = true;
+                      }
+                    }
+                  } catch (e) {}
+                } else if (st._photoRev === 0 && revMap[pid]) {
+                  try {
+                    const pr = await fbFetch(pUrl, { method: 'DELETE' });
+                    if (pr && pr.ok) { delete revMap[pid]; revChanged = true; }
+                  } catch (e) {}
+                }
+              }
+            }
+            if (revChanged) writePhotoRevMap(revMap);
+            return pulledAny;
+          };
+
           const keysToPush = onlyClsKey ? [onlyClsKey] : Object.keys(state.classStore);
           for (const ck of keysToPush) {
             if (!state.classStore[ck]) continue;
@@ -12581,7 +12684,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
                   if (remEntry && remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID && (attempt > 0 || remEntry.updatedAt > cloudLastSyncedTs)) {
                     const remCls = typeof remEntry.json === 'string' ? JSON.parse(remEntry.json) : remEntry.data;
                     if (remCls && Array.isArray(remCls.students)) {
-                      state.classStore[ck] = mergeClassDataSmart(state.classStore[ck], remCls);
+                      state.classStore[ck] = mergeClassDataSmart(state.classStore[ck], preserveLocalPhotosBeforeMerge(state.classStore[ck], remCls));
                       if (ck === activeCls) state.students = state.classStore[ck].students;
                       mergedFromRemoteCount++;
                     }
@@ -12592,10 +12695,11 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
               state.classStore[ck].updatedAt = clsTs;
               const putHeaders = { 'Content-Type': 'application/json' };
               if (remoteEtag) putHeaders['If-Match'] = remoteEtag;
+              const lightCls = stripClassPhotosForCloud(state.classStore[ck]);
               const cRes = await fbFetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
                 method: 'PUT',
                 headers: putHeaders,
-                body: JSON.stringify({ rawKey: ck, updatedAt: clsTs, updatedBy: CLOUD_DEVICE_ID, json: JSON.stringify(state.classStore[ck]) })
+                body: JSON.stringify({ rawKey: ck, updatedAt: clsTs, updatedBy: CLOUD_DEVICE_ID, json: JSON.stringify(lightCls) })
               });
               if (cRes.status === 412 && attempt < 2) {
                 // Concurrent write detected by Firebase ETag — retry with fresh remote merge!
@@ -12605,6 +12709,8 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
               pushedOk = true;
             }
           }
+          const pulledPhotos = await syncClassPhotosSeparate(keysToPush);
+          if (pulledPhotos) mergedFromRemoteCount++;
 
           const classTimestamps = {};
           Object.keys(state.classStore).forEach((k) => {
@@ -12703,10 +12809,41 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             }
           }
 
+          // Pull any newly updated remote student photos stored under /photos/<id>.json
+          try {
+            const revMap = (() => { try { return JSON.parse(localStorage.getItem('mayurakshi_cloud_photo_rev_v1') || '{}') || {}; } catch (e) { return {}; } })();
+            let revDirty = false;
+            for (const clsObj of Object.values(state.classStore || {})) {
+              if (!clsObj || !Array.isArray(clsObj.students)) continue;
+              for (const st of clsObj.students) {
+                if (!st || !st.id || st.photo || !st._photoRev || Number(st._photoRev) <= 0) continue;
+                const pid = String(st.id).replace(/[^a-zA-Z0-9_-]/g, '_');
+                try {
+                  const pr = await fbFetch(`${base}/photos/${encodeURIComponent(pid)}.json`);
+                  if (pr && pr.ok) {
+                    const pd = await pr.json().catch(() => null);
+                    if (pd && pd.data && typeof pd.data === 'string' && pd.data.startsWith('data:image/')) {
+                      st.photo = pd.data;
+                      revMap[pid] = Number(st._photoRev);
+                      revDirty = true;
+                    }
+                  }
+                } catch (e) {}
+              }
+            }
+            if (revDirty) { try { localStorage.setItem('mayurakshi_cloud_photo_rev_v1', JSON.stringify(revMap)); } catch (e) {} }
+          } catch (e) {}
+
           cloudLastSyncedTs = meta.updatedAt;
           normalizeAllStudentsUpper();
           saveToIndexedDB(state);
-          renderAll();
+          // Background Typing-Guard: never steal cursor focus or wipe an open modal during silent pull
+          const activeEl = document.activeElement;
+          const isTypingNow = Boolean(activeEl && /^(INPUT|TEXTAREA|SELECT)$/.test(activeEl.tagName));
+          const anyModalOpen = Boolean(document.querySelector('[role="dialog"]:not(.hidden)'));
+          if (!silent || (!isTypingNow && !anyModalOpen)) {
+            renderAll();
+          }
           applyPinLockUI();
           updateCloudSyncBadges('Synced ✓', 'ok');
           if (!silent) showToast('Smart Sync complete — latest data loaded from Cloud!');
@@ -13252,6 +13389,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
                   class="w-32 text-center px-2 py-1 text-xs font-semibold border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-emerald-500" />
               </td>
               <td class="py-2 px-3 text-right whitespace-nowrap">
+                ${ph ? `<a href="tel:+${ph}" class="inline-flex items-center px-2 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 text-xs font-bold mr-1" title="Call +${ph}">📞</a>` : ''}
                 <button type="button" data-pwa-send-text="${escapeHtml(st.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition mr-1">
                   ${ph ? 'WhatsApp Text' : 'Send (No No.)'}
                 </button>
@@ -14528,7 +14666,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.08-v47';
+      const APP_VERSION = '2026.12.08-v48';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -14662,6 +14800,101 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           }
         });
       })();
+
+      // ==================== v48: PERSISTENT STORAGE + A+ FONT + TEST CLOUD LOCK + .VCF EXPORT ====================
+      try {
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      } catch (e) {}
+
+      (function initLargeFontToggle() {
+        try {
+          if (localStorage.getItem('mayurakshi_fontsize_v1') === 'lg') {
+            document.documentElement.dataset.fontsize = 'lg';
+          }
+        } catch (e) {}
+        document.getElementById('btnToggleLargeFont')?.addEventListener('click', () => {
+          const next = document.documentElement.dataset.fontsize === 'lg' ? 'md' : 'lg';
+          document.documentElement.dataset.fontsize = next;
+          try { localStorage.setItem('mayurakshi_fontsize_v1', next); } catch (e) {}
+          showToast(next === 'lg' ? '🔎 Large Text (A+) ON' : '🔤 Normal Text Size ON', 'info');
+        });
+      })();
+
+      document.getElementById('btnTestCloudLock')?.addEventListener('click', async () => {
+        const cfg = getCloudConfig();
+        const box = document.getElementById('cloudLockTestResult');
+        if (!cfg.url || !cfg.key) {
+          showToast('Pehle Cloud URL aur Secret Code save karein.', 'error');
+          return;
+        }
+        showToast('🔍 Zero-Overwrite ETag Lock test ho raha hai...', 'info');
+        const t0 = Date.now();
+        try {
+          const activeCls = (state.config.className || 'SIXTH').toUpperCase();
+          const testUrl = `${cfg.url}/mayurakshi_sync/${cfg.key}/classes/${safeCloudKey(activeCls)}.json`;
+          const res = await fbFetch(testUrl, { headers: { 'X-Firebase-ETag': 'true' } });
+          if (!res.ok) {
+            const msg = `❌ Cloud Test failed (HTTP ${res.status}). Cloud Account Login check karein.`;
+            if (box) { box.textContent = msg; box.className = 'mt-2 text-[11px] font-bold rounded-lg px-2.5 py-1.5 bg-rose-50 text-rose-800 border border-rose-200'; }
+            showToast(msg, 'error');
+            return;
+          }
+          const etag = res.headers.get('etag');
+          const txt = await res.text();
+          const kb = Math.max(1, Math.round(txt.length / 1024));
+          const ms = Date.now() - t0;
+          const msg = etag
+            ? `✅ Zero-Overwrite ETag Lock ACTIVE! (${ms}ms • Class ${activeCls}: ${kb} KB)`
+            : `⚠️ ETag header blocked — Smart Merge active (${ms}ms • ${kb} KB)`;
+          if (box) {
+            box.textContent = msg;
+            box.className = etag
+              ? 'mt-2 text-[11px] font-bold rounded-lg px-2.5 py-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200'
+              : 'mt-2 text-[11px] font-bold rounded-lg px-2.5 py-1.5 bg-amber-50 text-amber-900 border border-amber-200';
+          }
+          showToast(msg, etag ? 'success' : 'info');
+        } catch (err) {
+          showToast('Cloud Lock test offline ya fail hua.', 'error');
+        }
+      });
+
+      document.getElementById('btnExportClassVcf')?.addEventListener('click', () => {
+        const clsName = String(state.config.className || 'CLASS').toUpperCase();
+        const tag = clsName.replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'CLS';
+        const escVcf = (s) => String(s || '').replace(/[
+;,\]/g, ' ').trim();
+        const valid = (state.students || []).filter((st) => cleanIndianPhoneForWa(st.mobile));
+        if (!valid.length) {
+          showToast('Is class mein valid 10-digit mobile number wale students nahi mile.', 'error');
+          return;
+        }
+        const cards = valid.map((st) => {
+          const ph = cleanIndianPhoneForWa(st.mobile);
+          const rl = st.roll ? `${st.roll} ` : '';
+          return [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            `FN:${escVcf(`${tag} ${rl}${st.name}`)}`,
+            `N:${escVcf(st.name)};${escVcf(`${tag} ${rl}`.trim())};;;`,
+            `TEL;TYPE=CELL:+${ph}`,
+            `NOTE:${escVcf(`Father: ${st.father || '-'} | Class: ${clsName} | ${state.config.schoolName}`)}`,
+            'END:VCARD'
+          ].join('
+');
+        });
+        const blob = new Blob([cards.join('
+') + '
+'], { type: 'text/vcard;charset=utf-8;' });
+        const a = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        a.href = url;
+        a.download = `Mayurakshi_Contacts_${clsName.replace(/[^A-Z0-9]+/g, '_')}.vcf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast(`📇 ${valid.length} Contacts (.vcf) download ho gaye! Phone me tap karke Import karein, phir WhatsApp Group me "${tag}" search karein.`);
+      });
 
       // v29: the update check used to download the whole index.html (~1.6 MB) every 10 min / on focus.
       // The version tag sits in the first few hundred bytes, so read just that and cancel the download.
