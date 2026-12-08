@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.08-v48';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.08-v49';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
 
 self.addEventListener('install', (e) => {

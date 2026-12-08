@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.08-v48" />
+  <meta name="app-version" content="2026.12.08-v49" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=48" />
-  <link rel="icon" href="favicon.ico?v=48" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=48" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=48" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=48" />
+    <link rel="manifest" href="manifest.json?v=49" />
+  <link rel="icon" href="favicon.ico?v=49" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=49" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=49" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=49" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v48</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v49</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -14666,7 +14666,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.08-v48';
+      const APP_VERSION = '2026.12.08-v49';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -14861,8 +14861,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       document.getElementById('btnExportClassVcf')?.addEventListener('click', () => {
         const clsName = String(state.config.className || 'CLASS').toUpperCase();
         const tag = clsName.replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'CLS';
-        const escVcf = (s) => String(s || '').replace(/[
-;,\]/g, ' ').trim();
+        const escVcf = (s) => String(s || '').replace(/[\r\n;,\\]/g, ' ').trim();
         const valid = (state.students || []).filter((st) => cleanIndianPhoneForWa(st.mobile));
         if (!valid.length) {
           showToast('Is class mein valid 10-digit mobile number wale students nahi mile.', 'error');
@@ -14879,12 +14878,9 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             `TEL;TYPE=CELL:+${ph}`,
             `NOTE:${escVcf(`Father: ${st.father || '-'} | Class: ${clsName} | ${state.config.schoolName}`)}`,
             'END:VCARD'
-          ].join('
-');
+          ].join('\r\n');
         });
-        const blob = new Blob([cards.join('
-') + '
-'], { type: 'text/vcard;charset=utf-8;' });
+        const blob = new Blob([cards.join('\r\n') + '\r\n'], { type: 'text/vcard;charset=utf-8;' });
         const a = document.createElement('a');
         const url = URL.createObjectURL(blob);
         a.href = url;
