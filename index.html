@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.08-v45" />
+  <meta name="app-version" content="2026.12.08-v47" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=45" />
-  <link rel="icon" href="favicon.ico?v=45" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=45" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=45" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=45" />
+    <link rel="manifest" href="manifest.json?v=47" />
+  <link rel="icon" href="favicon.ico?v=47" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=47" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=47" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=47" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -385,9 +385,13 @@
         <button aria-label="Lock App Now" id="btnLockAppNow" class="hidden whitespace-nowrap px-2.5 py-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold flex items-center gap-1 transition" title="Lock App Now">
           <i data-lucide="lock" class="w-4 h-4"></i>
         </button>
+        <button aria-label="Install App on Phone or PC" id="btnInstallPwa" class="hidden whitespace-nowrap px-2.5 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="1-Tap Install App (Play Store jaisa)">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span>Install</span>
+        </button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v45</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v47</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -1523,6 +1527,16 @@
             <div><span class="text-emerald-700 font-semibold block">Photos</span><strong id="healthPhotosTxt">—</strong></div>
             <div><span class="text-emerald-700 font-semibold block">Offline Cache</span><strong id="healthSwTxt">Checking...</strong></div>
             <div><span class="text-emerald-700 font-semibold block">Cloud Sync</span><strong id="healthCloudTxt">—</strong></div>
+          </div>
+          <!-- Auto Safety Snapshot 1-Click Rollback -->
+          <div id="safetySnapshotBox" class="mt-2.5 p-2.5 rounded-xl bg-amber-50/80 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-amber-950">
+            <div class="min-w-0">
+              <div class="font-extrabold">🛡️ Auto Safety Snapshot (1-Click Rollback)</div>
+              <div id="safetySnapMetaTxt" class="text-amber-800/90 truncate">Promote, Restore ya Master Excel Sync se pehle auto-save hoga.</div>
+            </div>
+            <button id="btnRollbackSafetySnapshot" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] shrink-0 transition">
+              ↩️ Rollback
+            </button>
           </div>
         </div>
       </div>
@@ -3440,13 +3454,135 @@
         if (st.dob) st.dob = formatDobDisplay(st.dob);
         return st;
       }
-      function normalizeAllStudentsUpper() {
-        if (Array.isArray(state.students)) state.students.forEach(normalizeStudentUpper);
-        if (state.classStore && typeof state.classStore === 'object') {
-          Object.values(state.classStore).forEach((cls) => {
-            if (cls && Array.isArray(cls.students)) cls.students.forEach(normalizeStudentUpper);
+      function sanitizeAndHealStudent(st, idx) {
+        if (!st || typeof st !== 'object') return null;
+        if (!st.id) st.id = 'st_' + Date.now() + '_' + (idx || 0) + '_' + Math.random().toString(36).slice(2, 6);
+        if (!st.marks || typeof st.marks !== 'object') st.marks = {};
+        if (!st.coMarks || typeof st.coMarks !== 'object') st.coMarks = {};
+        Object.keys(st.marks).forEach((sid) => {
+          const m = st.marks[sid];
+          if (!m || typeof m !== 'object') { st.marks[sid] = {}; return; }
+          Object.keys(m).forEach((k) => {
+            if (k.startsWith('_')) return;
+            const v = m[k];
+            if (v === 'NaN' || v === 'undefined' || v === 'null' || (typeof v === 'number' && isNaN(v))) {
+              m[k] = '';
+            }
           });
+        });
+        return normalizeStudentUpper(st);
+      }
+      function sanitizeAndHealState(target) {
+        const s = target || state;
+        if (!s || typeof s !== 'object') return s;
+        if (!Array.isArray(s.students)) s.students = [];
+        s.students = s.students.map((st, idx) => sanitizeAndHealStudent(st, idx)).filter(Boolean);
+        if (!s.classStore || typeof s.classStore !== 'object') s.classStore = {};
+        Object.keys(s.classStore).forEach((ck) => {
+          const cls = s.classStore[ck];
+          if (cls && typeof cls === 'object') {
+            if (!Array.isArray(cls.students)) cls.students = [];
+            cls.students = cls.students.map((st, idx) => sanitizeAndHealStudent(st, idx)).filter(Boolean);
+          }
+        });
+        return s;
+      }
+      function normalizeAllStudentsUpper() {
+        sanitizeAndHealState(state);
+      }
+
+      // ==================== AUTO SAFETY SNAPSHOT (1-CLICK ROLLBACK IN INDEXEDDB) ====================
+      const AUTO_SNAP_META_KEY = 'mayurakshi_auto_snap_meta_v1';
+      async function saveAutoSafetySnapshot(reason) {
+        try {
+          const db = await openResultDB();
+          if (!db) return false;
+          const snapObj = buildLeanBackupObject();
+          snapObj._snapReason = String(reason || 'Bulk Action');
+          snapObj._snapSavedAt = new Date().toISOString();
+          const ok = await new Promise((resolve) => {
+            try {
+              const tx = db.transaction([IDB_STORE], 'readwrite');
+              tx.objectStore(IDB_STORE).put(snapObj, 'autoSafetySnapshot');
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            } catch (e) { resolve(false); }
+          });
+          if (ok) {
+            try {
+              localStorage.setItem(AUTO_SNAP_META_KEY, JSON.stringify({
+                reason: snapObj._snapReason,
+                savedAt: snapObj._snapSavedAt,
+                classes: Object.keys(snapObj.classStore || {}).length
+              }));
+            } catch (e) {}
+            if (typeof refreshSafetySnapshotUI === 'function') refreshSafetySnapshotUI();
+          }
+          return ok;
+        } catch (e) { return false; }
+      }
+
+      async function rollbackAutoSafetySnapshot() {
+        if (!requireAdminAccess('rollback the safety snapshot')) return;
+        const db = await openResultDB();
+        if (!db) { showToast('IndexedDB unavailable on this browser.', 'error'); return; }
+        const snap = await new Promise((resolve) => {
+          try {
+            const tx = db.transaction([IDB_STORE], 'readonly');
+            const req = tx.objectStore(IDB_STORE).get('autoSafetySnapshot');
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+        if (!snap || !snap.classStore) {
+          showToast('Abhi koi Safety Snapshot save nahi hai.', 'info');
+          return;
         }
+        const when = snap._snapSavedAt ? new Date(snap._snapSavedAt).toLocaleString() : 'Unknown time';
+        const ok = confirm(`Rollback Confirmation:
+
+Snapshot: ${snap._snapReason || 'Bulk Action'}
+Saved: ${when}
+Classes: ${Object.keys(snap.classStore).length}
+
+Kya aap is snapshot par wapas jaana chahte hain?`);
+        if (!ok) return;
+        const clsKeys = Object.keys(snap.classStore);
+        const activeKey = (snap.config && snap.config.className ? snap.config.className : clsKeys[0] || 'SIXTH').toUpperCase();
+        const chosen = snap.classStore[activeKey] || snap.classStore[clsKeys[0]];
+        state = {
+          ...state,
+          ...snap,
+          students: (chosen && Array.isArray(chosen.students)) ? chosen.students : [],
+          subjects: (chosen && Array.isArray(chosen.subjects)) ? chosen.subjects : state.subjects,
+          patternId: (chosen && chosen.patternId) || snap.patternId || state.patternId
+        };
+        delete state._snapReason;
+        delete state._snapSavedAt;
+        sanitizeAndHealState(state);
+        saveState();
+        renderAll();
+        showToast('Safety Snapshot successfully restore ho gaya!');
+      }
+
+      function refreshSafetySnapshotUI() {
+        const txt = document.getElementById('safetySnapMetaTxt');
+        const btn = document.getElementById('btnRollbackSafetySnapshot');
+        if (!txt || !btn) return;
+        try {
+          const raw = localStorage.getItem(AUTO_SNAP_META_KEY);
+          if (!raw) {
+            txt.textContent = 'Promote, Restore ya Master Excel Sync se pehle auto-save hoga.';
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            return;
+          }
+          const m = JSON.parse(raw);
+          const dt = m.savedAt ? new Date(m.savedAt).toLocaleString() : '';
+          txt.textContent = `Last Auto-Snapshot: ${m.reason || 'Action'} (${m.classes || 1} classes · ${dt})`;
+          btn.disabled = false;
+          btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        } catch (e) {}
       }
 
       window._idbHydrated = false;
@@ -9701,6 +9837,7 @@
               showToast('Restore cancelled — aapka current data safe hai.', 'info');
               return;
             }
+            await saveAutoSafetySnapshot('Before JSON Restore');
             try { localStorage.setItem('mayurakshi_pre_restore_meta', JSON.stringify({ savedAt: new Date().toISOString(), classes: Object.keys(state.classStore || {}).length })); } catch (e) {}
             const prevAdmPin = state.config && state.config.adminPin ? state.config.adminPin : '';
             const prevStfPin = state.config && state.config.staffPin ? state.config.staffPin : '';
@@ -9810,6 +9947,7 @@
         if (!file) return;
         if (!(await ensureXlsxLoaded())) return;
         try {
+          await saveAutoSafetySnapshot('Before Master Excel Sync');
           const buf = await file.arrayBuffer();
           const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
           const pat = getPattern();
@@ -10566,14 +10704,17 @@
             const row = Math.floor(slot / cols);
 
             const cv = await captureIdCardCanvas(cards[i]);
+            if (!cv) continue;
             const cardH = Math.min(86, (cv.height / cv.width) * cardW);
             const drawW = (cv.width / cv.height) * cardH;
             const x = marginX + col * (cardW + gapX) + (cardW - drawW) / 2;
             const y = marginY + row * (cardH + gapY);
 
-            pdf.addImage(cv.toDataURL('image/png'), 'PNG', x, y, drawW, cardH, undefined, 'FAST');
+            const useCompactIdJpeg = cards.length > 12;
+            const idImgData = useCompactIdJpeg ? cv.toDataURL('image/jpeg', 0.93) : cv.toDataURL('image/png');
+            pdf.addImage(idImgData, useCompactIdJpeg ? 'JPEG' : 'PNG', x, y, drawW, cardH, undefined, 'FAST');
             cv.width = 0; cv.height = 0;
-            await new Promise((r) => setTimeout(r, 20));
+            await new Promise((r) => setTimeout(r, 25));
           }
           pdf.save(`${getSafeFileBase('All_ID_Cards')}.pdf`);
           showToast(`Downloaded Batch PDF with ${cards.length} ID Cards (6 per A4 page)!`);
@@ -11414,6 +11555,7 @@
             if (progBar) progBar.style.width = `${pct}%`;
 
             const cv = await captureBlankSheetUnit(units[i]);
+            if (!cv) continue;
             if (i > 0) pdf.addPage();
             const r = Math.min((pw - 6) / cv.width, (ph - 6) / cv.height);
             const x = (pw - cv.width * r) / 2;
@@ -11452,6 +11594,7 @@
             if (progPct) progPct.textContent = `${pct}%`;
             if (progBar) progBar.style.width = `${pct}%`;
             const cv = await captureBlankSheetUnit(units[i]);
+            if (!cv) continue;
             if (i > 0) pdf.addPage();
             const r = Math.min((pw - 6) / cv.width, (ph - 6) / cv.height);
             pdf.addImage(cv.toDataURL('image/png'), 'PNG', (pw - cv.width * r) / 2, (ph - cv.height * r) / 2, cv.width * r, cv.height * r, undefined, 'FAST');
@@ -11589,6 +11732,7 @@
           return;
         }
 
+        saveAutoSafetySnapshot(`Before Promote to ${targetCls}`);
         saveState();
         if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot(`Promote to ${targetCls}`, { targetCls });
         const targetPid = CLASS_TO_PATTERN[targetCls] || 'cls_6_8';
@@ -12121,6 +12265,22 @@
         return url + (url.includes('?') ? '&' : '?') + 'auth=' + encodeURIComponent(token);
       }
 
+      window._serverClockOffsetMs = 0;
+      function syncedNow() {
+        return Date.now() + (Number(window._serverClockOffsetMs) || 0);
+      }
+      function calibrateServerClockFromResponse(res) {
+        try {
+          const hdr = res && res.headers && res.headers.get('date');
+          if (!hdr) return;
+          const srvMs = Date.parse(hdr);
+          if (!isNaN(srvMs) && srvMs > 1700000000000) {
+            const diff = srvMs - Date.now();
+            // Only apply offset if skew > 3s and within reasonable 24h range
+            window._serverClockOffsetMs = (Math.abs(diff) > 3000 && Math.abs(diff) < 86400000) ? diff : 0;
+          }
+        } catch (e) {}
+      }
       async function fbFetch(url, options) {
         const token = await getValidFirebaseIdToken();
         let res = await fetch(fbAuthedUrl(url, token), options);
@@ -12128,6 +12288,7 @@
           const fresh = await refreshFirebaseIdToken(true);
           if (fresh) res = await fetch(fbAuthedUrl(url, fresh), options);
         }
+        calibrateServerClockFromResponse(res);
         return res;
       }
 
@@ -12211,7 +12372,7 @@
       const PROFILE_FIELD_KEYS = ['sr', 'nic', 'roll', 'name', 'father', 'mother', 'dob', 'mobile', 'address', 'attendance', 'remark', 'remarks', 'photo', 'photoZoom', 'photoPosY'];
       function touchStudentField(st, field) {
         if (!st || typeof st !== 'object') return;
-        const now = Date.now();
+        const now = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         if (!st._pfts || typeof st._pfts !== 'object') st._pfts = {};
         if (field) st._pfts[field] = now;
         st.updatedAt = now;
@@ -12407,28 +12568,42 @@
           const keysToPush = onlyClsKey ? [onlyClsKey] : Object.keys(state.classStore);
           for (const ck of keysToPush) {
             if (!state.classStore[ck]) continue;
-            try {
-              const remOneRes = await fbFetch(`${base}/classes/${safeCloudKey(ck)}.json`);
-              if (remOneRes.ok) {
-                const remEntry = await remOneRes.json();
-                if (remEntry && remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID && remEntry.updatedAt > cloudLastSyncedTs) {
-                  const remCls = typeof remEntry.json === 'string' ? JSON.parse(remEntry.json) : remEntry.data;
-                  if (remCls && Array.isArray(remCls.students)) {
-                    state.classStore[ck] = mergeClassDataSmart(state.classStore[ck], remCls);
-                    if (ck === activeCls) state.students = state.classStore[ck].students;
-                    mergedFromRemoteCount++;
+            let pushedOk = false;
+            for (let attempt = 0; attempt < 3 && !pushedOk; attempt++) {
+              let remoteEtag = '';
+              try {
+                const remOneRes = await fbFetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
+                  headers: { 'X-Firebase-ETag': 'true' }
+                });
+                if (remOneRes.ok) {
+                  remoteEtag = remOneRes.headers.get('etag') || '';
+                  const remEntry = await remOneRes.json();
+                  if (remEntry && remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID && (attempt > 0 || remEntry.updatedAt > cloudLastSyncedTs)) {
+                    const remCls = typeof remEntry.json === 'string' ? JSON.parse(remEntry.json) : remEntry.data;
+                    if (remCls && Array.isArray(remCls.students)) {
+                      state.classStore[ck] = mergeClassDataSmart(state.classStore[ck], remCls);
+                      if (ck === activeCls) state.students = state.classStore[ck].students;
+                      mergedFromRemoteCount++;
+                    }
                   }
                 }
+              } catch (e) {}
+              const clsTs = Math.max(Number(state.classStore[ck].updatedAt) || 0, syncedNow());
+              state.classStore[ck].updatedAt = clsTs;
+              const putHeaders = { 'Content-Type': 'application/json' };
+              if (remoteEtag) putHeaders['If-Match'] = remoteEtag;
+              const cRes = await fbFetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
+                method: 'PUT',
+                headers: putHeaders,
+                body: JSON.stringify({ rawKey: ck, updatedAt: clsTs, updatedBy: CLOUD_DEVICE_ID, json: JSON.stringify(state.classStore[ck]) })
+              });
+              if (cRes.status === 412 && attempt < 2) {
+                // Concurrent write detected by Firebase ETag — retry with fresh remote merge!
+                continue;
               }
-            } catch (e) {}
-            const clsTs = state.classStore[ck].updatedAt || nowTs;
-            state.classStore[ck].updatedAt = clsTs;
-            const cRes = await fbFetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ rawKey: ck, updatedAt: clsTs, updatedBy: CLOUD_DEVICE_ID, json: JSON.stringify(state.classStore[ck]) })
-            });
-            if (!cRes.ok) throw new Error(`Class ${ck} HTTP ${cRes.status}`);
+              if (!cRes.ok) throw new Error(`Class ${ck} HTTP ${cRes.status}`);
+              pushedOk = true;
+            }
           }
 
           const classTimestamps = {};
@@ -14353,7 +14528,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.08-v45';
+      const APP_VERSION = '2026.12.08-v47';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -14402,6 +14577,91 @@
           if (b) b.classList.add('hidden');
         });
       }
+
+      // ==================== 1-TAP PWA INSTALL BUTTON (Android / Desktop / iOS) ====================
+      (function initPwaInstallButton() {
+        const installBtn = document.getElementById('btnInstallPwa');
+        if (!installBtn) return;
+        let deferredPrompt = null;
+        const isStandalone = () => (
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true
+        );
+        const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+
+        if (!isStandalone() && isIos()) {
+          installBtn.classList.remove('hidden');
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          if (!isStandalone()) installBtn.classList.remove('hidden');
+        });
+
+        installBtn.addEventListener('click', async () => {
+          if (deferredPrompt) {
+            try {
+              deferredPrompt.prompt();
+              const choice = await deferredPrompt.userChoice;
+              if (choice && choice.outcome === 'accepted') {
+                installBtn.classList.add('hidden');
+                showToast('App install ho raha hai! Ab Home Screen se seedha open karein.');
+              }
+            } catch (err) {
+              showToast('Chrome menu (⋮) → "Install app" se install karein.', 'info');
+            } finally {
+              deferredPrompt = null;
+            }
+          } else if (isIos()) {
+            showToast('iPhone/iPad: Safari me neeche Share (↑) → "Add to Home Screen" tap karein.', 'info');
+          } else {
+            showToast('Browser menu (⋮) → "Install app" ya "Add to Home screen" tap karein.', 'info');
+          }
+        });
+
+        window.addEventListener('appinstalled', () => {
+          deferredPrompt = null;
+          installBtn.classList.add('hidden');
+          showToast('Mayurakshi App phone me install ho gaya!');
+        });
+      })();
+
+      // ==================== GLOBAL CRASH SHIELD + ROLLBACK BUTTON WIRE ====================
+      document.getElementById('btnRollbackSafetySnapshot')?.addEventListener('click', rollbackAutoSafetySnapshot);
+      document.getElementById('btnSettings')?.addEventListener('click', () => {
+        if (typeof refreshSafetySnapshotUI === 'function') refreshSafetySnapshotUI();
+      });
+      (function initGlobalCrashShield() {
+        let lastCrashToastAt = 0;
+        const handleFault = (msg) => {
+          const clean = String(msg || 'Unexpected error').slice(0, 140);
+          try {
+            if (state && Array.isArray(state.auditLog)) {
+              state.auditLog.unshift({ ts: new Date().toISOString(), action: 'CrashShield', detail: clean });
+              if (state.auditLog.length > 250) state.auditLog.length = 250;
+            }
+          } catch (e) {}
+          const now = Date.now();
+          if (now - lastCrashToastAt > 5000) {
+            lastCrashToastAt = now;
+            if (typeof showToast === 'function') {
+              showToast('Chhota runtime error catch hua (data safe hai). Zaroorat ho to page reload karein.', 'error');
+            }
+          }
+        };
+        window.addEventListener('error', (ev) => {
+          if (ev && ev.message && !String(ev.message).includes('ResizeObserver')) {
+            handleFault(ev.message);
+          }
+        });
+        window.addEventListener('unhandledrejection', (ev) => {
+          const reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : '';
+          if (reason && !reason.includes('AbortError')) {
+            handleFault(reason);
+          }
+        });
+      })();
 
       // v29: the update check used to download the whole index.html (~1.6 MB) every 10 min / on focus.
       // The version tag sits in the first few hundred bytes, so read just that and cancel the download.
