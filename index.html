@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.07-v44" />
+  <meta name="app-version" content="2026.12.08-v45" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=44" />
-  <link rel="icon" href="favicon.ico?v=44" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=44" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=44" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=44" />
+    <link rel="manifest" href="manifest.json?v=45" />
+  <link rel="icon" href="favicon.ico?v=45" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=45" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=45" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=45" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -387,7 +387,7 @@
         </button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v43</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v45</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -3296,11 +3296,11 @@
         return dataObj;
       }
 
-      async function saveToIndexedDB(dataObj) {
+      async function saveToIndexedDB(dataObj, precomputedPayload) {
         const db = await openResultDB();
         if (!db) return false;
         const hasPhotoStore = db.objectStoreNames.contains(IDB_PHOTO_STORE);
-        const { lean, dirtyPhotos } = hasPhotoStore ? prepareLeanIdbPayload(dataObj) : { lean: dataObj, dirtyPhotos: [] };
+        const { lean, dirtyPhotos } = hasPhotoStore ? (precomputedPayload || prepareLeanIdbPayload(dataObj)) : { lean: dataObj, dirtyPhotos: [] };
         return new Promise((resolve) => {
           try {
             const stores = hasPhotoStore ? [IDB_STORE, IDB_PHOTO_STORE] : [IDB_STORE];
@@ -3389,11 +3389,55 @@
       }
 
       const UPPER_STUDENT_FIELDS = ['sr', 'nic', 'roll', 'name', 'father', 'mother', 'address'];
+      const DOB_MONTH_MAP = {
+        JAN: '01', FEB: '02', MAR: '03', APR: '04', MAY: '05', JUN: '06',
+        JUL: '07', AUG: '08', SEP: '09', SEPT: '09', OCT: '10', NOV: '11', DEC: '12'
+      };
+      function formatDobDisplay(raw) {
+        if (raw === null || raw === undefined || raw === '') return '';
+        if (raw instanceof Date && !isNaN(raw.getTime())) {
+          return `${String(raw.getUTCDate()).padStart(2, '0')}/${String(raw.getUTCMonth() + 1).padStart(2, '0')}/${raw.getUTCFullYear()}`;
+        }
+        if (typeof raw === 'number' && raw > 20000 && raw < 65000) {
+          const d = new Date(Math.round((raw - 25569) * 86400 * 1000));
+          return `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}`;
+        }
+        let s = String(raw).trim();
+        if (!s) return '';
+        // Strip ISO time part (e.g. 2015-11-13T00:00:00.000Z -> 2015-11-13)
+        s = s.replace(/T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/i, '').trim();
+        // YYYY-MM-DD / YYYY/MM/DD / YYYY.MM.DD -> DD/MM/YYYY
+        const mIso = s.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);
+        if (mIso) {
+          return `${mIso[3].padStart(2, '0')}/${mIso[2].padStart(2, '0')}/${mIso[1]}`;
+        }
+        // DD-MMM-YYYY or DD MMM YYYY -> DD/MM/YYYY
+        const mAlpha = s.match(/^(\d{1,2})[\s\/\-.]+([A-Za-z]{3,4})[\s\/\-.]+(\d{2,4})$/);
+        if (mAlpha) {
+          const mm = DOB_MONTH_MAP[mAlpha[2].toUpperCase()];
+          if (mm) {
+            let yy = mAlpha[3];
+            if (yy.length === 2) yy = (Number(yy) > 35 ? '19' : '20') + yy;
+            return `${mAlpha[1].padStart(2, '0')}/${mm}/${yy}`;
+          }
+        }
+        // DD-MM-YYYY / DD.MM.YYYY / D/M/YYYY -> DD/MM/YYYY
+        const mDmy = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+        if (mDmy) {
+          const dd = mDmy[1].padStart(2, '0');
+          const mm = mDmy[2].padStart(2, '0');
+          let yy = mDmy[3];
+          if (yy.length === 2) yy = (Number(yy) > 35 ? '19' : '20') + yy;
+          return `${dd}/${mm}/${yy}`;
+        }
+        return s;
+      }
       function normalizeStudentUpper(st) {
         if (!st || typeof st !== 'object') return st;
         UPPER_STUDENT_FIELDS.forEach((f) => {
           if (typeof st[f] === 'string') st[f] = st[f].toUpperCase();
         });
+        if (st.dob) st.dob = formatDobDisplay(st.dob);
         return st;
       }
       function normalizeAllStudentsUpper() {
@@ -3411,9 +3455,9 @@
         if (window._idbSaveTimer) {
           clearTimeout(window._idbSaveTimer);
           window._idbSaveTimer = null;
-          saveToIndexedDB(state);
-          const { lean } = prepareLeanIdbPayload(state);
-          mirrorLeanToLocalStorage(lean);
+          const payload = prepareLeanIdbPayload(state);
+          saveToIndexedDB(state, payload);
+          mirrorLeanToLocalStorage(payload.lean);
         }
       }
 
@@ -3442,11 +3486,11 @@
         if (window._idbSaveTimer) clearTimeout(window._idbSaveTimer);
         window._idbSaveTimer = setTimeout(() => {
           window._idbSaveTimer = null;
-          const { lean } = prepareLeanIdbPayload(state);
-          saveToIndexedDB(state).then((ok) => {
+          const payload = prepareLeanIdbPayload(state);
+          saveToIndexedDB(state, payload).then((ok) => {
             if (!ok) {
               try {
-                const serialized = JSON.stringify(lean);
+                const serialized = JSON.stringify(payload.lean);
                 if (serialized.length < 3500000) localStorage.setItem(STORAGE_KEY, serialized);
                 else throw new Error('Quota exceeded');
               } catch (e) {
@@ -3454,7 +3498,7 @@
               }
             }
           });
-          mirrorLeanToLocalStorage(lean);
+          mirrorLeanToLocalStorage(payload.lean);
         }, 350);
       }
 
@@ -4414,7 +4458,7 @@
                     </tr>
                     <tr>
                       <td style="border:1px solid #000000;background:#f1f5f9;padding:5px 10px 9px 10px;font-weight:800;color:#000000;text-align:center;vertical-align:middle;">DATE OF BIRTH</td>
-                      <td style="border:1px solid #000000;background:#ffffff;padding:5px 10px 9px 10px;font-weight:800;color:#000000;text-align:center;vertical-align:middle;">${escapeHtml(st.dob || '—')}</td>
+                      <td style="border:1px solid #000000;background:#ffffff;padding:5px 10px 9px 10px;font-weight:800;color:#000000;text-align:center;vertical-align:middle;">${escapeHtml(formatDobDisplay(st.dob) || '—')}</td>
                       <td style="border:1px solid #000000;background:#f1f5f9;padding:5px 10px 9px 10px;font-weight:800;color:#000000;text-align:center;vertical-align:middle;">RESULT DATE</td>
                       <td style="border:1px solid #000000;background:#ffffff;padding:5px 10px 9px 10px;font-weight:700;color:#000000;text-align:center;vertical-align:middle;">${escapeHtml(state.config.resultDate || '—')}</td>
                     </tr>
@@ -8552,15 +8596,7 @@
       }
 
       function formatExcelDateCell(val) {
-        if (val === null || val === undefined || val === '') return '';
-        if (typeof val === 'number' && val > 20000 && val < 65000) {
-          const d = new Date(Math.round((val - 25569) * 86400 * 1000));
-          const dd = String(d.getUTCDate()).padStart(2, '0');
-          const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
-          const yyyy = d.getUTCFullYear();
-          return `${dd}/${mm}/${yyyy}`;
-        }
-        return String(val).trim();
+        return formatDobDisplay(val);
       }
 
       function renderSmartDetailsPreview() {
@@ -9803,14 +9839,14 @@
                 st = { id: 'sync_' + Date.now() + '_' + r, sr, nic, roll: roll || String(601 + state.students.length), name, father, mother, dob, attendance, remark: '', photo: '', coMarks: {}, marks };
                 state.students.push(st);
               } else {
-                if (sr) st.sr = sr;
-                if (nic) st.nic = nic;
-                if (roll) st.roll = roll;
-                if (name) st.name = name;
-                if (father) st.father = father;
-                if (mother) st.mother = mother;
-                if (dob) st.dob = dob;
-                if (attendance) st.attendance = attendance;
+                if (sr) { st.sr = sr; touchStudentField(st, 'sr'); }
+                if (nic) { st.nic = nic; touchStudentField(st, 'nic'); }
+                if (roll) { st.roll = roll; touchStudentField(st, 'roll'); }
+                if (name) { st.name = name; touchStudentField(st, 'name'); }
+                if (father) { st.father = father; touchStudentField(st, 'father'); }
+                if (mother) { st.mother = mother; touchStudentField(st, 'mother'); }
+                if (dob) { st.dob = dob; touchStudentField(st, 'dob'); }
+                if (attendance) { st.attendance = attendance; touchStudentField(st, 'attendance'); }
               }
               syncedDetails++;
             }
@@ -10325,7 +10361,7 @@
                     <tr>
                       <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;">D.O.B.</td>
                       <td style="padding:4px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
-                      <td style="padding:4px 0;font-weight:800;color:#0f172a;vertical-align:top;">${escapeHtml(st.dob || '—')}</td>
+                      <td style="padding:4px 0;font-weight:800;color:#0f172a;vertical-align:top;">${escapeHtml(formatDobDisplay(st.dob) || '—')}</td>
                     </tr>
                     <tr>
                       <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;">Mobile No.</td>
@@ -11679,7 +11715,7 @@
                   </p>
                   <p style="margin:0 0 12px 0;">
                     As per the School Admission Register (Scholar Register), their Date of Birth is
-                    <strong>${escapeHtml(st.dob || '____/____/______')}</strong>,
+                    <strong>${escapeHtml(formatDobDisplay(st.dob) || '____/____/______')}</strong>,
                     S.R. No. is <strong>${escapeHtml(st.sr || '________')}</strong>${st.nic ? `, and ShalaDarpan NIC Code is <strong>${escapeHtml(st.nic)}</strong>` : ''}.
                   </p>
                   <p style="margin:0;">
@@ -12538,7 +12574,13 @@
         cloudSyncTimer = setTimeout(async () => {
           cloudSyncTimer = null;
           if (cloudSyncBusy) {
-            scheduleCloudAutoPush(null);
+            cloudSyncTimer = setTimeout(() => {
+              cloudSyncTimer = null;
+              if (_pendingCloudPushAll || _pendingCloudPushClasses.size > 0) {
+                const firstKey = _pendingCloudPushAll ? null : Array.from(_pendingCloudPushClasses)[0];
+                scheduleCloudAutoPush(firstKey);
+              }
+            }, 2000);
             return;
           }
           const pushAll = _pendingCloudPushAll || _pendingCloudPushClasses.size > 1;
@@ -13131,6 +13173,7 @@
           const m = cur.match(/^(\d+)/);
           if (m) {
             st.attendance = `${m[1]} / ${val}`;
+            touchStudentField(st, 'attendance');
             updated++;
           }
         });
@@ -13205,6 +13248,7 @@
             .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
           emptyList.forEach((st) => {
             st.roll = String(nextRoll++);
+            touchStudentField(st, 'roll');
             updated++;
           });
           if (updated === 0) {
@@ -13216,6 +13260,7 @@
           const sorted = [...state.students].sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
           sorted.forEach((st) => {
             st.roll = String(nextRoll++);
+            touchStudentField(st, 'roll');
             updated++;
           });
           state.students = sorted;
@@ -14308,7 +14353,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.07-v44';
+      const APP_VERSION = '2026.12.08-v45';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
