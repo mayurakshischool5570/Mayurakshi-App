@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.08-v49" />
+  <meta name="app-version" content="2026.12.08-v50" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=49" />
   <link rel="icon" href="favicon.ico?v=49" sizes="any" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v49</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v50</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -9785,7 +9785,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
               bctx.imageSmoothingQuality = 'high';
               bctx.drawImage(img, 0, 0, cv.width, cv.height);
               target.photo = cv.toDataURL('image/jpeg', 0.90);
-              target.updatedAt = Date.now();
+              touchStudentField(target, 'photo');
               matched++;
               resolve();
             };
@@ -12596,7 +12596,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
                 if (!st || typeof st !== 'object') return st;
                 const copy = { ...st };
                 if (copy.photo && typeof copy.photo === 'string' && copy.photo.length > 64) {
-                  const rev = Number(copy._photoRev) || (copy._pfts && Number(copy._pfts.photo)) || Number(copy.updatedAt) || syncedNow();
+                  const rev = Math.max(Number(copy._photoRev) || 0, (copy._pfts && Number(copy._pfts.photo)) || 0) || Number(copy.updatedAt) || syncedNow();
                   st._photoRev = rev;
                   copy._photoRev = rev;
                   copy.photo = '';
@@ -12635,7 +12635,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
                 const pid = String(st.id).replace(/[^a-zA-Z0-9_-]/g, '_');
                 const pUrl = `${base}/photos/${encodeURIComponent(pid)}.json`;
                 if (st.photo && st.photo.length > 64) {
-                  const rev = Number(st._photoRev) || (st._pfts && Number(st._pfts.photo)) || Number(st.updatedAt) || syncedNow();
+                  const rev = Math.max(Number(st._photoRev) || 0, (st._pfts && Number(st._pfts.photo)) || 0) || Number(st.updatedAt) || syncedNow();
                   st._photoRev = rev;
                   if (revMap[pid] !== rev) {
                     try {
@@ -14666,7 +14666,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.08-v49';
+      const APP_VERSION = '2026.12.08-v50';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
