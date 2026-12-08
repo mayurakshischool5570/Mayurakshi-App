@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v54" />
+  <meta name="app-version" content="2026.12.09-v56" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=49" />
   <link rel="icon" href="favicon.ico?v=49" sizes="any" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v54</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v56</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -979,17 +979,51 @@
             <input id="idPhotoPosY" type="range" min="0" max="100" step="5" value="15" class="w-24 accent-sky-600" />
             <button id="btnIdResetPhotoPos" type="button" class="ml-auto px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-600">Reset Photo</button>
           </div>
-          <div class="flex flex-wrap items-center gap-2 bg-white border border-indigo-200 rounded-lg px-3 py-1.5">
-            <span class="text-[11px] font-bold text-indigo-900">Card Header (All Cards):</span>
-            <span class="text-[10px] font-bold text-slate-500">Logo Size <b id="idLogoSizeVal" class="text-indigo-700">102px</b></span>
-            <input id="idLogoSize" type="range" min="64" max="140" step="2" value="102" class="w-24 accent-indigo-600" />
-            <span class="text-[10px] font-bold text-slate-500">Logo ↔ <b id="idLogoXVal" class="text-indigo-700">0</b></span>
-            <input id="idLogoOffsetX" type="range" min="-24" max="24" step="1" value="0" class="w-20 accent-indigo-600" />
-            <span class="text-[10px] font-bold text-slate-500">Logo ↕ <b id="idLogoYVal" class="text-indigo-700">0</b></span>
-            <input id="idLogoOffsetY" type="range" min="-24" max="24" step="1" value="0" class="w-20 accent-indigo-600" />
-            <span class="text-[10px] font-bold text-slate-500">School Name <b id="idSchoolScaleVal" class="text-indigo-700">100%</b></span>
-            <input id="idSchoolNameScale" type="range" min="75" max="115" step="2" value="100" class="w-20 accent-indigo-600" />
-            <button id="btnIdResetHeaderDesign" type="button" class="ml-auto px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-600">Reset Header</button>
+        </div>
+      </div>
+
+      <!-- Always-Visible Clear Logo & School Name Size/Position Controls (Works for Single, All Cards & Vector PDF) -->
+      <div id="idCardHeaderDesignerCard" class="no-print bg-indigo-50/80 border border-indigo-200 rounded-xl p-3 sm:p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-extrabold text-indigo-950">🎨 Logo &amp; School Name Size / Position (All Cards &amp; PDF)</span>
+          <button id="btnIdResetHeaderDesign" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 text-xs font-bold text-indigo-800 shadow-sm transition">↺ Reset Default</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div class="bg-white border border-indigo-200/80 rounded-lg p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">School Logo Size</span>
+              <b id="idLogoSizeVal" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">116px</b>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnLogoSizeMinus" type="button" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-indigo-100 text-indigo-900 font-black text-sm shrink-0">−</button>
+              <input id="idLogoSize" type="range" min="64" max="180" step="2" value="116" class="w-full accent-indigo-600" />
+              <button id="btnLogoSizePlus" type="button" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-indigo-100 text-indigo-900 font-black text-sm shrink-0">+</button>
+            </div>
+          </div>
+          <div class="bg-white border border-indigo-200/80 rounded-lg p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">School Name Size</span>
+              <b id="idSchoolScaleVal" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">100%</b>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnSchoolScaleMinus" type="button" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-indigo-100 text-indigo-900 font-black text-sm shrink-0">−</button>
+              <input id="idSchoolNameScale" type="range" min="75" max="130" step="2" value="100" class="w-full accent-indigo-600" />
+              <button id="btnSchoolScalePlus" type="button" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-indigo-100 text-indigo-900 font-black text-sm shrink-0">+</button>
+            </div>
+          </div>
+          <div class="bg-white border border-indigo-200/80 rounded-lg p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">Logo Left / Right (↔)</span>
+              <b id="idLogoXVal" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">0</b>
+            </div>
+            <input id="idLogoOffsetX" type="range" min="-30" max="30" step="1" value="0" class="w-full accent-indigo-600" />
+          </div>
+          <div class="bg-white border border-indigo-200/80 rounded-lg p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">Logo Up / Down (↕)</span>
+              <b id="idLogoYVal" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">0</b>
+            </div>
+            <input id="idLogoOffsetY" type="range" min="-30" max="30" step="1" value="0" class="w-full accent-indigo-600" />
           </div>
         </div>
       </div>
@@ -10517,10 +10551,10 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const idZoom = Number(st.photoZoom) || 1;
         const idPosY = (st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15;
         const idCfg = (state.config && state.config.idCardDesign) || {};
-        const idLogoPx = Math.min(140, Math.max(64, Number(idCfg.logoSize) || 102));
-        const idLogoOffX = Math.min(24, Math.max(-24, Number(idCfg.logoOffsetX) || 0));
-        const idLogoOffY = Math.min(24, Math.max(-24, Number(idCfg.logoOffsetY) || 0));
-        const idNameScalePct = Math.min(115, Math.max(75, Number(idCfg.schoolNameScale) || 100));
+        const idLogoPx = Math.min(180, Math.max(64, Number(idCfg.logoSize) || 116));
+        const idLogoOffX = Math.min(30, Math.max(-30, Number(idCfg.logoOffsetX) || 0));
+        const idLogoOffY = Math.min(30, Math.max(-30, Number(idCfg.logoOffsetY) || 0));
+        const idNameScalePct = Math.min(130, Math.max(75, Number(idCfg.schoolNameScale) || 100));
         const idNameMul = idNameScalePct / 100;
         const photoHtml = st.photo
           ? `<div style="width:100%;height:100%;overflow:hidden;"><img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center ${idPosY}%;transform:scale(${idZoom});transform-origin:center ${idPosY}%;display:block;" /></div>`
@@ -10546,7 +10580,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             <!-- School Logo + Name Block -->
             <table style="width:100%;border-collapse:collapse;padding:0 12px;">
               <tr>
-                <td style="width:${idLogoPx + 16}px;padding:2px 4px 6px 12px;vertical-align:middle;text-align:center;">
+                <td style="width:${Math.min(148, idLogoPx + 12)}px;padding:2px 4px 6px 10px;vertical-align:middle;text-align:center;overflow:visible;">
                   <img src="${SCHOOL_LOGO_SRC}" alt="School Logo" style="width:${idLogoPx}px;height:${idLogoPx}px;object-fit:contain;display:block;margin:0 auto;transform:translate(${idLogoOffX}px, ${idLogoOffY}px);" />
                 </td>
                 <td style="padding:2px 12px 6px 2px;vertical-align:middle;text-align:center;">
@@ -10670,6 +10704,21 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
         const active = computed.find((s) => s.id === selectedIdCardStudentId) || computed[0];
 
+        // Always sync Logo & School Name controls (visible in both Single & All Cards mode)
+        const idCfgUi = (state.config && state.config.idCardDesign) || {};
+        const curLogoPx = Math.min(180, Math.max(64, Number(idCfgUi.logoSize) || 116));
+        const curLogoX = Math.min(30, Math.max(-30, Number(idCfgUi.logoOffsetX) || 0));
+        const curLogoY = Math.min(30, Math.max(-30, Number(idCfgUi.logoOffsetY) || 0));
+        const curNamePct = Math.min(130, Math.max(75, Number(idCfgUi.schoolNameScale) || 100));
+        const elLogo = document.getElementById('idLogoSize'); if (elLogo) elLogo.value = String(curLogoPx);
+        const elLogoLbl = document.getElementById('idLogoSizeVal'); if (elLogoLbl) elLogoLbl.textContent = `${curLogoPx}px`;
+        const elLogoX = document.getElementById('idLogoOffsetX'); if (elLogoX) elLogoX.value = String(curLogoX);
+        const elLogoXLbl = document.getElementById('idLogoXVal'); if (elLogoXLbl) elLogoXLbl.textContent = curLogoX > 0 ? `+${curLogoX}` : String(curLogoX);
+        const elLogoY = document.getElementById('idLogoOffsetY'); if (elLogoY) elLogoY.value = String(curLogoY);
+        const elLogoYLbl = document.getElementById('idLogoYVal'); if (elLogoYLbl) elLogoYLbl.textContent = curLogoY > 0 ? `+${curLogoY}` : String(curLogoY);
+        const elName = document.getElementById('idSchoolNameScale'); if (elName) elName.value = String(curNamePct);
+        const elNameLbl = document.getElementById('idSchoolScaleVal'); if (elNameLbl) elNameLbl.textContent = `${curNamePct}%`;
+
         if (showAllIdCards) {
           editor.classList.add('hidden');
           container.innerHTML = `
@@ -10685,19 +10734,6 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           document.getElementById('idEdAddress').value = active.address || '';
           const iZoom = document.getElementById('idPhotoZoom'); if (iZoom) iZoom.value = String(Number(active.photoZoom) || 1);
           const iPos = document.getElementById('idPhotoPosY'); if (iPos) iPos.value = String((active.photoPosY !== undefined && active.photoPosY !== null && active.photoPosY !== '') ? Number(active.photoPosY) : 15);
-          const idCfgUi = (state.config && state.config.idCardDesign) || {};
-          const curLogoPx = Math.min(140, Math.max(64, Number(idCfgUi.logoSize) || 102));
-          const curLogoX = Math.min(24, Math.max(-24, Number(idCfgUi.logoOffsetX) || 0));
-          const curLogoY = Math.min(24, Math.max(-24, Number(idCfgUi.logoOffsetY) || 0));
-          const curNamePct = Math.min(115, Math.max(75, Number(idCfgUi.schoolNameScale) || 100));
-          const elLogo = document.getElementById('idLogoSize'); if (elLogo) elLogo.value = String(curLogoPx);
-          const elLogoLbl = document.getElementById('idLogoSizeVal'); if (elLogoLbl) elLogoLbl.textContent = `${curLogoPx}px`;
-          const elLogoX = document.getElementById('idLogoOffsetX'); if (elLogoX) elLogoX.value = String(curLogoX);
-          const elLogoXLbl = document.getElementById('idLogoXVal'); if (elLogoXLbl) elLogoXLbl.textContent = curLogoX > 0 ? `+${curLogoX}` : String(curLogoX);
-          const elLogoY = document.getElementById('idLogoOffsetY'); if (elLogoY) elLogoY.value = String(curLogoY);
-          const elLogoYLbl = document.getElementById('idLogoYVal'); if (elLogoYLbl) elLogoYLbl.textContent = curLogoY > 0 ? `+${curLogoY}` : String(curLogoY);
-          const elName = document.getElementById('idSchoolNameScale'); if (elName) elName.value = String(curNamePct);
-          const elNameLbl = document.getElementById('idSchoolScaleVal'); if (elNameLbl) elNameLbl.textContent = `${curNamePct}%`;
           container.innerHTML = `<div class="py-3 flex justify-center overflow-x-auto">${buildSingleIdCardHtml(active)}</div>`;
         }
         if (window.lucide) lucide.createIcons();
@@ -11345,10 +11381,10 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const pt = (cssPx) => cssPx * u * 2.83465;
 
         const idCfg = (state.config && state.config.idCardDesign) || {};
-        const idLogoPx = Math.min(140, Math.max(64, Number(idCfg.logoSize) || 102));
-        const idLogoOffX = Math.min(24, Math.max(-24, Number(idCfg.logoOffsetX) || 0));
-        const idLogoOffY = Math.min(24, Math.max(-24, Number(idCfg.logoOffsetY) || 0));
-        const idNameMul = Math.min(115, Math.max(75, Number(idCfg.schoolNameScale) || 100)) / 100;
+        const idLogoPx = Math.min(180, Math.max(64, Number(idCfg.logoSize) || 116));
+        const idLogoOffX = Math.min(30, Math.max(-30, Number(idCfg.logoOffsetX) || 0));
+        const idLogoOffY = Math.min(30, Math.max(-30, Number(idCfg.logoOffsetY) || 0));
+        const idNameMul = Math.min(130, Math.max(75, Number(idCfg.schoolNameScale) || 100)) / 100;
 
         // 1. White Card Background
         pdf.setFillColor(255, 255, 255);
@@ -11385,7 +11421,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         } catch (e) {}
 
         // 4. School Name Block (100% Vector Bold Text)
-        const titleCenterX = px(268);
+        const titleCenterX = px(268 + Math.max(0, (idLogoPx - 116) * 0.28));
         pdf.setFont('helvetica', 'bold');
         pdf.setTextColor(11, 44, 117);
         pdf.setFontSize(pt(31 * idNameMul));
@@ -12837,7 +12873,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const stId = document.getElementById('scStudentSelect').value;
         const refNo = document.getElementById('scRefNo').value;
         const issueDate = document.getElementById('scIssueDate').value;
-        const purposeText = document.getElementById('scPurpose').value;
+        const purposeText = (document.getElementById('scPurposeInput')?.value || '').trim();
         const st = getSchoolCertClassData(clsKey).find((s) => s.id === stId);
         if (st && !hasNonLatinText(st) && !hasNonLatinText(purposeText) && !hasNonLatinText(state.config)) {
           showToast('Generating Vector Certificate PDF (1000% Zoom Sharp)...', 'info');
@@ -12885,7 +12921,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const stId = document.getElementById('scStudentSelect').value;
         const refNo = document.getElementById('scRefNo').value;
         const issueDate = document.getElementById('scIssueDate').value;
-        const purposeText = document.getElementById('scPurpose').value;
+        const purposeText = (document.getElementById('scPurposeInput')?.value || '').trim();
         const st = getSchoolCertClassData(clsKey).find((s) => s.id === stId);
         const { jsPDF } = window.jspdf;
         let pdf = null;
@@ -15562,7 +15598,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v54';
+      const APP_VERSION = '2026.12.09-v56';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -16288,28 +16324,46 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       function updateIdCardHeaderDesign(logoPx, nameScalePct, logoOffX, logoOffY) {
         state.config.idCardDesign = {
-          logoSize: Math.min(140, Math.max(64, Number(logoPx) || 102)),
-          logoOffsetX: Math.min(24, Math.max(-24, Number(logoOffX) || 0)),
-          logoOffsetY: Math.min(24, Math.max(-24, Number(logoOffY) || 0)),
-          schoolNameScale: Math.min(115, Math.max(75, Number(nameScalePct) || 100))
+          logoSize: Math.min(180, Math.max(64, Number(logoPx) || 116)),
+          logoOffsetX: Math.min(30, Math.max(-30, Number(logoOffX) || 0)),
+          logoOffsetY: Math.min(30, Math.max(-30, Number(logoOffY) || 0)),
+          schoolNameScale: Math.min(130, Math.max(75, Number(nameScalePct) || 100))
         };
         state.config.updatedAt = Date.now();
         saveState();
         renderIdCardsTab(computeAllResults());
       }
 
+      function applyCurrentHeaderSliders() {
+        updateIdCardHeaderDesign(
+          document.getElementById('idLogoSize')?.value || 116,
+          document.getElementById('idSchoolNameScale')?.value || 100,
+          document.getElementById('idLogoOffsetX')?.value || 0,
+          document.getElementById('idLogoOffsetY')?.value || 0
+        );
+      }
+
       ['idLogoSize', 'idLogoOffsetX', 'idLogoOffsetY', 'idSchoolNameScale'].forEach((id) => {
-        document.getElementById(id)?.addEventListener('input', () => {
-          updateIdCardHeaderDesign(
-            document.getElementById('idLogoSize')?.value || 102,
-            document.getElementById('idSchoolNameScale')?.value || 100,
-            document.getElementById('idLogoOffsetX')?.value || 0,
-            document.getElementById('idLogoOffsetY')?.value || 0
-          );
-        });
+        document.getElementById(id)?.addEventListener('input', applyCurrentHeaderSliders);
+      });
+      document.getElementById('btnLogoSizeMinus')?.addEventListener('click', () => {
+        const el = document.getElementById('idLogoSize');
+        if (el) { el.value = String(Math.max(64, (Number(el.value) || 116) - 6)); applyCurrentHeaderSliders(); }
+      });
+      document.getElementById('btnLogoSizePlus')?.addEventListener('click', () => {
+        const el = document.getElementById('idLogoSize');
+        if (el) { el.value = String(Math.min(180, (Number(el.value) || 116) + 6)); applyCurrentHeaderSliders(); }
+      });
+      document.getElementById('btnSchoolScaleMinus')?.addEventListener('click', () => {
+        const el = document.getElementById('idSchoolNameScale');
+        if (el) { el.value = String(Math.max(75, (Number(el.value) || 100) - 4)); applyCurrentHeaderSliders(); }
+      });
+      document.getElementById('btnSchoolScalePlus')?.addEventListener('click', () => {
+        const el = document.getElementById('idSchoolNameScale');
+        if (el) { el.value = String(Math.min(130, (Number(el.value) || 100) + 4)); applyCurrentHeaderSliders(); }
       });
       document.getElementById('btnIdResetHeaderDesign')?.addEventListener('click', () => {
-        updateIdCardHeaderDesign(102, 100, 0, 0);
+        updateIdCardHeaderDesign(116, 100, 0, 0);
         showToast('ID Card logo size, position & school name reset to center.');
       });
 
