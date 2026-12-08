@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.08-v50" />
+  <meta name="app-version" content="2026.12.09-v51" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=49" />
   <link rel="icon" href="favicon.ico?v=49" sizes="any" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v50</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v51</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -10424,7 +10424,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           : `<div style="width:100%;height:100%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;color:#94a3b8;line-height:1.3;">STUDENT<br/>PHOTO</div>`;
 
         const mobileVal = (st.mobile && st.mobile.trim()) ? st.mobile.trim() : '—';
-        const addrVal = (st.address && st.address.trim()) ? st.address.trim() : 'Malwara (R), Jalore';
+        const addrVal = ((st.address && st.address.trim()) ? st.address.trim() : 'MALWARA (R), JALORE').toUpperCase();
         const barcodeVal = st.nic || st.sr || ('MEA' + (st.roll || '001'));
 
         return `
@@ -10485,40 +10485,40 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
                     ${state.config.sigPrincipal
                       ? `<img src="${safePhotoSrc(state.config.sigPrincipal)}" alt="Principal Sign" style="max-height:36px;max-width:110px;object-fit:contain;display:block;margin:0 auto;mix-blend-mode:multiply;" />`
                       : `<div style="height:28px;"></div>`}
-                    <div style="border-top:1.5px solid #334155;width:96px;margin:2px auto 0 auto;padding-top:2px;font-size:12px;font-weight:800;color:#0b2c75;">Principal</div>
+                    <div style="border-top:1.5px solid #334155;width:96px;margin:2px auto 0 auto;padding-top:2px;font-size:11.5px;font-weight:800;color:#0b2c75;letter-spacing:0.4px;">PRINCIPAL</div>
                   </div>
                 </td>
                 <td style="vertical-align:top;padding:2px 16px 0 4px;">
-                  <table style="width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.35;">
+                  <table style="width:100%;border-collapse:collapse;font-size:12px;line-height:1.35;">
                     <tr>
-                      <td style="padding:4px 0;font-weight:700;color:#334155;width:92px;vertical-align:top;white-space:nowrap;">Student Name</td>
+                      <td style="padding:4px 0;font-weight:700;color:#334155;width:98px;vertical-align:top;white-space:nowrap;font-size:11px;">STUDENT NAME</td>
                       <td style="padding:4px 4px;font-weight:800;color:#334155;width:10px;vertical-align:top;">:</td>
-                      <td style="padding:4px 0;font-weight:900;color:#1d4ed8;text-transform:uppercase;vertical-align:top;">${escapeHtml(st.name || '—')}</td>
+                      <td style="padding:4px 0;font-weight:900;color:#1d4ed8;text-transform:uppercase;vertical-align:top;">${escapeHtml(String(st.name || '—').toUpperCase())}</td>
                     </tr>
                     <tr>
-                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;">Father's Name</td>
+                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">FATHER'S NAME</td>
                       <td style="padding:4px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
-                      <td style="padding:4px 0;font-weight:800;color:#0f172a;text-transform:uppercase;vertical-align:top;">${escapeHtml(st.father || '—')}</td>
+                      <td style="padding:4px 0;font-weight:800;color:#0f172a;text-transform:uppercase;vertical-align:top;">${escapeHtml(String(st.father || '—').toUpperCase())}</td>
                     </tr>
                     <tr>
-                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;">Class</td>
+                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">CLASS</td>
                       <td style="padding:4px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
-                      <td style="padding:4px 0;font-weight:800;color:#1d4ed8;text-transform:uppercase;vertical-align:top;">${escapeHtml(state.config.className)}</td>
+                      <td style="padding:4px 0;font-weight:800;color:#1d4ed8;text-transform:uppercase;vertical-align:top;">${escapeHtml(String(state.config.className || '').toUpperCase())}</td>
                     </tr>
                     <tr>
-                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;">D.O.B.</td>
+                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">D.O.B.</td>
                       <td style="padding:4px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
                       <td style="padding:4px 0;font-weight:800;color:#0f172a;vertical-align:top;">${escapeHtml(formatDobDisplay(st.dob) || '—')}</td>
                     </tr>
                     <tr>
-                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;">Mobile No.</td>
+                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">MOBILE NO.</td>
                       <td style="padding:4px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
                       <td style="padding:4px 0;font-weight:800;color:#0f172a;vertical-align:top;">${escapeHtml(mobileVal)}</td>
                     </tr>
                     <tr>
-                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;">Address</td>
+                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">ADDRESS</td>
                       <td style="padding:4px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
-                      <td style="padding:4px 0;font-weight:700;color:#0f172a;vertical-align:top;">${escapeHtml(addrVal)}</td>
+                      <td style="padding:4px 0;font-weight:700;color:#0f172a;text-transform:uppercase;vertical-align:top;">${escapeHtml(addrVal)}</td>
                     </tr>
                   </table>
                 </td>
@@ -10538,7 +10538,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
                 </div>
               </div>
               <div style="position:relative;z-index:2;background:#0b2c75;color:#ffffff;text-align:center;font-size:13.5px;font-weight:800;letter-spacing:0.8px;padding:7px 12px 10px 12px;">
-                <span style="color:#f97316;">★</span>&nbsp;&nbsp; Learn &nbsp;<span style="color:#f97316;">|</span>&nbsp; Grow &nbsp;<span style="color:#f97316;">|</span>&nbsp; Succeed &nbsp;&nbsp;<span style="color:#f97316;">★</span>
+                <span style="color:#f97316;">★</span>&nbsp;&nbsp; LEARN &nbsp;<span style="color:#f97316;">|</span>&nbsp; GROW &nbsp;<span style="color:#f97316;">|</span>&nbsp; SUCCEED &nbsp;&nbsp;<span style="color:#f97316;">★</span>
               </div>
             </div>
           </div>
@@ -10642,15 +10642,42 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         });
       });
 
-      async function captureIdCardCanvas(el) {
+      async function acquireScreenWakeLock() {
+        try {
+          if (navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
+            return await navigator.wakeLock.request('screen');
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      async function captureIdCardCanvas(el, opts = {}) {
         if (!(await ensureHtml2CanvasLoaded())) return null;
+        const isBatch = Boolean(opts && opts.batch);
+        const renderScale = opts && opts.scale ? opts.scale : (isBatch ? 2.5 : 3);
         const stage = document.createElement('div');
         stage.style.cssText = 'position:fixed;left:-10000px;top:0;width:448px;background:#ffffff;padding:14px;z-index:-1;';
         stage.appendChild(el.cloneNode(true));
         document.body.appendChild(stage);
-        await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 50)));
+        await new Promise((r) => setTimeout(r, isBatch ? 8 : 25));
         try {
-          return await html2canvas(stage, { scale: 4, width: stage.scrollWidth, height: stage.scrollHeight, backgroundColor: '#ffffff', useCORS: true, logging: false, onclone: fixHtml2CanvasTextAlignment });
+          return await html2canvas(stage, {
+            scale: renderScale,
+            width: stage.scrollWidth,
+            height: stage.scrollHeight,
+            backgroundColor: '#ffffff',
+            useCORS: true,
+            logging: false,
+            ignoreElements: (node) => {
+              if (!node || node === stage || node === document.body || node === document.documentElement) return false;
+              const tag = node.tagName;
+              if (tag === 'HEAD' || tag === 'STYLE' || tag === 'LINK') return false;
+              if (stage.contains(node)) return false;
+              if (node.parentElement === document.body) return true;
+              return false;
+            },
+            onclone: fixHtml2CanvasTextAlignment
+          });
         } finally {
           stage.remove();
         }
@@ -10694,16 +10721,17 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           return;
         }
 
-        // Batch A4 Print Sheet: 6 ID Cards per A4 Portrait page (2 cols x 3 rows) with dashed cutting guide!
+        // Batch A4 Print Sheet: 6 ID Cards per A4 Portrait page (2 cols x 3 rows) — v51 Fast 330 DPI Print-Shop Mode + Wake Lock
         if (progCard) progCard.classList.remove('hidden');
+        const wakeLock = await acquireScreenWakeLock();
         try {
           const cols = 2, rowsPerPage = 3, perPage = cols * rowsPerPage;
           const cardW = 86;
           const marginX = 14, marginY = 10, gapX = 10, gapY = 8;
 
           for (let i = 0; i < cards.length; i++) {
-            const pct = Math.round((i / cards.length) * 100);
-            if (progLabel) progLabel.textContent = `Rendering ID Card ${i + 1} / ${cards.length}...`;
+            const pct = Math.round(((i + 1) / cards.length) * 100);
+            if (progLabel) progLabel.textContent = `Rendering ID Card ${i + 1} / ${cards.length} (330 DPI Print Quality)...`;
             if (progPct) progPct.textContent = `${pct}%`;
             if (progBar) progBar.style.width = `${pct}%`;
 
@@ -10712,22 +10740,22 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             const col = slot % cols;
             const row = Math.floor(slot / cols);
 
-            const cv = await captureIdCardCanvas(cards[i]);
+            const cv = await captureIdCardCanvas(cards[i], { batch: true });
             if (!cv) continue;
             const cardH = Math.min(86, (cv.height / cv.width) * cardW);
             const drawW = (cv.width / cv.height) * cardH;
             const x = marginX + col * (cardW + gapX) + (cardW - drawW) / 2;
             const y = marginY + row * (cardH + gapY);
 
-            const useCompactIdJpeg = cards.length > 12;
-            const idImgData = useCompactIdJpeg ? cv.toDataURL('image/jpeg', 0.93) : cv.toDataURL('image/png');
-            pdf.addImage(idImgData, useCompactIdJpeg ? 'JPEG' : 'PNG', x, y, drawW, cardH, undefined, 'FAST');
+            const idImgData = cv.toDataURL('image/jpeg', 0.95);
+            pdf.addImage(idImgData, 'JPEG', x, y, drawW, cardH, undefined, 'FAST');
             cv.width = 0; cv.height = 0;
-            await new Promise((r) => setTimeout(r, 25));
+            await new Promise((r) => setTimeout(r, 5));
           }
           pdf.save(`${getSafeFileBase('All_ID_Cards')}.pdf`);
-          showToast(`Downloaded Batch PDF with ${cards.length} ID Cards (6 per A4 page)!`);
+          showToast(`Downloaded Batch PDF with ${cards.length} ID Cards (6 per A4 • 330 DPI)!`);
         } finally {
+          if (wakeLock) { try { await wakeLock.release(); } catch (e) {} }
           if (progCard) setTimeout(() => progCard.classList.add('hidden'), 500);
         }
       });
@@ -10780,25 +10808,42 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           }, caption);
           return;
         }
-        // Batch 6-per-A4 PDF share when Show All ID Cards is checked
-        showToast(`Preparing ${cards.length} ID Cards PDF for WhatsApp...`, 'info');
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        const positions = [[12, 10], [110, 10], [12, 105], [110, 105], [12, 200], [110, 200]];
-        for (let i = 0; i < cards.length; i++) {
-          if (i > 0 && i % 6 === 0) pdf.addPage();
-          const cv = await captureIdCardCanvas(cards[i]);
-          const [x, y] = positions[i % 6];
-          const maxW = 86, maxH = 88;
-          const r = Math.min(maxW / cv.width, maxH / cv.height);
-          pdf.addImage(cv.toDataURL('image/png'), 'PNG', x, y, cv.width * r, cv.height * r, undefined, 'FAST');
-          cv.width = 0; cv.height = 0;
+        // Batch 6-per-A4 PDF share when Show All ID Cards is checked — v51 Fast 330 DPI + Wake Lock
+        const progCard = document.getElementById('pdfProgressCard');
+        const progLabel = document.getElementById('pdfProgressLabel');
+        const progPct = document.getElementById('pdfProgressPct');
+        const progBar = document.getElementById('pdfProgressBar');
+        if (progCard) progCard.classList.remove('hidden');
+        const wakeLock = await acquireScreenWakeLock();
+        try {
+          showToast(`Preparing ${cards.length} ID Cards PDF for WhatsApp...`, 'info');
+          const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+          const positions = [[12, 10], [110, 10], [12, 105], [110, 105], [12, 200], [110, 200]];
+          for (let i = 0; i < cards.length; i++) {
+            const pct = Math.round(((i + 1) / cards.length) * 100);
+            if (progLabel) progLabel.textContent = `Preparing ID Card ${i + 1} / ${cards.length}...`;
+            if (progPct) progPct.textContent = `${pct}%`;
+            if (progBar) progBar.style.width = `${pct}%`;
+            if (i > 0 && i % 6 === 0) pdf.addPage();
+            const cv = await captureIdCardCanvas(cards[i], { batch: true });
+            if (!cv) continue;
+            const [x, y] = positions[i % 6];
+            const maxW = 86, maxH = 88;
+            const r = Math.min(maxW / cv.width, maxH / cv.height);
+            pdf.addImage(cv.toDataURL('image/jpeg', 0.95), 'JPEG', x, y, cv.width * r, cv.height * r, undefined, 'FAST');
+            cv.width = 0; cv.height = 0;
+            await new Promise((r2) => setTimeout(r2, 5));
+          }
+          const fileName = `${getSafeFileBase('All_ID_Cards')}.pdf`;
+          const file = new File([pdf.output('blob')], fileName, { type: 'application/pdf' });
+          await shareOrDownloadFile(file, () => {
+            pdf.save(fileName);
+            showToast('Batch ID Cards PDF downloaded — attach it in WhatsApp!');
+          }, `${state.config.schoolName} — Class ${state.config.className} ID Cards`);
+        } finally {
+          if (wakeLock) { try { await wakeLock.release(); } catch (e) {} }
+          if (progCard) setTimeout(() => progCard.classList.add('hidden'), 500);
         }
-        const fileName = `${getSafeFileBase('All_ID_Cards')}.pdf`;
-        const file = new File([pdf.output('blob')], fileName, { type: 'application/pdf' });
-        await shareOrDownloadFile(file, () => {
-          pdf.save(fileName);
-          showToast('Batch ID Cards PDF downloaded — attach it in WhatsApp!');
-        }, `${state.config.schoolName} — Class ${state.config.className} ID Cards`);
       });
 
       document.getElementById('btnPrintIdCard').addEventListener('click', () => triggerPrintWithOrientation('portrait'));
@@ -14666,7 +14711,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.08-v50';
+      const APP_VERSION = '2026.12.09-v51';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
