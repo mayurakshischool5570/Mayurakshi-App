@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v51" />
+  <meta name="app-version" content="2026.12.09-v53" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=49" />
   <link rel="icon" href="favicon.ico?v=49" sizes="any" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v51</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v53</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -7524,8 +7524,34 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       document.getElementById('btnBroadsheetExcel').addEventListener('click', exportCompleteMasterExcel);
       document.getElementById('btnBroadsheetAllClassesExcel').addEventListener('click', exportAllClassesExcel);
 
-      // 1-Click Class-Wise All Report Cards (PDF & Print) directly from Master Sheet tab!
-      document.getElementById('btnBroadsheetAllCardsPdf').addEventListener('click', () => {
+      // 1-Click Class-Wise All Report Cards (100% Native Vector PDF & Print) directly from Master Sheet tab!
+      document.getElementById('btnBroadsheetAllCardsPdf').addEventListener('click', async () => {
+        const computed = computeAllResults();
+        if (!computed.length) { showToast('No report cards found for this class.', 'error'); return; }
+        if (!hasNonLatinText(computed) && !hasNonLatinText(state.config)) {
+          const progCard = document.getElementById('pdfProgressCard');
+          const progLabel = document.getElementById('pdfProgressLabel');
+          const progPct = document.getElementById('pdfProgressPct');
+          const progBar = document.getElementById('pdfProgressBar');
+          if (progCard) progCard.classList.remove('hidden');
+          const wakeLock = await acquireScreenWakeLock();
+          try {
+            const pdf = await buildVectorReportCardsPdf(computed, (done, total) => {
+              const pct = Math.round((done / total) * 100);
+              if (progLabel) progLabel.textContent = `Building Vector Report Card ${done} / ${total} (1000% Zoom Sharp)...`;
+              if (progPct) progPct.textContent = `${pct}%`;
+              if (progBar) progBar.style.width = `${pct}%`;
+            });
+            if (pdf) {
+              pdf.save(`${getSafeFileBase('All_Report_Cards')}.pdf`);
+              showToast(`Downloaded Vector Report Cards PDF (${computed.length} students • 1000% Zoom Sharp)!`);
+              return;
+            }
+          } finally {
+            if (wakeLock) { try { await wakeLock.release(); } catch (e) {} }
+            if (progCard) setTimeout(() => progCard.classList.add('hidden'), 400);
+          }
+        }
         const allToggle = document.getElementById('printAllCardsToggle');
         if (allToggle) allToggle.checked = true;
         switchTab('reportcard');
@@ -7676,7 +7702,17 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const target = document.querySelector('#broadsheetPreview .sheet-outer-frame') || document.getElementById('broadsheetPreview');
         downloadElementAsPhoto(target, `${getSafeFileBase('Result_Sheet')}.png`);
       });
-      document.getElementById('btnBroadsheetPdf').addEventListener('click', () => {
+      document.getElementById('btnBroadsheetPdf').addEventListener('click', async () => {
+        const computed = computeAllResults();
+        if (computed.length && !hasNonLatinText(computed) && !hasNonLatinText(state.config)) {
+          showToast('Generating Vector Master Result Sheet PDF...', 'info');
+          const pdf = await buildVectorBroadsheetPdf();
+          if (pdf) {
+            pdf.save(`${getSafeFileBase('Result_Sheet')}.pdf`);
+            showToast('Vector Result Sheet PDF downloaded (1000% Zoom Sharp)!');
+            return;
+          }
+        }
         const frames = Array.from(document.querySelectorAll('#broadsheetPreview .sheet-outer-frame'));
         const targets = frames.length ? frames : [document.getElementById('broadsheetPreview')];
         downloadElementsAsPdf(targets, 'landscape', `${getSafeFileBase('Result_Sheet')}.pdf`);
@@ -7697,12 +7733,41 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const st = computed.find((s) => s.id === selectedReportStudentId) || computed[0];
         downloadElementAsPhoto(cards[0], `${getActiveReportCardFileBase(1)}.png`);
       });
-      document.getElementById('btnReportPdf').addEventListener('click', () => {
-        const cards = Array.from(document.querySelectorAll('#reportCardsContainer .sheet-outer-frame'));
-        if (!cards.length) { showToast('No report card available.', 'error'); return; }
+      document.getElementById('btnReportPdf').addEventListener('click', async () => {
         const computed = computeAllResults();
-        const st = computed.find((s) => s.id === selectedReportStudentId) || computed[0];
-        const fileName = `${getActiveReportCardFileBase(cards.length)}.pdf`;
+        if (!computed.length) { showToast('No report card available.', 'error'); return; }
+        const allOn = Boolean(document.getElementById('printAllCardsToggle')?.checked);
+        const active = computed.find((s) => s.id === selectedReportStudentId) || computed[0];
+        const targetList = allOn ? computed : [active];
+        const fileName = `${getActiveReportCardFileBase(targetList.length)}.pdf`;
+
+        if (!hasNonLatinText(targetList) && !hasNonLatinText(state.config)) {
+          const progCard = document.getElementById('pdfProgressCard');
+          const progLabel = document.getElementById('pdfProgressLabel');
+          const progPct = document.getElementById('pdfProgressPct');
+          const progBar = document.getElementById('pdfProgressBar');
+          if (progCard && targetList.length > 1) progCard.classList.remove('hidden');
+          else showToast('Generating Vector Report Card PDF...', 'info');
+          const wakeLock = targetList.length > 1 ? await acquireScreenWakeLock() : null;
+          try {
+            const pdf = await buildVectorReportCardsPdf(targetList, (done, total) => {
+              const pct = Math.round((done / total) * 100);
+              if (progLabel) progLabel.textContent = `Building Vector Report Card ${done} / ${total} (1000% Zoom Sharp)...`;
+              if (progPct) progPct.textContent = `${pct}%`;
+              if (progBar) progBar.style.width = `${pct}%`;
+            });
+            if (pdf) {
+              pdf.save(fileName);
+              showToast(`Vector Report Card PDF downloaded (${targetList.length} card${targetList.length > 1 ? 's' : ''} • 1000% Zoom Sharp)!`);
+              return;
+            }
+          } finally {
+            if (wakeLock) { try { await wakeLock.release(); } catch (e) {} }
+            if (progCard) setTimeout(() => progCard.classList.add('hidden'), 400);
+          }
+        }
+        const cards = Array.from(document.querySelectorAll('#reportCardsContainer .sheet-outer-frame'));
+        if (!cards.length) return;
         downloadElementsAsPdf(cards, 'landscape', fileName);
       });
 
@@ -7871,8 +7936,23 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             : (Array.from(document.querySelectorAll('#broadsheetPreview .sheet-outer-frame')).length ? Array.from(document.querySelectorAll('#broadsheetPreview .sheet-outer-frame')) : [document.getElementById('broadsheetPreview')]);
         if (!elements.length || !elements[0]) return;
         const orientation = 'landscape';
-        showToast('Preparing PDF...', 'info');
-        const pdf = await generatePdfFromElements(elements, orientation);
+        showToast('Preparing Vector PDF...', 'info');
+        let pdf = null;
+        if (mode === 'reportcard') {
+          const computed = computeAllResults();
+          const allOn = Boolean(document.getElementById('printAllCardsToggle')?.checked);
+          const active = computed.find((s) => s.id === selectedReportStudentId) || computed[0];
+          const targetList = allOn ? computed : (active ? [active] : []);
+          if (targetList.length && !hasNonLatinText(targetList) && !hasNonLatinText(state.config)) {
+            pdf = await buildVectorReportCardsPdf(targetList);
+          }
+        } else if (mode === 'broadsheet') {
+          const computed = computeAllResults();
+          if (computed.length && !hasNonLatinText(computed) && !hasNonLatinText(state.config)) {
+            pdf = await buildVectorBroadsheetPdf();
+          }
+        }
+        if (!pdf) pdf = await generatePdfFromElements(elements, orientation);
         if (!pdf) return;
         const blob = pdf.output('blob');
         const fileName = `${mode === 'reportcard' ? getActiveReportCardFileBase(elements.length) : getSafeFileBase('Result_Sheet')}.pdf`;
@@ -10301,10 +10381,18 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       document.getElementById('btnDownloadCertPdf').addEventListener('click', async () => {
         const target = document.querySelector('#certStudioPreview .cert-export-target');
         if (!target || !(await ensureJsPdfLoaded(false))) return;
+        const { jsPDF } = window.jspdf;
+        if (certStudioMode === 'certificate' && certTop3[certSelectedRank - 1] && !hasNonLatinText(certTop3[certSelectedRank - 1]) && !hasNonLatinText(state.config)) {
+          showToast('Generating Vector Merit Certificate PDF...', 'info');
+          const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+          await drawVectorMeritCert(pdf, certTop3[certSelectedRank - 1], certSelectedRank);
+          pdf.save(`${getSafeFileBase('Merit_Certificate')}.pdf`);
+          showToast('Vector Merit Certificate PDF downloaded (1000% Zoom Sharp)!');
+          return;
+        }
         showToast('Generating A4 PDF...', 'info');
         const cv = await captureCertElement(target);
         if (!cv) return;
-        const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
         const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
         const r = Math.min((pw - 8) / cv.width, (ph - 8) / cv.height);
@@ -10315,9 +10403,18 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       document.getElementById('btnDownloadAll3Certs').addEventListener('click', async () => {
         if (!certTop3.length || !(await ensureJsPdfLoaded(false))) return;
-        showToast(`Generating all ${certTop3.length} Merit Certificates PDF...`, 'info');
+        showToast(`Generating all ${certTop3.length} Vector Merit Certificates PDF...`, 'info');
         const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+        if (!hasNonLatinText(certTop3) && !hasNonLatinText(state.config)) {
+          for (let i = 0; i < certTop3.length; i++) {
+            if (i > 0) pdf.addPage();
+            await drawVectorMeritCert(pdf, certTop3[i], i + 1);
+          }
+          pdf.save(`${getSafeFileBase('Top_3_Merit_Certificates')}.pdf`);
+          showToast('All Top 3 Vector Merit Certificates PDF downloaded (1000% Zoom Sharp)!');
+          return;
+        }
         const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
         for (let i = 0; i < certTop3.length; i++) {
           const holder = document.createElement('div');
@@ -10654,7 +10751,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       async function captureIdCardCanvas(el, opts = {}) {
         if (!(await ensureHtml2CanvasLoaded())) return null;
         const isBatch = Boolean(opts && opts.batch);
-        const renderScale = opts && opts.scale ? opts.scale : (isBatch ? 2.5 : 3);
+        const renderScale = opts && opts.scale ? opts.scale : (isBatch ? 2.5 : 4);
         const stage = document.createElement('div');
         stage.style.cssText = 'position:fixed;left:-10000px;top:0;width:448px;background:#ffffff;padding:14px;z-index:-1;';
         stage.appendChild(el.cloneNode(true));
@@ -10683,6 +10780,792 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         }
       }
 
+      // ==================== v53: UNIVERSAL 100% NATIVE VECTOR PDF SUITE (1000% ZOOM SHARP + FULL-RES LOGO) ====================
+      function hasNonLatinText(obj) {
+        try { return /[\u0900-\u097F]/.test(typeof obj === 'string' ? obj : JSON.stringify(obj)); } catch (e) { return false; }
+      }
+
+      async function drawVectorReportCard(pdf, st) {
+        const pat = getPattern();
+        const coList = pat.coScholastic || [];
+        const pw = 297, ph = 210;
+        const m = 6;
+
+        pdf.setFillColor(255, 255, 255);
+        pdf.rect(0, 0, pw, ph, 'F');
+        pdf.setDrawColor(15, 23, 42);
+        pdf.setLineWidth(0.7);
+        pdf.rect(m, m, pw - m * 2, ph - m * 2, 'S');
+        pdf.setLineWidth(0.25);
+        pdf.rect(m + 1.4, m + 1.4, pw - (m + 1.4) * 2, ph - (m + 1.4) * 2, 'S');
+
+        const innerX = m + 3;
+        const innerW = pw - innerX * 2;
+        let y = m + 3;
+
+        // 1. Header Box + Full-Res 600x600 School Logo
+        const hdrH = 26;
+        pdf.setDrawColor(0, 0, 0);
+        pdf.setLineWidth(0.4);
+        pdf.rect(innerX, y, innerW, hdrH, 'S');
+        pdf.line(innerX + 28, y, innerX + 28, y + hdrH);
+        try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', innerX + 2, y + 1, 24, 24, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
+
+        const hdrCenterX = innerX + 28 + (innerW - 28) / 2;
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(0, 0, 0);
+        pdf.setFontSize(14.5);
+        pdf.text(sanitizePdfLatin(String(state.config.schoolName || '').toUpperCase()), hdrCenterX, y + 7.2, { align: 'center' });
+        pdf.setFontSize(10.2);
+        pdf.text(sanitizePdfLatin(String(state.config.schoolAddress || '').toUpperCase()), hdrCenterX, y + 13.2, { align: 'center' });
+
+        const pillText = sanitizePdfLatin(`${String(state.config.examName || 'ANNUAL RESULT').toUpperCase()}  |  SESSION ${String(state.config.session || '').toUpperCase()}`);
+        pdf.setFontSize(9);
+        const pillW = Math.min(innerW - 40, pdf.getTextWidth(pillText) + 14);
+        pdf.setFillColor(30, 27, 75);
+        pdf.roundedRect(hdrCenterX - pillW / 2, y + 16.5, pillW, 7.2, 3.6, 3.6, 'F');
+        pdf.setTextColor(255, 255, 255);
+        pdf.text(pillText, hdrCenterX, y + 21.3, { align: 'center' });
+        y += hdrH + 2.2;
+
+        // 2. Student Info Table + Passport Photo
+        const photoBoxW = 24;
+        const infoW = innerW - photoBoxW;
+        const infoH = 24;
+        const rowH = infoH / 4;
+        const c1 = infoW * 0.21, c2 = infoW * 0.37, c3 = infoW * 0.17, c4 = infoW * 0.25;
+        const infoRows = [
+          ['NAME OF STUDENT', sanitizePdfLatin(String(st.name || '-').toUpperCase()), 'SR. NO.', sanitizePdfLatin(st.sr || '-')],
+          ["FATHER'S NAME", sanitizePdfLatin(String(st.father || '-').toUpperCase()), 'CLASS', sanitizePdfLatin(String(state.config.className || '').toUpperCase())],
+          ["MOTHER'S NAME", sanitizePdfLatin(String(st.mother || '-').toUpperCase()), 'ROLL NO.', sanitizePdfLatin(st.roll || '-')],
+          ['DATE OF BIRTH', sanitizePdfLatin(formatDobDisplay(st.dob) || '-'), 'RESULT DATE', sanitizePdfLatin(state.config.resultDate || '-')]
+        ];
+        pdf.setLineWidth(0.3);
+        pdf.setDrawColor(0, 0, 0);
+        infoRows.forEach((r, idx) => {
+          const ry = y + idx * rowH;
+          pdf.setFillColor(241, 245, 249); pdf.rect(innerX, ry, c1, rowH, 'FD');
+          pdf.setFillColor(255, 255, 255); pdf.rect(innerX + c1, ry, c2, rowH, 'FD');
+          pdf.setFillColor(241, 245, 249); pdf.rect(innerX + c1 + c2, ry, c3, rowH, 'FD');
+          pdf.setFillColor(255, 255, 255); pdf.rect(innerX + c1 + c2 + c3, ry, c4, rowH, 'FD');
+          pdf.setFont('helvetica', 'bold');
+          pdf.setTextColor(0, 0, 0);
+          pdf.setFontSize(7.6);
+          pdf.text(r[0], innerX + c1 / 2, ry + rowH * 0.66, { align: 'center' });
+          pdf.text(r[2], innerX + c1 + c2 + c3 / 2, ry + rowH * 0.66, { align: 'center' });
+          pdf.setFontSize(8.2);
+          pdf.text(r[1].slice(0, 34), innerX + c1 + c2 / 2, ry + rowH * 0.66, { align: 'center' });
+          pdf.text(r[3].slice(0, 22), innerX + c1 + c2 + c3 + c4 / 2, ry + rowH * 0.66, { align: 'center' });
+        });
+        const pBoxX = innerX + infoW;
+        pdf.setFillColor(248, 250, 252);
+        pdf.rect(pBoxX, y, photoBoxW, infoH, 'FD');
+        if (st.photo) {
+          const cropped = await cropPhotoForVectorCard(st.photo, st.photoZoom, st.photoPosY);
+          if (cropped) {
+            try { pdf.addImage(cropped, getImgFormatForPdf(cropped), pBoxX + (photoBoxW - 19) / 2, y + 0.5, 19, 23, undefined, 'NONE'); } catch (e) {}
+          }
+        } else {
+          pdf.setFont('helvetica', 'bold'); pdf.setTextColor(148, 163, 184); pdf.setFontSize(6.5);
+          pdf.text('STUDENT', pBoxX + photoBoxW / 2, y + infoH / 2 - 1, { align: 'center' });
+          pdf.text('PHOTO', pBoxX + photoBoxW / 2, y + infoH / 2 + 2.5, { align: 'center' });
+        }
+        y += infoH + 2.2;
+
+        // 3. Main Academic Marks Table
+        const headRow1 = [{ content: 'SUBJECT', rowSpan: 2, styles: { valign: 'middle', fillColor: [226, 232, 240] } }];
+        const headRow2 = [];
+        if (pat.hasTests) {
+          headRow1.push({ content: 'TESTS (30)', colSpan: 4, styles: { halign: 'center', fillColor: [226, 232, 240] } });
+          headRow2.push(`1ST (${pat.t1Max})`, `2ND (${pat.t2Max})`, `3RD (${pat.t3Max})`, 'TOTAL (30)');
+        }
+        headRow1.push({ content: `HALF YEARLY (${pat.hyOralMax + pat.hyWrittenMax})`, colSpan: pat.hyOralMax > 0 ? 3 : 1, styles: { halign: 'center', fillColor: [226, 232, 240] } });
+        if (pat.hyOralMax > 0) headRow2.push(`ORAL (${pat.hyOralMax})`, `WRITTEN (${pat.hyWrittenMax})`, `TOTAL (${pat.hyOralMax + pat.hyWrittenMax})`);
+        else headRow2.push(`WRITTEN (${pat.hyWrittenMax})`);
+        headRow1.push({ content: 'TOTAL AT HY\n(100)', rowSpan: 2, styles: { valign: 'middle', fillColor: [224, 231, 255] } });
+        headRow1.push({ content: 'YEARLY (100)', colSpan: pat.yrOralMax > 0 ? 3 : 1, styles: { halign: 'center', fillColor: [226, 232, 240] } });
+        if (pat.yrOralMax > 0) headRow2.push(`ORAL (${pat.yrOralMax})`, `WRITTEN (${pat.yrWrittenMax})`, 'TOTAL (100)');
+        else headRow2.push(`WRITTEN (${pat.yrWrittenMax})`);
+        headRow1.push({ content: 'GRAND TOTAL\n(200)', rowSpan: 2, styles: { valign: 'middle', fillColor: [203, 213, 225] } });
+        headRow1.push({ content: 'GRADE\n(A-F)', rowSpan: 2, styles: { valign: 'middle', fillColor: [226, 232, 240] } });
+
+        const marksBody = state.subjects.map((sub) => {
+          const sr = st.subResults[sub.id];
+          const mk = sr.m;
+          const row = [{ content: sanitizePdfLatin(String(sub.name || '').toUpperCase()), styles: { fontStyle: 'bold' } }];
+          if (pat.hasTests) {
+            row.push(sanitizePdfLatin(mk.t1 || '-'), sanitizePdfLatin(mk.t2 || '-'), sanitizePdfLatin(mk.t3 || '-'), { content: String(sr.testTotal), styles: { fontStyle: 'bold' } });
+          }
+          if (pat.hyOralMax > 0) row.push(sanitizePdfLatin(mk.hyO || '-'), sanitizePdfLatin(mk.hyW || '-'), { content: String(sr.hyTotal), styles: { fontStyle: 'bold' } });
+          else row.push(sanitizePdfLatin(mk.hyW || '-'));
+          row.push({ content: String(sr.totalAtHy), styles: { fontStyle: 'bold', fillColor: [238, 242, 255] } });
+          if (pat.yrOralMax > 0) row.push(sanitizePdfLatin(mk.yrO || '-'), sanitizePdfLatin(mk.yrW || '-'), { content: String(sr.yrTotal), styles: { fontStyle: 'bold' } });
+          else row.push(sanitizePdfLatin(mk.yrW || '-'));
+          row.push({ content: String(sr.grandTotal), styles: { fontStyle: 'bold', fillColor: sr.isFail ? [255, 241, 242] : [248, 250, 252], textColor: sr.isFail ? [190, 18, 60] : [0, 0, 0] } });
+          row.push({ content: sanitizePdfLatin(sr.grade), styles: { fontStyle: 'bold', textColor: sr.isFail ? [190, 18, 60] : [4, 120, 87] } });
+          return row;
+        });
+
+        const subPad = state.subjects.length > 7 ? 1.0 : 1.5;
+        pdf.autoTable({
+          startY: y,
+          margin: { left: innerX, right: innerX },
+          head: [headRow1, headRow2],
+          body: marksBody,
+          theme: 'grid',
+          styles: { font: 'helvetica', fontSize: 7.8, cellPadding: subPad, halign: 'center', valign: 'middle', textColor: [0, 0, 0], lineColor: [0, 0, 0], lineWidth: 0.25 },
+          headStyles: { fillColor: [241, 245, 249], textColor: [0, 0, 0], fontStyle: 'bold', fontSize: 7.2, lineColor: [0, 0, 0], lineWidth: 0.25 }
+        });
+        y = pdf.lastAutoTable.finalY + 2.2;
+
+        // 4. Co-Scholastic Evaluation Table
+        if (coList.length > 0) {
+          const coBody = coList.map((item) => {
+            const ci = computeCoItem(st, item);
+            return [
+              { content: sanitizePdfLatin(String(item).toUpperCase()), styles: { fontStyle: 'bold' } },
+              ...ci.arr.map((v) => sanitizePdfLatin(v)),
+              { content: String(ci.total), styles: { fontStyle: 'bold', fillColor: [238, 242, 255] } },
+              { content: sanitizePdfLatin(ci.grade), styles: { fontStyle: 'bold', textColor: [55, 48, 163] } }
+            ];
+          });
+          pdf.autoTable({
+            startY: y,
+            margin: { left: innerX, right: innerX },
+            head: [['EVALUATION', 'I', 'II', 'III', 'IV', 'V', 'TOTAL', 'GRADE']],
+            body: coBody,
+            theme: 'grid',
+            styles: { font: 'helvetica', fontSize: 7.4, cellPadding: 1.0, halign: 'center', valign: 'middle', textColor: [0, 0, 0], lineColor: [0, 0, 0], lineWidth: 0.25 },
+            headStyles: { fillColor: [226, 232, 240], textColor: [0, 0, 0], fontStyle: 'bold', fontSize: 7.4, lineColor: [0, 0, 0], lineWidth: 0.25 }
+          });
+          y = pdf.lastAutoTable.finalY + 2.2;
+        }
+
+        // 5. Overall Result Box
+        pdf.autoTable({
+          startY: y,
+          margin: { left: innerX, right: innerX },
+          head: [['OVERALL', 'RESULT', 'TOTAL MARKS', 'OBTAINED MARKS', 'PERCENTAGE', 'RANK', 'DIVISION', 'GRADE', 'ATTENDANCE']],
+          body: [[
+            { content: 'RESULT', styles: { fillColor: [203, 213, 225], fontStyle: 'bold' } },
+            { content: sanitizePdfLatin(st.status.toUpperCase()), styles: { fontStyle: 'bold', textColor: st.status === 'Pass' ? [4, 120, 87] : [190, 18, 60] } },
+            { content: String(st.grandMax), styles: { fontStyle: 'bold' } },
+            { content: String(st.total), styles: { fontStyle: 'bold' } },
+            { content: `${st.pct.toFixed(2)}%`, styles: { fontStyle: 'bold', textColor: [55, 48, 163] } },
+            { content: sanitizePdfLatin(st.rank ?? '-'), styles: { fontStyle: 'bold' } },
+            { content: sanitizePdfLatin(st.division || '-'), styles: { fontStyle: 'bold' } },
+            { content: sanitizePdfLatin(st.grade || '-'), styles: { fontStyle: 'bold', textColor: [4, 120, 87] } },
+            { content: sanitizePdfLatin(st.attendance || '-'), styles: { fontStyle: 'bold' } }
+          ]],
+          theme: 'grid',
+          styles: { font: 'helvetica', fontSize: 8.2, cellPadding: 1.4, halign: 'center', valign: 'middle', textColor: [0, 0, 0], lineColor: [0, 0, 0], lineWidth: 0.25 },
+          headStyles: { fillColor: [226, 232, 240], textColor: [0, 0, 0], fontStyle: 'bold', fontSize: 7.4, lineColor: [0, 0, 0], lineWidth: 0.25 }
+        });
+        y = pdf.lastAutoTable.finalY + 2.2;
+
+        // 6. 4 Official Signatures + Remarks
+        const hasRem = Boolean(st.remarks || st.remark || state.config.resultDate);
+        const remH = hasRem ? 7.2 : 0;
+        const bottomLimit = ph - m - 2.5;
+        const sigLblH = 6.2;
+        const sigBoxH = Math.max(12, Math.min(20, bottomLimit - y - sigLblH - remH - 1.5));
+        const sigColW = innerW / 4;
+
+        pdf.setDrawColor(0, 0, 0);
+        pdf.setLineWidth(0.3);
+        const sigLabels = [
+          sanitizePdfLatin(state.config.principalName || 'PRINCIPAL'),
+          'SIGNATURE OF EXAM INCHARGE',
+          sanitizePdfLatin(state.config.teacherName || 'CLASS TEACHER'),
+          'SIGNATURE OF PARENT'
+        ];
+        for (let c = 0; c < 4; c++) {
+          const sx = innerX + c * sigColW;
+          pdf.setFillColor(255, 255, 255); pdf.rect(sx, y, sigColW, sigBoxH, 'FD');
+          pdf.setFillColor(241, 245, 249); pdf.rect(sx, y + sigBoxH, sigColW, sigLblH, 'FD');
+          pdf.setFont('helvetica', 'bold'); pdf.setTextColor(0, 0, 0); pdf.setFontSize(7.2);
+          pdf.text(sigLabels[c].toUpperCase().slice(0, 32), sx + sigColW / 2, y + sigBoxH + 4.2, { align: 'center' });
+        }
+        const imgH = Math.max(8, sigBoxH - 2.5);
+        if (state.config.schoolStamp) { try { pdf.addImage(safePhotoSrc(state.config.schoolStamp), getImgFormatForPdf(state.config.schoolStamp), innerX + 3, y + 1, imgH, imgH, 'MEA_STAMP', 'NONE'); } catch (e) {} }
+        if (state.config.sigPrincipal) { try { pdf.addImage(safePhotoSrc(state.config.sigPrincipal), getImgFormatForPdf(state.config.sigPrincipal), innerX + sigColW * 0.35, y + 1.5, sigColW * 0.55, imgH - 1, 'MEA_SIG_P', 'NONE'); } catch (e) {} }
+        if (state.config.sigExam) { try { pdf.addImage(safePhotoSrc(state.config.sigExam), getImgFormatForPdf(state.config.sigExam), innerX + sigColW * 1.22, y + 1.5, sigColW * 0.56, imgH - 1, 'MEA_SIG_E', 'NONE'); } catch (e) {} }
+        if (state.config.sigTeacher) { try { pdf.addImage(safePhotoSrc(state.config.sigTeacher), getImgFormatForPdf(state.config.sigTeacher), innerX + sigColW * 2.22, y + 1.5, sigColW * 0.56, imgH - 1, 'MEA_SIG_T', 'NONE'); } catch (e) {} }
+        y += sigBoxH + sigLblH + 1.4;
+
+        if (hasRem && y + remH <= bottomLimit + 1) {
+          pdf.setFillColor(248, 250, 252);
+          pdf.rect(innerX, y, innerW, remH, 'FD');
+          pdf.setFont('helvetica', 'bold'); pdf.setTextColor(0, 0, 0); pdf.setFontSize(7.4);
+          pdf.text(`REMARKS: ${sanitizePdfLatin(st.remarks || st.remark || '-')}`.slice(0, 110), innerX + 3, y + 4.8);
+          if (state.config.resultDate) {
+            pdf.text(`RESULT DATE: ${sanitizePdfLatin(state.config.resultDate)}`, innerX + innerW - 3, y + 4.8, { align: 'right' });
+          }
+        }
+      }
+
+      async function buildVectorReportCardsPdf(studentsList, onProgress) {
+        if (!(await ensureJsPdfLoaded(true))) return null;
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+        if (typeof pdf.autoTable !== 'function') return null;
+        for (let i = 0; i < studentsList.length; i++) {
+          if (typeof onProgress === 'function') onProgress(i + 1, studentsList.length);
+          if (i > 0) pdf.addPage();
+          await drawVectorReportCard(pdf, studentsList[i]);
+          if (i % 4 === 3) await new Promise((r) => setTimeout(r, 4));
+        }
+        return pdf;
+      }
+
+      async function buildVectorBroadsheetPdf() {
+        if (!(await ensureJsPdfLoaded(true))) return null;
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+        if (typeof pdf.autoTable !== 'function') return null;
+        const computed = computeAllResults();
+        const pw = 297, m = 8;
+
+        pdf.setDrawColor(0, 0, 0); pdf.setLineWidth(0.4);
+        pdf.rect(m, m, pw - m * 2, 22, 'S');
+        try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', m + 2, m + 1, 20, 20, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
+        pdf.setFont('helvetica', 'bold'); pdf.setTextColor(0, 0, 0); pdf.setFontSize(13.5);
+        pdf.text(sanitizePdfLatin(String(state.config.schoolName || '').toUpperCase()), pw / 2 + 8, m + 7, { align: 'center' });
+        pdf.setFontSize(9);
+        pdf.text(sanitizePdfLatin(`${String(state.config.schoolAddress || '').toUpperCase()}  |  SESSION ${String(state.config.session || '').toUpperCase()}`), pw / 2 + 8, m + 12.8, { align: 'center' });
+        pdf.setFontSize(10); pdf.setTextColor(30, 27, 75);
+        pdf.text(sanitizePdfLatin(`MASTER RESULT SHEET (BROADSHEET) - CLASS ${String(state.config.className || '').toUpperCase()} - ${String(state.config.examName || '').toUpperCase()}`), pw / 2 + 8, m + 18.8, { align: 'center' });
+
+        const head = ['ROLL', 'SR NO', 'STUDENT NAME', "FATHER'S NAME", ...state.subjects.map((s) => sanitizePdfLatin(String(s.name || '').toUpperCase().slice(0, 8))), 'TOTAL', '%', 'GRADE', 'RANK', 'RESULT'];
+        const body = computed.map((st) => [
+          sanitizePdfLatin(st.roll || '-'),
+          sanitizePdfLatin(st.sr || '-'),
+          { content: sanitizePdfLatin(String(st.name || '').toUpperCase()), styles: { halign: 'left', fontStyle: 'bold' } },
+          { content: sanitizePdfLatin(String(st.father || '').toUpperCase()), styles: { halign: 'left' } },
+          ...state.subjects.map((s) => {
+            const sr = st.subResults[s.id];
+            return { content: String(sr ? sr.grandTotal : 0), styles: sr && sr.isFail ? { textColor: [190, 18, 60], fontStyle: 'bold' } : {} };
+          }),
+          { content: String(st.total), styles: { fontStyle: 'bold' } },
+          { content: `${st.pct.toFixed(1)}%`, styles: { fontStyle: 'bold', textColor: [55, 48, 163] } },
+          { content: sanitizePdfLatin(st.grade || '-'), styles: { fontStyle: 'bold' } },
+          sanitizePdfLatin(st.rank ?? '-'),
+          { content: sanitizePdfLatin(st.status.toUpperCase()), styles: { fontStyle: 'bold', textColor: st.status === 'Pass' ? [4, 120, 87] : [190, 18, 60] } }
+        ]);
+
+        pdf.autoTable({
+          startY: m + 24,
+          margin: { left: m, right: m, bottom: 14 },
+          head: [head],
+          body,
+          theme: 'grid',
+          styles: { font: 'helvetica', fontSize: 7.4, cellPadding: 1.3, halign: 'center', valign: 'middle', textColor: [0, 0, 0], lineColor: [0, 0, 0], lineWidth: 0.22 },
+          headStyles: { fillColor: [30, 27, 75], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 7.2 },
+          alternateRowStyles: { fillColor: [248, 250, 252] }
+        });
+
+        const fy = Math.min(198, pdf.lastAutoTable.finalY + 12);
+        pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.5); pdf.setTextColor(0, 0, 0);
+        pdf.text(sanitizePdfLatin(state.config.teacherName || 'CLASS TEACHER'), m + 25, fy, { align: 'center' });
+        pdf.text('EXAM INCHARGE', pw / 2, fy, { align: 'center' });
+        pdf.text(sanitizePdfLatin(state.config.principalName || 'PRINCIPAL'), pw - m - 25, fy, { align: 'center' });
+        return pdf;
+      }
+
+      async function buildVectorBlankSheetsPdf(units) {
+        if (!(await ensureJsPdfLoaded(true))) return null;
+        const { jsPDF } = window.jspdf;
+        const orient = units[0]?.dataset?.orient === 'portrait' ? 'portrait' : 'landscape';
+        const pdf = new jsPDF({ orientation: orient, unit: 'mm', format: 'a4', compress: true });
+        if (typeof pdf.autoTable !== 'function') return null;
+        const pw = pdf.internal.pageSize.getWidth();
+        const ph = pdf.internal.pageSize.getHeight();
+        const m = 6;
+
+        for (let i = 0; i < units.length; i++) {
+          if (i > 0) pdf.addPage();
+          const uEl = units[i];
+          const tables = Array.from(uEl.querySelectorAll('table'));
+          const mainTable = tables.length >= 2 ? tables[1] : tables[0];
+          const headings = Array.from(uEl.querySelectorAll('div')).map((d) => d.textContent.trim()).filter(Boolean);
+          const subTitle = headings.find((t) => /MARKS|SHEET|EVALUATION|VERIFICATION/i.test(t)) || 'MARKS ENTRY SHEET';
+          const metaLine = headings.find((t) => /CLASS|SESSION|MAX/i.test(t) && t !== subTitle) || `CLASS ${document.getElementById('blankClassSelect')?.value || state.config.className} | SESSION ${state.config.session}`;
+
+          pdf.setDrawColor(0, 0, 0); pdf.setLineWidth(0.4);
+          pdf.rect(m, m, pw - m * 2, 18, 'S');
+          try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', m + 1.5, m + 1, 16, 16, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
+          pdf.setFont('helvetica', 'bold'); pdf.setTextColor(0, 0, 0); pdf.setFontSize(12);
+          pdf.text(sanitizePdfLatin(String(state.config.schoolName || '').toUpperCase()), pw / 2 + 6, m + 6, { align: 'center' });
+          pdf.setFontSize(8.5);
+          pdf.text(sanitizePdfLatin(subTitle.toUpperCase()).slice(0, 95), pw / 2 + 6, m + 11, { align: 'center' });
+          pdf.setFontSize(7.6);
+          pdf.text(sanitizePdfLatin(metaLine.toUpperCase()).slice(0, 115), pw / 2 + 6, m + 15.6, { align: 'center' });
+
+          if (mainTable) {
+            const rowCount = mainTable.querySelectorAll('tbody tr').length || 25;
+            const fSize = rowCount >= 40 ? 6.4 : (rowCount >= 30 ? 7.0 : 7.8);
+            const cPad = rowCount >= 40 ? 0.7 : (rowCount >= 30 ? 1.0 : 1.4);
+            pdf.autoTable({
+              html: mainTable,
+              startY: m + 20,
+              margin: { left: m, right: m, bottom: 12 },
+              theme: 'grid',
+              styles: { font: 'helvetica', fontSize: fSize, cellPadding: cPad, halign: 'center', valign: 'middle', textColor: [0, 0, 0], lineColor: [0, 0, 0], lineWidth: 0.22 },
+              headStyles: { fillColor: [226, 232, 240], textColor: [0, 0, 0], fontStyle: 'bold', fontSize: fSize },
+              pageBreak: 'avoid'
+            });
+          }
+          const fy = ph - 6.5;
+          pdf.setFont('helvetica', 'bold'); pdf.setFontSize(7.8);
+          pdf.text('SUBJECT TEACHER SIGN: _______________', m + 4, fy);
+          pdf.text('EXAM INCHARGE SIGN: _______________', pw / 2, fy, { align: 'center' });
+          pdf.text('PRINCIPAL SIGN: _______________', pw - m - 4, fy, { align: 'right' });
+        }
+        return pdf;
+      }
+
+      async function drawVectorMeritCert(pdf, st, rankNum) {
+        const pw = 297, ph = 210, m = 8;
+        const ordinal = rankNum === 1 ? '1ST POSITION' : rankNum === 2 ? '2ND POSITION' : '3RD POSITION';
+        pdf.setFillColor(255, 253, 246); pdf.rect(0, 0, pw, ph, 'F');
+        pdf.setDrawColor(30, 27, 75); pdf.setLineWidth(1.4); pdf.rect(m, m, pw - m * 2, ph - m * 2, 'S');
+        pdf.setDrawColor(217, 119, 6); pdf.setLineWidth(0.8); pdf.rect(m + 3, m + 3, pw - (m + 3) * 2, ph - (m + 3) * 2, 'S');
+        pdf.setLineWidth(0.3); pdf.rect(m + 4.5, m + 4.5, pw - (m + 4.5) * 2, ph - (m + 4.5) * 2, 'S');
+
+        try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', m + 10, m + 10, 32, 32, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
+        if (st.photo) {
+          const cropped = await cropPhotoForVectorCard(st.photo, st.photoZoom, st.photoPosY);
+          if (cropped) {
+            try { pdf.addImage(cropped, getImgFormatForPdf(cropped), pw - m - 40, m + 10, 28, 34, undefined, 'NONE'); } catch (e) {}
+            pdf.setDrawColor(180, 83, 9); pdf.setLineWidth(0.7); pdf.roundedRect(pw - m - 40, m + 10, 28, 34, 2, 2, 'S');
+          }
+        }
+
+        pdf.setFont('helvetica', 'bold'); pdf.setTextColor(30, 27, 75); pdf.setFontSize(18);
+        pdf.text(sanitizePdfLatin(String(state.config.schoolName || '').toUpperCase()), pw / 2, m + 20, { align: 'center' });
+        pdf.setFontSize(10.5); pdf.setTextColor(71, 85, 105);
+        pdf.text(sanitizePdfLatin(String(state.config.schoolAddress || '').toUpperCase()), pw / 2, m + 27, { align: 'center' });
+
+        pdf.setFillColor(180, 83, 9); pdf.roundedRect(pw / 2 - 46, m + 32, 92, 10.5, 5.2, 5.2, 'F');
+        pdf.setTextColor(255, 255, 255); pdf.setFontSize(12);
+        pdf.text('CERTIFICATE OF MERIT', pw / 2, m + 38.8, { align: 'center' });
+        pdf.setFillColor(254, 243, 199);
+        drawVectorStar(pdf, pw / 2 - 38, m + 37.2, 2.2, 1.0);
+        drawVectorStar(pdf, pw / 2 + 38, m + 37.2, 2.2, 1.0);
+
+        pdf.setFont('helvetica', 'normal'); pdf.setTextColor(30, 41, 59); pdf.setFontSize(12.5);
+        pdf.text('This certificate is proudly presented to', pw / 2, m + 58, { align: 'center' });
+
+        pdf.setFont('helvetica', 'bold'); pdf.setTextColor(30, 27, 75); pdf.setFontSize(22);
+        const nameTxt = sanitizePdfLatin(String(st.name || '-').toUpperCase());
+        pdf.text(nameTxt, pw / 2, m + 71, { align: 'center' });
+        const nw = Math.min(160, Math.max(70, pdf.getTextWidth(nameTxt) + 18));
+        pdf.setDrawColor(217, 119, 6); pdf.setLineWidth(0.7); pdf.line(pw / 2 - nw / 2, m + 74, pw / 2 + nw / 2, m + 74);
+
+        pdf.setFont('helvetica', 'normal'); pdf.setTextColor(30, 41, 59); pdf.setFontSize(12.5);
+        pdf.text(`Son / Daughter of ${sanitizePdfLatin(String(st.father || '-').toUpperCase())} & ${sanitizePdfLatin(String(st.mother || '-').toUpperCase())}`, pw / 2, m + 86, { align: 'center' });
+        pdf.text(`of CLASS ${sanitizePdfLatin(String(state.config.className || '').toUpperCase())} (Roll No. ${sanitizePdfLatin(st.roll || '-')}) for securing`, pw / 2, m + 95, { align: 'center' });
+
+        const badgeTxt = `${ordinal}  -  ${st.pct.toFixed(2)}% (${st.total} / ${st.grandMax} MARKS)`;
+        pdf.setFont('helvetica', 'bold'); pdf.setFontSize(14);
+        const bw = Math.min(200, pdf.getTextWidth(badgeTxt) + 20);
+        pdf.setFillColor(254, 243, 199); pdf.setDrawColor(217, 119, 6); pdf.setLineWidth(0.7);
+        pdf.roundedRect(pw / 2 - bw / 2, m + 102, bw, 13, 3.5, 3.5, 'FD');
+        pdf.setTextColor(146, 64, 14);
+        pdf.text(badgeTxt, pw / 2, m + 110.5, { align: 'center' });
+
+        pdf.setFont('helvetica', 'normal'); pdf.setTextColor(71, 85, 105); pdf.setFontSize(11.5);
+        pdf.text(`in the Academic Session ${sanitizePdfLatin(state.config.session || '')}. We wish them a bright and successful future!`, pw / 2, m + 126, { align: 'center' });
+
+        const sy = ph - m - 22;
+        if (state.config.sigTeacher) { try { pdf.addImage(safePhotoSrc(state.config.sigTeacher), getImgFormatForPdf(state.config.sigTeacher), 38, sy - 18, 38, 16, 'MEA_SIG_T', 'NONE'); } catch (e) {} }
+        if (state.config.schoolStamp) { try { pdf.addImage(safePhotoSrc(state.config.schoolStamp), getImgFormatForPdf(state.config.schoolStamp), pw - 86, sy - 20, 20, 20, 'MEA_STAMP', 'NONE'); } catch (e) {} }
+        if (state.config.sigPrincipal) { try { pdf.addImage(safePhotoSrc(state.config.sigPrincipal), getImgFormatForPdf(state.config.sigPrincipal), pw - 74, sy - 18, 38, 16, 'MEA_SIG_P', 'NONE'); } catch (e) {} }
+
+        pdf.setDrawColor(0, 0, 0); pdf.setLineWidth(0.45);
+        pdf.line(26, sy, 88, sy); pdf.line(pw / 2 - 34, sy, pw / 2 + 34, sy); pdf.line(pw - 88, sy, pw - 26, sy);
+        pdf.setFont('helvetica', 'bold'); pdf.setTextColor(15, 23, 42); pdf.setFontSize(10);
+        pdf.text(sanitizePdfLatin(String(state.config.teacherName || 'CLASS TEACHER').toUpperCase()), 57, sy + 5.5, { align: 'center' });
+        pdf.setFontSize(9); pdf.text(`DATE: ${sanitizePdfLatin(state.config.resultDate || '')}`, pw / 2, sy - 3, { align: 'center' });
+        pdf.setFontSize(10); pdf.text('SIGNATURE OF EXAM INCHARGE', pw / 2, sy + 5.5, { align: 'center' });
+        pdf.text(sanitizePdfLatin(String(state.config.principalName || 'PRINCIPAL').toUpperCase()), pw - 57, sy + 5.5, { align: 'center' });
+      }
+
+      async function drawVectorSchoolCert(pdf, certType, clsName, st, refNo, issueDate, purposeText) {
+        const pw = 297, ph = 210, m = 9;
+        const isChar = certType === 'character';
+        const titleBadge = isChar ? 'CHARACTER CERTIFICATE' : 'BONAFIDE STUDENT CERTIFICATE';
+        const accent = isChar ? [30, 58, 138] : [109, 40, 217];
+
+        pdf.setFillColor(255, 255, 255); pdf.rect(0, 0, pw, ph, 'F');
+        pdf.setDrawColor(0, 0, 0); pdf.setLineWidth(1.0); pdf.rect(m, m, pw - m * 2, ph - m * 2, 'S');
+        pdf.setDrawColor(accent[0], accent[1], accent[2]); pdf.setLineWidth(0.6); pdf.rect(m + 2.5, m + 2.5, pw - (m + 2.5) * 2, ph - (m + 2.5) * 2, 'S');
+
+        try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', m + 10, m + 8, 30, 30, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
+        if (st.photo) {
+          const cropped = await cropPhotoForVectorCard(st.photo, st.photoZoom, st.photoPosY);
+          if (cropped) {
+            try { pdf.addImage(cropped, getImgFormatForPdf(cropped), pw - m - 38, m + 8, 27, 33, undefined, 'NONE'); } catch (e) {}
+            pdf.setDrawColor(0, 0, 0); pdf.setLineWidth(0.5); pdf.rect(pw - m - 38, m + 8, 27, 33, 'S');
+          }
+        }
+
+        pdf.setFont('helvetica', 'bold'); pdf.setTextColor(15, 23, 42); pdf.setFontSize(17.5);
+        pdf.text(sanitizePdfLatin(String(state.config.schoolName || '').toUpperCase()), pw / 2, m + 17, { align: 'center' });
+        pdf.setFontSize(10.5); pdf.setTextColor(51, 65, 85);
+        pdf.text(sanitizePdfLatin(String(state.config.schoolAddress || '').toUpperCase()), pw / 2, m + 24, { align: 'center' });
+
+        pdf.setFillColor(accent[0], accent[1], accent[2]); pdf.roundedRect(pw / 2 - 55, m + 29, 110, 10, 5, 5, 'F');
+        pdf.setTextColor(255, 255, 255); pdf.setFontSize(11.5);
+        pdf.text(titleBadge, pw / 2, m + 35.6, { align: 'center' });
+
+        pdf.setDrawColor(0, 0, 0); pdf.setLineWidth(0.6); pdf.line(m + 8, m + 44, pw - m - 8, m + 44);
+        pdf.setFont('helvetica', 'bold'); pdf.setTextColor(15, 23, 42); pdf.setFontSize(10.5);
+        pdf.text(`REF. NO.: ${sanitizePdfLatin(refNo || 'MEAS/2026-27/01')}`, m + 10, m + 52);
+        pdf.text(`DATE: ${sanitizePdfLatin(issueDate || '')}`, pw - m - 10, m + 52, { align: 'right' });
+
+        pdf.setFontSize(12); pdf.text('TO WHOMSOEVER IT MAY CONCERN', pw / 2, m + 65, { align: 'center' });
+        pdf.setLineWidth(0.4); pdf.line(pw / 2 - 36, m + 66.5, pw / 2 + 36, m + 66.5);
+
+        const p1 = `This is to certify that ${sanitizePdfLatin(String(st.name || '____________________').toUpperCase())}, Son / Daughter of Shri ${sanitizePdfLatin(String(st.father || '____________________').toUpperCase())} and Smt. ${sanitizePdfLatin(String(st.mother || '____________________').toUpperCase())}, is a bonafide regular student of this school studying in CLASS ${sanitizePdfLatin(String(clsName || '').toUpperCase())} during the Academic Session ${sanitizePdfLatin(state.config.session || '')}.`;
+        const p2 = `As per the School Admission Register (Scholar Register), their Date of Birth is ${sanitizePdfLatin(formatDobDisplay(st.dob) || '____/____/______')}, S.R. No. is ${sanitizePdfLatin(st.sr || '________')}${st.nic ? `, and ShalaDarpan NIC Code is ${sanitizePdfLatin(st.nic)}` : ''}.`;
+        const p3 = isChar
+          ? sanitizePdfLatin(purposeText || 'During the period of study in this institution, their conduct and character have been found to be GOOD and satisfactory. We wish them a bright and successful future.')
+          : sanitizePdfLatin(purposeText ? `This certificate is issued on request for the purpose of ${purposeText}.` : 'This certificate is issued on request for official / scholarship / verification purposes.');
+
+        pdf.setFont('helvetica', 'normal'); pdf.setTextColor(15, 23, 42); pdf.setFontSize(12);
+        let cy = m + 80;
+        [p1, p2, p3].forEach((para) => {
+          const lines = pdf.splitTextToSize(para, pw - (m + 14) * 2);
+          lines.forEach((ln) => { pdf.text(ln, m + 14, cy); cy += 7.2; });
+          cy += 5;
+        });
+
+        const sy = ph - m - 22;
+        pdf.setFont('helvetica', 'bold'); pdf.setFontSize(11);
+        pdf.text(`ISSUE DATE: ${sanitizePdfLatin(issueDate || '')}`, m + 14, sy + 2);
+        if (state.config.schoolStamp) { try { pdf.addImage(safePhotoSrc(state.config.schoolStamp), getImgFormatForPdf(state.config.schoolStamp), pw - 92, sy - 20, 22, 22, 'MEA_STAMP', 'NONE'); } catch (e) {} }
+        if (state.config.sigPrincipal) { try { pdf.addImage(safePhotoSrc(state.config.sigPrincipal), getImgFormatForPdf(state.config.sigPrincipal), pw - 78, sy - 18, 42, 16, 'MEA_SIG_P', 'NONE'); } catch (e) {} }
+        pdf.setDrawColor(0, 0, 0); pdf.setLineWidth(0.5); pdf.line(pw - 92, sy, pw - 22, sy);
+        pdf.setFontSize(10.5); pdf.text(sanitizePdfLatin(String(state.config.principalName || 'PRINCIPAL').toUpperCase()), pw - 57, sy + 5.5, { align: 'center' });
+        pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.5); pdf.setTextColor(71, 85, 105);
+        pdf.text('(With School Seal)', pw - 57, sy + 10.5, { align: 'center' });
+      }
+
+      // ==================== v52: 100% NATIVE VECTOR ID CARD PDF ENGINE (1000% ZOOM SHARP + 50x FASTER) ====================
+      function getImgFormatForPdf(dataUrl) {
+        const s = String(dataUrl || '');
+        if (s.startsWith('data:image/png')) return 'PNG';
+        if (s.startsWith('data:image/webp')) return 'WEBP';
+        return 'JPEG';
+      }
+
+      function cropPhotoForVectorCard(dataUrl, zoom, posY) {
+        return new Promise((resolve) => {
+          if (!dataUrl || typeof dataUrl !== 'string') { resolve(null); return; }
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const tw = 528, th = 640; // ~600 DPI on 22x27mm card frame
+              const cv = document.createElement('canvas');
+              cv.width = tw; cv.height = th;
+              const ctx = cv.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, tw, th);
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
+              const z = Math.max(1, Number(zoom) || 1);
+              const pyPct = Math.min(100, Math.max(0, (posY !== undefined && posY !== null && posY !== '') ? Number(posY) : 15)) / 100;
+              const coverScale = Math.max(tw / img.width, th / img.height);
+              const dw = img.width * coverScale * z;
+              const dh = img.height * coverScale * z;
+              const dx = (tw - dw) / 2;
+              const dy = (th - dh) * pyPct;
+              ctx.drawImage(img, dx, dy, dw, dh);
+              const out = cv.toDataURL('image/jpeg', 0.96);
+              cv.width = 0; cv.height = 0;
+              resolve(out);
+            } catch (e) { resolve(dataUrl); }
+          };
+          img.onerror = () => resolve(null);
+          img.src = safePhotoSrc(dataUrl);
+        });
+      }
+
+      function sanitizePdfLatin(str) {
+        return String(str || '-')
+          .replace(/[\u2013\u2014]/g, '-')
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201C\u201D]/g, '"')
+          .replace(/[^\x20-\x7E]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim() || '-';
+      }
+
+      function drawVectorStar(pdf, cx, cy, rOuter, rInner) {
+        const pts = [];
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? rOuter : rInner;
+          const a = (-Math.PI / 2) + (i * Math.PI / 5);
+          pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+        }
+        const rel = [];
+        for (let i = 1; i < pts.length; i++) {
+          rel.push([pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]]);
+        }
+        pdf.lines(rel, pts[0][0], pts[0][1], [1, 1], 'F', true);
+      }
+
+      function drawVectorWavePoly(pdf, x0, y0, u, points) {
+        if (!points || points.length < 3) return;
+        const rel = [];
+        for (let i = 1; i < points.length; i++) {
+          rel.push([(points[i][0] - points[i - 1][0]) * u, (points[i][1] - points[i - 1][1]) * u]);
+        }
+        pdf.lines(rel, x0 + points[0][0] * u, y0 + points[0][1] * u, [1, 1], 'F', true);
+      }
+
+      async function drawVectorIdCard(pdf, st, x, y, w, h) {
+        const u = w / 420; // 1 virtual CSS px = u mm (w=70mm => u=0.1667mm, h=528*u=88mm)
+        const px = (v) => x + v * u;
+        const py = (v) => y + v * u;
+        const ps = (v) => v * u;
+        const pt = (cssPx) => cssPx * u * 2.83465;
+
+        const idCfg = (state.config && state.config.idCardDesign) || {};
+        const idLogoPx = Math.min(118, Math.max(64, Number(idCfg.logoSize) || 96));
+        const idNameMul = Math.min(115, Math.max(75, Number(idCfg.schoolNameScale) || 100)) / 100;
+
+        // 1. White Card Background
+        pdf.setFillColor(255, 255, 255);
+        pdf.rect(x, y, w, h, 'F');
+
+        // 2. Top Decorative Navy, Blue & Orange Wave Header (100% Vector)
+        pdf.setFillColor(11, 44, 117);
+        drawVectorWavePoly(pdf, x, y, u, [
+          [0, 0], [420, 0], [420, 36], [350, 22], [280, 18], [210, 24], [140, 32], [70, 42], [0, 52]
+        ]);
+        pdf.setFillColor(29, 78, 216);
+        drawVectorWavePoly(pdf, x, y, u, [
+          [0, 38], [60, 26], [125, 22], [190, 26], [125, 29], [60, 36], [0, 46]
+        ]);
+        pdf.setFillColor(249, 115, 22);
+        drawVectorWavePoly(pdf, x, y, u, [
+          [0, 44], [80, 30], [160, 27], [240, 31], [330, 30], [420, 14],
+          [420, 23], [330, 39], [240, 38], [160, 34], [80, 38], [0, 54]
+        ]);
+
+        // Lanyard Slot (Vector rounded pill)
+        pdf.setFillColor(241, 245, 249);
+        pdf.setDrawColor(203, 213, 225);
+        pdf.setLineWidth(ps(1.4));
+        pdf.roundedRect(px(174), py(10), ps(72), ps(13), ps(6.5), ps(6.5), 'FD');
+
+        // 3. School Logo (Full Native 600x600 Resolution, Zero Downscale, Shared Alias)
+        try {
+          const logoX = px(14 + Math.max(0, (104 - idLogoPx) / 2));
+          const logoY = py(62 + Math.max(0, (98 - idLogoPx) / 2));
+          pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', logoX, logoY, ps(idLogoPx), ps(idLogoPx), 'MEA_SCHOOL_LOGO', 'NONE');
+        } catch (e) {}
+
+        // 4. School Name Block (100% Vector Bold Text)
+        const titleCenterX = px(268);
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(11, 44, 117);
+        pdf.setFontSize(pt(31 * idNameMul));
+        pdf.text('MAYURAKSHI', titleCenterX, py(88), { align: 'center' });
+
+        pdf.setFontSize(pt(20.5 * idNameMul));
+        pdf.text('ENGLISH ACADEMY', titleCenterX, py(112), { align: 'center' });
+
+        pdf.setTextColor(234, 88, 12);
+        pdf.setFontSize(pt(18.5 * idNameMul));
+        pdf.text('SEC. SCHOOL', titleCenterX, py(134), { align: 'center' });
+
+        pdf.setTextColor(11, 44, 117);
+        pdf.setFontSize(pt(13.8 * idNameMul));
+        pdf.text('MALWARA (R)', titleCenterX, py(153), { align: 'center' });
+        pdf.setDrawColor(249, 115, 22);
+        pdf.setLineWidth(ps(1.8));
+        pdf.line(px(184), py(149), px(214), py(149));
+        pdf.line(px(322), py(149), px(352), py(149));
+
+        // 5. Sweeping Ribbon + STUDENT ID CARD Banner (100% Vector)
+        pdf.setFillColor(11, 44, 117);
+        drawVectorWavePoly(pdf, x, y, u, [
+          [0, 184], [65, 168], [164, 174], [164, 184], [65, 178], [0, 198]
+        ]);
+        pdf.setFillColor(249, 115, 22);
+        drawVectorWavePoly(pdf, x, y, u, [
+          [0, 196], [68, 180], [164, 184], [164, 190], [68, 186], [0, 204]
+        ]);
+        pdf.setFillColor(11, 44, 117);
+        pdf.roundedRect(px(162), py(166), ps(232), ps(32), ps(5), ps(5), 'F');
+        pdf.setFillColor(249, 115, 22);
+        pdf.rect(px(162), py(166), ps(4.5), ps(32), 'F');
+        pdf.rect(px(389.5), py(166), ps(4.5), ps(32), 'F');
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFontSize(pt(16));
+        pdf.text('STUDENT ID CARD', px(278), py(187.5), { align: 'center' });
+
+        // 6. Student Photo Frame (Left Column)
+        const photoX = px(18), photoY = py(214), photoW = ps(132), photoH = ps(160);
+        if (st.photo) {
+          const cropped = await cropPhotoForVectorCard(st.photo, st.photoZoom, st.photoPosY);
+          if (cropped) {
+            try {
+              pdf.addImage(cropped, getImgFormatForPdf(cropped), photoX, photoY, photoW, photoH, undefined, 'NONE');
+            } catch (e) {}
+          }
+        } else {
+          pdf.setFillColor(241, 245, 249);
+          pdf.rect(photoX, photoY, photoW, photoH, 'F');
+          pdf.setFont('helvetica', 'bold');
+          pdf.setTextColor(148, 163, 184);
+          pdf.setFontSize(pt(12));
+          pdf.text('STUDENT', photoX + photoW / 2, photoY + photoH / 2 - ps(4), { align: 'center' });
+          pdf.text('PHOTO', photoX + photoW / 2, photoY + photoH / 2 + ps(12), { align: 'center' });
+        }
+        pdf.setDrawColor(30, 58, 138);
+        pdf.setLineWidth(ps(3));
+        pdf.roundedRect(photoX, photoY, photoW, photoH, ps(8), ps(8), 'S');
+
+        // 7. Principal Stamp & Signature + PRINCIPAL Label
+        const sigCenterX = px(84);
+        if (state.config && state.config.schoolStamp) {
+          try {
+            pdf.addImage(safePhotoSrc(state.config.schoolStamp), getImgFormatForPdf(state.config.schoolStamp), px(20), py(380), ps(42), ps(42), 'MEA_STAMP', 'NONE');
+          } catch (e) {}
+        }
+        if (state.config && state.config.sigPrincipal) {
+          try {
+            pdf.addImage(safePhotoSrc(state.config.sigPrincipal), getImgFormatForPdf(state.config.sigPrincipal), px(34), py(384), ps(100), ps(32), 'MEA_SIG_P', 'NONE');
+          } catch (e) {}
+        }
+        pdf.setDrawColor(51, 65, 85);
+        pdf.setLineWidth(ps(1.4));
+        pdf.line(px(36), py(419), px(132), py(419));
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(11, 44, 117);
+        pdf.setFontSize(pt(11.5));
+        pdf.text('PRINCIPAL', sigCenterX, py(433), { align: 'center' });
+
+        // 8. Right Column — All 6 Fields in 100% Vector ALL CAPS
+        const mobileVal = sanitizePdfLatin((st.mobile && st.mobile.trim()) ? st.mobile.trim() : '-');
+        const addrVal = sanitizePdfLatin(((st.address && st.address.trim()) ? st.address.trim() : 'MALWARA (R), JALORE').toUpperCase());
+        const rows = [
+          { lbl: 'STUDENT NAME', val: sanitizePdfLatin(String(st.name || '-').toUpperCase()), col: [29, 78, 216] },
+          { lbl: "FATHER'S NAME", val: sanitizePdfLatin(String(st.father || '-').toUpperCase()), col: [15, 23, 42] },
+          { lbl: 'CLASS', val: sanitizePdfLatin(String(state.config.className || '').toUpperCase()), col: [29, 78, 216] },
+          { lbl: 'D.O.B.', val: sanitizePdfLatin(formatDobDisplay(st.dob) || '-'), col: [15, 23, 42] },
+          { lbl: 'MOBILE NO.', val: mobileVal, col: [15, 23, 42] },
+          { lbl: 'ADDRESS', val: addrVal, col: [15, 23, 42] }
+        ];
+        const lblX = px(164);
+        const colonX = px(262);
+        const valX = px(271);
+        const valMaxW = ps(136);
+        let curY = 228;
+        rows.forEach((r) => {
+          pdf.setFont('helvetica', 'bold');
+          pdf.setTextColor(51, 65, 85);
+          pdf.setFontSize(pt(11.2));
+          pdf.text(r.lbl, lblX, py(curY));
+          pdf.text(':', colonX, py(curY));
+
+          pdf.setTextColor(r.col[0], r.col[1], r.col[2]);
+          pdf.setFontSize(pt(12.2));
+          const wrapped = pdf.splitTextToSize(r.val, valMaxW);
+          const linesToShow = wrapped.slice(0, r.lbl === 'ADDRESS' ? 3 : 2);
+          linesToShow.forEach((ln, li) => {
+            pdf.text(ln, valX, py(curY + li * 15));
+          });
+          curY += Math.max(1, linesToShow.length) * 15 + 12;
+        });
+
+        // 9. Bottom Decorative Wave (100% Vector)
+        pdf.setFillColor(249, 115, 22);
+        drawVectorWavePoly(pdf, x, y, u, [
+          [0, 480], [115, 490], [235, 464], [340, 444], [420, 438], [420, 496], [0, 496]
+        ]);
+        pdf.setFillColor(11, 44, 117);
+        drawVectorWavePoly(pdf, x, y, u, [
+          [0, 474], [105, 490], [225, 472], [330, 456], [420, 448], [420, 496], [0, 496]
+        ]);
+        pdf.setFillColor(29, 78, 216);
+        drawVectorWavePoly(pdf, x, y, u, [
+          [0, 468], [65, 484], [140, 482], [65, 478], [0, 460]
+        ]);
+
+        // 10. Vector Barcode Box (100% Sharp Vector Rectangles)
+        const bcX = px(214), bcY = py(450), bcW = ps(188), bcH = ps(38);
+        pdf.setFillColor(255, 255, 255);
+        pdf.setDrawColor(203, 213, 225);
+        pdf.setLineWidth(ps(1));
+        pdf.roundedRect(bcX, bcY, bcW, bcH, ps(4), ps(4), 'FD');
+        const bcStr = String(st.nic || st.sr || ('MEA' + (st.roll || '001'))).toUpperCase();
+        pdf.setFillColor(15, 23, 42);
+        let bx = 8;
+        for (let i = 0; i < bcStr.length; i++) {
+          const code = bcStr.charCodeAt(i);
+          const widths = [(code % 3) + 1.5, ((code >> 2) % 2) + 1, ((code >> 4) % 3) + 1.2, 1.4];
+          widths.forEach((bw, idx) => {
+            if (idx % 2 === 0 && bx < 178) {
+              pdf.rect(bcX + ps(bx), bcY + ps(5), ps(bw), ps(28), 'F');
+            }
+            bx += bw + 1.1;
+          });
+        }
+        while (bx < 174) {
+          pdf.rect(bcX + ps(bx), bcY + ps(5), ps(1.8), ps(28), 'F');
+          bx += 4.2;
+        }
+
+        // 11. Bottom Motto Bar (100% Vector Text + Vector Stars)
+        pdf.setFillColor(11, 44, 117);
+        pdf.rect(x, py(496), w, h - ps(496), 'F');
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFontSize(pt(13.5));
+        pdf.text('LEARN   |   GROW   |   SUCCEED', px(210), py(516.5), { align: 'center' });
+        pdf.setFillColor(249, 115, 22);
+        drawVectorStar(pdf, px(66), py(511.5), ps(6.5), ps(2.8));
+        drawVectorStar(pdf, px(354), py(511.5), ps(6.5), ps(2.8));
+
+        // 12. Crisp Outer Card Border
+        pdf.setDrawColor(148, 163, 184);
+        pdf.setLineWidth(ps(1.6));
+        pdf.rect(x, y, w, h, 'S');
+      }
+
+      async function buildVectorIdCardsPdf(studentsList, onProgress) {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+        if (studentsList.length === 1) {
+          const cardW = 70, cardH = (528 / 420) * cardW;
+          await drawVectorIdCard(pdf, studentsList[0], (210 - cardW) / 2, 24, cardW, cardH);
+          return pdf;
+        }
+        const cols = 2, rowsPerPage = 3, perPage = 6;
+        const cardW = 70, cardH = 88;
+        const gapX = 18, gapY = 8;
+        const marginX = (210 - (cols * cardW + (cols - 1) * gapX)) / 2;
+        const marginY = (297 - (rowsPerPage * cardH + (rowsPerPage - 1) * gapY)) / 2;
+        for (let i = 0; i < studentsList.length; i++) {
+          if (typeof onProgress === 'function') onProgress(i + 1, studentsList.length);
+          const slot = i % perPage;
+          if (i > 0 && slot === 0) pdf.addPage();
+          const col = slot % cols;
+          const row = Math.floor(slot / cols);
+          const cx = marginX + col * (cardW + gapX);
+          const cy = marginY + row * (cardH + gapY);
+          await drawVectorIdCard(pdf, studentsList[i], cx, cy, cardW, cardH);
+          if (i % 6 === 5) await new Promise((r) => setTimeout(r, 4));
+        }
+        return pdf;
+      }
+
       document.getElementById('btnIdCardPhoto').addEventListener('click', async () => {
         const card = document.querySelector('#idCardsContainer .id-card-unit');
         if (!card) { showToast('No ID card available.', 'error'); return; }
@@ -10699,64 +11582,39 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       document.getElementById('btnIdCardPdf').addEventListener('click', async () => {
-        const cards = Array.from(document.querySelectorAll('#idCardsContainer .id-card-unit'));
-        if (!cards.length) { showToast('No ID cards available.', 'error'); return; }
+        const computed = computeAllResults();
+        if (!computed.length) { showToast('No ID cards available.', 'error'); return; }
         if (!(await ensureJsPdfLoaded(false))) return;
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
         const progCard = document.getElementById('pdfProgressCard');
         const progLabel = document.getElementById('pdfProgressLabel');
         const progPct = document.getElementById('pdfProgressPct');
         const progBar = document.getElementById('pdfProgressBar');
 
-        if (cards.length === 1) {
-          showToast('Generating ID Card PDF...', 'info');
-          const cv = await captureIdCardCanvas(cards[0]);
-          const cardW = 72, cardH = (cv.height / cv.width) * cardW;
-          pdf.addImage(cv.toDataURL('image/png'), 'PNG', (210 - cardW) / 2, 20, cardW, cardH, undefined, 'FAST');
-          cv.width = 0; cv.height = 0;
-          const st = state.students.find((x) => x.id === selectedIdCardStudentId) || state.students[0];
-          pdf.save(`ID_Card_${(st ? st.name : 'Student').replace(/[^\p{L}\p{M}\p{N}]+/gu, '_')}.pdf`);
-          showToast('ID Card PDF downloaded!');
+        const active = computed.find((s) => s.id === selectedIdCardStudentId) || computed[0];
+        const targetList = showAllIdCards ? computed : [active];
+
+        if (targetList.length === 1) {
+          showToast('Generating Vector HD ID Card PDF...', 'info');
+          const pdf = await buildVectorIdCardsPdf(targetList);
+          pdf.save(`ID_Card_${(active ? active.name : 'Student').replace(/[^\p{L}\p{M}\p{N}]+/gu, '_')}.pdf`);
+          showToast('Vector HD ID Card PDF downloaded (1000% Zoom Sharp)!');
           return;
         }
 
-        // Batch A4 Print Sheet: 6 ID Cards per A4 Portrait page (2 cols x 3 rows) — v51 Fast 330 DPI Print-Shop Mode + Wake Lock
         if (progCard) progCard.classList.remove('hidden');
         const wakeLock = await acquireScreenWakeLock();
         try {
-          const cols = 2, rowsPerPage = 3, perPage = cols * rowsPerPage;
-          const cardW = 86;
-          const marginX = 14, marginY = 10, gapX = 10, gapY = 8;
-
-          for (let i = 0; i < cards.length; i++) {
-            const pct = Math.round(((i + 1) / cards.length) * 100);
-            if (progLabel) progLabel.textContent = `Rendering ID Card ${i + 1} / ${cards.length} (330 DPI Print Quality)...`;
+          const pdf = await buildVectorIdCardsPdf(targetList, (done, total) => {
+            const pct = Math.round((done / total) * 100);
+            if (progLabel) progLabel.textContent = `Building Vector ID Card ${done} / ${total} (1000% Zoom Sharp)...`;
             if (progPct) progPct.textContent = `${pct}%`;
             if (progBar) progBar.style.width = `${pct}%`;
-
-            const slot = i % perPage;
-            if (i > 0 && slot === 0) pdf.addPage();
-            const col = slot % cols;
-            const row = Math.floor(slot / cols);
-
-            const cv = await captureIdCardCanvas(cards[i], { batch: true });
-            if (!cv) continue;
-            const cardH = Math.min(86, (cv.height / cv.width) * cardW);
-            const drawW = (cv.width / cv.height) * cardH;
-            const x = marginX + col * (cardW + gapX) + (cardW - drawW) / 2;
-            const y = marginY + row * (cardH + gapY);
-
-            const idImgData = cv.toDataURL('image/jpeg', 0.95);
-            pdf.addImage(idImgData, 'JPEG', x, y, drawW, cardH, undefined, 'FAST');
-            cv.width = 0; cv.height = 0;
-            await new Promise((r) => setTimeout(r, 5));
-          }
+          });
           pdf.save(`${getSafeFileBase('All_ID_Cards')}.pdf`);
-          showToast(`Downloaded Batch PDF with ${cards.length} ID Cards (6 per A4 • 330 DPI)!`);
+          showToast(`Downloaded Vector Batch PDF with ${targetList.length} ID Cards (6 per A4 • 1000% Zoom Sharp)!`);
         } finally {
           if (wakeLock) { try { await wakeLock.release(); } catch (e) {} }
-          if (progCard) setTimeout(() => progCard.classList.add('hidden'), 500);
+          if (progCard) setTimeout(() => progCard.classList.add('hidden'), 400);
         }
       });
 
@@ -10784,31 +11642,26 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       document.getElementById('btnShareIdCardPdfWa').addEventListener('click', async () => {
-        const cards = Array.from(document.querySelectorAll('#idCardsContainer .id-card-unit'));
-        if (!cards.length) { showToast('No ID card available to share.', 'error'); return; }
+        const computed = computeAllResults();
+        if (!computed.length) { showToast('No ID card available to share.', 'error'); return; }
         if (!(await ensureJsPdfLoaded(false))) return;
-        const { jsPDF } = window.jspdf;
-        if (cards.length === 1) {
-          showToast('Preparing ID Card PDF for WhatsApp...', 'info');
-          const cv = await captureIdCardCanvas(cards[0]);
-          if (!cv) return;
-          const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-          const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
-          const cardW = 86, cardH = (cv.height / cv.width) * cardW;
-          pdf.addImage(cv.toDataURL('image/png'), 'PNG', (pw - cardW) / 2, (ph - cardH) / 2, cardW, cardH, undefined, 'FAST');
-          cv.width = 0; cv.height = 0;
-          const st = state.students.find((s) => s.id === selectedIdCardStudentId);
-          const safeName = st ? st.name.replace(/[^\p{L}\p{M}\p{N}]+/gu, '_') : 'Student';
+        const active = computed.find((s) => s.id === selectedIdCardStudentId) || computed[0];
+        const targetList = showAllIdCards ? computed : [active];
+
+        if (targetList.length === 1) {
+          showToast('Preparing Vector HD ID Card PDF for WhatsApp...', 'info');
+          const pdf = await buildVectorIdCardsPdf(targetList);
+          const safeName = active ? active.name.replace(/[^\p{L}\p{M}\p{N}]+/gu, '_') : 'Student';
           const fileName = `ID_Card_${safeName}.pdf`;
           const file = new File([pdf.output('blob')], fileName, { type: 'application/pdf' });
-          const caption = `${state.config.schoolName} — Student ID Card (${st ? st.name : ''}, Class ${state.config.className})`;
+          const caption = `${state.config.schoolName} — Student ID Card (${active ? active.name : ''}, Class ${state.config.className})`;
           await shareOrDownloadFile(file, () => {
             pdf.save(fileName);
-            showToast('ID Card PDF downloaded — attach it in WhatsApp!');
+            showToast('Vector ID Card PDF downloaded — attach it in WhatsApp!');
           }, caption);
           return;
         }
-        // Batch 6-per-A4 PDF share when Show All ID Cards is checked — v51 Fast 330 DPI + Wake Lock
+
         const progCard = document.getElementById('pdfProgressCard');
         const progLabel = document.getElementById('pdfProgressLabel');
         const progPct = document.getElementById('pdfProgressPct');
@@ -10816,33 +11669,22 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         if (progCard) progCard.classList.remove('hidden');
         const wakeLock = await acquireScreenWakeLock();
         try {
-          showToast(`Preparing ${cards.length} ID Cards PDF for WhatsApp...`, 'info');
-          const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-          const positions = [[12, 10], [110, 10], [12, 105], [110, 105], [12, 200], [110, 200]];
-          for (let i = 0; i < cards.length; i++) {
-            const pct = Math.round(((i + 1) / cards.length) * 100);
-            if (progLabel) progLabel.textContent = `Preparing ID Card ${i + 1} / ${cards.length}...`;
+          showToast(`Preparing ${targetList.length} Vector ID Cards PDF for WhatsApp...`, 'info');
+          const pdf = await buildVectorIdCardsPdf(targetList, (done, total) => {
+            const pct = Math.round((done / total) * 100);
+            if (progLabel) progLabel.textContent = `Building Vector ID Card ${done} / ${total}...`;
             if (progPct) progPct.textContent = `${pct}%`;
             if (progBar) progBar.style.width = `${pct}%`;
-            if (i > 0 && i % 6 === 0) pdf.addPage();
-            const cv = await captureIdCardCanvas(cards[i], { batch: true });
-            if (!cv) continue;
-            const [x, y] = positions[i % 6];
-            const maxW = 86, maxH = 88;
-            const r = Math.min(maxW / cv.width, maxH / cv.height);
-            pdf.addImage(cv.toDataURL('image/jpeg', 0.95), 'JPEG', x, y, cv.width * r, cv.height * r, undefined, 'FAST');
-            cv.width = 0; cv.height = 0;
-            await new Promise((r2) => setTimeout(r2, 5));
-          }
+          });
           const fileName = `${getSafeFileBase('All_ID_Cards')}.pdf`;
           const file = new File([pdf.output('blob')], fileName, { type: 'application/pdf' });
           await shareOrDownloadFile(file, () => {
             pdf.save(fileName);
-            showToast('Batch ID Cards PDF downloaded — attach it in WhatsApp!');
+            showToast('Vector Batch ID Cards PDF downloaded — attach it in WhatsApp!');
           }, `${state.config.schoolName} — Class ${state.config.className} ID Cards`);
         } finally {
           if (wakeLock) { try { await wakeLock.release(); } catch (e) {} }
-          if (progCard) setTimeout(() => progCard.classList.add('hidden'), 500);
+          if (progCard) setTimeout(() => progCard.classList.add('hidden'), 400);
         }
       });
 
@@ -11588,86 +12430,49 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       document.getElementById('btnDownloadBlankPdf').addEventListener('click', async () => {
         const units = Array.from(document.querySelectorAll('#blankSheetPreview .blank-export-unit'));
-        if (!units.length || !(await ensureJsPdfLoaded(false))) return;
+        if (!units.length) return;
+        const cls = document.getElementById('blankClassSelect').value;
+        const fmt = document.getElementById('blankFormatType').value;
+        const rps = document.getElementById('blankRowsPerSheet').value;
+        showToast(`Generating Vector Award Sheet PDF (${rps}/sheet)...`, 'info');
+        const vPdf = await buildVectorBlankSheetsPdf(units);
+        if (vPdf) {
+          vPdf.save(`Blank_Marks_${cls}_${fmt}_${rps}rows.pdf`);
+          showToast(`Vector Award Sheet PDF downloaded (${units.length} page${units.length > 1 ? 's' : ''} • 1000% Zoom Sharp)!`);
+          return;
+        }
+        if (!(await ensureJsPdfLoaded(false))) return;
         const { jsPDF } = window.jspdf;
         const blankOrient = units[0]?.dataset?.orient === 'portrait' ? 'portrait' : 'landscape';
         const pdf = new jsPDF({ orientation: blankOrient, unit: 'mm', format: 'a4' });
         const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
-        const rps = document.getElementById('blankRowsPerSheet').value;
-        const progCard = document.getElementById('pdfProgressCard');
-        const progLabel = document.getElementById('pdfProgressLabel');
-        const progPct = document.getElementById('pdfProgressPct');
-        const progBar = document.getElementById('pdfProgressBar');
-        if (progCard && units.length > 1) progCard.classList.remove('hidden');
-        else showToast(`Generating Printable Blank Entry PDF (${rps}/sheet)...`, 'info');
-
-        try {
-          for (let i = 0; i < units.length; i++) {
-            const pct = Math.round((i / units.length) * 100);
-            if (progLabel) progLabel.textContent = `Rendering Sheet ${i + 1} / ${units.length}...`;
-            if (progPct) progPct.textContent = `${pct}%`;
-            if (progBar) progBar.style.width = `${pct}%`;
-
-            const cv = await captureBlankSheetUnit(units[i]);
-            if (!cv) continue;
-            if (i > 0) pdf.addPage();
-            const r = Math.min((pw - 6) / cv.width, (ph - 6) / cv.height);
-            const x = (pw - cv.width * r) / 2;
-            const y = (ph - cv.height * r) / 2;
-            pdf.addImage(cv.toDataURL('image/png'), 'PNG', x, y, cv.width * r, cv.height * r, undefined, 'FAST');
-            cv.width = 0; cv.height = 0;
-            if (units.length > 1) await new Promise((res) => setTimeout(res, 20));
-          }
-          const cls = document.getElementById('blankClassSelect').value;
-          const fmt = document.getElementById('blankFormatType').value;
-          const subName = fmt === 'single_subject' ? '_' + (document.getElementById('blankSubjectSelect').selectedOptions[0]?.text || 'Subject').replace(/[^\p{L}\p{M}\p{N}]+/gu, '_') : '';
-          pdf.save(`Blank_Marks_Entry_${cls}_${fmt}_${rps}perSheet${subName}.pdf`);
-          showToast(`Printable Blank Marks Entry PDF downloaded (${units.length} sheet${units.length > 1 ? 's' : ''}, ${rps}/sheet)!`);
-        } finally {
-          if (progCard) setTimeout(() => progCard.classList.add('hidden'), 500);
+        for (let i = 0; i < units.length; i++) {
+          const cv = await captureBlankSheetUnit(units[i]);
+          if (!cv) continue;
+          if (i > 0) pdf.addPage();
+          const r = Math.min((pw - 6) / cv.width, (ph - 6) / cv.height);
+          pdf.addImage(cv.toDataURL('image/png'), 'PNG', (pw - cv.width * r) / 2, (ph - cv.height * r) / 2, cv.width * r, cv.height * r, undefined, 'FAST');
+          cv.width = 0; cv.height = 0;
         }
+        pdf.save(`Blank_Marks_${cls}_${fmt}_${rps}rows.pdf`);
+        showToast('Blank Entry Sheet PDF downloaded!');
       });
 
       document.getElementById('btnShareBlankPdfWa').addEventListener('click', async () => {
         const units = Array.from(document.querySelectorAll('#blankSheetPreview .blank-export-unit'));
-        if (!units.length || !(await ensureJsPdfLoaded(false))) return;
-        const progCard = document.getElementById('pdfProgressCard');
-        const progLabel = document.getElementById('pdfProgressLabel');
-        const progPct = document.getElementById('pdfProgressPct');
-        const progBar = document.getElementById('pdfProgressBar');
-        if (progCard && units.length > 1) progCard.classList.remove('hidden');
-        else showToast('Preparing Blank Entry Sheet PDF for WhatsApp...', 'info');
-        try {
-          const { jsPDF } = window.jspdf;
-          const blankOrient = units[0]?.dataset?.orient === 'portrait' ? 'portrait' : 'landscape';
-          const pdf = new jsPDF({ orientation: blankOrient, unit: 'mm', format: 'a4' });
-          const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
-          for (let i = 0; i < units.length; i++) {
-            const pct = Math.round((i / units.length) * 100);
-            if (progLabel) progLabel.textContent = `Preparing Sheet ${i + 1} / ${units.length} for WhatsApp...`;
-            if (progPct) progPct.textContent = `${pct}%`;
-            if (progBar) progBar.style.width = `${pct}%`;
-            const cv = await captureBlankSheetUnit(units[i]);
-            if (!cv) continue;
-            if (i > 0) pdf.addPage();
-            const r = Math.min((pw - 6) / cv.width, (ph - 6) / cv.height);
-            pdf.addImage(cv.toDataURL('image/png'), 'PNG', (pw - cv.width * r) / 2, (ph - cv.height * r) / 2, cv.width * r, cv.height * r, undefined, 'FAST');
-            cv.width = 0; cv.height = 0;
-            if (units.length > 1) await new Promise((res) => setTimeout(res, 20));
-          }
-          const cls = document.getElementById('blankClassSelect').value;
-          const exam = document.getElementById('blankExamLabel').value;
-          const fileName = `Blank_Marks_Entry_${cls}.pdf`;
-          const blob = pdf.output('blob');
-          const file = new File([blob], fileName, { type: 'application/pdf' });
-          const caption = `${state.config.schoolName} — Blank Marks Entry Sheet (Class ${cls}, ${exam})`;
-          await shareOrDownloadFile(file, () => {
-            pdf.save(fileName);
-            showToast('Blank Entry PDF downloaded — attach it in WhatsApp!');
-          }, caption);
-        } finally {
-          if (progCard) setTimeout(() => progCard.classList.add('hidden'), 400);
-        }
+        if (!units.length) return;
+        showToast('Preparing Vector Award Sheet PDF for WhatsApp...', 'info');
+        const pdf = await buildVectorBlankSheetsPdf(units);
+        if (!pdf) return;
+        const cls = document.getElementById('blankClassSelect').value;
+        const exam = document.getElementById('blankExamLabel').value;
+        const fileName = `Blank_Marks_Entry_${cls}.pdf`;
+        const file = new File([pdf.output('blob')], fileName, { type: 'application/pdf' });
+        const caption = `${state.config.schoolName} — Blank Marks Entry Sheet (Class ${cls}, ${exam})`;
+        await shareOrDownloadFile(file, () => {
+          pdf.save(fileName);
+          showToast('Vector Award Sheet PDF downloaded — attach it in WhatsApp!');
+        }, caption);
       });
 
       // ==================== 1. AUTO BACKUP REMINDER (7-DAY SAFETY ALERT) ====================
@@ -12011,6 +12816,22 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       document.getElementById('btnScPdf').addEventListener('click', async () => {
         if (!(await ensureJsPdfLoaded(false))) return;
+        const clsKey = document.getElementById('scClassSelect').value;
+        const certType = document.getElementById('scCertType').value;
+        const stId = document.getElementById('scStudentSelect').value;
+        const refNo = document.getElementById('scRefNo').value;
+        const issueDate = document.getElementById('scIssueDate').value;
+        const purposeText = document.getElementById('scPurpose').value;
+        const st = getSchoolCertClassData(clsKey).find((s) => s.id === stId);
+        if (st && !hasNonLatinText(st) && !hasNonLatinText(purposeText) && !hasNonLatinText(state.config)) {
+          showToast('Generating Vector Certificate PDF (1000% Zoom Sharp)...', 'info');
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+          await drawVectorSchoolCert(pdf, certType, clsKey, st, refNo, issueDate, purposeText);
+          pdf.save(`${getSchoolCertFileBase()}.pdf`);
+          showToast('Vector Certificate PDF downloaded (1000% Zoom Sharp)!');
+          return;
+        }
         showToast('Generating Certificate PDF (A4)...', 'info');
         const cv = await captureSchoolCertUnit();
         if (!cv) return;
@@ -12043,21 +12864,35 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       document.getElementById('btnScWaPdf').addEventListener('click', async () => {
         if (!(await ensureJsPdfLoaded(false))) return;
-        showToast('Preparing Certificate PDF for WhatsApp...', 'info');
-        const cv = await captureSchoolCertUnit();
-        if (!cv) return;
+        const clsKey = document.getElementById('scClassSelect').value;
+        const certType = document.getElementById('scCertType').value;
+        const stId = document.getElementById('scStudentSelect').value;
+        const refNo = document.getElementById('scRefNo').value;
+        const issueDate = document.getElementById('scIssueDate').value;
+        const purposeText = document.getElementById('scPurpose').value;
+        const st = getSchoolCertClassData(clsKey).find((s) => s.id === stId);
         const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-        const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
-        const r = Math.min((pw - 10) / cv.width, (ph - 10) / cv.height);
-        pdf.addImage(cv.toDataURL('image/png'), 'PNG', (pw - cv.width * r) / 2, (ph - cv.height * r) / 2, cv.width * r, cv.height * r, undefined, 'FAST');
+        let pdf = null;
+        if (st && !hasNonLatinText(st) && !hasNonLatinText(purposeText) && !hasNonLatinText(state.config)) {
+          showToast('Preparing Vector Certificate PDF for WhatsApp...', 'info');
+          pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+          await drawVectorSchoolCert(pdf, certType, clsKey, st, refNo, issueDate, purposeText);
+        } else {
+          showToast('Preparing Certificate PDF for WhatsApp...', 'info');
+          const cv = await captureSchoolCertUnit();
+          if (!cv) return;
+          pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+          const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+          const r = Math.min((pw - 10) / cv.width, (ph - 10) / cv.height);
+          pdf.addImage(cv.toDataURL('image/png'), 'PNG', (pw - cv.width * r) / 2, (ph - cv.height * r) / 2, cv.width * r, cv.height * r, undefined, 'FAST');
+          cv.width = 0; cv.height = 0;
+        }
         const fileName = `${getSchoolCertFileBase()}.pdf`;
         const file = new File([pdf.output('blob')], fileName, { type: 'application/pdf' });
         await shareOrDownloadFile(file, () => {
           pdf.save(fileName);
-          showToast('Certificate PDF downloaded — attach in WhatsApp!');
+          showToast('Vector Certificate PDF downloaded — attach in WhatsApp!');
         }, `${state.config.schoolName} — ${fileName.replace(/_/g, ' ')}`);
-        cv.width = 0; cv.height = 0;
       });
 
       document.getElementById('btnScPrint').addEventListener('click', () => {
@@ -14711,7 +15546,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v51';
+      const APP_VERSION = '2026.12.09-v53';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
