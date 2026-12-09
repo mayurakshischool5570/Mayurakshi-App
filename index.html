@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v59" />
+  <meta name="app-version" content="2026.12.09-v61" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=49" />
   <link rel="icon" href="favicon.ico?v=49" sizes="any" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v59</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v61</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -992,22 +992,22 @@
           <div class="bg-white border border-indigo-200/80 rounded-lg p-2.5 space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-slate-700">School Logo Size</span>
-              <b id="idLogoSizeVal" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">110px</b>
+              <b id="idLogoSizeVal" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">122px</b>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="btnLogoSizeMinus" type="button" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-indigo-100 text-indigo-900 font-black text-sm shrink-0">−</button>
-              <input id="idLogoSize" type="range" min="70" max="126" step="2" value="110" class="w-full accent-indigo-600" />
+              <input id="idLogoSize" type="range" min="70" max="138" step="2" value="122" class="w-full accent-indigo-600" />
               <button id="btnLogoSizePlus" type="button" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-indigo-100 text-indigo-900 font-black text-sm shrink-0">+</button>
             </div>
           </div>
           <div class="bg-white border border-indigo-200/80 rounded-lg p-2.5 space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-slate-700">School Name Size</span>
-              <b id="idSchoolScaleVal" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">100%</b>
+              <b id="idSchoolScaleVal" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">112%</b>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="btnSchoolScaleMinus" type="button" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-indigo-100 text-indigo-900 font-black text-sm shrink-0">−</button>
-              <input id="idSchoolNameScale" type="range" min="75" max="115" step="2" value="100" class="w-full accent-indigo-600" />
+              <input id="idSchoolNameScale" type="range" min="75" max="130" step="2" value="112" class="w-full accent-indigo-600" />
               <button id="btnSchoolScalePlus" type="button" class="w-7 h-7 rounded-md bg-slate-100 hover:bg-indigo-100 text-indigo-900 font-black text-sm shrink-0">+</button>
             </div>
           </div>
@@ -10551,16 +10551,16 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const idZoom = Number(st.photoZoom) || 1;
         const idPosY = (st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15;
         const idCfg = (state.config && state.config.idCardDesign) || {};
-        const idLogoPx = Math.min(126, Math.max(70, Number(idCfg.logoSize) || 110));
+        const idLogoPx = Math.min(138, Math.max(70, Number(idCfg.logoSize) || 122));
         const idLogoOffX = Math.min(18, Math.max(-18, Number(idCfg.logoOffsetX) || 0));
         const idLogoOffY = Math.min(18, Math.max(-18, Number(idCfg.logoOffsetY) || 0));
-        const idNameScalePct = Math.min(115, Math.max(75, Number(idCfg.schoolNameScale) || 100));
+        const idNameScalePct = Math.min(130, Math.max(75, Number(idCfg.schoolNameScale) || 112));
         const idNameMul = idNameScalePct / 100;
-        const safeLogoX = Math.max(idLogoPx / 2 + 8, Math.min(144 - idLogoPx / 2, 72 + idLogoOffX));
-        const safeLogoY = Math.max(idLogoPx / 2 + 2, Math.min(118 - idLogoPx / 2, 58 + idLogoOffY));
-        const htmlTextLeft = Math.round(Math.max(134, safeLogoX + idLogoPx / 2 + 6));
-        const htmlTextW = Math.max(220, 412 - htmlTextLeft);
-        const autoFitMul = Math.min(idNameMul, htmlTextW / 264);
+        const safeLogoX = Math.max(idLogoPx / 2 + 6, Math.min(152 - idLogoPx / 2, 72 + idLogoOffX));
+        const safeLogoY = Math.max(idLogoPx / 2 + 1, Math.min(133 - idLogoPx / 2, 67 + idLogoOffY));
+        const htmlTextLeft = Math.round(Math.max(134, safeLogoX + idLogoPx / 2 + 4));
+        const htmlTextW = Math.max(228, 414 - htmlTextLeft);
+        const autoFitMul = Math.min(idNameMul, htmlTextW / 228);
         const photoHtml = st.photo
           ? `<div style="width:100%;height:100%;overflow:hidden;"><img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center ${idPosY}%;transform:scale(${idZoom});transform-origin:center ${idPosY}%;display:block;" /></div>`
           : `<div style="width:100%;height:100%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;color:#94a3b8;line-height:1.3;">STUDENT<br/>PHOTO</div>`;
@@ -10572,7 +10572,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         return `
           <div class="id-card-unit" style="width:420px;min-width:420px;background:#ffffff;border-radius:20px;overflow:hidden;border:1.5px solid #cbd5e1;box-shadow:0 8px 24px rgba(15,23,42,0.12);position:relative;font-family:'Inter',sans-serif;margin:0 auto;">
             <!-- Top Decorative Navy & Orange Wave Header with Lanyard Slot -->
-            <div style="position:relative;height:60px;background:#ffffff;overflow:hidden;">
+            <div style="position:relative;height:54px;background:#ffffff;overflow:hidden;">
               <svg viewBox="0 0 420 60" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;display:block;">
                 <path d="M0,0 L420,0 L420,38 Q320,8 210,24 Q100,40 0,54 Z" fill="#0b2c75"/>
                 <path d="M0,44 Q110,24 220,30 Q330,36 420,14 L420,24 Q330,44 215,36 Q105,30 0,56 Z" fill="#f97316"/>
@@ -10583,7 +10583,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             </div>
 
             <!-- School Logo + Name Block (Auto-Clamped Safe Fit: Logo never clips left/ribbon, School Name never overflows right) -->
-            <div style="position:relative;width:420px;height:118px;background:#ffffff;overflow:hidden;">
+            <div style="position:relative;width:420px;height:134px;background:#ffffff;overflow:hidden;">
               <img src="${SCHOOL_LOGO_SRC}" alt="School Logo" style="position:absolute;left:${safeLogoX.toFixed(1)}px;top:${safeLogoY.toFixed(1)}px;width:${idLogoPx}px;height:${idLogoPx}px;max-width:none !important;max-height:none !important;transform:translate(-50%,-50%);object-fit:contain;display:block;z-index:2;pointer-events:none;" />
               <div style="position:absolute;left:${htmlTextLeft}px;width:${htmlTextW}px;top:50%;transform:translateY(-50%);text-align:center;z-index:3;">
                 <div style="font-size:${(30 * autoFitMul).toFixed(1)}px;font-weight:900;color:#0b2c75;letter-spacing:0.3px;line-height:1.02;white-space:nowrap;">MAYURAKSHI</div>
@@ -10596,7 +10596,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             </div>
 
             <!-- Sweeping Ribbon + STUDENT ID CARD Banner -->
-            <div style="position:relative;height:40px;margin:4px 0 12px 0;">
+            <div style="position:relative;height:40px;margin:2px 0 10px 0;">
               <svg viewBox="0 0 420 40" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;display:block;">
                 <path d="M0,18 Q75,-2 175,8 L175,18 Q75,8 0,32 Z" fill="#0b2c75"/>
                 <path d="M0,30 Q78,10 175,14 L175,20 Q78,16 0,38 Z" fill="#f97316"/>
@@ -10707,10 +10707,10 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
         // Always sync Logo & School Name controls (visible in both Single & All Cards mode)
         const idCfgUi = (state.config && state.config.idCardDesign) || {};
-        const curLogoPx = Math.min(126, Math.max(70, Number(idCfgUi.logoSize) || 110));
+        const curLogoPx = Math.min(138, Math.max(70, Number(idCfgUi.logoSize) || 122));
         const curLogoX = Math.min(18, Math.max(-18, Number(idCfgUi.logoOffsetX) || 0));
         const curLogoY = Math.min(18, Math.max(-18, Number(idCfgUi.logoOffsetY) || 0));
-        const curNamePct = Math.min(115, Math.max(75, Number(idCfgUi.schoolNameScale) || 100));
+        const curNamePct = Math.min(130, Math.max(75, Number(idCfgUi.schoolNameScale) || 112));
         const elLogo = document.getElementById('idLogoSize'); if (elLogo) elLogo.value = String(curLogoPx);
         const elLogoLbl = document.getElementById('idLogoSizeVal'); if (elLogoLbl) elLogoLbl.textContent = `${curLogoPx}px`;
         const elLogoX = document.getElementById('idLogoOffsetX'); if (elLogoX) elLogoX.value = String(curLogoX);
@@ -11382,10 +11382,10 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const pt = (cssPx) => cssPx * u * 2.83465;
 
         const idCfg = (state.config && state.config.idCardDesign) || {};
-        const idLogoPx = Math.min(126, Math.max(70, Number(idCfg.logoSize) || 110));
+        const idLogoPx = Math.min(138, Math.max(70, Number(idCfg.logoSize) || 122));
         const idLogoOffX = Math.min(18, Math.max(-18, Number(idCfg.logoOffsetX) || 0));
         const idLogoOffY = Math.min(18, Math.max(-18, Number(idCfg.logoOffsetY) || 0));
-        const idNameMul = Math.min(115, Math.max(75, Number(idCfg.schoolNameScale) || 100)) / 100;
+        const idNameMul = Math.min(130, Math.max(75, Number(idCfg.schoolNameScale) || 112)) / 100;
 
         // 1. White Card Background
         pdf.setFillColor(255, 255, 255);
@@ -11412,54 +11412,54 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         pdf.setLineWidth(ps(1.4));
         pdf.roundedRect(px(174), py(9), ps(72), ps(12.5), ps(6.25), ps(6.25), 'FD');
 
-        // 3. School Logo (Strictly Clamped Inside Safe White Header Zone: never clips left border or bottom ribbon!)
-        const minCenterX = idLogoPx / 2 + 8;
-        const maxCenterX = Math.max(minCenterX, 146 - idLogoPx / 2);
+        // 3. School Logo (Maximized Safe White Header Zone: up to 138px, never clips left border or bottom ribbon!)
+        const minCenterX = idLogoPx / 2 + 6;
+        const maxCenterX = Math.max(minCenterX, 152 - idLogoPx / 2);
         const logoCenterX = Math.max(minCenterX, Math.min(maxCenterX, 72 + idLogoOffX));
-        const minCenterY = 46 + idLogoPx / 2;
-        const maxCenterY = Math.max(minCenterY, 169 - idLogoPx / 2);
-        const logoCenterY = Math.max(minCenterY, Math.min(maxCenterY, 108 + idLogoOffY));
+        const minCenterY = 38 + idLogoPx / 2;
+        const maxCenterY = Math.max(minCenterY, 172 - idLogoPx / 2);
+        const logoCenterY = Math.max(minCenterY, Math.min(maxCenterY, 105 + idLogoOffY));
         const logoRightVirtual = logoCenterX + idLogoPx / 2;
         try {
           pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', px(logoCenterX - idLogoPx / 2), py(logoCenterY - idLogoPx / 2), ps(idLogoPx), ps(idLogoPx), 'MEA_SCHOOL_LOGO', 'NONE');
         } catch (e) {}
 
-        // 4. School Name Block (100% Vector Bold Text — Auto-Fitted strictly between Logo and Right Margin!)
-        const textLeftV = Math.max(134, logoRightVirtual + 6);
-        const textRightV = 412;
-        const availTextMm = ps(Math.max(180, textRightV - textLeftV));
+        // 4. School Name Block (100% Vector Bold Text — Auto-Fitted up to 130% strictly between Logo and Right Margin!)
+        const textLeftV = Math.max(134, logoRightVirtual + 4);
+        const textRightV = 414;
+        const availTextMm = ps(Math.max(200, textRightV - textLeftV));
         const titleCenterX = px((textLeftV + textRightV) / 2);
         const fitTextSize = (txt, desiredPt) => {
           pdf.setFont('helvetica', 'bold');
           pdf.setFontSize(desiredPt);
           const tw = pdf.getTextWidth(txt);
-          return tw > availTextMm ? desiredPt * (availTextMm / tw) * 0.98 : desiredPt;
+          return tw > availTextMm ? desiredPt * (availTextMm / tw) * 0.985 : desiredPt;
         };
 
         pdf.setFont('helvetica', 'bold');
         pdf.setTextColor(11, 44, 117);
-        pdf.setFontSize(fitTextSize('MAYURAKSHI', pt(30 * idNameMul)));
-        pdf.text('MAYURAKSHI', titleCenterX, py(86), { align: 'center' });
+        pdf.setFontSize(fitTextSize('MAYURAKSHI', pt(31 * idNameMul)));
+        pdf.text('MAYURAKSHI', titleCenterX, py(82), { align: 'center' });
 
-        pdf.setFontSize(fitTextSize('ENGLISH ACADEMY', pt(20 * idNameMul)));
-        pdf.text('ENGLISH ACADEMY', titleCenterX, py(110), { align: 'center' });
+        pdf.setFontSize(fitTextSize('ENGLISH ACADEMY', pt(20.5 * idNameMul)));
+        pdf.text('ENGLISH ACADEMY', titleCenterX, py(107), { align: 'center' });
 
         pdf.setTextColor(234, 88, 12);
-        pdf.setFontSize(fitTextSize('SEC. SCHOOL', pt(18 * idNameMul)));
-        pdf.text('SEC. SCHOOL', titleCenterX, py(132), { align: 'center' });
+        pdf.setFontSize(fitTextSize('SEC. SCHOOL', pt(18.5 * idNameMul)));
+        pdf.text('SEC. SCHOOL', titleCenterX, py(131), { align: 'center' });
 
         pdf.setTextColor(11, 44, 117);
-        const malSize = fitTextSize('MALWARA (R)', pt(13.5 * idNameMul));
+        const malSize = fitTextSize('MALWARA (R)', pt(14 * idNameMul));
         pdf.setFontSize(malSize);
-        pdf.text('MALWARA (R)', titleCenterX, py(152), { align: 'center' });
+        pdf.text('MALWARA (R)', titleCenterX, py(153), { align: 'center' });
         const malW = pdf.getTextWidth('MALWARA (R)');
         const lineGap = ps(6);
         const lineLen = Math.max(ps(10), Math.min(ps(28), (availTextMm - malW) / 2 - lineGap - ps(2)));
         if (lineLen > ps(6)) {
           pdf.setDrawColor(249, 115, 22);
           pdf.setLineWidth(ps(1.6));
-          pdf.line(titleCenterX - malW / 2 - lineGap - lineLen, py(148), titleCenterX - malW / 2 - lineGap, py(148));
-          pdf.line(titleCenterX + malW / 2 + lineGap, py(148), titleCenterX + malW / 2 + lineGap + lineLen, py(148));
+          pdf.line(titleCenterX - malW / 2 - lineGap - lineLen, py(149), titleCenterX - malW / 2 - lineGap, py(149));
+          pdf.line(titleCenterX + malW / 2 + lineGap, py(149), titleCenterX + malW / 2 + lineGap + lineLen, py(149));
         }
 
         // 5. Sweeping Ribbon + STUDENT ID CARD Banner (100% Vector)
@@ -11693,8 +11693,14 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       document.getElementById('btnShareIdCardPngWa').addEventListener('click', async () => {
         const card = document.querySelector('#idCardsContainer .id-card-unit');
         if (!card) { showToast('No ID card available to share.', 'error'); return; }
-        showToast('Preparing ID Card Photo for WhatsApp...', 'info');
-        const cv = await captureIdCardCanvas(card);
+        showToast('Preparing Ultra-HD (6x) ID Card PNG...', 'info');
+        let cv = null;
+        try {
+          cv = await captureIdCardCanvas(card, { scale: 6 });
+        } catch (e) {}
+        if (!cv || !cv.width || !cv.height) {
+          cv = await captureIdCardCanvas(card, { scale: 4 });
+        }
         if (!cv) return;
         const st = state.students.find((s) => s.id === selectedIdCardStudentId);
         const safeName = st ? st.name.replace(/[^\p{L}\p{M}\p{N}]+/gu, '_') : 'Student';
@@ -15618,7 +15624,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v59';
+      const APP_VERSION = '2026.12.09-v61';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -16344,10 +16350,10 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       function updateIdCardHeaderDesign(logoPx, nameScalePct, logoOffX, logoOffY) {
         state.config.idCardDesign = {
-          logoSize: Math.min(126, Math.max(70, Number(logoPx) || 110)),
+          logoSize: Math.min(138, Math.max(70, Number(logoPx) || 122)),
           logoOffsetX: Math.min(18, Math.max(-18, Number(logoOffX) || 0)),
           logoOffsetY: Math.min(18, Math.max(-18, Number(logoOffY) || 0)),
-          schoolNameScale: Math.min(115, Math.max(75, Number(nameScalePct) || 100))
+          schoolNameScale: Math.min(130, Math.max(75, Number(nameScalePct) || 112))
         };
         state.config.updatedAt = Date.now();
         saveState();
@@ -16356,8 +16362,8 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       function applyCurrentHeaderSliders() {
         updateIdCardHeaderDesign(
-          document.getElementById('idLogoSize')?.value || 116,
-          document.getElementById('idSchoolNameScale')?.value || 100,
+          document.getElementById('idLogoSize')?.value || 122,
+          document.getElementById('idSchoolNameScale')?.value || 112,
           document.getElementById('idLogoOffsetX')?.value || 0,
           document.getElementById('idLogoOffsetY')?.value || 0
         );
@@ -16368,23 +16374,23 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
       document.getElementById('btnLogoSizeMinus')?.addEventListener('click', () => {
         const el = document.getElementById('idLogoSize');
-        if (el) { el.value = String(Math.max(70, (Number(el.value) || 110) - 4)); applyCurrentHeaderSliders(); }
+        if (el) { el.value = String(Math.max(70, (Number(el.value) || 122) - 4)); applyCurrentHeaderSliders(); }
       });
       document.getElementById('btnLogoSizePlus')?.addEventListener('click', () => {
         const el = document.getElementById('idLogoSize');
-        if (el) { el.value = String(Math.min(126, (Number(el.value) || 110) + 4)); applyCurrentHeaderSliders(); }
+        if (el) { el.value = String(Math.min(138, (Number(el.value) || 122) + 4)); applyCurrentHeaderSliders(); }
       });
       document.getElementById('btnSchoolScaleMinus')?.addEventListener('click', () => {
         const el = document.getElementById('idSchoolNameScale');
-        if (el) { el.value = String(Math.max(75, (Number(el.value) || 100) - 4)); applyCurrentHeaderSliders(); }
+        if (el) { el.value = String(Math.max(75, (Number(el.value) || 112) - 4)); applyCurrentHeaderSliders(); }
       });
       document.getElementById('btnSchoolScalePlus')?.addEventListener('click', () => {
         const el = document.getElementById('idSchoolNameScale');
-        if (el) { el.value = String(Math.min(115, (Number(el.value) || 100) + 4)); applyCurrentHeaderSliders(); }
+        if (el) { el.value = String(Math.min(130, (Number(el.value) || 112) + 4)); applyCurrentHeaderSliders(); }
       });
       document.getElementById('btnIdResetHeaderDesign')?.addEventListener('click', () => {
-        updateIdCardHeaderDesign(110, 100, 0, 0);
-        showToast('ID Card logo size, position & school name reset to center.');
+        updateIdCardHeaderDesign(122, 112, 0, 0);
+        showToast('ID Card logo & school name reset to balanced max-fit default.');
       });
 
       // ==================== v31 FEATURE 2: ALL-CLASSES SCHOOL OVERVIEW DASHBOARD ====================
