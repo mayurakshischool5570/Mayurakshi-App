@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v71" />
+  <meta name="app-version" content="2026.12.09-v72" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=71" />
-  <link rel="icon" href="favicon.ico?v=71" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=71" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=71" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=71" />
+    <link rel="manifest" href="manifest.json?v=72" />
+  <link rel="icon" href="favicon.ico?v=72" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=72" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=72" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=72" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -373,49 +373,49 @@
         </button>
       </nav>
 
-      <!-- Action Buttons -->
-      <div class="w-full sm:w-auto flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-end gap-1 sm:gap-1.5 sm:shrink-0">
-        <button aria-label="Smart Search across ALL classes & quick actions (Ctrl+K)" id="btnGlobalCmdSearch" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center justify-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
+      <!-- Action Buttons (Single clean row on mobile, zero awkward wrap) -->
+      <div class="w-full sm:w-auto flex flex-nowrap items-center justify-between sm:justify-end gap-1 sm:gap-1.5 overflow-x-auto sm:overflow-visible sm:shrink-0 pb-0.5 sm:pb-0">
+        <button aria-label="Smart Search across ALL classes & quick actions (Ctrl+K)" id="btnGlobalCmdSearch" class="shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center justify-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
           <i data-lucide="search" class="w-4 h-4"></i>
           <span class="hidden xl:inline text-[11px] text-slate-400">Ctrl+K</span>
         </button>
-        <button aria-label="Undo last change (Ctrl+Z)" id="btnQuickUndo" class="hidden whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center justify-center gap-1 transition" title="Undo last change (Ctrl+Z)">
+        <button aria-label="Undo last change (Ctrl+Z)" id="btnQuickUndo" class="hidden shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center justify-center gap-1 transition" title="Undo last change (Ctrl+Z)">
           <i data-lucide="undo-2" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Undo</span>
         </button>
-        <button aria-label="Lock App Now" id="btnLockAppNow" class="hidden whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1 transition" title="Lock App Now">
+        <button aria-label="Lock App Now" id="btnLockAppNow" class="hidden shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1 transition" title="Lock App Now">
           <i data-lucide="lock" class="w-4 h-4"></i>
         </button>
-        <button aria-label="Install App on Phone or PC" id="btnInstallPwa" class="hidden whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1 sm:gap-1.5 shadow-sm transition" title="1-Tap Install App (Play Store jaisa)">
+        <button aria-label="Install App on Phone or PC" id="btnInstallPwa" class="hidden shrink-0 whitespace-nowrap h-8 sm:h-auto px-2 sm:px-2.5 sm:py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1 sm:gap-1.5 shadow-sm transition" title="1-Tap Install App (Play Store jaisa)">
           <i data-lucide="smartphone" class="w-4 h-4"></i>
           <span>Install</span>
         </button>
-        <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
-        <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
+        <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
+        <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v71</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v72</span>
         </button>
-        <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
+        <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
           <span id="headerSessionBtnLabel" class="hidden sm:inline">2026–27</span>
         </button>
-        <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
+        <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
           <span id="cloudSyncTopLabel" class="hidden sm:inline">Cloud Sync</span>
         </button>
-        <button aria-label="School & Exam Setup" id="btnSettings" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition" title="School & Exam Setup">
+        <button aria-label="School & Exam Setup" id="btnSettings" class="shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition" title="School & Exam Setup">
           <i data-lucide="settings-2" class="w-4 h-4"></i>
           <span class="hidden lg:inline">Setup</span>
         </button>
-        <button aria-label="Download Excel (.xlsx)" id="btnExportExcel" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 shadow-sm transition" title="Download Excel (.xlsx)">
+        <button aria-label="Download Excel (.xlsx)" id="btnExportExcel" class="shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 shadow-sm transition" title="Download Excel (.xlsx)">
           <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Excel</span>
         </button>
-        <button aria-label="Choose file format to save" id="btnSaveAs" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 shadow-sm transition" title="Choose file format to save">
+        <button aria-label="Choose file format to save" id="btnSaveAs" class="shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 shadow-sm transition" title="Choose file format to save">
           <i data-lucide="save" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Save As</span>
         </button>
-        <button aria-label="Export CSV" id="btnExportCsv" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition" title="Export CSV">
+        <button aria-label="Export CSV" id="btnExportCsv" class="shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition" title="Export CSV">
           <i data-lucide="download" class="w-4 h-4"></i>
           <span class="hidden xl:inline">Export CSV</span>
         </button>
@@ -13212,10 +13212,10 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         }
         if (topBtn) {
           topBtn.className = tone === 'ok'
-            ? 'whitespace-nowrap px-2.5 py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition'
+            ? 'shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition'
             : tone === 'err'
-              ? 'whitespace-nowrap px-2.5 py-2 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition'
-              : 'whitespace-nowrap px-2.5 py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition';
+              ? 'shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition'
+              : 'shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition';
         }
       }
 
@@ -16839,7 +16839,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v71';
+      const APP_VERSION = '2026.12.09-v72';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
