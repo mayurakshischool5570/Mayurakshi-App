@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v65" />
+  <meta name="app-version" content="2026.12.09-v66" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=49" />
   <link rel="icon" href="favicon.ico?v=49" sizes="any" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v65</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v66</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -5255,7 +5255,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           const st = state.students.find((s) => s.id === el.dataset.id);
           if (st) {
             st[el.dataset.field] = el.value.trim();
-            st.updatedAt = Date.now();
+            st.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
             if (el.dataset.field === 'roll') checkDuplicateRollWarning(st.roll, st.id);
             saveState();
             renderAll();
@@ -5452,7 +5452,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const gC = Math.min(gB - 1, Math.max(1, Number(document.getElementById('setGradeC').value) || 101));
         const gD = Math.min(gC - 1, Math.max(1, Number(document.getElementById('setGradeD').value) || 62));
         state.config.gradeScale = { a: gA, b: gB, c: gC, d: gD };
-        state.config.updatedAt = Date.now();
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         const mT1 = Math.max(0, Number(document.getElementById('setMaxT1').value) || 0);
         const mT2 = Math.max(0, Number(document.getElementById('setMaxT2').value) || 0);
         const mT3 = Math.max(0, Number(document.getElementById('setMaxT3').value) || 0);
@@ -5518,7 +5518,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           delete state.config.staffPinHash;
           delete state.config.staffPin;
         }
-        state.config.updatedAt = Date.now();
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         if (typeof applyPinLockUI === 'function') applyPinLockUI();
         saveState();
         closeModal('modalSettings');
@@ -13323,6 +13323,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           const cfg = getCloudConfig();
           if (cfg.connected) {
             await cloudPullFromCloud(true);
+            if (cfg.auto && typeof startCloudLiveStream === 'function') startCloudLiveStream();
           }
         } catch (err) {
           showToast(formatFbAuthError(err), 'error');
@@ -13362,6 +13363,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           const cfg = getCloudConfig();
           if (cfg.connected) {
             await cloudPullFromCloud(true);
+            if (cfg.auto && typeof startCloudLiveStream === 'function') startCloudLiveStream();
           }
         } catch (err) {
           showErr(formatFbAuthError(err));
@@ -13690,7 +13692,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
               if (!entry || !entry.rawKey) return;
               const rk = entry.rawKey;
               if (rk === activeCls) return;
-              const rObj = typeof entry.json === 'string' ? JSON.parse(entry.json) : entry.data;
+              let rObj = null; try { rObj = typeof entry.json === 'string' ? JSON.parse(entry.json) : entry.data; } catch (e) { rObj = null; }
               if (!rObj) return;
               const remoteTs = entry.updatedAt || rObj.updatedAt || 0;
               const localTs = (state.classStore[rk] && state.classStore[rk].updatedAt) ? state.classStore[rk].updatedAt : 0;
@@ -13947,7 +13949,8 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           const remoteClasses = clsRes.ok ? await clsRes.json() : null;
 
           if (remoteCfg && typeof remoteCfg === 'object') {
-            const parsedCfg = typeof remoteCfg.json === 'string' ? JSON.parse(remoteCfg.json) : remoteCfg;
+            let parsedCfg = null; try { parsedCfg = typeof remoteCfg.json === 'string' ? JSON.parse(remoteCfg.json) : remoteCfg; } catch (e) { parsedCfg = null; }
+            if (parsedCfg && typeof parsedCfg === 'object') {
             const remoteCfgTs = Number(remoteCfg.updatedAt || (parsedCfg && parsedCfg.updatedAt)) || 0;
             const localCfgTs = Number(state.config && state.config.updatedAt) || 0;
             if (!silent || !localCfgTs || remoteCfgTs >= localCfgTs) {
@@ -13957,13 +13960,14 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
               const { className: _ignoredPulledCls, ..._safePulledCfg } = parsedCfg;
               state.config = { ...state.config, ..._safePulledCfg, className: _locClassName, updatedAt: Math.max(localCfgTs, remoteCfgTs), adminPin: _locAdmPin || parsedCfg.adminPin || "", staffPin: _locStfPin || parsedCfg.staffPin || "" };
             }
+            }
           }
           if (remoteClasses && typeof remoteClasses === 'object') {
             if (!state.classStore) state.classStore = {};
             const curKeyBefore = (state.config.className || 'SIXTH').toUpperCase();
             Object.values(remoteClasses).forEach((entry) => {
               if (!entry || !entry.rawKey) return;
-              const clsObj = typeof entry.json === 'string' ? JSON.parse(entry.json) : entry.data;
+              let clsObj = null; try { clsObj = typeof entry.json === 'string' ? JSON.parse(entry.json) : entry.data; } catch (e) { clsObj = null; }
               if (!clsObj) return;
               const remoteTs = entry.updatedAt || clsObj.updatedAt || meta.updatedAt || 0;
               const localTs = (state.classStore[entry.rawKey] && state.classStore[entry.rawKey].updatedAt) || 0;
@@ -14098,11 +14102,11 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             _cloudSseRetryCount = 0;
             try {
               const msg = JSON.parse(ev.data || '{}');
-              if (!msg || !msg.data || typeof msg.data !== 'object') return;
+              if (!msg || msg.data === null || msg.data === undefined) return;
               const d = msg.data;
               const path = String(msg.path || '/');
               let needsPull = false;
-              if (path === '/') {
+              if (path === '/' && typeof d === 'object') {
                 if (d.classTimestamps && typeof d.classTimestamps === 'object') {
                   for (const sk of Object.keys(d.classTimestamps)) {
                     if ((Number(d.classTimestamps[sk]) || 0) > (Number(_lastSeenClassTimestamps[sk]) || 0)) {
@@ -14113,9 +14117,22 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
                 if (d.updatedAt && Number(d.updatedAt) > (cloudLastSyncedTs || 0) && d.updatedBy !== CLOUD_DEVICE_ID) {
                   needsPull = true;
                 }
-              } else if (path.startsWith('/classTimestamps')) {
-                needsPull = true;
-              } else if (d.updatedAt && Number(d.updatedAt) > (cloudLastSyncedTs || 0) && d.updatedBy !== CLOUD_DEVICE_ID) {
+              } else if (path === '/classTimestamps' && typeof d === 'object') {
+                for (const sk of Object.keys(d)) {
+                  if ((Number(d[sk]) || 0) > (Number(_lastSeenClassTimestamps[sk]) || 0)) {
+                    needsPull = true; break;
+                  }
+                }
+              } else if (path.startsWith('/classTimestamps/')) {
+                const sk = path.slice('/classTimestamps/'.length).split('/')[0];
+                const numTs = Number(d) || 0;
+                if (sk && numTs > (Number(_lastSeenClassTimestamps[sk]) || 0)) {
+                  needsPull = true;
+                }
+              } else if (path === '/updatedAt') {
+                const numTs = Number(d) || 0;
+                if (numTs > (cloudLastSyncedTs || 0)) needsPull = true;
+              } else if (typeof d === 'object' && d.updatedAt && Number(d.updatedAt) > (cloudLastSyncedTs || 0) && d.updatedBy !== CLOUD_DEVICE_ID) {
                 needsPull = true;
               }
               if (!needsPull) return;
@@ -14408,7 +14425,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         if (!requireAdminAccess('generate a new Recovery Code')) return;
         const code = generateAdminRecoveryCode();
         state.config.adminRecoveryHash = await hashPinStrong(normalizeRecoveryCode(code));
-        state.config.updatedAt = Date.now();
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         showRecoveryCodeModal(code);
       });
@@ -14997,7 +15014,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           logAuditAction('Marks Locked', `Class ${clsKey} verified marks locked`);
           showToast(`Class ${clsKey} marks LOCKED safely!`);
         }
-        state.config.updatedAt = Date.now();
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         applyMarksLockUI();
       });
@@ -15979,7 +15996,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v65';
+      const APP_VERSION = '2026.12.09-v66';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -16613,7 +16630,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           density: document.getElementById('designDensitySelect')?.value || 'normal',
           watermarkOpacity: Number(document.getElementById('designWatermarkSelect')?.value ?? 0.08)
         };
-        state.config.updatedAt = Date.now();
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         renderAll();
         closeModal('modalDesignStudio');
@@ -16622,7 +16639,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       document.getElementById('btnResetDesignStudio')?.addEventListener('click', () => {
         state.config.designPrefs = { theme: 'classic', border: 'classic', fontScale: 100, density: 'normal', watermarkOpacity: 0.08 };
-        state.config.updatedAt = Date.now();
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         renderAll();
         closeModal('modalDesignStudio');
@@ -16657,7 +16674,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       document.getElementById('rcResultDate')?.addEventListener('input', (e) => {
         state.config.resultDate = e.target.value;
-        state.config.updatedAt = Date.now();
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         renderReportCards(computeAllResults());
       });
@@ -16710,7 +16727,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           logoOffsetY: Math.min(18, Math.max(-18, Number(logoOffY) || 0)),
           schoolNameScale: Math.min(130, Math.max(75, Number(nameScalePct) || 112))
         };
-        state.config.updatedAt = Date.now();
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         renderIdCardsTab(computeAllResults());
       }
