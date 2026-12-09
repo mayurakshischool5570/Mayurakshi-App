@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v63" />
+  <meta name="app-version" content="2026.12.09-v65" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=49" />
   <link rel="icon" href="favicon.ico?v=49" sizes="any" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v63</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v65</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -1388,23 +1388,28 @@
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-950 cursor-pointer">
                 <input id="cloudAutoSyncToggle" type="checkbox" checked class="rounded border-sky-300 text-sky-600" />
-                <span>Auto-Sync live on every change</span>
+                <span>⚡ Live Real-Time Auto-Sync (1–2 sec, Zero Push/Pull)</span>
               </label>
               <div class="flex flex-wrap items-center gap-1.5">
                 <button id="btnCloudSaveAndSync" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">
-                  Connect &amp; Sync
+                  Connect &amp; Live Sync
                 </button>
+              </div>
+            </div>
+            <details class="mt-1.5 rounded-lg border border-sky-200/80 bg-white/70 px-2.5 py-1.5">
+              <summary class="cursor-pointer text-[11px] font-bold text-sky-800 select-none">Advanced / Emergency Manual Sync (Optional)</summary>
+              <div class="flex flex-wrap items-center gap-1.5 pt-2">
                 <button aria-label="Upload this device's data to Cloud" id="btnCloudPushNow" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition" title="Upload this device's data to Cloud">
-                  ↑ Push
+                  ↑ Manual Push
                 </button>
                 <button aria-label="Download latest data from Cloud" id="btnCloudPullNow" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition" title="Download latest data from Cloud">
-                  ↓ Pull
+                  ↓ Manual Pull
                 </button>
                 <button aria-label="Test Cloud ETag Zero-Overwrite Lock" id="btnTestCloudLock" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold border border-amber-300 transition" title="Test Zero-Overwrite Cloud ETag Lock">
                   🔍 Test Lock
                 </button>
               </div>
-            </div>
+            </details>
             <div id="cloudLockTestResult" class="hidden mt-2 text-[11px] font-bold rounded-lg px-2.5 py-1.5"></div>
             <div class="mt-2.5 pt-2.5 border-t border-sky-200/80 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -3666,7 +3671,9 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           return;
         }
         if (!window._idbHydrated) return;
+        window._localEditSeq = (Number(window._localEditSeq) || 0) + 1;
         window._hasPendingCloudChanges = true;
+        if (typeof markClassDirtyForCloud === 'function') markClassDirtyForCloud(clsKey);
         // Debounced IndexedDB write (350ms) — photos stay separated in studentPhotos store, zero base64 JSON.stringify lag!
         if (typeof scheduleCloudAutoPush === 'function') scheduleCloudAutoPush(clsKey);
         if (window._idbSaveTimer) clearTimeout(window._idbSaveTimer);
@@ -3775,7 +3782,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         if (!state.classStore) state.classStore = {};
         if (!state.classStore[delClsKey]) state.classStore[delClsKey] = { patternId: state.patternId, className: state.config.className, subjects: state.subjects, students: state.students, deletedIds: {} };
         if (!state.classStore[delClsKey].deletedIds) state.classStore[delClsKey].deletedIds = {};
-        state.classStore[delClsKey].deletedIds[removed.id] = Date.now();
+        state.classStore[delClsKey].deletedIds[removed.id] = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         lastDeletedRecord = { student: removed, index: idx, className: state.config.className };
         saveState();
         renderAll();
@@ -5269,7 +5276,8 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             return;
           }
           arr[idx] = String(num);
-          st.updatedAt = Date.now();
+          if (typeof touchStudentCoMark === 'function') touchStudentCoMark(st, item, idx);
+          else st.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
           saveState();
           renderAll();
           return;
@@ -10169,25 +10177,40 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
               const st = state.students.find((x) => (roll && String(x.roll).trim() === roll) || (name && (x.name || '').trim().toUpperCase() === name.toUpperCase()));
               if (!st) continue;
 
+              const _impTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
               state.subjects.forEach((sub) => {
                 const m = ensureSubjectMarks(st, sub.id);
                 const sn = sub.name.toUpperCase();
+                const setMk = (key, colName) => {
+                  const ci = findH(colName);
+                  if (ci >= 0 && row[ci] !== '') {
+                    m[key] = String(row[ci]);
+                    if (!m._fts || typeof m._fts !== 'object') m._fts = {};
+                    m._fts[key] = _impTs;
+                    m._ts = _impTs;
+                    st.updatedAt = _impTs;
+                  }
+                };
                 if (pat.hasTests) {
-                  const i1 = findH(`${sn} T1`); if (i1 >= 0 && row[i1] !== '') m.t1 = String(row[i1]);
-                  const i2 = findH(`${sn} T2`); if (i2 >= 0 && row[i2] !== '') m.t2 = String(row[i2]);
-                  const i3 = findH(`${sn} T3`); if (i3 >= 0 && row[i3] !== '') m.t3 = String(row[i3]);
+                  setMk('t1', `${sn} T1`);
+                  setMk('t2', `${sn} T2`);
+                  setMk('t3', `${sn} T3`);
                 }
-                const iHyO = findH(`${sn} HY ORAL`); if (iHyO >= 0 && row[iHyO] !== '') m.hyO = String(row[iHyO]);
-                const iHyW = findH(`${sn} HY WRITTEN`); if (iHyW >= 0 && row[iHyW] !== '') m.hyW = String(row[iHyW]);
-                const iYrO = findH(`${sn} YR ORAL`); if (iYrO >= 0 && row[iYrO] !== '') m.yrO = String(row[iYrO]);
-                const iYrW = findH(`${sn} YR WRITTEN`); if (iYrW >= 0 && row[iYrW] !== '') m.yrW = String(row[iYrW]);
+                setMk('hyO', `${sn} HY ORAL`);
+                setMk('hyW', `${sn} HY WRITTEN`);
+                setMk('yrO', `${sn} YR ORAL`);
+                setMk('yrW', `${sn} YR WRITTEN`);
               });
 
               coList.forEach((item) => {
                 const arr = ensureCoMarks(st, item);
                 ['I', 'II', 'III', 'IV', 'V'].forEach((rom, k) => {
                   const ci = hdr.findIndex((h) => h === `${item.toUpperCase()} ${rom}`);
-                  if (ci >= 0 && row[ci] !== '') arr[k] = String(row[ci]);
+                  if (ci >= 0 && row[ci] !== '') {
+                    arr[k] = String(row[ci]);
+                    if (typeof touchStudentCoMark === 'function') touchStudentCoMark(st, item, k);
+                    else st.updatedAt = _impTs;
+                  }
                 });
               });
               syncedMarks++;
@@ -13239,18 +13262,37 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       }
 
       window._serverClockOffsetMs = 0;
+      window._serverClockCalibratedAt = 0;
       function syncedNow() {
         return Date.now() + (Number(window._serverClockOffsetMs) || 0);
+      }
+      function applyServerClockSample(srvMs, localRefMs) {
+        if (!srvMs || isNaN(srvMs) || srvMs < 1700000000000) return;
+        const diff = srvMs - (localRefMs || Date.now());
+        // Apply offset when skew > 2s (up to 7 days) so wrong phone clocks never win/lose merges unfairly
+        window._serverClockOffsetMs = (Math.abs(diff) > 2000 && Math.abs(diff) < 7 * 86400000) ? diff : 0;
+        window._serverClockCalibratedAt = Date.now();
       }
       function calibrateServerClockFromResponse(res) {
         try {
           const hdr = res && res.headers && res.headers.get('date');
           if (!hdr) return;
-          const srvMs = Date.parse(hdr);
-          if (!isNaN(srvMs) && srvMs > 1700000000000) {
-            const diff = srvMs - Date.now();
-            // Only apply offset if skew > 3s and within reasonable 24h range
-            window._serverClockOffsetMs = (Math.abs(diff) > 3000 && Math.abs(diff) < 86400000) ? diff : 0;
+          applyServerClockSample(Date.parse(hdr), Date.now());
+        } catch (e) {}
+      }
+      async function calibrateServerClockWithFirebase(base) {
+        try {
+          if (window._serverClockCalibratedAt && (Date.now() - window._serverClockCalibratedAt) < 10 * 60 * 1000) return;
+          const t0 = Date.now();
+          const res = await fbFetch(`${base}/_clock/${encodeURIComponent(CLOUD_DEVICE_ID)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ '.sv': 'timestamp' })
+          });
+          const t1 = Date.now();
+          if (res && res.ok) {
+            const srvMs = Number(await res.json().catch(() => 0));
+            if (srvMs > 1700000000000) applyServerClockSample(srvMs, Math.round((t0 + t1) / 2));
           }
         } catch (e) {}
       }
@@ -13330,6 +13372,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       document.getElementById('btnFbLogout')?.addEventListener('click', () => {
         try { closeModal('modalSettings'); } catch (e) {}
+        if (typeof stopCloudLiveStream === 'function') stopCloudLiveStream();
         saveFbAuthSession(null);
         updateCloudSyncBadges('Signed Out', 'idle');
         showToast('Logout ho gaye. App ab dobara Sign In se khulega.', 'info');
@@ -13348,6 +13391,13 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const now = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         if (!st._pfts || typeof st._pfts !== 'object') st._pfts = {};
         if (field) st._pfts[field] = now;
+        st.updatedAt = now;
+      }
+      function touchStudentCoMark(st, itemName, idx) {
+        if (!st || typeof st !== 'object') return;
+        const now = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        if (!st._cfts || typeof st._cfts !== 'object') st._cfts = {};
+        if (itemName !== undefined && idx !== undefined) st._cfts[`${itemName}#${idx}`] = now;
         st.updatedAt = now;
       }
 
@@ -13437,18 +13487,67 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             mergedMarks[sid] = comb;
           });
           out.marks = mergedMarks;
-          out.coMarks = { ...(secondary.coMarks || {}), ...(primary.coMarks || {}) };
+          // v64: Per-subject & per-slot Co-Scholastic merge using _cfts so concurrent marks + co-scholastic edits never clobber each other
+          const lCfts = (ls._cfts && typeof ls._cfts === 'object') ? ls._cfts : {};
+          const rCfts = (rs._cfts && typeof rs._cfts === 'object') ? rs._cfts : {};
+          const mergedCfts = { ...lCfts, ...rCfts };
+          const mergedCo = {};
+          const coKeys = new Set([...Object.keys(secondary.coMarks || {}), ...Object.keys(primary.coMarks || {})]);
+          coKeys.forEach((ck) => {
+            const la = Array.isArray(ls.coMarks && ls.coMarks[ck]) ? ls.coMarks[ck] : null;
+            const ra = Array.isArray(rs.coMarks && rs.coMarks[ck]) ? rs.coMarks[ck] : null;
+            if (la && !ra) { mergedCo[ck] = [...la]; return; }
+            if (ra && !la) { mergedCo[ck] = [...ra]; return; }
+            if (!la && !ra) return;
+            const maxLen = Math.max(la.length, ra.length, 5);
+            const arr = [];
+            for (let i = 0; i < maxLen; i++) {
+              const fk = `${ck}#${i}`;
+              const lt = Number(lCfts[fk]) || 0;
+              const rt = Number(rCfts[fk]) || 0;
+              const lv = la[i] !== undefined ? la[i] : '';
+              const rv = ra[i] !== undefined ? ra[i] : '';
+              if (lt !== rt) {
+                arr.push(rt > lt ? rv : lv);
+                mergedCfts[fk] = Math.max(lt, rt);
+              } else if (hasVal(lv) && !hasVal(rv)) {
+                arr.push(lv);
+              } else if (hasVal(rv) && !hasVal(lv)) {
+                arr.push(rv);
+              } else {
+                arr.push(rTs > lTs ? rv : lv);
+              }
+            }
+            mergedCo[ck] = arr;
+          });
+          out.coMarks = mergedCo;
+          if (Object.keys(mergedCfts).length) out._cfts = mergedCfts;
           out.updatedAt = Math.max(lTs, rTs);
           return out;
         }
 
-        const keyOf = (s) => (s.id || (s.sr ? 'sr_' + s.sr : '') || ('roll_' + s.roll + '_' + s.name));
+        const normSr = (s) => String((s && s.sr) || '').trim().toUpperCase().replace(/\s+/g, '');
+        const keyOf = (s) => (s.id || (normSr(s) ? 'sr_' + normSr(s) : '') || ('roll_' + s.roll + '_' + s.name));
         const byKey = new Map();
-        (remoteCls.students || []).forEach((rs) => byKey.set(keyOf(rs), rs));
+        const srToKey = new Map();
+        (remoteCls.students || []).forEach((rs) => {
+          if (!rs) return;
+          const k = keyOf(rs);
+          byKey.set(k, rs);
+          const srk = normSr(rs);
+          if (srk) srToKey.set(srk, k);
+        });
         (localCls.students || []).forEach((ls) => {
-          const k = keyOf(ls);
+          if (!ls) return;
+          let k = keyOf(ls);
+          const srk = normSr(ls);
+          if (!byKey.has(k) && srk && srToKey.has(srk)) {
+            k = srToKey.get(srk);
+          }
           const rs = byKey.get(k);
-          byKey.set(k, rs ? mergeOneStudent(ls, rs) : ls);
+          const merged = rs ? mergeOneStudent(ls, rs) : ls;
+          byKey.set(k, merged);
+          if (srk && !srToKey.has(srk)) srToKey.set(srk, k);
         });
 
         const finalStudents = Array.from(byKey.values()).filter((st) => {
@@ -13460,24 +13559,66 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const lClsTs = Number(localCls.updatedAt) || 0;
         const rClsTs = Number(remoteCls.updatedAt) || 0;
         const baseCls = rClsTs > lClsTs ? remoteCls : localCls;
+        const otherCls = rClsTs > lClsTs ? localCls : remoteCls;
+        // v64: Union-merge subjects by sub.id so adding a subject on one phone is never wiped by marks entered on another
+        const mergedSubjects = Array.isArray(baseCls.subjects) ? baseCls.subjects.map((s) => ({ ...s })) : [];
+        const seenSubIds = new Set(mergedSubjects.map((s) => s && s.id));
+        if (Array.isArray(otherCls.subjects)) {
+          otherCls.subjects.forEach((s) => {
+            if (s && s.id && !seenSubIds.has(s.id)) {
+              mergedSubjects.push({ ...s });
+              seenSubIds.add(s.id);
+            }
+          });
+        }
         return {
           ...baseCls,
+          subjects: mergedSubjects.length ? mergedSubjects : (baseCls.subjects || []),
           students: finalStudents,
           deletedIds: mergedDeleted,
-          updatedAt: Math.max(lClsTs, rClsTs, Date.now())
+          updatedAt: Math.max(lClsTs, rClsTs, (typeof syncedNow === 'function') ? syncedNow() : Date.now())
         };
+      }
+
+      const DIRTY_CLASSES_STORAGE_KEY = 'mayurakshi_dirty_classes_v1';
+      let _lastSeenClassTimestamps = {};
+      let _cloudRetryAttemptCount = 0;
+      function readDirtyClassesMap() {
+        try { return JSON.parse(localStorage.getItem(DIRTY_CLASSES_STORAGE_KEY) || '{}') || {}; } catch (e) { return {}; }
+      }
+      function writeDirtyClassesMap(m) {
+        try { localStorage.setItem(DIRTY_CLASSES_STORAGE_KEY, JSON.stringify(m || {})); } catch (e) {}
+      }
+      function markClassDirtyForCloud(clsKey) {
+        if (!clsKey) return;
+        const m = readDirtyClassesMap();
+        m[String(clsKey).toUpperCase()] = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        writeDirtyClassesMap(m);
+      }
+      function clearDirtyClassesForCloud(clsKeys) {
+        const m = readDirtyClassesMap();
+        (clsKeys || []).forEach((k) => { delete m[String(k).toUpperCase()]; });
+        writeDirtyClassesMap(m);
+        return Object.keys(m).length;
       }
 
       async function cloudPushAllOrClass(onlyClsKey, silent) {
         const cfg = getCloudConfig();
         if (!cfg.url || !cfg.key) return false;
-        if (cloudSyncBusy) return false;
+        if (cloudSyncBusy) {
+          if (onlyClsKey) _pendingCloudPushClasses.add(String(onlyClsKey).toUpperCase());
+          else _pendingCloudPushAll = true;
+          return false;
+        }
         cloudSyncBusy = true;
+        const pushStartSeq = Number(window._localEditSeq) || 0;
+        let pushedClassKeys = [];
         updateCloudSyncBadges('Syncing ↑...', 'busy');
         try {
           const base = `${cfg.url}/mayurakshi_sync/${cfg.key}`;
+          await calibrateServerClockWithFirebase(base);
           const activeCls = (state.config.className || 'SIXTH').toUpperCase();
-          const nowTs = Date.now();
+          const nowTs = syncedNow();
           if (!state.classStore) state.classStore = {};
           const prevActiveDeletedIds = (state.classStore[activeCls] && state.classStore[activeCls].deletedIds) ? state.classStore[activeCls].deletedIds : {};
           state.classStore[activeCls] = {
@@ -13498,34 +13639,50 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             } catch (e) {}
           }
 
-          // v32: Check remote config.json timestamp before PUT so a stale device never overwrites newer PIN/Settings/Marks Lock
-          let remoteCfgObj = null;
-          try {
-            const rCfgCheck = await fbFetch(`${base}/config.json`);
-            if (rCfgCheck.ok) remoteCfgObj = await rCfgCheck.json();
-          } catch (e) {}
-          let remoteCfgParsed = null;
-          try {
-            remoteCfgParsed = (remoteCfgObj && typeof remoteCfgObj.json === 'string') ? JSON.parse(remoteCfgObj.json) : remoteCfgObj;
-          } catch (e) { remoteCfgParsed = null; }
-          const remoteCfgTs = Number((remoteCfgObj && remoteCfgObj.updatedAt) || (remoteCfgParsed && remoteCfgParsed.updatedAt)) || 0;
-          const localCfgTs = Number(state.config && state.config.updatedAt) || 0;
-          if (remoteCfgParsed && remoteCfgTs > localCfgTs) {
-            const _locClassName = state.config.className;
-            const _locAdmPin = state.config.adminPin;
-            const _locStfPin = state.config.staffPin;
-            const { className: _ignoredRemCls, ..._safeRemoteCfg } = remoteCfgParsed;
-            state.config = { ...state.config, ..._safeRemoteCfg, className: _locClassName, updatedAt: remoteCfgTs, adminPin: _locAdmPin || remoteCfgParsed.adminPin || '', staffPin: _locStfPin || remoteCfgParsed.staffPin || '' };
-          } else {
-            const pushCfgTs = localCfgTs || nowTs;
-            state.config.updatedAt = pushCfgTs;
-            const { className: _omitLocalCls, ..._cfgForCloud } = sanitizeConfigForExport(state.config);
-            const configRes = await fbFetch(`${base}/config.json`, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ updatedAt: pushCfgTs, json: JSON.stringify(_cfgForCloud) })
-            });
-            if (!configRes.ok) throw new Error(`Config HTTP ${configRes.status}`);
+          // v64: ETag-protected conditional config.json sync — never overwrites newer config & skips unnecessary writes during marks entry
+          for (let cfgTry = 0; cfgTry < 4; cfgTry++) {
+            let remoteCfgObj = null;
+            let remoteCfgEtag = '';
+            try {
+              const rCfgCheck = await fbFetch(`${base}/config.json`, { headers: { 'X-Firebase-ETag': 'true' } });
+              if (rCfgCheck.ok) {
+                remoteCfgEtag = rCfgCheck.headers.get('etag') || '';
+                remoteCfgObj = await rCfgCheck.json();
+              }
+            } catch (e) {}
+            let remoteCfgParsed = null;
+            try {
+              remoteCfgParsed = (remoteCfgObj && typeof remoteCfgObj.json === 'string') ? JSON.parse(remoteCfgObj.json) : remoteCfgObj;
+            } catch (e) { remoteCfgParsed = null; }
+            const remoteCfgTs = Number((remoteCfgObj && remoteCfgObj.updatedAt) || (remoteCfgParsed && remoteCfgParsed.updatedAt)) || 0;
+            const localCfgTs = Number(state.config && state.config.updatedAt) || 0;
+            if (remoteCfgParsed && remoteCfgTs > localCfgTs) {
+              const _locClassName = state.config.className;
+              const _locAdmPin = state.config.adminPin;
+              const _locStfPin = state.config.staffPin;
+              const { className: _ignoredRemCls, ..._safeRemoteCfg } = remoteCfgParsed;
+              state.config = { ...state.config, ..._safeRemoteCfg, className: _locClassName, updatedAt: remoteCfgTs, adminPin: _locAdmPin || remoteCfgParsed.adminPin || '', staffPin: _locStfPin || remoteCfgParsed.staffPin || '' };
+              break;
+            } else if (!remoteCfgParsed || localCfgTs > remoteCfgTs) {
+              const pushCfgTs = localCfgTs || nowTs;
+              state.config.updatedAt = pushCfgTs;
+              const { className: _omitLocalCls, ..._cfgForCloud } = sanitizeConfigForExport(state.config);
+              const cfgHeaders = { 'Content-Type': 'application/json' };
+              if (remoteCfgEtag) cfgHeaders['If-Match'] = remoteCfgEtag;
+              const configRes = await fbFetch(`${base}/config.json`, {
+                method: 'PUT',
+                headers: cfgHeaders,
+                body: JSON.stringify({ updatedAt: pushCfgTs, json: JSON.stringify(_cfgForCloud) })
+              });
+              if (configRes.status === 412 && cfgTry < 3) {
+                await new Promise((r) => setTimeout(r, 90 + Math.floor(Math.random() * 140)));
+                continue;
+              }
+              if (!configRes.ok) throw new Error(`Config HTTP ${configRes.status}`);
+              break;
+            } else {
+              break;
+            }
           }
 
           if (remoteClassesMap && typeof remoteClassesMap === 'object') {
@@ -13635,11 +13792,15 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             return pulledAny;
           };
 
-          const keysToPush = onlyClsKey ? [onlyClsKey] : Object.keys(state.classStore);
+          const dirtyKeysNow = Object.keys(readDirtyClassesMap());
+          const keysToPush = onlyClsKey
+            ? Array.from(new Set([String(onlyClsKey).toUpperCase(), ...dirtyKeysNow])).filter((k) => Boolean(state.classStore[k]))
+            : Object.keys(state.classStore);
+          const pushedServerTsPatch = {};
           for (const ck of keysToPush) {
             if (!state.classStore[ck]) continue;
             let pushedOk = false;
-            for (let attempt = 0; attempt < 5 && !pushedOk; attempt++) {
+            for (let attempt = 0; attempt < 8 && !pushedOk; attempt++) {
               let remoteEtag = '';
               try {
                 const remOneRes = await fbFetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
@@ -13648,12 +13809,15 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
                 if (remOneRes.ok) {
                   remoteEtag = remOneRes.headers.get('etag') || '';
                   const remEntry = await remOneRes.json();
-                  if (remEntry && remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID) {
+                  if (remEntry) {
                     const remCls = typeof remEntry.json === 'string' ? JSON.parse(remEntry.json) : remEntry.data;
                     if (remCls && Array.isArray(remCls.students)) {
                       state.classStore[ck] = mergeClassDataSmart(state.classStore[ck], preserveLocalPhotosBeforeMerge(state.classStore[ck], remCls));
-                      if (ck === activeCls) state.students = state.classStore[ck].students;
-                      mergedFromRemoteCount++;
+                      if (ck === activeCls) {
+                        state.students = state.classStore[ck].students;
+                        if (Array.isArray(state.classStore[ck].subjects) && state.classStore[ck].subjects.length) state.subjects = state.classStore[ck].subjects;
+                      }
+                      if (remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID) mergedFromRemoteCount++;
                     }
                   }
                 }
@@ -13668,32 +13832,60 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
                 headers: putHeaders,
                 body: JSON.stringify({ rawKey: ck, updatedAt: clsTs, updatedBy: CLOUD_DEVICE_ID, json: JSON.stringify(lightCls) })
               });
-              if (cRes.status === 412 && attempt < 4) {
-                // Concurrent write detected by Firebase ETag — wait with jitter and retry with fresh remote merge!
-                await new Promise((r) => setTimeout(r, 80 + Math.floor(Math.random() * 140)));
+              if (cRes.status === 412 && attempt < 7) {
+                // Concurrent write detected by Firebase ETag — exponential backoff + random jitter, then fresh remote merge!
+                const backoffMs = Math.min(1800, Math.round(100 * Math.pow(1.6, attempt))) + Math.floor(Math.random() * 200);
+                await new Promise((r) => setTimeout(r, backoffMs));
                 continue;
               }
               if (!cRes.ok) throw new Error(`Class ${ck} HTTP ${cRes.status}`);
               pushedOk = true;
+              pushedClassKeys.push(ck);
+              pushedServerTsPatch[safeCloudKey(ck)] = { '.sv': 'timestamp' };
             }
           }
           const pulledPhotos = await syncClassPhotosSeparate(keysToPush);
           if (pulledPhotos) mergedFromRemoteCount++;
 
-          const classTimestamps = {};
-          Object.keys(state.classStore).forEach((k) => {
-            classTimestamps[safeCloudKey(k)] = (state.classStore[k] && state.classStore[k].updatedAt) || nowTs;
-          });
-
-          await fbFetch(`${base}/meta.json`, {
-            method: 'PUT',
+          // v64: Atomic PATCH on /meta/classTimestamps + /meta so 5+ phones on different classes NEVER clobber each other's timestamps
+          if (Object.keys(pushedServerTsPatch).length > 0) {
+            const tsRes = await fbFetch(`${base}/meta/classTimestamps.json`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(pushedServerTsPatch)
+            });
+            if (tsRes && tsRes.ok) {
+              const resolvedTsMap = await tsRes.json().catch(() => null);
+              if (resolvedTsMap && typeof resolvedTsMap === 'object') {
+                Object.keys(resolvedTsMap).forEach((sk) => {
+                  const v = Number(resolvedTsMap[sk]) || 0;
+                  if (v > 0) _lastSeenClassTimestamps[sk] = v;
+                });
+              }
+            }
+          }
+          const metaPatchRes = await fbFetch(`${base}/meta.json`, {
+            method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ updatedAt: nowTs, updatedBy: CLOUD_DEVICE_ID, activeClass: activeCls, classKeys: Object.keys(state.classStore), classTimestamps })
+            body: JSON.stringify({ updatedAt: { '.sv': 'timestamp' }, updatedBy: CLOUD_DEVICE_ID })
           });
-          cloudLastSyncedTs = nowTs;
-          window._hasPendingCloudChanges = false;
+          let serverMetaTs = syncedNow();
+          if (metaPatchRes && metaPatchRes.ok) {
+            const metaBody = await metaPatchRes.json().catch(() => null);
+            if (metaBody && Number(metaBody.updatedAt) > 1700000000000) serverMetaTs = Number(metaBody.updatedAt);
+          }
+          cloudLastSyncedTs = Math.max(cloudLastSyncedTs || 0, serverMetaTs);
+          _cloudRetryAttemptCount = 0;
+
+          const editedMidFlight = (Number(window._localEditSeq) || 0) > pushStartSeq;
+          if (!editedMidFlight) {
+            const remainingDirty = clearDirtyClassesForCloud(pushedClassKeys);
+            window._hasPendingCloudChanges = remainingDirty > 0;
+          } else {
+            window._hasPendingCloudChanges = true;
+          }
           if (mergedFromRemoteCount > 0) saveToIndexedDB(state);
-          updateCloudSyncBadges('Synced ✓', 'ok');
+          updateCloudSyncBadges(window._hasPendingCloudChanges ? 'Syncing ↑...' : 'Synced ✓', window._hasPendingCloudChanges ? 'busy' : 'ok');
           try {
             const _lastSnap = Number(localStorage.getItem('mayurakshi_last_cloud_snap') || 0);
             if (!onlyClsKey && Date.now() - _lastSnap > 7 * 86400000) {
@@ -13707,11 +13899,26 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           }
           return true;
         } catch (err) {
-          updateCloudSyncBadges('Sync Error', 'err');
-          if (!silent) showToast((err && String(err.message).includes('401')) ? 'Cloud Login zaroori hai! Setup → Cloud Account Login mein 1 baar Sign In karein.' : `Cloud Push failed (${err && err.message ? err.message : 'Network error'}).`, 'error');
+          // v64: Never silently drop failed edits — re-queue dirty classes and auto-retry with backoff!
+          window._hasPendingCloudChanges = true;
+          const retryDelay = Math.min(30000, 5000 * Math.pow(2, Math.min(_cloudRetryAttemptCount, 3)));
+          _cloudRetryAttemptCount++;
+          updateCloudSyncBadges(navigator.onLine ? 'Retry Queued...' : 'Offline (Pending)', 'err');
+          if (!silent) showToast((err && String(err.message).includes('401')) ? 'Cloud Login zaroori hai! Setup → Cloud Account Login mein 1 baar Sign In karein.' : `Cloud Push failed (${err && err.message ? err.message : 'Network error'}) — auto-retry queued.`, 'error');
+          if (navigator.onLine && cfg.auto && !String(err && err.message).includes('401')) {
+            setTimeout(() => {
+              if (!cloudSyncBusy && window._hasPendingCloudChanges && navigator.onLine) {
+                scheduleCloudAutoPush(onlyClsKey || null);
+              }
+            }, retryDelay);
+          }
           return false;
         } finally {
           cloudSyncBusy = false;
+          if ((Number(window._localEditSeq) || 0) > pushStartSeq || _pendingCloudPushAll || _pendingCloudPushClasses.size > 0) {
+            const nextCls = _pendingCloudPushAll ? null : (Array.from(_pendingCloudPushClasses)[0] || onlyClsKey || null);
+            setTimeout(() => scheduleCloudAutoPush(nextCls), 600);
+          }
         }
       }
 
@@ -13804,7 +14011,10 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             if (revDirty) { try { localStorage.setItem('mayurakshi_cloud_photo_rev_v1', JSON.stringify(revMap)); } catch (e) {} }
           } catch (e) {}
 
-          cloudLastSyncedTs = meta.updatedAt;
+          cloudLastSyncedTs = Math.max(cloudLastSyncedTs || 0, Number(meta.updatedAt) || 0);
+          if (meta && meta.classTimestamps && typeof meta.classTimestamps === 'object') {
+            _lastSeenClassTimestamps = { ..._lastSeenClassTimestamps, ...meta.classTimestamps };
+          }
           normalizeAllStudentsUpper();
           saveToIndexedDB(state);
           // Background Typing-Guard: never steal cursor focus or wipe an open modal during silent pull
@@ -13817,6 +14027,10 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           applyPinLockUI();
           updateCloudSyncBadges('Synced ✓', 'ok');
           if (!silent) showToast('Smart Sync complete — latest data loaded from Cloud!');
+          // v64: If this phone had offline/unsynced local edits, push them right after merging so all other phones get them too!
+          if (window._hasPendingCloudChanges || Object.keys(readDirtyClassesMap()).length > 0) {
+            setTimeout(() => scheduleCloudAutoPush(null), 900);
+          }
           return true;
         } catch (err) {
           updateCloudSyncBadges('Sync Error', 'err');
@@ -13834,12 +14048,130 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           const res = await fbFetch(`${cfg.url}/mayurakshi_sync/${cfg.key}/meta.json`);
           if (!res.ok) return;
           const meta = await res.json();
-          if (meta && meta.updatedAt && meta.updatedAt > cloudLastSyncedTs && meta.updatedBy !== CLOUD_DEVICE_ID) {
+          if (!meta) return;
+          let classChanged = false;
+          if (meta.classTimestamps && typeof meta.classTimestamps === 'object') {
+            for (const sk of Object.keys(meta.classTimestamps)) {
+              const rTs = Number(meta.classTimestamps[sk]) || 0;
+              const lTs = Number(_lastSeenClassTimestamps[sk]) || 0;
+              if (rTs > lTs) { classChanged = true; break; }
+            }
+          }
+          const metaNewer = Boolean(meta.updatedAt && meta.updatedAt > cloudLastSyncedTs && meta.updatedBy !== CLOUD_DEVICE_ID);
+          if (metaNewer || classChanged) {
             await cloudPullFromCloud(true);
             showToast('Live update smart-merged from other device!', 'info');
+          } else if (Object.keys(readDirtyClassesMap()).length > 0 && navigator.onLine) {
+            scheduleCloudAutoPush(null);
           }
         } catch (e) {}
       }
+      // v65: Firebase RTDB Real-Time Live Stream (SSE on lightweight /meta.json) — 1-2s live updates across all phones!
+      let _cloudSseSource = null;
+      let _cloudSseReconnectTimer = null;
+      let _cloudSsePullDebounce = null;
+      let _cloudSseRetryCount = 0;
+
+      function stopCloudLiveStream() {
+        if (_cloudSseReconnectTimer) { clearTimeout(_cloudSseReconnectTimer); _cloudSseReconnectTimer = null; }
+        if (_cloudSsePullDebounce) { clearTimeout(_cloudSsePullDebounce); _cloudSsePullDebounce = null; }
+        if (_cloudSseSource) {
+          try { _cloudSseSource.close(); } catch (e) {}
+          _cloudSseSource = null;
+        }
+      }
+
+      async function startCloudLiveStream() {
+        stopCloudLiveStream();
+        if (typeof EventSource === 'undefined') return;
+        const cfg = getCloudConfig();
+        if (!cfg.connected || !cfg.auto || !navigator.onLine || document.visibilityState === 'hidden') return;
+        if (!getFbAuthSession().refreshToken && !getFbAuthSession().idToken) return;
+        try {
+          const token = await getValidFirebaseIdToken();
+          if (!token) return;
+          const sseUrl = fbAuthedUrl(`${cfg.url}/mayurakshi_sync/${cfg.key}/meta.json`, token);
+          const es = new EventSource(sseUrl);
+          _cloudSseSource = es;
+
+          const handleLiveMetaPayload = (ev) => {
+            _cloudSseRetryCount = 0;
+            try {
+              const msg = JSON.parse(ev.data || '{}');
+              if (!msg || !msg.data || typeof msg.data !== 'object') return;
+              const d = msg.data;
+              const path = String(msg.path || '/');
+              let needsPull = false;
+              if (path === '/') {
+                if (d.classTimestamps && typeof d.classTimestamps === 'object') {
+                  for (const sk of Object.keys(d.classTimestamps)) {
+                    if ((Number(d.classTimestamps[sk]) || 0) > (Number(_lastSeenClassTimestamps[sk]) || 0)) {
+                      needsPull = true; break;
+                    }
+                  }
+                }
+                if (d.updatedAt && Number(d.updatedAt) > (cloudLastSyncedTs || 0) && d.updatedBy !== CLOUD_DEVICE_ID) {
+                  needsPull = true;
+                }
+              } else if (path.startsWith('/classTimestamps')) {
+                needsPull = true;
+              } else if (d.updatedAt && Number(d.updatedAt) > (cloudLastSyncedTs || 0) && d.updatedBy !== CLOUD_DEVICE_ID) {
+                needsPull = true;
+              }
+              if (!needsPull) return;
+              if (_cloudSsePullDebounce) clearTimeout(_cloudSsePullDebounce);
+              _cloudSsePullDebounce = setTimeout(async () => {
+                _cloudSsePullDebounce = null;
+                if (cloudSyncBusy) {
+                  setTimeout(() => checkCloudForUpdatesSilent(), 1500);
+                  return;
+                }
+                const ok = await cloudPullFromCloud(true);
+                if (ok) showToast('⚡ Live update synced from another phone!', 'info');
+              }, 600);
+            } catch (e) {}
+          };
+
+          es.addEventListener('put', handleLiveMetaPayload);
+          es.addEventListener('patch', handleLiveMetaPayload);
+          es.addEventListener('auth_revoked', () => {
+            stopCloudLiveStream();
+            _cloudSseReconnectTimer = setTimeout(() => { startCloudLiveStream(); }, 3000);
+          });
+          es.addEventListener('cancel', () => { stopCloudLiveStream(); });
+          es.onerror = () => {
+            stopCloudLiveStream();
+            if (!navigator.onLine || document.visibilityState === 'hidden') return;
+            const waitMs = Math.min(30000, 4000 * Math.pow(2, Math.min(_cloudSseRetryCount, 3)));
+            _cloudSseRetryCount++;
+            _cloudSseReconnectTimer = setTimeout(() => { startCloudLiveStream(); }, waitMs);
+          };
+        } catch (e) {}
+      }
+
+      document.getElementById('cloudAutoSyncToggle')?.addEventListener('change', (ev) => {
+        const cfg = getCloudConfig();
+        if (cfg.url && cfg.key) {
+          saveCloudConfig({ url: cfg.url, key: cfg.key, auto: Boolean(ev.target.checked) });
+        }
+        if (ev.target.checked) startCloudLiveStream();
+        else stopCloudLiveStream();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        const cfg = getCloudConfig();
+        if (document.visibilityState === 'hidden') {
+          stopCloudLiveStream();
+          if (cfg.connected && cfg.auto && navigator.onLine && (window._hasPendingCloudChanges || Object.keys(readDirtyClassesMap()).length > 0)) {
+            if (!cloudSyncBusy) cloudPushAllOrClass(null, true);
+          }
+        } else if (document.visibilityState === 'visible') {
+          if (cfg.connected && cfg.auto && navigator.onLine) {
+            checkCloudForUpdatesSilent();
+            startCloudLiveStream();
+          }
+        }
+      });
 
       const _pendingCloudPushClasses = new Set();
       let _pendingCloudPushAll = false;
@@ -13880,12 +14212,13 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       window.addEventListener('online', async () => {
         const cfg = getCloudConfig();
         if (!cfg.connected || !cfg.auto) return;
-        if (window._hasPendingCloudChanges) {
+        if (window._hasPendingCloudChanges || Object.keys(readDirtyClassesMap()).length > 0) {
           await cloudPushAllOrClass(null, true);
           showToast('Back online — offline changes synced to Cloud!', 'info');
         } else {
           await checkCloudForUpdatesSilent();
         }
+        startCloudLiveStream();
       });
 
       document.getElementById('btnCloudSyncTop').addEventListener('click', async () => {
@@ -13925,6 +14258,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           } else {
             await cloudPushAllOrClass(null, false);
           }
+          if (auto) startCloudLiveStream();
         } catch (e) {
           updateCloudSyncBadges('Sync Error', 'err');
           showToast('Connection failed — verify Firebase URL and Test Mode Rules.', 'error');
@@ -14148,6 +14482,8 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             for (let i = 0; i < 5; i++) {
               if (overwrite || String(st.coMarks[co][i] ?? '').trim() === '') {
                 st.coMarks[co][i] = pickVal();
+                if (typeof touchStudentCoMark === 'function') touchStudentCoMark(st, co, i);
+                else st.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
                 filledCount++;
               }
             }
@@ -15643,7 +15979,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v63';
+      const APP_VERSION = '2026.12.09-v65';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -17140,7 +17476,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         applyPinLockUI();
         migrateLegacyPins();
         if (getFbAuthSession().refreshToken && getCloudConfig().connected && getCloudConfig().auto) {
-          setTimeout(checkCloudForUpdatesSilent, 1200);
+          setTimeout(() => { checkCloudForUpdatesSilent(); startCloudLiveStream(); }, 1200);
         }
       });
     })();
