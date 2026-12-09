@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v61" />
+  <meta name="app-version" content="2026.12.09-v63" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=49" />
   <link rel="icon" href="favicon.ico?v=49" sizes="any" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v61</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v63</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -3503,7 +3503,10 @@
       }
       function sanitizeAndHealStudent(st, idx) {
         if (!st || typeof st !== 'object') return null;
-        if (!st.id) st.id = 'st_' + Date.now() + '_' + (idx || 0) + '_' + Math.random().toString(36).slice(2, 6);
+        if (!st.id) {
+          const stableKey = String(st.sr || st.nic || `${st.roll || ''}_${st.name || ''}_${st.father || ''}`).trim().toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+          st.id = stableKey ? ('st_det_' + stableKey.slice(0, 48)) : ('st_idx_' + (idx || 0));
+        }
         if (!st.marks || typeof st.marks !== 'object') st.marks = {};
         if (!st.coMarks || typeof st.coMarks !== 'object') st.coMarks = {};
         Object.keys(st.marks).forEach((sid) => {
@@ -3656,7 +3659,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           subjects: state.subjects,
           students: state.students,
           deletedIds: prevDeletedIds,
-          updatedAt: Date.now()
+          updatedAt: (typeof syncedNow === 'function') ? syncedNow() : Date.now()
         };
         if (window._idbReadFailed) {
           showToast('Storage read error — auto-save paused to protect existing data. Please export JSON backup.', 'error');
@@ -5296,7 +5299,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             val = String(num);
           }
           m[key] = val;
-          const _nowMk = Date.now();
+          const _nowMk = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
           if (!m._fts || typeof m._fts !== 'object') m._fts = {};
           m._fts[key] = _nowMk;
           m._ts = _nowMk;
@@ -5591,6 +5594,25 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         }
       });
 
+      function parseCsvLine(line) {
+        const out = [];
+        let cur = '', inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (inQuotes) {
+            if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+            else if (ch === '"') { inQuotes = false; }
+            else { cur += ch; }
+          } else {
+            if (ch === '"') { inQuotes = true; }
+            else if (ch === ',') { out.push(cur.trim()); cur = ''; }
+            else { cur += ch; }
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
       document.getElementById('btnConfirmImport').addEventListener('click', () => {
         const raw = document.getElementById('csvPasteArea').value.trim();
         if (!raw) { showToast('Paste CSV rows or upload a file first.', 'error'); return; }
@@ -5598,25 +5620,6 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
         const replace = document.getElementById('csvReplaceToggle').checked;
         const imported = [];
-
-        function parseCsvLine(line) {
-          const out = [];
-          let cur = '', inQuotes = false;
-          for (let i = 0; i < line.length; i++) {
-            const ch = line[i];
-            if (inQuotes) {
-              if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
-              else if (ch === '"') { inQuotes = false; }
-              else { cur += ch; }
-            } else {
-              if (ch === '"') { inQuotes = true; }
-              else if (ch === ',') { out.push(cur.trim()); cur = ''; }
-              else { cur += ch; }
-            }
-          }
-          out.push(cur.trim());
-          return out;
-        }
         lines.forEach((line, idx) => {
           const parts = parseCsvLine(line);
           if (idx === 0 && (parts[0].toLowerCase().includes('sr') || parts[0].toLowerCase().includes('roll'))) return;
@@ -10420,10 +10423,13 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const target = document.querySelector('#certStudioPreview .cert-export-target');
         if (!target || !(await ensureJsPdfLoaded(false))) return;
         const { jsPDF } = window.jspdf;
-        if (certStudioMode === 'certificate' && certTop3[certSelectedRank - 1] && !hasNonLatinText(certTop3[certSelectedRank - 1]) && !hasNonLatinText(state.config)) {
+        const certSelEl = document.getElementById('certRankSelect');
+        const certChosenIdx = Math.min(Number(certSelEl && certSelEl.value) || 0, Math.max(0, certTop3.length - 1));
+        const certChosenSt = certTop3[certChosenIdx];
+        if (certStudioMode === 'cards' && certChosenSt && !hasNonLatinText(certChosenSt) && !hasNonLatinText(state.config)) {
           showToast('Generating Vector Merit Certificate PDF...', 'info');
           const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
-          await drawVectorMeritCert(pdf, certTop3[certSelectedRank - 1], certSelectedRank);
+          await drawVectorMeritCert(pdf, certChosenSt, certChosenIdx + 1);
           pdf.save(`${getSafeFileBase('Merit_Certificate')}.pdf`);
           showToast('Vector Merit Certificate PDF downloaded (1000% Zoom Sharp)!');
           return;
@@ -13505,16 +13511,19 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           const remoteCfgTs = Number((remoteCfgObj && remoteCfgObj.updatedAt) || (remoteCfgParsed && remoteCfgParsed.updatedAt)) || 0;
           const localCfgTs = Number(state.config && state.config.updatedAt) || 0;
           if (remoteCfgParsed && remoteCfgTs > localCfgTs) {
+            const _locClassName = state.config.className;
             const _locAdmPin = state.config.adminPin;
             const _locStfPin = state.config.staffPin;
-            state.config = { ...state.config, ...remoteCfgParsed, updatedAt: remoteCfgTs, adminPin: _locAdmPin || remoteCfgParsed.adminPin || '', staffPin: _locStfPin || remoteCfgParsed.staffPin || '' };
+            const { className: _ignoredRemCls, ..._safeRemoteCfg } = remoteCfgParsed;
+            state.config = { ...state.config, ..._safeRemoteCfg, className: _locClassName, updatedAt: remoteCfgTs, adminPin: _locAdmPin || remoteCfgParsed.adminPin || '', staffPin: _locStfPin || remoteCfgParsed.staffPin || '' };
           } else {
             const pushCfgTs = localCfgTs || nowTs;
             state.config.updatedAt = pushCfgTs;
+            const { className: _omitLocalCls, ..._cfgForCloud } = sanitizeConfigForExport(state.config);
             const configRes = await fbFetch(`${base}/config.json`, {
               method: 'PUT',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ updatedAt: pushCfgTs, json: JSON.stringify(sanitizeConfigForExport(state.config)) })
+              body: JSON.stringify({ updatedAt: pushCfgTs, json: JSON.stringify(_cfgForCloud) })
             });
             if (!configRes.ok) throw new Error(`Config HTTP ${configRes.status}`);
           }
@@ -13630,7 +13639,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           for (const ck of keysToPush) {
             if (!state.classStore[ck]) continue;
             let pushedOk = false;
-            for (let attempt = 0; attempt < 3 && !pushedOk; attempt++) {
+            for (let attempt = 0; attempt < 5 && !pushedOk; attempt++) {
               let remoteEtag = '';
               try {
                 const remOneRes = await fbFetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
@@ -13639,7 +13648,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
                 if (remOneRes.ok) {
                   remoteEtag = remOneRes.headers.get('etag') || '';
                   const remEntry = await remOneRes.json();
-                  if (remEntry && remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID && (attempt > 0 || remEntry.updatedAt > cloudLastSyncedTs)) {
+                  if (remEntry && remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID) {
                     const remCls = typeof remEntry.json === 'string' ? JSON.parse(remEntry.json) : remEntry.data;
                     if (remCls && Array.isArray(remCls.students)) {
                       state.classStore[ck] = mergeClassDataSmart(state.classStore[ck], preserveLocalPhotosBeforeMerge(state.classStore[ck], remCls));
@@ -13659,8 +13668,9 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
                 headers: putHeaders,
                 body: JSON.stringify({ rawKey: ck, updatedAt: clsTs, updatedBy: CLOUD_DEVICE_ID, json: JSON.stringify(lightCls) })
               });
-              if (cRes.status === 412 && attempt < 2) {
-                // Concurrent write detected by Firebase ETag — retry with fresh remote merge!
+              if (cRes.status === 412 && attempt < 4) {
+                // Concurrent write detected by Firebase ETag — wait with jitter and retry with fresh remote merge!
+                await new Promise((r) => setTimeout(r, 80 + Math.floor(Math.random() * 140)));
                 continue;
               }
               if (!cRes.ok) throw new Error(`Class ${ck} HTTP ${cRes.status}`);
@@ -13734,9 +13744,11 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             const remoteCfgTs = Number(remoteCfg.updatedAt || (parsedCfg && parsedCfg.updatedAt)) || 0;
             const localCfgTs = Number(state.config && state.config.updatedAt) || 0;
             if (!silent || !localCfgTs || remoteCfgTs >= localCfgTs) {
+              const _locClassName = state.config.className;
               const _locAdmPin = state.config.adminPin;
               const _locStfPin = state.config.staffPin;
-              state.config = { ...state.config, ...parsedCfg, updatedAt: Math.max(localCfgTs, remoteCfgTs), adminPin: _locAdmPin || parsedCfg.adminPin || "", staffPin: _locStfPin || parsedCfg.staffPin || "" };
+              const { className: _ignoredPulledCls, ..._safePulledCfg } = parsedCfg;
+              state.config = { ...state.config, ..._safePulledCfg, className: _locClassName, updatedAt: Math.max(localCfgTs, remoteCfgTs), adminPin: _locAdmPin || parsedCfg.adminPin || "", staffPin: _locStfPin || parsedCfg.staffPin || "" };
             }
           }
           if (remoteClasses && typeof remoteClasses === 'object') {
@@ -13954,6 +13966,13 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       function getUnlockedRole() {
         try { return sessionStorage.getItem(PIN_SESSION_KEY) || ''; } catch (e) { return ''; }
+      }
+
+      function requireAdminAccess(actionLabel) {
+        const pinActive = Boolean(state && state.config && state.config.pinEnabled && (state.config.adminPin || state.config.adminPinHash));
+        if (!pinActive || getUnlockedRole() === 'admin') return true;
+        showToast(`Admin PIN unlock required to ${actionLabel || 'perform this action'}.`, 'error');
+        return false;
       }
 
       function setUnlockedRole(role) {
@@ -15624,7 +15643,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v61';
+      const APP_VERSION = '2026.12.09-v63';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
