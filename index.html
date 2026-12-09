@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v69" />
+  <meta name="app-version" content="2026.12.09-v71" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=69" />
-  <link rel="icon" href="favicon.ico?v=69" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=69" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=69" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=69" />
+    <link rel="manifest" href="manifest.json?v=71" />
+  <link rel="icon" href="favicon.ico?v=71" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=71" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=71" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=71" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -393,7 +393,11 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v69</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v71</span>
+        </button>
+        <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
+          <i data-lucide="calendar-range" class="w-4 h-4"></i>
+          <span id="headerSessionBtnLabel" class="hidden sm:inline">2026–27</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -2591,30 +2595,131 @@
     </div>
   </div>
 
-  <!-- MODAL: PREVIOUS SESSION ARCHIVE -->
-  <div id="modalSessionArchive" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+  <!-- MODAL: SESSION SWITCHER & PREVIOUS SESSION ARCHIVE (v70) -->
+  <div id="modalSessionArchive" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-5" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-teal-50/70 shrink-0">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center">
-            <i data-lucide="archive" class="w-4 h-4"></i>
+          <div class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="calendar-range" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 class="text-base font-bold text-slate-900">Previous Session Archive</h3>
-            <p class="text-[11px] text-slate-600">Safely freeze past session records &amp; download archived data anytime</p>
+            <h3 class="text-base font-bold text-slate-900">Session Switcher &amp; Past Archive</h3>
+            <p class="text-[11px] text-slate-600">1-Click switch between academic years (2026–27 ↔ 2027–28) or search past results read-only</p>
           </div>
         </div>
         <button aria-label="Close modal" data-close-modal="modalSessionArchive" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <span id="archiveCurrentInfo" class="text-xs font-bold text-slate-700">Current Session: 2026–27</span>
-        <button id="btnArchiveCurrentSession" type="button" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
-          <i data-lucide="archive" class="w-3.5 h-3.5"></i> Archive Current Session Snapshot
-        </button>
+
+      <!-- VIEW 1: HUB (Session Switcher + Saved Archives) -->
+      <div id="sessionArchiveHubView" class="flex-1 overflow-y-auto overscroll-contain flex flex-col">
+        <!-- 1-Click Cloud Session Switcher -->
+        <div class="px-5 py-3.5 bg-gradient-to-r from-sky-50/80 to-teal-50/60 border-b border-slate-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                <i data-lucide="repeat" class="w-3.5 h-3.5 text-sky-600"></i>
+                1-Click Cloud Session Switcher
+              </div>
+              <p id="sessionSwitcherActiveMeta" class="text-[11px] text-slate-600">Active: 2026–27 · Cloud Code: Not Connected</p>
+            </div>
+          </div>
+          <div id="sessionSwitcherProfilesList" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <input id="newSessionLabelInput" type="text" list="sessionSuggestionsList" placeholder="Enter Session (e.g. 2027–28)" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 w-48 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <datalist id="sessionSuggestionsList">
+              <option value="2025–26"></option>
+              <option value="2026–27"></option>
+              <option value="2027–28"></option>
+              <option value="2028–29"></option>
+              <option value="2029–30"></option>
+            </datalist>
+            <button id="btnAddAndSwitchSession" type="button" class="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="arrow-right-left" class="w-3.5 h-3.5"></i> Sidha Switch / Start Session
+            </button>
+          </div>
+          <details class="pt-0.5">
+            <summary class="text-[11px] font-semibold text-slate-500 cursor-pointer hover:text-slate-700 select-none">Advanced: Custom Cloud Code (Optional — auto-set hota hai)</summary>
+            <div class="pt-1.5 flex items-center gap-2">
+              <input id="newSessionCodeInput" type="text" placeholder="Optional custom code (blank chhodein)" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs text-slate-700 w-56 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+          </details>
+        </div>
+
+        <!-- Archive Action Bar -->
+        <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <span id="archiveCurrentInfo" class="text-xs font-bold text-slate-700">Current Session: 2026–27</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnImportSessionArchive" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import Archive (.json)
+            </button>
+            <input id="sessionArchiveImportInput" type="file" accept=".json,application/json" class="hidden" />
+            <button id="btnArchiveCurrentSession" type="button" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="archive" class="w-3.5 h-3.5"></i> Freeze Current Session
+            </button>
+          </div>
+        </div>
+
+        <div id="sessionArchiveList" class="p-4 space-y-2.5"></div>
       </div>
-      <div id="sessionArchiveList" class="flex-1 overflow-y-auto overscroll-contain p-4 space-y-2.5"></div>
+
+      <!-- VIEW 2: READ-ONLY ARCHIVE EXPLORER & SEARCH -->
+      <div id="sessionArchiveExplorerView" class="hidden flex-1 overflow-hidden flex flex-col">
+        <div class="px-5 py-2.5 bg-amber-50 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2">
+            <button id="btnBackToArchiveHub" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1 transition">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back
+            </button>
+            <span id="archiveExplorerTitle" class="text-xs sm:text-sm font-extrabold text-amber-950">Read-Only Archive</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 text-[10px] font-extrabold">🔒 READ-ONLY · Active Session Safe</span>
+        </div>
+
+        <div class="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-2 shrink-0">
+          <select id="archiveExplorerClassSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="ALL">All Classes</option>
+          </select>
+          <div class="relative flex-1 min-w-[180px]">
+            <input id="archiveExplorerSearchInput" type="text" placeholder="Search by Student Name, Father Name, SR No, or Roll No..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div id="archiveExplorerKpis" class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold"></div>
+        </div>
+
+        <!-- Inline Printable Student Marksheet Detail Panel -->
+        <div id="archiveStudentCardPanel" class="hidden border-b-2 border-teal-200 bg-teal-50/40 px-5 py-3.5 overflow-y-auto max-h-[52vh] shrink-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div id="archiveStudentCardHeading" class="text-sm font-extrabold text-teal-950">Archived Marksheet</div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnPrintArchiveStudentCard" type="button" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1 transition">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / PDF
+              </button>
+              <button id="btnCloseArchiveStudentCard" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold transition">Close</button>
+            </div>
+          </div>
+          <div id="archiveStudentCardBody"></div>
+        </div>
+
+        <div class="flex-1 overflow-auto overscroll-contain">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-100 sticky top-0 z-10 text-[11px] text-slate-600 uppercase">
+              <tr>
+                <th class="px-3 py-2 font-bold">Roll</th>
+                <th class="px-3 py-2 font-bold">SR No</th>
+                <th class="px-3 py-2 font-bold">Student &amp; Father</th>
+                <th class="px-3 py-2 font-bold">Class</th>
+                <th class="px-3 py-2 font-bold text-right">Marks</th>
+                <th class="px-3 py-2 font-bold text-right">%</th>
+                <th class="px-3 py-2 font-bold text-center">Grade</th>
+                <th class="px-3 py-2 font-bold text-center">Result</th>
+                <th class="px-3 py-2 font-bold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="archiveExplorerTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -4249,6 +4354,8 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         const pat = getPattern();
         document.getElementById('headerSubtitle').textContent =
           `${state.config.schoolName} · Session ${state.config.session} (${state.config.className})`;
+        const hdrSessLbl = document.getElementById('headerSessionBtnLabel');
+        if (hdrSessLbl) hdrSessLbl.textContent = state.config.session || '2026–27';
         const bTitle = document.getElementById('bannerSchoolTitle');
         const bSub = document.getElementById('bannerSchoolSub');
         if (bTitle) bTitle.textContent = state.config.schoolName;
@@ -15265,64 +15372,628 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         }
       });
 
-      // Previous Session Archive
+      // ==================== v71: DIRECT 1-CLICK SESSION SWITCHER (NO CLOUD CODE NEEDED) & ARCHIVE EXPLORER ====================
+      const SESSION_PROFILES_STORAGE_KEY = 'mayurakshi_session_profiles_v1';
+      const BASE_CLOUD_KEY_STORAGE_KEY = 'mayurakshi_base_cloud_key_v1';
+      const LOCAL_SESSION_BUCKETS_KEY = 'mayurakshi_local_sessions_v1';
+      let _activeArchiveIdx = -1;
+      let _activeArchiveRows = [];
+      let _selectedArchiveStudentRow = null;
+
+      function normalizeSessionSlug(sess) {
+        return String(sess || '').trim().replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '') || '2026_27';
+      }
+
+      function getBaseCloudKey() {
+        const cfg = getCloudConfig();
+        let base = '';
+        try { base = localStorage.getItem(BASE_CLOUD_KEY_STORAGE_KEY) || ''; } catch (e) {}
+        if (!base && cfg.key) {
+          base = String(cfg.key).replace(/_20\d{2}[_-]\d{2,4}$/i, '');
+          try { localStorage.setItem(BASE_CLOUD_KEY_STORAGE_KEY, base); } catch (e) {}
+        }
+        return base;
+      }
+
+      function deriveSessionCloudKey(targetSession, customCode) {
+        const cleanCustom = String(customCode || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+        if (cleanCustom.length >= 4) return cleanCustom;
+        const base = getBaseCloudKey();
+        if (!base) return '';
+        const profiles = readSessionProfiles();
+        const found = profiles.find((p) => String(p.session).trim().toLowerCase() === String(targetSession).trim().toLowerCase() && p.code);
+        if (found) return found.code;
+        return `${base}_${normalizeSessionSlug(targetSession)}`;
+      }
+
+      function readLocalSessionBuckets() {
+        try {
+          const raw = localStorage.getItem(LOCAL_SESSION_BUCKETS_KEY);
+          const obj = raw ? JSON.parse(raw) : {};
+          return (obj && typeof obj === 'object') ? obj : {};
+        } catch (e) { return {}; }
+      }
+
+      function saveLocalSessionBuckets(buckets) {
+        try { localStorage.setItem(LOCAL_SESSION_BUCKETS_KEY, JSON.stringify(buckets || {})); } catch (e) {}
+      }
+
+      function readSessionProfiles() {
+        try {
+          const raw = localStorage.getItem(SESSION_PROFILES_STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr.filter((p) => p && p.session) : [];
+        } catch (e) { return []; }
+      }
+
+      function saveSessionProfiles(list) {
+        try { localStorage.setItem(SESSION_PROFILES_STORAGE_KEY, JSON.stringify(list || [])); } catch (e) {}
+      }
+
+      function ensureCurrentSessionProfileSaved() {
+        const cfg = getCloudConfig();
+        const sess = (state.config && state.config.session) ? String(state.config.session).trim() : '2026–27';
+        if (cfg.key) getBaseCloudKey();
+        const profiles = readSessionProfiles();
+        const existing = profiles.find((p) =>
+          (cfg.key && p.code && String(p.code).toUpperCase() === String(cfg.key).toUpperCase()) ||
+          String(p.session).trim().toLowerCase() === sess.toLowerCase()
+        );
+        if (existing) {
+          existing.session = sess;
+          if (cfg.key && !existing.code) existing.code = cfg.key;
+        } else {
+          profiles.unshift({ session: sess, code: cfg.key || '' });
+        }
+        saveSessionProfiles(profiles);
+        return profiles;
+      }
+
+      async function syncSessionIndexWithCloud(profiles) {
+        const cfg = getCloudConfig();
+        const base = getBaseCloudKey();
+        if (!cfg.url || !base || !navigator.onLine) return profiles;
+        try {
+          const idxUrl = `${cfg.url}/mayurakshi_sync/${base}/_sessions_index.json`;
+          const res = await fbFetch(idxUrl);
+          const remote = res.ok ? (await res.json()) : null;
+          const merged = [...(profiles || [])];
+          if (Array.isArray(remote)) {
+            remote.forEach((rp) => {
+              if (!rp || !rp.session) return;
+              const match = merged.find((lp) => String(lp.session).trim().toLowerCase() === String(rp.session).trim().toLowerCase());
+              if (!match) merged.push({ session: rp.session, code: rp.code || '' });
+              else if (!match.code && rp.code) match.code = rp.code;
+            });
+          }
+          saveSessionProfiles(merged);
+          await fbFetch(idxUrl, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(merged)
+          });
+          return merged;
+        } catch (e) { return profiles; }
+      }
+
+      function freezeCurrentSessionIntoArchive(labelSuffix) {
+        saveState();
+        if (!Array.isArray(state.archivedSessions)) state.archivedSessions = [];
+        const classesCopy = JSON.parse(JSON.stringify(state.classStore || {}));
+        let totalSt = 0;
+        Object.values(classesCopy).forEach((c) => {
+          if (c && Array.isArray(c.students)) {
+            totalSt += c.students.length;
+            c.students.forEach((s) => { s.photo = ''; });
+          }
+        });
+        const sessName = (state.config.session || '2026–27') + (labelSuffix ? ` (${labelSuffix})` : '');
+        state.archivedSessions.unshift({
+          session: sessName,
+          schoolName: state.config.schoolName || 'Mayurakshi English Academy',
+          schoolAddress: state.config.schoolAddress || '',
+          savedAt: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+          classCount: Object.keys(classesCopy).length,
+          studentCount: totalSt,
+          classStore: classesCopy
+        });
+        return totalSt;
+      }
+
+      function renderSessionSwitcherBar() {
+        const cfg = getCloudConfig();
+        const activeSess = (state.config && state.config.session) || '2026–27';
+        const metaEl = document.getElementById('sessionSwitcherActiveMeta');
+        if (metaEl) {
+          metaEl.textContent = cfg.connected
+            ? `Active Session: ${activeSess} · Auto Cloud Sync ON (No extra code needed to switch)`
+            : `Active Session: ${activeSess} · Offline Local Mode (Sidha switch supported)`;
+        }
+        const listEl = document.getElementById('sessionSwitcherProfilesList');
+        if (!listEl) return;
+        const profiles = ensureCurrentSessionProfileSaved();
+        listEl.innerHTML = profiles.map((p, idx) => {
+          const isCur = String(p.session).trim().toLowerCase() === activeSess.trim().toLowerCase();
+          return `
+            <div class="inline-flex items-center rounded-lg border ${isCur ? 'border-teal-500 bg-teal-600 text-white shadow-sm' : 'border-slate-300 bg-white text-slate-700 hover:border-sky-400'} text-xs font-bold overflow-hidden">
+              <button type="button" data-switch-session-idx="${idx}" class="px-3 py-1.5 flex items-center gap-1.5 transition">
+                <span>${isCur ? '● ' : ''}${escapeHtml(p.session)}</span>
+              </button>
+              ${!isCur ? `<button type="button" data-remove-session-idx="${idx}" title="Remove shortcut" class="px-1.5 py-1.5 hover:bg-rose-50 hover:text-rose-600 text-slate-400 border-l border-slate-200 transition">×</button>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function switchToCloudSessionProfile(targetSession, customCode) {
+        const cleanSess = String(targetSession || '').trim();
+        if (!cleanSess) {
+          showToast('Please enter a Session name (e.g. 2027–28).', 'error');
+          return;
+        }
+        const currentSess = (state.config && state.config.session) ? String(state.config.session).trim() : '2026–27';
+        if (cleanSess.toLowerCase() === currentSess.toLowerCase()) {
+          showToast(`Already on Session ${cleanSess}.`, 'info');
+          return;
+        }
+
+        const cfg = getCloudConfig();
+        const url = cfg.url || DEFAULT_SCHOOL_CLOUD_URL;
+
+        // OFFLINE / LOCAL-ONLY DIRECT SWITCH (No Cloud Code needed!)
+        if (!cfg.connected) {
+          saveState();
+          if (typeof saveAutoSafetySnapshot === 'function') {
+            try { await saveAutoSafetySnapshot(`Before Switch to ${cleanSess}`); } catch (e) {}
+          }
+          const buckets = readLocalSessionBuckets();
+          buckets[currentSess] = {
+            session: currentSess,
+            classStore: JSON.parse(JSON.stringify(state.classStore || {})),
+            activeClass: state.config.className || 'SIXTH',
+            updatedAt: syncedNow()
+          };
+          saveLocalSessionBuckets(buckets);
+
+          const profiles = ensureCurrentSessionProfileSaved();
+          if (!profiles.some((p) => String(p.session).trim().toLowerCase() === cleanSess.toLowerCase())) {
+            profiles.push({ session: cleanSess, code: '' });
+            saveSessionProfiles(profiles);
+          }
+
+          const targetBucket = buckets[cleanSess];
+          if (targetBucket && targetBucket.classStore) {
+            state.classStore = targetBucket.classStore;
+            const clsKey = targetBucket.activeClass || state.config.className || 'SIXTH';
+            state.config.className = clsKey;
+            const clsData = state.classStore[clsKey] || Object.values(state.classStore)[0];
+            state.students = clsData && Array.isArray(clsData.students) ? clsData.students : [];
+            if (clsData && Array.isArray(clsData.subjects) && clsData.subjects.length) state.subjects = clsData.subjects;
+          } else {
+            state.classStore = {};
+            state.students = [];
+          }
+          state.config.session = cleanSess;
+          state.config.updatedAt = syncedNow();
+          saveState();
+          renderAll();
+          renderSessionSwitcherBar();
+          renderSessionArchiveList();
+          logAuditAction('Session Switched (Local)', `Switched to Session ${cleanSess}`);
+          showToast(`Switched directly to Session ${cleanSess}!`);
+          return;
+        }
+
+        // ONLINE CLOUD DIRECT SWITCH (Auto-derives Cloud Key from School Code + Session)
+        const targetCode = deriveSessionCloudKey(cleanSess, customCode);
+        if (!isAllowedFirebaseUrl(url) || !targetCode) {
+          showToast('Invalid Firebase Cloud configuration.', 'error');
+          return;
+        }
+        if (!navigator.onLine) {
+          showToast('Internet offline hai. Cloud session switch karne ke liye internet connect karein (ya niche Read-Only Archive offline dekhein).', 'error');
+          return;
+        }
+
+        const profiles = ensureCurrentSessionProfileSaved();
+        const existingProf = profiles.find((p) => String(p.session).trim().toLowerCase() === cleanSess.toLowerCase());
+        if (existingProf) existingProf.code = targetCode;
+        else profiles.push({ session: cleanSess, code: targetCode });
+        saveSessionProfiles(profiles);
+
+        showToast(`Switching to Session ${cleanSess}...`, 'info');
+        try {
+          const probeRes = await fbFetch(`${url}/mayurakshi_sync/${targetCode}/meta.json`);
+          if (!probeRes.ok) throw new Error(`HTTP ${probeRes.status}`);
+          const targetMeta = await probeRes.json();
+          const targetHasData = Boolean(targetMeta && targetMeta.updatedAt);
+
+          if (!targetHasData) {
+            const okNew = confirm(`"${cleanSess}" bilkul naya session start ho raha hai.\n\n• Current session (${currentSess}) ka Read-Only Archive snapshot pehle automatically freeze ho jayega.\n• Purana session (${currentSess}) Cloud par 100% safe rahega.\n\nKya aap naya session "${cleanSess}" start karna chahte hain?`);
+            if (!okNew) return;
+          }
+
+          if (typeof saveAutoSafetySnapshot === 'function') {
+            try { await saveAutoSafetySnapshot(`Before Switch to ${cleanSess}`); } catch (e) {}
+          }
+          if (Object.keys(readDirtyClassesMap()).length > 0) {
+            try { await cloudPushAllOrClass(null, true); } catch (e) {}
+          }
+
+          if (!targetHasData) {
+            freezeCurrentSessionIntoArchive('Auto-Freeze');
+          }
+
+          if (typeof stopCloudLiveStream === 'function') stopCloudLiveStream();
+          saveCloudConfig({ url, key: targetCode, auto: cfg.auto !== false });
+          const keyInput = document.getElementById('cloudSyncKey');
+          if (keyInput) keyInput.value = targetCode;
+
+          const preservedArchives = Array.isArray(state.archivedSessions) ? state.archivedSessions : [];
+          state.classStore = {};
+          state.students = [];
+          state.archivedSessions = preservedArchives;
+          cloudLastSyncedTs = 0;
+          _lastSeenClassTimestamps = {};
+          writeDirtyClassesMap({});
+
+          if (targetHasData) {
+            await cloudPullFromCloud(false);
+          } else {
+            state.config.session = cleanSess;
+            state.config.updatedAt = syncedNow();
+            saveState();
+            renderAll();
+            await cloudPushAllOrClass(null, false);
+          }
+
+          await syncSessionIndexWithCloud(profiles);
+          if (cfg.auto !== false && typeof startCloudLiveStream === 'function') startCloudLiveStream();
+          renderSessionSwitcherBar();
+          renderSessionArchiveList();
+          logAuditAction('Session Switched', `Switched to Session ${state.config.session}`);
+          showToast(`Switched directly to Session ${state.config.session}!`);
+        } catch (err) {
+          console.error('Session switch error:', err);
+          showToast('Session switch failed — check internet connection or Cloud Rules.', 'error');
+        }
+      }
+
+      function computeArchivedSessionRows(ar) {
+        const rows = [];
+        const store = (ar && ar.classStore && typeof ar.classStore === 'object') ? ar.classStore : {};
+        const gs = getGradeScale();
+        Object.keys(store).forEach((clsKey) => {
+          const bucket = store[clsKey];
+          if (!bucket || !Array.isArray(bucket.students)) return;
+          const subjects = (Array.isArray(bucket.subjects) && bucket.subjects.length) ? bucket.subjects : (state.subjects || []);
+          const pat = getPatternForClassKey(clsKey);
+          const grandMax = subjects.length * (pat.subjectMax || 200);
+          bucket.students.forEach((st) => {
+            const stCopy = JSON.parse(JSON.stringify(st));
+            let total = 0;
+            let failedSubjects = 0;
+            const subResults = {};
+            subjects.forEach((sub) => {
+              const sr = computeSubjectResult(stCopy, sub.id, pat);
+              subResults[sub.id] = sr;
+              total += sr.grandTotal;
+              if (sr.isFail) failedSubjects++;
+            });
+            const pct = grandMax > 0 ? (total / grandMax) * 100 : 0;
+            let status = 'Pass';
+            if (failedSubjects > 2 || pct < (gs.d / 2)) status = 'Fail';
+            else if (failedSubjects > 0) status = 'Supp.';
+            const grade = getOverallGrade(pct, status === 'Pass');
+            const division = getDivision(pct, status);
+            rows.push({
+              clsKey,
+              student: stCopy,
+              subjects,
+              pat,
+              subResults,
+              total,
+              grandMax,
+              pct,
+              status,
+              grade,
+              division
+            });
+          });
+        });
+        return rows;
+      }
+
+      function renderArchiveExplorerTable() {
+        const clsFilter = (document.getElementById('archiveExplorerClassSelect')?.value || 'ALL').toUpperCase();
+        const q = (document.getElementById('archiveExplorerSearchInput')?.value || '').trim().toLowerCase();
+        const filtered = _activeArchiveRows.filter((r) => {
+          if (clsFilter !== 'ALL' && String(r.clsKey).toUpperCase() !== clsFilter) return false;
+          if (!q) return true;
+          const s = r.student || {};
+          return (
+            String(s.name || '').toLowerCase().includes(q) ||
+            String(s.fatherName || '').toLowerCase().includes(q) ||
+            String(s.srNo || '').toLowerCase().includes(q) ||
+            String(s.roll || '').toLowerCase().includes(q) ||
+            String(r.clsKey || '').toLowerCase().includes(q)
+          );
+        });
+
+        const total = filtered.length;
+        const passCnt = filtered.filter((r) => r.status === 'Pass').length;
+        const suppCnt = filtered.filter((r) => r.status === 'Supp.').length;
+        const failCnt = filtered.filter((r) => r.status === 'Fail').length;
+        const passPct = total > 0 ? ((passCnt / total) * 100).toFixed(1) : '0.0';
+
+        const kpisEl = document.getElementById('archiveExplorerKpis');
+        if (kpisEl) {
+          kpisEl.innerHTML = `
+            <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800">Total: ${total}</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Pass: ${passCnt} (${passPct}%)</span>
+            ${suppCnt ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">Supp: ${suppCnt}</span>` : ''}
+            ${failCnt ? `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800">Fail: ${failCnt}</span>` : ''}
+          `;
+        }
+
+        const tbody = document.getElementById('archiveExplorerTableBody');
+        if (!tbody) return;
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="9" class="px-4 py-8 text-center text-slate-400">No matching student records found in this archive.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = filtered.map((r) => {
+          const origIdx = _activeArchiveRows.indexOf(r);
+          const s = r.student || {};
+          const badgeCls = r.status === 'Pass'
+            ? 'bg-emerald-100 text-emerald-800'
+            : r.status === 'Supp.'
+              ? 'bg-amber-100 text-amber-800'
+              : 'bg-rose-100 text-rose-800';
+          return `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="px-3 py-2 font-bold text-slate-700">${escapeHtml(s.roll || '—')}</td>
+              <td class="px-3 py-2 text-slate-600">${escapeHtml(s.srNo || '—')}</td>
+              <td class="px-3 py-2">
+                <div class="font-bold text-slate-900">${escapeHtml(s.name || 'Unnamed')}</div>
+                <div class="text-[11px] text-slate-500">S/D of ${escapeHtml(s.fatherName || '—')}</div>
+              </td>
+              <td class="px-3 py-2 font-semibold text-slate-700">${escapeHtml(r.clsKey)}</td>
+              <td class="px-3 py-2 text-right font-bold text-slate-800">${Math.round(r.total * 100) / 100} / ${r.grandMax}</td>
+              <td class="px-3 py-2 text-right font-bold text-indigo-700">${r.pct.toFixed(1)}%</td>
+              <td class="px-3 py-2 text-center font-extrabold text-slate-800">${escapeHtml(r.grade)}</td>
+              <td class="px-3 py-2 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls}">${escapeHtml(r.status)}</span></td>
+              <td class="px-3 py-2 text-right">
+                <button type="button" data-ar-view-card="${origIdx}" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition">View Card</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function showArchiveStudentCard(rowIdx) {
+        const row = _activeArchiveRows[rowIdx];
+        const ar = state.archivedSessions && state.archivedSessions[_activeArchiveIdx];
+        if (!row || !ar) return;
+        _selectedArchiveStudentRow = row;
+        const s = row.student || {};
+        const panel = document.getElementById('archiveStudentCardPanel');
+        const heading = document.getElementById('archiveStudentCardHeading');
+        const body = document.getElementById('archiveStudentCardBody');
+        if (!panel || !body) return;
+        if (heading) heading.textContent = `${s.name || 'Student'} · Class ${row.clsKey} · Session ${ar.session}`;
+
+        const subRowsHtml = row.subjects.map((sub) => {
+          const sr = row.subResults[sub.id];
+          return `
+            <tr class="border-b border-slate-200">
+              <td class="px-2.5 py-1.5 font-semibold text-slate-800">${escapeHtml(sub.name)}</td>
+              ${row.pat.hasTests ? `<td class="px-2 py-1.5 text-center">${sr.testTotal}</td>` : ''}
+              <td class="px-2 py-1.5 text-center">${sr.hyTotal}</td>
+              <td class="px-2 py-1.5 text-center">${sr.yrTotal}</td>
+              <td class="px-2 py-1.5 text-center font-bold">${sr.grandTotal} / ${row.pat.subjectMax || 200}</td>
+              <td class="px-2 py-1.5 text-center font-bold ${sr.isFail ? 'text-rose-700' : 'text-emerald-700'}">${escapeHtml(sr.grade)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        body.innerHTML = `
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 space-y-3 text-xs">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+              <div><span class="text-slate-500">Name:</span> <strong class="text-slate-900">${escapeHtml(s.name || '—')}</strong></div>
+              <div><span class="text-slate-500">Father:</span> <strong class="text-slate-900">${escapeHtml(s.fatherName || '—')}</strong></div>
+              <div><span class="text-slate-500">Mother:</span> <strong class="text-slate-900">${escapeHtml(s.motherName || '—')}</strong></div>
+              <div><span class="text-slate-500">DOB:</span> <strong class="text-slate-900">${escapeHtml(s.dob || '—')}</strong></div>
+              <div><span class="text-slate-500">SR No:</span> <strong class="text-slate-900">${escapeHtml(s.srNo || '—')}</strong></div>
+              <div><span class="text-slate-500">Roll No:</span> <strong class="text-slate-900">${escapeHtml(s.roll || '—')}</strong></div>
+              <div><span class="text-slate-500">Class:</span> <strong class="text-slate-900">${escapeHtml(row.clsKey)}</strong></div>
+              <div><span class="text-slate-500">Session:</span> <strong class="text-teal-700">${escapeHtml(ar.session)}</strong></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-xs">
+                <thead class="bg-slate-100 text-slate-700">
+                  <tr>
+                    <th class="px-2.5 py-1.5 text-left font-bold">Subject</th>
+                    ${row.pat.hasTests ? '<th class="px-2 py-1.5 text-center font-bold">Tests</th>' : ''}
+                    <th class="px-2 py-1.5 text-center font-bold">Half Yearly</th>
+                    <th class="px-2 py-1.5 text-center font-bold">Annual</th>
+                    <th class="px-2 py-1.5 text-center font-bold">Total</th>
+                    <th class="px-2 py-1.5 text-center font-bold">Grade</th>
+                  </tr>
+                </thead>
+                <tbody>${subRowsHtml}</tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 font-bold">
+              <span>Grand Total: <strong class="text-slate-900">${Math.round(row.total * 100) / 100} / ${row.grandMax}</strong></span>
+              <span>Percentage: <strong class="text-indigo-700">${row.pct.toFixed(2)}%</strong></span>
+              <span>Grade: <strong class="text-slate-900">${escapeHtml(row.grade)}</strong> (${escapeHtml(row.division)})</span>
+              <span>Result: <strong class="${row.status === 'Pass' ? 'text-emerald-700' : 'text-rose-700'}">${escapeHtml(row.status)}</strong></span>
+            </div>
+          </div>
+        `;
+        panel.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openArchiveExplorer(idx) {
+        const ar = state.archivedSessions && state.archivedSessions[idx];
+        if (!ar) return;
+        _activeArchiveIdx = idx;
+        _selectedArchiveStudentRow = null;
+        _activeArchiveRows = computeArchivedSessionRows(ar);
+
+        document.getElementById('sessionArchiveHubView')?.classList.add('hidden');
+        document.getElementById('sessionArchiveExplorerView')?.classList.remove('hidden');
+        document.getElementById('archiveStudentCardPanel')?.classList.add('hidden');
+
+        const titleEl = document.getElementById('archiveExplorerTitle');
+        if (titleEl) titleEl.textContent = `Session ${ar.session} (Archived ${ar.savedAt})`;
+
+        const clsSel = document.getElementById('archiveExplorerClassSelect');
+        if (clsSel) {
+          const classes = Array.from(new Set(_activeArchiveRows.map((r) => r.clsKey)));
+          clsSel.innerHTML = `<option value="ALL">All Classes (${classes.length})</option>` +
+            classes.map((c) => `<option value="${escapeHtml(c)}">Class ${escapeHtml(c)}</option>`).join('');
+        }
+        const searchEl = document.getElementById('archiveExplorerSearchInput');
+        if (searchEl) searchEl.value = '';
+
+        renderArchiveExplorerTable();
+        if (window.lucide) lucide.createIcons();
+      }
+
       function renderSessionArchiveList() {
+        renderSessionSwitcherBar();
         const info = document.getElementById('archiveCurrentInfo');
         if (info) info.textContent = `Current Active Session: ${state.config.session} (${Object.keys(state.classStore || {}).length || 1} saved class(es))`;
         const list = document.getElementById('sessionArchiveList');
         if (!list) return;
         const archives = Array.isArray(state.archivedSessions) ? state.archivedSessions : [];
         if (!archives.length) {
-          list.innerHTML = '<div class="py-10 text-center text-xs text-slate-400">No archived sessions yet. Click <strong>Archive Current Session Snapshot</strong> at year-end to freeze a safe copy!</div>';
+          list.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">No offline archived sessions yet. Click <strong>Freeze Current Session</strong> at year-end (or <strong>Import Archive (.json)</strong>) to keep a permanent read-only copy!</div>';
           return;
         }
         list.innerHTML = archives.map((ar, idx) => `
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2">
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 hover:border-teal-300 transition">
             <div>
               <div class="text-sm font-extrabold text-slate-900">Session ${escapeHtml(ar.session)}</div>
               <div class="text-xs text-slate-500">Archived on ${escapeHtml(ar.savedAt)} · ${ar.classCount} class(es) · ${ar.studentCount} student(s)</div>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-ar-view="${idx}" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">View &amp; Search</button>
               <button type="button" data-ar-download="${idx}" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">Download (.json)</button>
-              <button type="button" data-ar-delete="${idx}" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Delete</button>
+              <button type="button" data-ar-delete="${idx}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">Delete</button>
             </div>
           </div>
         `).join('');
       }
 
-      document.getElementById('btnOpenSessionArchive').addEventListener('click', () => {
-        closeModal('modalSettings');
+      function openSessionArchiveModal() {
+        document.getElementById('sessionArchiveExplorerView')?.classList.add('hidden');
+        document.getElementById('sessionArchiveHubView')?.classList.remove('hidden');
+        document.getElementById('archiveStudentCardPanel')?.classList.add('hidden');
         renderSessionArchiveList();
         openModal('modalSessionArchive');
         if (window.lucide) lucide.createIcons();
+        syncSessionIndexWithCloud(readSessionProfiles()).then(() => renderSessionSwitcherBar()).catch(() => {});
+      }
+
+      document.getElementById('btnOpenSessionArchive').addEventListener('click', () => {
+        closeModal('modalSettings');
+        openSessionArchiveModal();
+      });
+
+      document.getElementById('btnHeaderSessionSwitcher').addEventListener('click', () => {
+        openSessionArchiveModal();
+      });
+
+      document.getElementById('btnAddAndSwitchSession').addEventListener('click', async () => {
+        const sess = document.getElementById('newSessionLabelInput')?.value || '';
+        const code = document.getElementById('newSessionCodeInput')?.value || '';
+        await switchToCloudSessionProfile(sess, code);
+      });
+
+      document.getElementById('sessionSwitcherProfilesList').addEventListener('click', async (e) => {
+        const remBtn = e.target.closest('[data-remove-session-idx]');
+        if (remBtn) {
+          const idx = Number(remBtn.dataset.removeSessionIdx);
+          const profiles = readSessionProfiles();
+          profiles.splice(idx, 1);
+          saveSessionProfiles(profiles);
+          renderSessionSwitcherBar();
+          return;
+        }
+        const swBtn = e.target.closest('[data-switch-session-idx]');
+        if (swBtn) {
+          const idx = Number(swBtn.dataset.switchSessionIdx);
+          const profiles = readSessionProfiles();
+          const p = profiles[idx];
+          if (p) await switchToCloudSessionProfile(p.session, p.code);
+        }
       });
 
       document.getElementById('btnArchiveCurrentSession').addEventListener('click', () => {
-        saveState();
-        if (!Array.isArray(state.archivedSessions)) state.archivedSessions = [];
-        const classesCopy = JSON.parse(JSON.stringify(state.classStore || {}));
-        // Strip heavy photos from in-state archive to keep IndexedDB fast, while full JSON backup keeps photos
-        let totalSt = 0;
-        Object.values(classesCopy).forEach((c) => {
-          if (c && Array.isArray(c.students)) {
-            totalSt += c.students.length;
-            c.students.forEach((s) => { s.photo = ''; touchStudentField(s, 'photo'); });
-          }
-        });
-        state.archivedSessions.unshift({
-          session: state.config.session || '2026–27',
-          savedAt: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
-          classCount: Object.keys(classesCopy).length,
-          studentCount: totalSt,
-          classStore: classesCopy
-        });
+        const totalSt = freezeCurrentSessionIntoArchive();
         logAuditAction('Session Archived', `Archived Session ${state.config.session} (${totalSt} students)`);
         saveState();
         renderSessionArchiveList();
         showToast(`Session ${state.config.session} archived safely!`);
       });
 
+      document.getElementById('btnImportSessionArchive').addEventListener('click', () => {
+        document.getElementById('sessionArchiveImportInput')?.click();
+      });
+
+      document.getElementById('sessionArchiveImportInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            let archiveObj = null;
+            if (parsed && parsed.classStore && typeof parsed.classStore === 'object') {
+              const clsCount = Object.keys(parsed.classStore).length;
+              let stCount = 0;
+              Object.values(parsed.classStore).forEach((c) => {
+                if (c && Array.isArray(c.students)) {
+                  stCount += c.students.length;
+                  c.students.forEach((s) => { s.photo = ''; });
+                }
+              });
+              archiveObj = {
+                session: parsed.session || (parsed.config && parsed.config.session) || file.name.replace(/\.json$/i, ''),
+                schoolName: parsed.schoolName || (parsed.config && parsed.config.schoolName) || state.config.schoolName,
+                savedAt: parsed.savedAt || new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+                classCount: clsCount,
+                studentCount: stCount,
+                classStore: parsed.classStore
+              };
+            }
+            if (!archiveObj) {
+              showToast('Invalid Archive JSON file (classStore not found).', 'error');
+              return;
+            }
+            if (!Array.isArray(state.archivedSessions)) state.archivedSessions = [];
+            state.archivedSessions.unshift(archiveObj);
+            saveState();
+            renderSessionArchiveList();
+            showToast(`Imported Session ${archiveObj.session} (${archiveObj.studentCount} students) into Read-Only Archive!`);
+          } catch (err) {
+            showToast('Could not parse Archive JSON file.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      });
+
       document.getElementById('sessionArchiveList').addEventListener('click', (e) => {
+        const viewBtn = e.target.closest('[data-ar-view]');
+        if (viewBtn) {
+          openArchiveExplorer(Number(viewBtn.dataset.arView));
+          return;
+        }
         const dlBtn = e.target.closest('[data-ar-download]');
         if (dlBtn) {
           const ar = state.archivedSessions && state.archivedSessions[Number(dlBtn.dataset.arDownload)];
@@ -15338,6 +16009,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         }
         const delBtn = e.target.closest('[data-ar-delete]');
         if (delBtn) {
+          if (!requireAdminAccess('delete an archived session')) return;
           const idx = Number(delBtn.dataset.arDelete);
           if (!confirm('Delete this archived session snapshot?')) return;
           state.archivedSessions.splice(idx, 1);
@@ -15345,6 +16017,53 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           renderSessionArchiveList();
           showToast('Archive deleted.', 'info');
         }
+      });
+
+      document.getElementById('btnBackToArchiveHub').addEventListener('click', () => {
+        document.getElementById('sessionArchiveExplorerView')?.classList.add('hidden');
+        document.getElementById('sessionArchiveHubView')?.classList.remove('hidden');
+        document.getElementById('archiveStudentCardPanel')?.classList.add('hidden');
+      });
+
+      document.getElementById('archiveExplorerClassSelect').addEventListener('change', renderArchiveExplorerTable);
+      document.getElementById('archiveExplorerSearchInput').addEventListener('input', renderArchiveExplorerTable);
+
+      document.getElementById('archiveExplorerTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ar-view-card]');
+        if (btn) showArchiveStudentCard(Number(btn.dataset.arViewCard));
+      });
+
+      document.getElementById('btnCloseArchiveStudentCard').addEventListener('click', () => {
+        document.getElementById('archiveStudentCardPanel')?.classList.add('hidden');
+      });
+
+      document.getElementById('btnPrintArchiveStudentCard').addEventListener('click', () => {
+        const ar = state.archivedSessions && state.archivedSessions[_activeArchiveIdx];
+        const row = _selectedArchiveStudentRow;
+        if (!ar || !row) return;
+        const cardHtml = document.getElementById('archiveStudentCardBody')?.innerHTML || '';
+        const win = window.open('', '_blank', 'width=850,height=700');
+        if (!win) {
+          showToast('Popup blocked — allow popups to print archived marksheet.', 'error');
+          return;
+        }
+        win.document.write(`<!DOCTYPE html><html><head><title>Archived Result - ${escapeHtml(row.student.name || '')} (${escapeHtml(ar.session)})</title>
+          <style>
+            body{font-family:Arial,sans-serif;padding:24px;color:#0f172a;}
+            h1{font-size:18px;margin:0 0 4px 0;text-align:center;}
+            p.sub{font-size:12px;color:#475569;margin:0 0 16px 0;text-align:center;}
+            table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;}
+            th,td{border:1px solid #cbd5e1;padding:6px 8px;}
+            th{background:#f1f5f9;}
+            .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:#f8fafc;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;}
+            .flex{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;padding-top:10px;border-top:2px solid #0f172a;font-size:13px;}
+          </style></head><body>
+          <h1>${escapeHtml(ar.schoolName || state.config.schoolName || 'School Result Record')}</h1>
+          <p class="sub">Archived Academic Record · Session ${escapeHtml(ar.session)} (Read-Only Copy)</p>
+          ${cardHtml}
+          <script>window.onload=function(){window.print();};<\/script>
+        </body></html>`);
+        win.document.close();
       });
 
       // Exam Comparison Chart & Subject Improvement Analysis (HY -> Annual)
@@ -16120,7 +16839,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v69';
+      const APP_VERSION = '2026.12.09-v71';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
