@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v66" />
+  <meta name="app-version" content="2026.12.09-v67" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=49" />
-  <link rel="icon" href="favicon.ico?v=49" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=49" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=49" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=49" />
+    <link rel="manifest" href="manifest.json?v=67" />
+  <link rel="icon" href="favicon.ico?v=67" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=67" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=67" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=67" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v66</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v67</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -3387,6 +3387,7 @@
               resolve(true);
             };
             tx.onerror = () => resolve(false);
+            tx.onabort = () => resolve(false);
           } catch (e) {
             resolve(false);
           }
@@ -3561,6 +3562,7 @@
               tx.objectStore(IDB_STORE).put(snapObj, 'autoSafetySnapshot');
               tx.oncomplete = () => resolve(true);
               tx.onerror = () => resolve(false);
+            tx.onabort = () => resolve(false);
             } catch (e) { resolve(false); }
           });
           if (ok) {
@@ -3709,6 +3711,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         // Save current class first
         const curKey = (state.config.className || 'SIXTH').toUpperCase();
         state.classStore[curKey] = {
+          ...(state.classStore[curKey] || {}),
           patternId: state.patternId,
           className: state.config.className,
           subjects: state.subjects,
@@ -4187,13 +4190,14 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           };
         });
 
-        const passing = computed.filter((r) => r.status === 'Pass').sort((a, b) => b.total - a.total);
+        const passing = computed.filter((r) => r.status === 'Pass').sort((a, b) => Math.round((Number(b.total) || 0) * 100) - Math.round((Number(a.total) || 0) * 100));
         let lastScore = null;
         let lastRank = 0;
         passing.forEach((r, idx) => {
-          if (r.total !== lastScore) {
+          const scoreKey = Math.round((Number(r.total) || 0) * 100);
+          if (scoreKey !== lastScore) {
             lastRank = idx + 1;
-            lastScore = r.total;
+            lastScore = scoreKey;
           }
           r.rank = lastRank;
         });
@@ -5323,9 +5327,11 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           const colIdx = e.target.dataset.colIdx;
           const currentRow = e.target.closest('tr');
           const nextRow = currentRow ? currentRow.nextElementSibling : null;
+          const nextStudentId = nextRow ? (nextRow.querySelector('input[data-term-student]')?.dataset.termStudent || '') : '';
           e.target.dispatchEvent(new Event('change', { bubbles: true }));
-          if (nextRow) {
-            const nextInput = nextRow.querySelector(`input[data-col-idx="${colIdx}"]`);
+          if (nextStudentId) {
+            const safeId = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(nextStudentId) : nextStudentId.replace(/"/g, '\"');
+            const nextInput = marksTbody.querySelector(`input[data-term-student="${safeId}"][data-col-idx="${colIdx}"]`);
             if (nextInput) { nextInput.focus(); nextInput.select(); }
           }
         }
@@ -5442,6 +5448,29 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         });
       }
       document.getElementById('btnSaveSettings').addEventListener('click', async () => {
+        const pinOn = document.getElementById('setPinEnabled').checked;
+        const admPin = document.getElementById('setAdminPin').value.trim();
+        const stfPin = document.getElementById('setStaffPin').value.trim();
+        const hasExistingAdmin = Boolean(state.config.adminPinHash || state.config.adminPin);
+        if (pinOn && !admPin && !hasExistingAdmin) {
+          showToast('Please enter at least a 4-digit Admin PIN before enabling lock.', 'error');
+          return;
+        }
+        if ((admPin && admPin.length < 4) || (stfPin && stfPin.length < 4)) {
+          showToast('PIN kam se kam 4 digit ka hona chahiye (6+ digit zyada safe hai).', 'error');
+          return;
+        }
+        if (stfPin && admPin && stfPin === admPin) {
+          showToast('Staff PIN should be different from Admin PIN.', 'error');
+          return;
+        }
+        if (stfPin && !admPin && hasExistingAdmin) {
+          const sameAsAdmin = await matchPin(stfPin, state.config.adminPin, state.config.adminPinHash);
+          if (sameAsAdmin.ok) {
+            showToast('Staff PIN should be different from Admin PIN.', 'error');
+            return;
+          }
+        }
         state.config.schoolName = document.getElementById('setSchoolName').value.trim() || 'SCHOOL NAME';
         state.config.schoolAddress = document.getElementById('setSchoolAddress').value.trim();
         state.config.examName = document.getElementById('setExamName').value.trim() || 'REPORT CARD';
@@ -5477,29 +5506,6 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         state.config.teacherName = document.getElementById('setTeacherName').value.trim() || 'Signature of Class Teacher';
         state.config.principalName = document.getElementById('setPrincipalName').value.trim() || 'Signature of Headmaster';
         state.config.showWatermark = document.getElementById('setShowWatermark').checked;
-        const pinOn = document.getElementById('setPinEnabled').checked;
-        const admPin = document.getElementById('setAdminPin').value.trim();
-        const stfPin = document.getElementById('setStaffPin').value.trim();
-        const hasExistingAdmin = Boolean(state.config.adminPinHash || state.config.adminPin);
-        if (pinOn && !admPin && !hasExistingAdmin) {
-          showToast('Please enter at least a 4-digit Admin PIN before enabling lock.', 'error');
-          return;
-        }
-        if ((admPin && admPin.length < 4) || (stfPin && stfPin.length < 4)) {
-          showToast('PIN kam se kam 4 digit ka hona chahiye (6+ digit zyada safe hai).', 'error');
-          return;
-        }
-        if (stfPin && admPin && stfPin === admPin) {
-          showToast('Staff PIN should be different from Admin PIN.', 'error');
-          return;
-        }
-        if (stfPin && !admPin && hasExistingAdmin) {
-          const sameAsAdmin = await matchPin(stfPin, state.config.adminPin, state.config.adminPinHash);
-          if (sameAsAdmin.ok) {
-            showToast('Staff PIN should be different from Admin PIN.', 'error');
-            return;
-          }
-        }
         let newlyGeneratedRecoveryCode = '';
         state.config.pinEnabled = pinOn;
         if (admPin) {
@@ -9934,12 +9940,14 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       // Restore JSON Backup (All Classes, Marks & Photos)
       document.getElementById('btnRestoreJsonBackup').addEventListener('click', () => {
+        if (!requireAdminAccess('restore a JSON backup')) return;
         const inp = document.getElementById('jsonRestoreInput');
         inp.value = '';
         inp.click();
       });
 
       document.getElementById('jsonRestoreInput').addEventListener('change', (e) => {
+        if (!requireAdminAccess('restore a JSON backup')) { e.target.value = ''; return; }
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
@@ -13036,15 +13044,25 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
       const DEFAULT_SCHOOL_CLOUD_URL = 'https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app';
 
+      function isAllowedFirebaseUrl(u) {
+        try {
+          const parsed = new URL(String(u || '').trim());
+          if (parsed.protocol !== 'https:') return false;
+          const h = parsed.hostname.toLowerCase();
+          return h.endsWith('.firebasedatabase.app') || h.endsWith('.firebaseio.com');
+        } catch (e) { return false; }
+      }
+
       function getCloudConfig() {
         try {
           const raw = localStorage.getItem(CLOUD_CFG_KEY);
           if (!raw) return { url: DEFAULT_SCHOOL_CLOUD_URL, key: '', auto: true, connected: false };
           const parsed = JSON.parse(raw);
-          const u = String(parsed.url || DEFAULT_SCHOOL_CLOUD_URL).trim().replace(/^https?:\/\//i, 'https://').replace(/\/+$/, '');
+          const rawU = String(parsed.url || DEFAULT_SCHOOL_CLOUD_URL).trim().replace(/^https?:\/\//i, 'https://').replace(/\/+$/, '');
+          const u = isAllowedFirebaseUrl(rawU) ? rawU : DEFAULT_SCHOOL_CLOUD_URL;
           const k = String(parsed.key || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
           return {
-            url: u || DEFAULT_SCHOOL_CLOUD_URL,
+            url: u,
             key: k,
             auto: parsed.auto !== false,
             connected: Boolean(u && k)
@@ -13297,6 +13315,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         } catch (e) {}
       }
       async function fbFetch(url, options) {
+        if (!isAllowedFirebaseUrl(url)) throw new Error('Blocked non-Firebase Cloud URL');
         const token = await getValidFirebaseIdToken();
         let res = await fetch(fbAuthedUrl(url, token), options);
         if (res.status === 401 && getFbAuthSession().refreshToken) {
@@ -13804,15 +13823,18 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             let pushedOk = false;
             for (let attempt = 0; attempt < 8 && !pushedOk; attempt++) {
               let remoteEtag = '';
+              let preReadOk = false;
               try {
                 const remOneRes = await fbFetch(`${base}/classes/${safeCloudKey(ck)}.json`, {
                   headers: { 'X-Firebase-ETag': 'true' }
                 });
                 if (remOneRes.ok) {
+                  preReadOk = true;
                   remoteEtag = remOneRes.headers.get('etag') || '';
                   const remEntry = await remOneRes.json();
                   if (remEntry) {
-                    const remCls = typeof remEntry.json === 'string' ? JSON.parse(remEntry.json) : remEntry.data;
+                    let remCls = null;
+                    try { remCls = typeof remEntry.json === 'string' ? JSON.parse(remEntry.json) : remEntry.data; } catch (pe) { remCls = null; }
                     if (remCls && Array.isArray(remCls.students)) {
                       state.classStore[ck] = mergeClassDataSmart(state.classStore[ck], preserveLocalPhotosBeforeMerge(state.classStore[ck], remCls));
                       if (ck === activeCls) {
@@ -13823,7 +13845,10 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
                     }
                   }
                 }
-              } catch (e) {}
+              } catch (e) { preReadOk = false; }
+              if (!preReadOk) {
+                throw new Error(`Pre-sync read failed for ${ck} — aborted push to protect Cloud data`);
+              }
               const clsTs = Math.max(Number(state.classStore[ck].updatedAt) || 0, syncedNow());
               state.classStore[ck].updatedAt = clsTs;
               const putHeaders = { 'Content-Type': 'application/json' };
@@ -14260,8 +14285,8 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           return;
         }
         const auto = document.getElementById('cloudAutoSyncToggle').checked;
-        if (!url || !url.startsWith('https://')) {
-          showToast('Please paste a valid https:// Firebase Realtime Database URL.', 'error');
+        if (!isAllowedFirebaseUrl(url)) {
+          showToast('Only official Firebase Realtime Database URLs (*.firebasedatabase.app / *.firebaseio.com) are allowed.', 'error');
           return;
         }
         saveCloudConfig({ url, key, auto });
@@ -15996,7 +16021,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v66';
+      const APP_VERSION = '2026.12.09-v67';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
