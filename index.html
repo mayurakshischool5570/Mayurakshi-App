@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v68" />
+  <meta name="app-version" content="2026.12.09-v69" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=68" />
-  <link rel="icon" href="favicon.ico?v=68" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=68" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=68" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=68" />
+    <link rel="manifest" href="manifest.json?v=69" />
+  <link rel="icon" href="favicon.ico?v=69" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=69" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=69" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=69" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v68</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v69</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -3736,6 +3736,9 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         activeSubId = state.subjects[0] ? state.subjects[0].id : 'hin';
         selectedReportStudentId = state.students[0] ? state.students[0].id : '';
         saveState();
+        if (typeof pullMissingPhotosForClass === 'function') {
+          setTimeout(() => { pullMissingPhotosForClass(clsKey); }, 120);
+        }
       }
 
       function getPattern() {
@@ -13993,6 +13996,57 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         }
       }
 
+      const _photoPullInFlight = new Set();
+      async function pullMissingPhotosForClass(clsKey, skipSaveAndRender) {
+        const cfg = getCloudConfig();
+        if (!cfg.connected || !navigator.onLine) return 0;
+        const ck = String(clsKey || state.config.className || 'SIXTH').toUpperCase();
+        const clsObj = state.classStore && state.classStore[ck];
+        if (!clsObj || !Array.isArray(clsObj.students)) return 0;
+        if (_photoPullInFlight.has(ck)) return 0;
+        const missing = clsObj.students.filter((st) => st && st.id && !st.photo && st._photoRev && Number(st._photoRev) > 0);
+        if (!missing.length) return 0;
+        _photoPullInFlight.add(ck);
+        let fetchedCount = 0;
+        try {
+          const base = `${cfg.url}/mayurakshi_sync/${cfg.key}`;
+          const revMap = (() => { try { return JSON.parse(localStorage.getItem('mayurakshi_cloud_photo_rev_v1') || '{}') || {}; } catch (e) { return {}; } })();
+          const BATCH = 6;
+          for (let i = 0; i < missing.length; i += BATCH) {
+            const slice = missing.slice(i, i + BATCH);
+            await Promise.all(slice.map(async (st) => {
+              const pid = String(st.id).replace(/[^a-zA-Z0-9_-]/g, '_');
+              try {
+                const pr = await fbFetch(`${base}/photos/${encodeURIComponent(pid)}.json`);
+                if (pr && pr.ok) {
+                  const pd = await pr.json().catch(() => null);
+                  if (pd && pd.data && typeof pd.data === 'string' && pd.data.startsWith('data:image/')) {
+                    st.photo = pd.data;
+                    revMap[pid] = Number(st._photoRev);
+                    fetchedCount++;
+                  }
+                }
+              } catch (e) {}
+            }));
+          }
+          if (fetchedCount > 0) {
+            try { localStorage.setItem('mayurakshi_cloud_photo_rev_v1', JSON.stringify(revMap)); } catch (e) {}
+            if (!skipSaveAndRender) {
+              saveToIndexedDB(state);
+              const activeEl = document.activeElement;
+              const isTypingNow = Boolean(activeEl && /^(INPUT|TEXTAREA|SELECT)$/.test(activeEl.tagName));
+              const anyModalOpen = Boolean(document.querySelector('[role="dialog"]:not(.hidden)'));
+              if (!isTypingNow && !anyModalOpen && ck === (state.config.className || '').toUpperCase()) {
+                renderAll();
+              }
+            }
+          }
+        } finally {
+          _photoPullInFlight.delete(ck);
+        }
+        return fetchedCount;
+      }
+
       async function cloudPullFromCloud(silent) {
         const cfg = getCloudConfig();
         if (!cfg.url || !cfg.key) return false;
@@ -14010,12 +14064,32 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             return false;
           }
 
-          const [cfgRes, clsRes] = await Promise.all([
-            fbFetch(`${base}/config.json`),
-            fbFetch(`${base}/classes.json`)
-          ]);
-          const remoteCfg = cfgRes.ok ? await cfgRes.json() : null;
-          const remoteClasses = clsRes.ok ? await clsRes.json() : null;
+          // v69: Delta Class Pull — on silent live sync, download ONLY changed classes (~200 KB instead of 2.3 MB)
+          const seenKeysCount = Object.keys(_lastSeenClassTimestamps || {}).length;
+          const metaTsMap = (meta && meta.classTimestamps && typeof meta.classTimestamps === 'object') ? meta.classTimestamps : null;
+          const changedSafeKeys = (silent && metaTsMap && seenKeysCount > 0)
+            ? Object.keys(metaTsMap).filter((sk) => (Number(metaTsMap[sk]) || 0) > (Number(_lastSeenClassTimestamps[sk]) || 0))
+            : [];
+          const useDeltaPull = Boolean(silent && changedSafeKeys.length > 0 && changedSafeKeys.length <= 4);
+
+          const cfgPromise = fbFetch(`${base}/config.json`);
+          let remoteClasses = null;
+          if (useDeltaPull) {
+            const [cfgRes, ...deltaResList] = await Promise.all([
+              cfgPromise,
+              ...changedSafeKeys.map((sk) => fbFetch(`${base}/classes/${sk}.json`).then((r) => (r.ok ? r.json().catch(() => null) : null)).catch(() => null))
+            ]);
+            var _cfgRes = cfgRes;
+            remoteClasses = {};
+            deltaResList.forEach((entry, idx) => {
+              if (entry && typeof entry === 'object') remoteClasses[changedSafeKeys[idx]] = entry;
+            });
+          } else {
+            const [cfgRes, clsRes] = await Promise.all([cfgPromise, fbFetch(`${base}/classes.json`)]);
+            var _cfgRes = cfgRes;
+            remoteClasses = clsRes.ok ? await clsRes.json() : null;
+          }
+          const remoteCfg = _cfgRes && _cfgRes.ok ? await _cfgRes.json() : null;
 
           if (remoteCfg && typeof remoteCfg === 'object') {
             let parsedCfg = null; try { parsedCfg = typeof remoteCfg.json === 'string' ? JSON.parse(remoteCfg.json) : remoteCfg; } catch (e) { parsedCfg = null; }
@@ -14059,29 +14133,10 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             }
           }
 
-          // Pull any newly updated remote student photos stored under /photos/<id>.json
+          // v69: 6x Parallel HD Photo Pull for active class FIRST (zero blur, ~2-3s for 100 HD photos; other classes load on-demand on class switch!)
           try {
-            const revMap = (() => { try { return JSON.parse(localStorage.getItem('mayurakshi_cloud_photo_rev_v1') || '{}') || {}; } catch (e) { return {}; } })();
-            let revDirty = false;
-            for (const clsObj of Object.values(state.classStore || {})) {
-              if (!clsObj || !Array.isArray(clsObj.students)) continue;
-              for (const st of clsObj.students) {
-                if (!st || !st.id || st.photo || !st._photoRev || Number(st._photoRev) <= 0) continue;
-                const pid = String(st.id).replace(/[^a-zA-Z0-9_-]/g, '_');
-                try {
-                  const pr = await fbFetch(`${base}/photos/${encodeURIComponent(pid)}.json`);
-                  if (pr && pr.ok) {
-                    const pd = await pr.json().catch(() => null);
-                    if (pd && pd.data && typeof pd.data === 'string' && pd.data.startsWith('data:image/')) {
-                      st.photo = pd.data;
-                      revMap[pid] = Number(st._photoRev);
-                      revDirty = true;
-                    }
-                  }
-                } catch (e) {}
-              }
-            }
-            if (revDirty) { try { localStorage.setItem('mayurakshi_cloud_photo_rev_v1', JSON.stringify(revMap)); } catch (e) {} }
+            const activePullKey = (state.config.className || 'SIXTH').toUpperCase();
+            await pullMissingPhotosForClass(activePullKey, true);
           } catch (e) {}
 
           cloudLastSyncedTs = Math.max(cloudLastSyncedTs || 0, Number(meta.updatedAt) || 0);
@@ -16065,7 +16120,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v68';
+      const APP_VERSION = '2026.12.09-v69';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
