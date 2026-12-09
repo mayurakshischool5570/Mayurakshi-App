@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v67" />
+  <meta name="app-version" content="2026.12.09-v68" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=67" />
-  <link rel="icon" href="favicon.ico?v=67" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=67" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=67" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=67" />
+    <link rel="manifest" href="manifest.json?v=68" />
+  <link rel="icon" href="favicon.ico?v=68" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=68" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=68" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=68" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="whitespace-nowrap px-2 py-1.5 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v67</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v68</span>
         </button>
         <button aria-label="Phone ↔ Laptop Cloud Live Sync" id="btnCloudSyncTop" class="whitespace-nowrap px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition" title="Phone ↔ Laptop Cloud Live Sync">
           <i data-lucide="cloud" class="w-4 h-4"></i>
@@ -3800,7 +3800,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             if (lastDeletedRecord.className !== state.config.className) {
               switchToExactClass(lastDeletedRecord.className);
             }
-            lastDeletedRecord.student.updatedAt = Date.now();
+            lastDeletedRecord.student.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
             const undClsKey = (state.config.className || 'SIXTH').toUpperCase();
             if (state.classStore && state.classStore[undClsKey] && state.classStore[undClsKey].deletedIds) {
               delete state.classStore[undClsKey].deletedIds[lastDeletedRecord.student.id];
@@ -5686,7 +5686,10 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         showToast(`Restored 5 demo students for Class ${curCls} only (other classes untouched).`);
       });
 
-      document.getElementById('btnConfirmLoadSample').addEventListener('click', () => {
+      document.getElementById('btnConfirmLoadSample').addEventListener('click', async () => {
+        if (typeof saveAutoSafetySnapshot === 'function') {
+          try { await saveAutoSafetySnapshot('Before Load Sample'); } catch (e) {}
+        }
         state = getDefaultState();
         selectedReportStudentId = state.students[0].id;
         activeSubId = state.subjects[0].id;
@@ -9826,16 +9829,18 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
               (r.name && r.father && String(st.name || '').trim().toUpperCase() === String(r.name).trim().toUpperCase() && String(st.father || '').trim().toUpperCase() === String(r.father).trim().toUpperCase())
             );
             if (existing) {
-              if (r.sr) existing.sr = r.sr;
-              if (r.nic) existing.nic = r.nic;
-              if (cleanRoll) existing.roll = cleanRoll;
-              if (r.name) existing.name = r.name;
-              if (r.father) existing.father = r.father;
-              if (r.mother) existing.mother = r.mother;
-              if (r.dob) existing.dob = r.dob;
-              if (r.mobile) existing.mobile = r.mobile;
-              if (r.address) existing.address = r.address;
-              if (r.attendance) existing.attendance = r.attendance;
+              const _touch = (f, val) => { existing[f] = val; if (typeof touchStudentField === 'function') touchStudentField(existing, f); };
+              if (r.sr) _touch('sr', r.sr);
+              if (r.nic) _touch('nic', r.nic);
+              if (cleanRoll) _touch('roll', cleanRoll);
+              if (r.name) _touch('name', r.name);
+              if (r.father) _touch('father', r.father);
+              if (r.mother) _touch('mother', r.mother);
+              if (r.dob) _touch('dob', r.dob);
+              if (r.mobile) _touch('mobile', r.mobile);
+              if (r.address) _touch('address', r.address);
+              if (r.attendance) _touch('attendance', r.attendance);
+              existing.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
               updatedCount++;
             } else {
               const marks = {};
@@ -12755,11 +12760,13 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
             attPresent: resetMarks ? '' : (st.attPresent || ''),
             marks: freshMarks,
             coMarks: resetMarks ? {} : JSON.parse(JSON.stringify(st.coMarks || {})),
-            updatedAt: Date.now(),
+            updatedAt: (typeof syncedNow === 'function') ? syncedNow() : Date.now(),
             coScholastic: freshCo
           });
           added++;
         });
+        dest.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        if (typeof markClassDirtyForCloud === 'function') markClassDirtyForCloud(targetCls);
 
         saveState();
         closeModal('modalPromoteClass');
@@ -13127,11 +13134,42 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         } catch (e) { return {}; }
       }
 
+      async function mirrorFbAuthToIdb(sess) {
+        try {
+          const db = await openResultDB();
+          if (!db || !db.objectStoreNames.contains(IDB_STORE)) return;
+          const tx = db.transaction([IDB_STORE], 'readwrite');
+          const store = tx.objectStore(IDB_STORE);
+          if (sess && sess.refreshToken) store.put(sess, 'fbAuthSession');
+          else store.delete('fbAuthSession');
+        } catch (e) {}
+      }
+      async function restoreFbAuthFromIdbIfMissing() {
+        try {
+          const existing = getFbAuthSession();
+          if (existing && existing.refreshToken) return;
+          const db = await openResultDB();
+          if (!db || !db.objectStoreNames.contains(IDB_STORE)) return;
+          const saved = await new Promise((resolve) => {
+            try {
+              const tx = db.transaction([IDB_STORE], 'readonly');
+              const req = tx.objectStore(IDB_STORE).get('fbAuthSession');
+              req.onsuccess = () => resolve(req.result || null);
+              req.onerror = () => resolve(null);
+              tx.onabort = () => resolve(null);
+            } catch (e) { resolve(null); }
+          });
+          if (saved && saved.refreshToken) {
+            try { localStorage.setItem(FB_AUTH_STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+          }
+        } catch (e) {}
+      }
       function saveFbAuthSession(sess, reasonMsg) {
         try {
           if (sess && sess.refreshToken) localStorage.setItem(FB_AUTH_STORAGE_KEY, JSON.stringify(sess));
           else localStorage.removeItem(FB_AUTH_STORAGE_KEY);
         } catch (e) {}
+        mirrorFbAuthToIdb(sess);
         refreshFbAuthUI(reasonMsg);
       }
 
@@ -13430,6 +13468,12 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           const rDel = Number(remoteCls.deletedIds[id]) || 0;
           const lDel = Number(mergedDeleted[id]) || 0;
           if (rDel > lDel) mergedDeleted[id] = rDel;
+        });
+        // v68: Prune deletedIds tombstones older than 400 days to keep sync payloads lean forever
+        const _pruneCutoff = ((typeof syncedNow === 'function') ? syncedNow() : Date.now()) - (400 * 86400000);
+        Object.keys(mergedDeleted).forEach((id) => {
+          const dTs = Number(mergedDeleted[id]) || 0;
+          if (dTs > 0 && dTs < _pruneCutoff) delete mergedDeleted[id];
         });
 
         const hasVal = (v) => v !== undefined && v !== null && String(v).trim() !== '';
@@ -16021,7 +16065,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v67';
+      const APP_VERSION = '2026.12.09-v68';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -17248,7 +17292,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
 
         const m = ensureSubjectMarks(cur, subId);
         m[colInfo.key] = valStr;
-        const _nowVm = Date.now();
+        const _nowVm = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         if (!m._fts || typeof m._fts !== 'object') m._fts = {};
         m._fts[colInfo.key] = _nowVm;
         m._ts = _nowVm;
@@ -17495,7 +17539,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
         navigator.storage.persist().catch(() => {});
       }
       // Hydrate from High-Capacity IndexedDB on load (never overwrite real data if IDB read errors!)
-      loadFromIndexedDB().then((res) => {
+      loadFromIndexedDB().then(async (res) => {
         if (res && res.status === 'ok' && res.data && res.data.config && Array.isArray(res.data.students)) {
           state = res.data;
           window._idbHydrated = true;
@@ -17512,6 +17556,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           window._idbHydrated = true;
           showToast('Storage read error — auto-save paused to protect your data. Reload page or export JSON backup.', 'error');
         }
+        await restoreFbAuthFromIdbIfMissing();
         refreshBackupReminderUI();
         populateCloudSetupInputs();
         refreshFbAuthUI();
