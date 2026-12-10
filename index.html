@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v77" />
+  <meta name="app-version" content="2026.12.10-v78" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=77" />
-  <link rel="icon" href="favicon.ico?v=77" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=77" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=77" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=77" />
+    <link rel="manifest" href="manifest.json?v=78" />
+  <link rel="icon" href="favicon.ico?v=78" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=78" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=78" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=78" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v77</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v78</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -918,12 +918,15 @@
         </div>
         <div class="sm:col-span-2 lg:col-span-3">
           <label class="block text-[11px] font-semibold text-indigo-900 mb-1">Photo Adjust (Zoom &amp; Face Up/Down)</label>
-          <div class="flex flex-wrap items-center gap-2 bg-white border border-indigo-200 rounded-lg px-2.5 py-1">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 bg-white border border-indigo-200 rounded-lg px-2.5 py-1.5">
             <span class="text-[10px] font-bold text-slate-500">Zoom</span>
-            <input id="rcPhotoZoom" type="range" min="1" max="1.6" step="0.05" value="1" class="w-20 accent-indigo-600" />
+            <input id="rcPhotoZoom" type="range" min="1" max="2.5" step="0.05" value="1" class="w-20 accent-indigo-600" />
             <span class="text-[10px] font-bold text-slate-500">Up/Down</span>
-            <input id="rcPhotoPosY" type="range" min="0" max="100" step="5" value="15" class="w-20 accent-indigo-600" />
-            <button id="btnRcResetPhotoPos" type="button" class="ml-auto px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-600">Reset</button>
+            <input id="rcPhotoPosY" type="range" min="0" max="100" step="1" value="15" class="w-20 accent-indigo-600" />
+            <div class="ml-auto flex items-center gap-1.5">
+              <button id="btnRcAutoFace" type="button" class="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold whitespace-nowrap">✨ Auto Set</button>
+              <button id="btnRcResetPhotoPos" type="button" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-600">Reset</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1003,13 +1006,18 @@
           <input id="idEdAddress" type="text" placeholder="e.g. Malwara (R), Jalore" class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-sky-200 rounded-lg focus:outline-none focus:border-indigo-500" />
         </div>
         <div class="sm:col-span-2 lg:col-span-5 space-y-2">
-          <div class="flex flex-wrap items-center gap-2 bg-white border border-sky-200 rounded-lg px-3 py-1.5">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 bg-white border border-sky-200 rounded-lg px-2.5 sm:px-3 py-1.5">
             <span class="text-[11px] font-bold text-sky-900">Student Photo:</span>
             <span class="text-[10px] font-bold text-slate-500">Zoom</span>
-            <input id="idPhotoZoom" type="range" min="1" max="1.6" step="0.05" value="1" class="w-24 accent-sky-600" />
-            <span class="text-[10px] font-bold text-slate-500">Face Up/Down</span>
-            <input id="idPhotoPosY" type="range" min="0" max="100" step="5" value="15" class="w-24 accent-sky-600" />
-            <button id="btnIdResetPhotoPos" type="button" class="ml-auto px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-600">Reset Photo</button>
+            <input id="idPhotoZoom" type="range" min="1" max="2.5" step="0.05" value="1" class="w-20 sm:w-24 accent-sky-600" />
+            <span class="text-[10px] font-bold text-slate-500">Up/Down</span>
+            <input id="idPhotoPosY" type="range" min="0" max="100" step="1" value="15" class="w-20 sm:w-24 accent-sky-600" />
+            <div class="ml-auto flex flex-wrap items-center gap-1.5">
+              <button id="btnIdAutoFace" type="button" class="px-2.5 py-1 rounded-md bg-sky-600 hover:bg-sky-700 text-white text-[10px] font-bold whitespace-nowrap shadow-sm">✨ Auto Set Face</button>
+              <button id="btnIdAutoFaceAll" type="button" class="px-2 py-1 rounded-md bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-[10px] font-bold whitespace-nowrap">✨ Auto All</button>
+              <button id="btnIdResetPhotoPos" type="button" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-600 whitespace-nowrap">Reset</button>
+            </div>
+            <div class="w-full text-[10px] text-sky-700 font-medium">💡 Tip: Niche ID Card ke photo par <b>1 finger se drag</b> (Up/Down/Left/Right) aur <b>2 finger se pinch-zoom</b> karke direct adjust kar sakte hain.</div>
           </div>
         </div>
       </div>
@@ -4820,9 +4828,10 @@
         const pat = getPattern();
         const dp = getDesignPrefs();
         const pZoom = Number(st.photoZoom) || 1;
+        const pPosX = (st.photoPosX !== undefined && st.photoPosX !== null && st.photoPosX !== '') ? Number(st.photoPosX) : 50;
         const pPosY = (st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15;
         const photoBoxHtml = st.photo
-          ? `<div style="width:132px;height:168px;overflow:hidden;margin:0 auto;"><img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center ${pPosY}%;transform:scale(${pZoom});transform-origin:center ${pPosY}%;display:block;" /></div>`
+          ? `<div class="id-photo-touch-box" data-photo-adjust-id="${escapeHtml(st.id)}" data-photo-target="rc" data-photo-pos-x="${pPosX}" data-photo-pos-y="${pPosY}" data-photo-zoom="${pZoom}" style="width:132px;height:168px;overflow:hidden;margin:0 auto;position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;"><img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:100%;height:100%;object-fit:cover;object-position:${pPosX}% ${pPosY}%;transform:scale(${pZoom});transform-origin:${pPosX}% ${pPosY}%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;" /></div>`
           : `<div style="width:132px;height:168px;background:#f8fafc;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:700;color:#94a3b8;line-height:1.35;margin:0 auto;">STUDENT<br/>PHOTO</div>`;
 
         const coList = pat.coScholastic || [];
@@ -5410,9 +5419,24 @@
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             st.photo = canvas.toDataURL('image/jpeg', 0.90);
             touchStudentField(st, 'photo');
-            saveState();
-            renderAll();
-            showToast(`Photo updated for ${st.name || 'student'}!`);
+            (async () => {
+              try {
+                if (typeof autoDetectPhotoFraming === 'function') {
+                  const fit = await autoDetectPhotoFraming(st.photo);
+                  if (fit) {
+                    st.photoZoom = fit.photoZoom;
+                    st.photoPosX = fit.photoPosX;
+                    st.photoPosY = fit.photoPosY;
+                    touchStudentField(st, 'photoZoom');
+                    touchStudentField(st, 'photoPosX');
+                    touchStudentField(st, 'photoPosY');
+                  }
+                }
+              } catch (err) {}
+              saveState();
+              renderAll();
+              showToast(`Photo updated & auto-framed for ${st.name || 'student'}!`);
+            })();
           };
           img.src = String(reader.result);
         };
@@ -10154,8 +10178,23 @@
               bctx.drawImage(img, 0, 0, cv.width, cv.height);
               target.photo = cv.toDataURL('image/jpeg', 0.90);
               touchStudentField(target, 'photo');
-              matched++;
-              resolve();
+              (async () => {
+                try {
+                  if (typeof autoDetectPhotoFraming === 'function') {
+                    const fit = await autoDetectPhotoFraming(target.photo);
+                    if (fit) {
+                      target.photoZoom = fit.photoZoom;
+                      target.photoPosX = fit.photoPosX;
+                      target.photoPosY = fit.photoPosY;
+                      touchStudentField(target, 'photoZoom');
+                      touchStudentField(target, 'photoPosX');
+                      touchStudentField(target, 'photoPosY');
+                    }
+                  }
+                } catch (err) {}
+                matched++;
+                resolve();
+              })();
             };
             img.onerror = () => { unmatched++; resolve(); };
             img.src = String(reader.result);
@@ -10588,7 +10627,7 @@
                   </div>
                   <div style="margin:0 auto 12px auto;width:116px;height:136px;border-radius:10px;overflow:hidden;border:3px solid ${cardBorders[idx] || '#eab308'};background:#f8fafc;">
                     ${st.photo
-                      ? `<img src="${safePhotoSrc(st.photo)}" style="width:100%;height:100%;object-fit:cover;object-position:center ${(st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15}%;transform:scale(${Number(st.photoZoom) || 1});transform-origin:center ${(st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15}%;display:block;" />`
+                      ? `<img src="${safePhotoSrc(st.photo)}" style="width:100%;height:100%;object-fit:cover;object-position:${(st.photoPosX !== undefined && st.photoPosX !== null && st.photoPosX !== '') ? Number(st.photoPosX) : 50}% ${(st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15}%;transform:scale(${Number(st.photoZoom) || 1});transform-origin:${(st.photoPosX !== undefined && st.photoPosX !== null && st.photoPosX !== '') ? Number(st.photoPosX) : 50}% ${(st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15}%;display:block;" />`
                       : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#4f46e5;">${escapeHtml((st.name || '?').slice(0, 2).toUpperCase())}</div>`}
                   </div>
                   <div style="font-size:19px;font-weight:900;color:#1e1b4b;text-transform:uppercase;">${escapeHtml(st.name)}</div>
@@ -10819,6 +10858,7 @@
 
       function buildSingleIdCardHtml(st) {
         const idZoom = Number(st.photoZoom) || 1;
+        const idPosX = (st.photoPosX !== undefined && st.photoPosX !== null && st.photoPosX !== '') ? Number(st.photoPosX) : 50;
         const idPosY = (st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15;
         const idCfg = (state.config && state.config.idCardDesign) || {};
         const idLogoPx = Math.min(138, Math.max(70, Number(idCfg.logoSize) || 122));
@@ -10832,7 +10872,7 @@
         const htmlTextW = Math.max(228, 414 - htmlTextLeft);
         const autoFitMul = Math.min(idNameMul, htmlTextW / 228);
         const photoHtml = st.photo
-          ? `<div style="width:100%;height:100%;overflow:hidden;"><img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:100%;height:100%;object-fit:cover;object-position:center ${idPosY}%;transform:scale(${idZoom});transform-origin:center ${idPosY}%;display:block;" /></div>`
+          ? `<div class="id-photo-touch-box" data-photo-adjust-id="${escapeHtml(st.id)}" data-photo-target="id" data-photo-pos-x="${idPosX}" data-photo-pos-y="${idPosY}" data-photo-zoom="${idZoom}" style="width:100%;height:100%;overflow:hidden;position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;"><img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:100%;height:100%;object-fit:cover;object-position:${idPosX}% ${idPosY}%;transform:scale(${idZoom});transform-origin:${idPosX}% ${idPosY}%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;" /><div class="no-print id-photo-hint" style="position:absolute;left:4px;right:4px;bottom:4px;background:rgba(15,23,42,0.68);color:#ffffff;font-size:8.5px;font-weight:700;text-align:center;padding:2px 4px;border-radius:5px;pointer-events:none;letter-spacing:0.2px;backdrop-filter:blur(2px);">✋ Touch Drag / Pinch</div></div>`
           : `<div style="width:100%;height:100%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;color:#94a3b8;line-height:1.3;">STUDENT<br/>PHOTO</div>`;
 
         const mobileVal = (st.mobile && st.mobile.trim()) ? st.mobile.trim() : '—';
@@ -11180,7 +11220,7 @@
         pdf.setFillColor(248, 250, 252);
         pdf.rect(pBoxX, y, photoBoxW, infoH, 'FD');
         if (st.photo) {
-          const cropped = await cropPhotoForVectorCard(st.photo, st.photoZoom, st.photoPosY);
+          const cropped = await cropPhotoForVectorCard(st.photo, st.photoZoom, st.photoPosY, st.photoPosX);
           if (cropped) {
             try { pdf.addImage(cropped, getImgFormatForPdf(cropped), pBoxX + (photoBoxW - 19) / 2, y + 0.5, 19, 23, undefined, 'NONE'); } catch (e) {}
           }
@@ -11453,7 +11493,7 @@
 
         try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', m + 10, m + 10, 32, 32, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
         if (st.photo) {
-          const cropped = await cropPhotoForVectorCard(st.photo, st.photoZoom, st.photoPosY);
+          const cropped = await cropPhotoForVectorCard(st.photo, st.photoZoom, st.photoPosY, st.photoPosX);
           if (cropped) {
             try { pdf.addImage(cropped, getImgFormatForPdf(cropped), pw - m - 40, m + 10, 28, 34, undefined, 'NONE'); } catch (e) {}
             pdf.setDrawColor(180, 83, 9); pdf.setLineWidth(0.7); pdf.roundedRect(pw - m - 40, m + 10, 28, 34, 2, 2, 'S');
@@ -11522,7 +11562,7 @@
 
         try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', m + 10, m + 8, 30, 30, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
         if (st.photo) {
-          const cropped = await cropPhotoForVectorCard(st.photo, st.photoZoom, st.photoPosY);
+          const cropped = await cropPhotoForVectorCard(st.photo, st.photoZoom, st.photoPosY, st.photoPosX);
           if (cropped) {
             try { pdf.addImage(cropped, getImgFormatForPdf(cropped), pw - m - 38, m + 8, 27, 33, undefined, 'NONE'); } catch (e) {}
             pdf.setDrawColor(0, 0, 0); pdf.setLineWidth(0.5); pdf.rect(pw - m - 38, m + 8, 27, 33, 'S');
@@ -11579,7 +11619,7 @@
         return 'JPEG';
       }
 
-      function cropPhotoForVectorCard(dataUrl, zoom, posY) {
+      function cropPhotoForVectorCard(dataUrl, zoom, posY, posX) {
         return new Promise((resolve) => {
           if (!dataUrl || typeof dataUrl !== 'string') { resolve(null); return; }
           const img = new Image();
@@ -11594,11 +11634,12 @@
               ctx.imageSmoothingEnabled = true;
               ctx.imageSmoothingQuality = 'high';
               const z = Math.max(1, Number(zoom) || 1);
+              const pxPct = Math.min(100, Math.max(0, (posX !== undefined && posX !== null && posX !== '') ? Number(posX) : 50)) / 100;
               const pyPct = Math.min(100, Math.max(0, (posY !== undefined && posY !== null && posY !== '') ? Number(posY) : 15)) / 100;
               const coverScale = Math.max(tw / img.width, th / img.height);
               const dw = img.width * coverScale * z;
               const dh = img.height * coverScale * z;
-              const dx = (tw - dw) / 2;
+              const dx = (tw - dw) * pxPct;
               const dy = (th - dh) * pyPct;
               ctx.drawImage(img, dx, dy, dw, dh);
               const out = cv.toDataURL('image/jpeg', 0.96);
@@ -11750,7 +11791,7 @@
         // 6. Student Photo Frame (Left Column)
         const photoX = px(18), photoY = py(214), photoW = ps(132), photoH = ps(160);
         if (st.photo) {
-          const cropped = await cropPhotoForVectorCard(st.photo, st.photoZoom, st.photoPosY);
+          const cropped = await cropPhotoForVectorCard(st.photo, st.photoZoom, st.photoPosY, st.photoPosX);
           if (cropped) {
             try {
               pdf.addImage(cropped, getImgFormatForPdf(cropped), photoX, photoY, photoW, photoH, undefined, 'NONE');
@@ -13668,7 +13709,7 @@
       // v29: mark-cell keys are taken from makeTermMarks() itself, so the sync merge can never drift from the real names
       // (it used to look for hyOral/hyWritten/yrOral/yrWritten, which don't exist -> blanks overwrote entered HY/Yearly marks).
       const MARK_FIELD_KEYS = Object.keys(makeTermMarks('', '', '', '', '', '', ''));
-      const PROFILE_FIELD_KEYS = ['sr', 'nic', 'roll', 'name', 'father', 'mother', 'dob', 'mobile', 'address', 'attendance', 'remark', 'remarks', 'photo', 'photoZoom', 'photoPosY'];
+      const PROFILE_FIELD_KEYS = ['sr', 'nic', 'roll', 'name', 'father', 'mother', 'dob', 'mobile', 'address', 'attendance', 'remark', 'remarks', 'photo', 'photoZoom', 'photoPosY', 'photoPosX'];
       function touchStudentField(st, field) {
         if (!st || typeof st !== 'object') return;
         const now = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
@@ -17083,7 +17124,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v77';
+      const APP_VERSION = '2026.12.10-v78';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -17764,11 +17805,176 @@
         renderReportCards(computeAllResults());
       });
 
-      function updateSelectedPhotoAdjust(studentId, zoomVal, posYVal, rerenderTarget) {
+      // v78: Smart Auto Face-Fit (Native Chrome FaceDetector + 100% Offline YCbCr Skin/Head Fallback)
+      function autoDetectPhotoFraming(dataUrl) {
+        return new Promise((resolve) => {
+          const fallback = { photoZoom: 1, photoPosX: 50, photoPosY: 12, method: 'top-safe' };
+          if (!dataUrl || typeof dataUrl !== 'string') { resolve(fallback); return; }
+          const img = new Image();
+          img.onload = async () => {
+            try {
+              const iw = img.naturalWidth || img.width || 1;
+              const ih = img.naturalHeight || img.height || 1;
+              let faceBox = null; // normalized { cx, cy, w, h } in [0..1]
+              let method = 'top-safe';
+
+              // 1) Try native Chrome FaceDetector API if supported
+              if (typeof window.FaceDetector === 'function') {
+                try {
+                  const det = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
+                  const faces = await det.detect(img);
+                  if (faces && faces.length) {
+                    const best = faces.slice().sort((a, b) => {
+                      const aArea = (a.boundingBox.width * a.boundingBox.height) * (1.25 - 0.5 * (a.boundingBox.y / ih));
+                      const bArea = (b.boundingBox.width * b.boundingBox.height) * (1.25 - 0.5 * (b.boundingBox.y / ih));
+                      return bArea - aArea;
+                    })[0].boundingBox;
+                    faceBox = {
+                      cx: (best.x + best.width / 2) / iw,
+                      cy: (best.y + best.height / 2) / ih,
+                      w: best.width / iw,
+                      h: best.height / ih
+                    };
+                    method = 'native-face';
+                  }
+                } catch (e) {}
+              }
+
+              // 2) Universal 100% Offline Skin-Tone & Upper-Center Head Cluster Detector
+              if (!faceBox) {
+                const maxSide = 120;
+                const s = Math.min(maxSide / iw, maxSide / ih, 1);
+                const cw = Math.max(16, Math.round(iw * s));
+                const ch = Math.max(16, Math.round(ih * s));
+                const cv = document.createElement('canvas');
+                cv.width = cw; cv.height = ch;
+                const ctx = cv.getContext('2d', { willReadFrequently: true });
+                ctx.drawImage(img, 0, 0, cw, ch);
+                const data = ctx.getImageData(0, 0, cw, ch).data;
+                cv.width = 0; cv.height = 0;
+
+                const maxScanY = Math.floor(ch * 0.78);
+                const rowW = new Float32Array(ch);
+                const colW = new Float32Array(cw);
+                let totalSkin = 0;
+
+                for (let y = 0; y < maxScanY; y++) {
+                  const yBias = 1.3 - 0.65 * (y / ch); // prefer upper/head region over hands
+                  for (let x = 0; x < cw; x++) {
+                    const idx = (y * cw + x) * 4;
+                    const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+                    const Y = 0.299 * r + 0.587 * g + 0.114 * b;
+                    const Cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+                    const Cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+                    // Calibrated for light-to-deep Indian skin tones under indoor/outdoor light
+                    if (Y > 42 && Y < 238 && Cb >= 76 && Cb <= 128 && Cr >= 132 && Cr <= 176 && r > g && r > b) {
+                      const xDist = Math.abs((x / cw) - 0.5);
+                      const xBias = 1.15 - 0.5 * xDist;
+                      const w = yBias * xBias;
+                      rowW[y] += w;
+                      colW[x] += w;
+                      totalSkin += 1;
+                    }
+                  }
+                }
+
+                if (totalSkin >= Math.max(18, cw * ch * 0.012)) {
+                  // Find strongest contiguous vertical face band
+                  let peakY = 0, peakVal = 0;
+                  for (let y = 1; y < maxScanY - 1; y++) {
+                    const sm = rowW[y - 1] + rowW[y] + rowW[y + 1];
+                    if (sm > peakVal) { peakVal = sm; peakY = y; }
+                  }
+                  const rowThresh = (peakVal / 3) * 0.35;
+                  let yTop = peakY, yBot = peakY;
+                  while (yTop > 0 && rowW[yTop - 1] >= rowThresh) yTop--;
+                  while (yBot < maxScanY - 1 && rowW[yBot + 1] >= rowThresh) yBot++;
+
+                  // Compute weighted X center inside the detected vertical face band
+                  let sumX = 0, sumW = 0, minX = cw, maxX = 0;
+                  for (let y = yTop; y <= yBot; y++) {
+                    for (let x = 0; x < cw; x++) {
+                      const idx = (y * cw + x) * 4;
+                      const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+                      const Y = 0.299 * r + 0.587 * g + 0.114 * b;
+                      const Cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+                      const Cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+                      if (Y > 42 && Y < 238 && Cb >= 76 && Cb <= 128 && Cr >= 132 && Cr <= 176 && r > g && r > b) {
+                        sumX += x;
+                        sumW += 1;
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                      }
+                    }
+                  }
+                  if (sumW >= 12) {
+                    const fh = Math.max(0.12, (yBot - yTop + 1) / ch);
+                    const fw = Math.max(0.10, (maxX - minX + 1) / cw);
+                    faceBox = {
+                      cx: (sumX / sumW) / cw,
+                      cy: ((yTop + yBot) / 2) / ch,
+                      w: fw,
+                      h: fh
+                    };
+                    method = 'smart-skin';
+                  }
+                }
+              }
+
+              if (!faceBox) { resolve(fallback); return; }
+
+              // 3) Compute exact ID-card cover geometry (528x640 = 0.825 aspect)
+              const tw = 528, th = 640;
+              const coverScale = Math.max(tw / iw, th / ih);
+              const coveredH = ih * coverScale;
+              const coveredFaceH = faceBox.h * coveredH;
+
+              // Auto-zoom gently if face is small (full-body/distant photo), keep 1.0 if already passport-sized
+              let z = 1;
+              if (coveredFaceH < th * 0.28) {
+                z = Math.min(2.1, Math.max(1, (th * 0.36) / Math.max(1, coveredFaceH)));
+                z = Math.round(z * 20) / 20;
+              }
+              const dw = iw * coverScale * z;
+              const dh = ih * coverScale * z;
+
+              // Target passport framing: face center at X=50%, Y=36% of card frame (clean headroom above hair)
+              const targetFx = 0.50;
+              const targetFy = 0.36;
+              let pxPct = 0.50;
+              let pyPct = 0.12;
+              if (tw - dw < -0.5) {
+                pxPct = (targetFx * tw - faceBox.cx * dw) / (tw - dw);
+                pxPct = Math.min(1, Math.max(0, pxPct));
+              }
+              if (th - dh < -0.5) {
+                pyPct = (targetFy * th - faceBox.cy * dh) / (th - dh);
+                pyPct = Math.min(1, Math.max(0, pyPct));
+              }
+              resolve({
+                photoZoom: Number(z.toFixed(2)),
+                photoPosX: Math.round(pxPct * 100),
+                photoPosY: Math.round(pyPct * 100),
+                method
+              });
+            } catch (err) {
+              resolve(fallback);
+            }
+          };
+          img.onerror = () => resolve(fallback);
+          img.src = safePhotoSrc(dataUrl);
+        });
+      }
+
+      function updateSelectedPhotoAdjust(studentId, zoomVal, posYVal, rerenderTarget, posXVal) {
         const st = state.students.find((s) => s.id === studentId);
         if (!st) return;
-        st.photoZoom = Number(zoomVal) || 1;
-        st.photoPosY = Number(posYVal);
+        st.photoZoom = Math.min(2.5, Math.max(1, Number(zoomVal) || 1));
+        st.photoPosY = Math.min(100, Math.max(0, Number(posYVal)));
+        if (posXVal !== undefined && posXVal !== null && posXVal !== '') {
+          st.photoPosX = Math.min(100, Math.max(0, Number(posXVal)));
+          touchStudentField(st, 'photoPosX');
+        }
         touchStudentField(st, 'photoZoom');
         touchStudentField(st, 'photoPosY');
         saveState();
@@ -17788,7 +17994,14 @@
         });
       });
       document.getElementById('btnRcResetPhotoPos')?.addEventListener('click', () => {
-        updateSelectedPhotoAdjust(selectedReportStudentId, 1, 15, 'rc');
+        updateSelectedPhotoAdjust(selectedReportStudentId, 1, 15, 'rc', 50);
+      });
+      document.getElementById('btnRcAutoFace')?.addEventListener('click', async () => {
+        const st = state.students.find((s) => s.id === selectedReportStudentId);
+        if (!st || !st.photo) { showToast('Pehle student ka photo upload karein.', 'info'); return; }
+        const fit = await autoDetectPhotoFraming(st.photo);
+        updateSelectedPhotoAdjust(st.id, fit.photoZoom, fit.photoPosY, 'rc', fit.photoPosX);
+        showToast(`Photo auto-set ho gaya (${st.name || 'Student'})!`);
       });
 
       ['idPhotoZoom', 'idPhotoPosY'].forEach((id) => {
@@ -17802,8 +18015,201 @@
         });
       });
       document.getElementById('btnIdResetPhotoPos')?.addEventListener('click', () => {
-        updateSelectedPhotoAdjust(selectedIdCardStudentId, 1, 15, 'id');
+        updateSelectedPhotoAdjust(selectedIdCardStudentId, 1, 15, 'id', 50);
       });
+      document.getElementById('btnIdAutoFace')?.addEventListener('click', async () => {
+        const st = state.students.find((s) => s.id === selectedIdCardStudentId);
+        if (!st || !st.photo) { showToast('Pehle student ka photo upload karein.', 'info'); return; }
+        const fit = await autoDetectPhotoFraming(st.photo);
+        updateSelectedPhotoAdjust(st.id, fit.photoZoom, fit.photoPosY, 'id', fit.photoPosX);
+        showToast(`Face auto-set ho gaya (${st.name || 'Student'})!`);
+      });
+      document.getElementById('btnIdAutoFaceAll')?.addEventListener('click', async () => {
+        const list = (state.students || []).filter((s) => s && s.photo);
+        if (!list.length) { showToast('Is class me kisi student ka photo nahi hai.', 'info'); return; }
+        showToast(`Auto-framing ${list.length} photo(s)...`, 'info');
+        for (const st of list) {
+          const fit = await autoDetectPhotoFraming(st.photo);
+          st.photoZoom = fit.photoZoom;
+          st.photoPosX = fit.photoPosX;
+          st.photoPosY = fit.photoPosY;
+          touchStudentField(st, 'photoZoom');
+          touchStudentField(st, 'photoPosX');
+          touchStudentField(st, 'photoPosY');
+        }
+        saveState();
+        renderIdCardsTab(computeAllResults());
+        showToast(`✨ ${list.length} student photo(s) auto-set ho gaye!`, 'success');
+      });
+
+      // v78: Direct 1-Finger Touch Drag + 2-Finger Pinch-Zoom + Mouse Drag/Wheel on Student Photos
+      function bindDirectPhotoTouchAdjust(containerId) {
+        const root = document.getElementById(containerId);
+        if (!root || root.dataset.photoTouchBound === '1') return;
+        root.dataset.photoTouchBound = '1';
+
+        let active = null;
+        let wheelSaveTimer = null;
+
+        function applyVisual(box, img, px, py, z) {
+          box.dataset.photoPosX = String(px);
+          box.dataset.photoPosY = String(py);
+          box.dataset.photoZoom = String(z);
+          img.style.objectPosition = `${px}% ${py}%`;
+          img.style.transformOrigin = `${px}% ${py}%`;
+          img.style.transform = `scale(${z})`;
+        }
+
+        function commitStudent(stId, px, py, z, target) {
+          const st = state.students.find((s) => s.id === stId);
+          if (!st) return;
+          st.photoPosX = Math.round(px);
+          st.photoPosY = Math.round(py);
+          st.photoZoom = Number(z.toFixed(2));
+          touchStudentField(st, 'photoPosX');
+          touchStudentField(st, 'photoPosY');
+          touchStudentField(st, 'photoZoom');
+          saveState();
+          if (target === 'id' && stId === selectedIdCardStudentId) {
+            const zEl = document.getElementById('idPhotoZoom'); if (zEl) zEl.value = String(st.photoZoom);
+            const yEl = document.getElementById('idPhotoPosY'); if (yEl) yEl.value = String(st.photoPosY);
+          } else if (target === 'rc' && stId === selectedReportStudentId) {
+            const zEl = document.getElementById('rcPhotoZoom'); if (zEl) zEl.value = String(st.photoZoom);
+            const yEl = document.getElementById('rcPhotoPosY'); if (yEl) yEl.value = String(st.photoPosY);
+          }
+        }
+
+        function getTouchDist(t1, t2) {
+          const dx = t1.clientX - t2.clientX;
+          const dy = t1.clientY - t2.clientY;
+          return Math.hypot(dx, dy) || 1;
+        }
+
+        function startSession(box, cx, cy, pinchDist) {
+          const img = box.querySelector('img');
+          if (!img) return;
+          const rect = box.getBoundingClientRect();
+          const iw = img.naturalWidth || rect.width || 132;
+          const ih = img.naturalHeight || rect.height || 160;
+          const coverScale = Math.max(rect.width / iw, rect.height / ih);
+          active = {
+            box,
+            img,
+            stId: box.dataset.photoAdjustId,
+            target: box.dataset.photoTarget || 'id',
+            startX: cx,
+            startY: cy,
+            pinchDist: pinchDist || 0,
+            startPosX: Number(box.dataset.photoPosX ?? 50),
+            startPosY: Number(box.dataset.photoPosY ?? 15),
+            startZoom: Number(box.dataset.photoZoom ?? 1),
+            curPosX: Number(box.dataset.photoPosX ?? 50),
+            curPosY: Number(box.dataset.photoPosY ?? 15),
+            curZoom: Number(box.dataset.photoZoom ?? 1),
+            bw: rect.width || 132,
+            bh: rect.height || 160,
+            covW: iw * coverScale,
+            covH: ih * coverScale,
+            moved: false
+          };
+          box.style.cursor = 'grabbing';
+        }
+
+        function moveDrag(cx, cy) {
+          if (!active) return;
+          const dx = cx - active.startX;
+          const dy = cy - active.startY;
+          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) active.moved = true;
+          const z = active.curZoom;
+          const slackX = Math.max(60, active.covW * z - active.bw);
+          const slackY = Math.max(60, active.covH * z - active.bh);
+          // Dragging finger DOWN reveals TOP (smaller posY); dragging RIGHT reveals LEFT (smaller posX)
+          const nextX = Math.min(100, Math.max(0, active.startPosX - (dx / slackX) * 100));
+          const nextY = Math.min(100, Math.max(0, active.startPosY - (dy / slackY) * 100));
+          active.curPosX = nextX;
+          active.curPosY = nextY;
+          applyVisual(active.box, active.img, Math.round(nextX), Math.round(nextY), z);
+        }
+
+        function endSession() {
+          if (!active) return;
+          active.box.style.cursor = 'grab';
+          if (active.moved) {
+            commitStudent(active.stId, active.curPosX, active.curPosY, active.curZoom, active.target);
+          }
+          active = null;
+        }
+
+        // Touch Events (1-finger drag + 2-finger pinch zoom)
+        root.addEventListener('touchstart', (e) => {
+          const box = e.target.closest('.id-photo-touch-box');
+          if (!box) return;
+          if (e.touches.length === 1) {
+            e.preventDefault();
+            startSession(box, e.touches[0].clientX, e.touches[0].clientY, 0);
+          } else if (e.touches.length === 2) {
+            e.preventDefault();
+            const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+            const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+            startSession(box, midX, midY, getTouchDist(e.touches[0], e.touches[1]));
+          }
+        }, { passive: false });
+
+        root.addEventListener('touchmove', (e) => {
+          if (!active) return;
+          e.preventDefault();
+          if (e.touches.length === 1 && !active.pinchDist) {
+            moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+          } else if (e.touches.length === 2) {
+            const dist = getTouchDist(e.touches[0], e.touches[1]);
+            if (!active.pinchDist) active.pinchDist = dist;
+            const nextZ = Math.min(2.5, Math.max(1, active.startZoom * (dist / active.pinchDist)));
+            active.curZoom = Number(nextZ.toFixed(2));
+            active.moved = true;
+            applyVisual(active.box, active.img, Math.round(active.curPosX), Math.round(active.curPosY), active.curZoom);
+          }
+        }, { passive: false });
+
+        root.addEventListener('touchend', (e) => {
+          if (!active) return;
+          if (e.touches.length === 0) endSession();
+        });
+        root.addEventListener('touchcancel', endSession);
+
+        // Mouse Drag + Wheel Zoom for Laptop/Desktop
+        root.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          const box = e.target.closest('.id-photo-touch-box');
+          if (!box) return;
+          e.preventDefault();
+          startSession(box, e.clientX, e.clientY, 0);
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!active || active.pinchDist) return;
+          moveDrag(e.clientX, e.clientY);
+        });
+        window.addEventListener('mouseup', endSession);
+
+        root.addEventListener('wheel', (e) => {
+          const box = e.target.closest('.id-photo-touch-box');
+          if (!box) return;
+          const img = box.querySelector('img');
+          if (!img) return;
+          e.preventDefault();
+          const curZ = Number(box.dataset.photoZoom ?? 1);
+          const curX = Number(box.dataset.photoPosX ?? 50);
+          const curY = Number(box.dataset.photoPosY ?? 15);
+          const nextZ = Math.min(2.5, Math.max(1, Number((curZ + (e.deltaY < 0 ? 0.08 : -0.08)).toFixed(2))));
+          applyVisual(box, img, curX, curY, nextZ);
+          const stId = box.dataset.photoAdjustId;
+          const target = box.dataset.photoTarget || 'id';
+          clearTimeout(wheelSaveTimer);
+          wheelSaveTimer = setTimeout(() => commitStudent(stId, curX, curY, nextZ, target), 180);
+        }, { passive: false });
+      }
+
+      bindDirectPhotoTouchAdjust('idCardsContainer');
+      bindDirectPhotoTouchAdjust('reportCardsContainer');
 
       function updateIdCardHeaderDesign(logoPx, nameScalePct, logoOffX, logoOffY) {
         state.config.idCardDesign = {
