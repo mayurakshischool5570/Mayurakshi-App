@@ -2,20 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.10-v79" />
+  <meta name="app-version" content="2026.12.10-v80" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=79" />
-  <link rel="icon" href="favicon.ico?v=79" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=79" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=79" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=79" />
+    <link rel="manifest" href="manifest.json?v=80" />
+  <link rel="icon" href="favicon.ico?v=80" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=80" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=80" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=80" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -280,7 +280,7 @@
         </button>
       </form>
       <p class="text-[11px] text-slate-500 pt-2 border-t border-slate-100 leading-snug">
-        Sirf 1 baar internet se login zaroori hai &mdash; uske baad is device par app <strong class="text-slate-700">100% offline</strong> bhi chalega.
+        Sirf 1 baar internet se login zaroori hai &mdash; uske baad marks, ID cards aur saved data <strong class="text-slate-700">offline</strong> bhi chalenge (PDF/Excel export pehli baar online use par auto-cache hota hai).
       </p>
     </div>
   </div>
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v79</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v80</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -3421,8 +3421,16 @@
               idbInstance = db;
               resolve(idbInstance);
             };
-            req.onerror = () => resolve(null);
+            req.onblocked = () => {
+              console.warn('[IDB] Database upgrade blocked by another open tab.');
+              resolve(null);
+            };
+            req.onerror = (ev) => {
+              console.warn('[IDB] Database open error:', ev && ev.target && ev.target.error);
+              resolve(null);
+            };
           } catch (e) {
+            console.warn('[IDB] Database open exception:', e);
             resolve(null);
           }
         });
@@ -3430,9 +3438,12 @@
 
       function prepareLeanIdbPayload(dataObj) {
         const dirtyMap = new Map();
+        const referencedIds = new Set();
         const stripList = (arr) => (Array.isArray(arr) ? arr.map((st) => {
           if (!st || typeof st !== 'object') return st;
           const sid = st.id;
+          if (sid) referencedIds.add(sid);
+          if (st._photoRef) referencedIds.add(st._photoRef);
           if (sid && st.photo && typeof st.photo === 'string' && st.photo.length > 64) {
             if (_idbPhotoCache.get(sid) !== st.photo) {
               dirtyMap.set(sid, st.photo);
@@ -3460,6 +3471,31 @@
           });
           lean.classStore = newStore;
         }
+        // Protect photos referenced by archived sessions or active Undo toast
+        if (Array.isArray(dataObj.sessionArchives)) {
+          dataObj.sessionArchives.forEach((arch) => {
+            const cs = arch && arch.classStore;
+            if (cs && typeof cs === 'object') {
+              Object.values(cs).forEach((cObj) => {
+                if (cObj && Array.isArray(cObj.students)) {
+                  cObj.students.forEach((st) => {
+                    if (st && st.id) referencedIds.add(st.id);
+                    if (st && st._photoRef) referencedIds.add(st._photoRef);
+                  });
+                }
+              });
+            }
+          });
+        }
+        if (typeof lastDeletedRecord !== 'undefined' && lastDeletedRecord && lastDeletedRecord.student && lastDeletedRecord.student.id) {
+          referencedIds.add(lastDeletedRecord.student.id);
+        }
+        // Prune orphaned photos of permanently deleted students from IndexedDB studentPhotos store
+        for (const cachedSid of _idbPhotoCache.keys()) {
+          if (!referencedIds.has(cachedSid) && !dirtyMap.has(cachedSid)) {
+            dirtyMap.set(cachedSid, '');
+          }
+        }
         return { lean, dirtyPhotos: Array.from(dirtyMap.entries()) };
       }
 
@@ -3472,6 +3508,7 @@
             try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
           }
         } catch (e) {
+          console.warn('[Storage] localStorage mirror fallback cleared:', e && e.message ? e.message : e);
           try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
         }
       }
@@ -3525,8 +3562,14 @@
               });
               resolve(true);
             };
-            tx.onerror = () => resolve(false);
-            tx.onabort = () => resolve(false);
+            tx.onerror = (ev) => {
+              console.warn('[IDB] Save transaction error:', ev && ev.target && ev.target.error);
+              resolve(false);
+            };
+            tx.onabort = (ev) => {
+              console.warn('[IDB] Save transaction aborted:', ev && ev.target && ev.target.error);
+              resolve(false);
+            };
           } catch (e) {
             resolve(false);
           }
@@ -8703,6 +8746,7 @@
         _lazyScriptPromises[url] = new Promise((resolve, reject) => {
           const s = document.createElement('script');
           s.src = url;
+          s.crossOrigin = 'anonymous';
           s.async = true;
           s.onload = () => resolve();
           s.onerror = () => {
@@ -17151,7 +17195,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.10-v79';
+      const APP_VERSION = '2026.12.10-v80';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);

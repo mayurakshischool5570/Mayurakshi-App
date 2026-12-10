@@ -1,9 +1,42 @@
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.10-v79';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.10-v80';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
+const NET_TIMEOUT_MS = 3500;
+
+function fetchWithTimeout(req, ms) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+  const opts = ctrl ? { signal: ctrl.signal } : undefined;
+  return fetch(req, opts).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
+
+function isCacheableOkResponse(res) {
+  return Boolean(res && res.ok && res.type !== 'opaque');
+}
+
+function isHtmlNavigation(req, u) {
+  return req.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html');
+}
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS)).catch(() => {}));
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(
+        CORE_ASSETS.map(async (asset) => {
+          try {
+            const res = await fetchWithTimeout(new Request(asset, { cache: 'reload' }), 8000);
+            if (isCacheableOkResponse(res)) {
+              await cache.put(asset, res);
+            }
+          } catch (err) {
+            console.warn('[SW] Precache skipped:', asset, err && err.message ? err.message : err);
+          }
+        })
+      )
+    )
+  );
 });
 
 self.addEventListener('activate', (e) => {
@@ -25,30 +58,39 @@ self.addEventListener('fetch', (e) => {
     u.hostname.includes('securetoken.googleapis.com')
   ) return;
 
-  if (req.mode === 'navigate' || url_check(u)) {
+  // 1. HTML Navigation: Network-first with 3.5s timeout + res.ok + text/html guard
+  if (isHtmlNavigation(req, u)) {
     e.respondWith(
-      fetch(req)
+      fetchWithTimeout(req, NET_TIMEOUT_MS)
         .then((res) => {
-          const cp = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, cp)).catch(() => {});
-          return res;
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (isCacheableOkResponse(res) && (!ct || ct.includes('text/html'))) {
+            const cp = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put('./index.html', cp)).catch((err) => console.warn('[SW] Cache put failed:', err));
+            return res;
+          }
+          // Non-200 or non-HTML error page: fall back to good cached index.html
+          return caches.match('./index.html', { ignoreSearch: true }).then((cached) => cached || res);
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true })
+            .then((r) => r || caches.match('./index.html', { ignoreSearch: true }))
+        )
     );
     return;
   }
 
+  // 2. Static & CDN Assets: Cache-first (ignoreSearch for ?v=XX) + CORS/ok-only caching (no opaque bloat)
   e.respondWith(
-    caches.match(req).then((c) => c || fetch(req).then((res) => {
-      if (res && (res.status === 200 || res.type === 'opaque')) {
-        const cp = res.clone();
-        caches.open(CACHE_NAME).then((ca) => ca.put(req, cp)).catch(() => {});
-      }
-      return res;
-    }))
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      return fetchWithTimeout(req, 8000).then((res) => {
+        if (isCacheableOkResponse(res)) {
+          const cp = res.clone();
+          caches.open(CACHE_NAME).then((ca) => ca.put(req, cp)).catch((err) => console.warn('[SW] Asset cache put failed:', err));
+        }
+        return res;
+      });
+    })
   );
 });
-
-function url_check(u) {
-  return u.pathname.endsWith('/') || u.pathname.endsWith('.html');
-}
