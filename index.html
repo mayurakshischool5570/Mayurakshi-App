@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.10-v81" />
+  <meta name="app-version" content="2026.12.10-v82" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=81" />
-  <link rel="icon" href="favicon.ico?v=81" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=81" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=81" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=81" />
+    <link rel="manifest" href="manifest.json?v=82" />
+  <link rel="icon" href="favicon.ico?v=82" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=82" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=82" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=82" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -19,7 +19,7 @@
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous">
   <style>
     @media screen { html, body { overflow-x: clip; max-width: 100%; } html[data-fontsize="lg"] { font-size: 18px; } }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -394,7 +394,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v81</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v82</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -3472,9 +3472,9 @@
           });
           lean.classStore = newStore;
         }
-        // Protect photos referenced by archived sessions or active Undo toast
-        if (Array.isArray(dataObj.sessionArchives)) {
-          dataObj.sessionArchives.forEach((arch) => {
+        // Protect photos referenced by archivedSessions or active Undo toast
+        if (Array.isArray(dataObj.archivedSessions)) {
+          dataObj.archivedSessions.forEach((arch) => {
             const cs = arch && arch.classStore;
             if (cs && typeof cs === 'object') {
               Object.values(cs).forEach((cObj) => {
@@ -3594,8 +3594,35 @@
 
             const finish = () => {
               if (!mainDone || !photosDone) return;
-              if (mainData) resolve({ status: 'ok', data: rehydratePhotosIntoState(mainData, photoMap) });
-              else resolve({ status: 'empty', data: null });
+              if (mainData) {
+                if (hasPhotoStore) {
+                  const refSet = new Set();
+                  const scan = (arr) => { if (Array.isArray(arr)) arr.forEach((s) => { if (s && s.id) refSet.add(s.id); if (s && s._photoRef) refSet.add(s._photoRef); }); };
+                  scan(mainData.students);
+                  if (mainData.classStore && typeof mainData.classStore === 'object') {
+                    Object.values(mainData.classStore).forEach((c) => { if (c) scan(c.students); });
+                  }
+                  if (Array.isArray(mainData.archivedSessions)) {
+                    mainData.archivedSessions.forEach((a) => {
+                      if (a && a.classStore && typeof a.classStore === 'object') {
+                        Object.values(a.classStore).forEach((c) => { if (c) scan(c.students); });
+                      }
+                    });
+                  }
+                  const orphanKeys = Object.keys(photoMap).filter((k) => !refSet.has(k));
+                  if (orphanKeys.length) {
+                    try {
+                      const pTx = db.transaction([IDB_PHOTO_STORE], 'readwrite');
+                      const pStore = pTx.objectStore(IDB_PHOTO_STORE);
+                      orphanKeys.forEach((k) => pStore.delete(k));
+                      pTx.onerror = (ev) => console.warn('[IDB] Orphan photo cleanup error:', ev && ev.target && ev.target.error);
+                    } catch (err) {
+                      console.warn('[IDB] Orphan photo cleanup skipped:', err);
+                    }
+                  }
+                }
+                resolve({ status: 'ok', data: rehydratePhotosIntoState(mainData, photoMap) });
+              } else resolve({ status: 'empty', data: null });
             };
 
             mainReq.onsuccess = () => { mainData = mainReq.result || null; mainDone = true; finish(); };
@@ -17197,7 +17224,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.10-v81';
+      const APP_VERSION = '2026.12.10-v82';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
