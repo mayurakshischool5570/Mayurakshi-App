@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.10-v78" />
+  <meta name="app-version" content="2026.12.10-v79" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=78" />
-  <link rel="icon" href="favicon.ico?v=78" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=78" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=78" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=78" />
+    <link rel="manifest" href="manifest.json?v=79" />
+  <link rel="icon" href="favicon.ico?v=79" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=79" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=79" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=79" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v78</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v79</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -11685,6 +11685,28 @@
         pdf.lines(rel, x0 + points[0][0] * u, y0 + points[0][1] * u, [1, 1], 'F', true);
       }
 
+      function drawVectorSmoothPath(pdf, x0, y0, u, cmds, steps = 28) {
+        const pts = [];
+        let cx = 0, cy = 0;
+        for (const c of cmds) {
+          if (c[0] === 'M' || c[0] === 'L') {
+            cx = c[1]; cy = c[2];
+            pts.push([cx, cy]);
+          } else if (c[0] === 'Q') {
+            const x1 = c[1], y1 = c[2], x2 = c[3], y2 = c[4];
+            for (let s = 1; s <= steps; s++) {
+              const t = s / steps;
+              const mt = 1 - t;
+              const pxv = mt * mt * cx + 2 * mt * t * x1 + t * t * x2;
+              const pyv = mt * mt * cy + 2 * mt * t * y1 + t * t * y2;
+              pts.push([pxv, pyv]);
+            }
+            cx = x2; cy = y2;
+          }
+        }
+        drawVectorWavePoly(pdf, x0, y0, u, pts);
+      }
+
       async function drawVectorIdCard(pdf, st, x, y, w, h) {
         const u = w / 420; // 1 virtual CSS px = u mm (w=70mm => u=0.1667mm, h=528*u=88mm)
         const px = (v) => x + v * u;
@@ -11702,19 +11724,20 @@
         pdf.setFillColor(255, 255, 255);
         pdf.rect(x, y, w, h, 'F');
 
-        // 2. Top Decorative Navy, Blue & Orange Wave Header (100% Vector)
+        // 2. Top Decorative Navy, Orange & Blue Wave Header (100% Smooth Bezier Vector — exact SVG match)
         pdf.setFillColor(11, 44, 117);
-        drawVectorWavePoly(pdf, x, y, u, [
-          [0, 0], [420, 0], [420, 34], [350, 20], [280, 16], [210, 22], [140, 30], [70, 40], [0, 48]
-        ]);
-        pdf.setFillColor(29, 78, 216);
-        drawVectorWavePoly(pdf, x, y, u, [
-          [0, 36], [60, 24], [125, 20], [190, 24], [125, 27], [60, 34], [0, 44]
+        drawVectorSmoothPath(pdf, x, y, u, [
+          ['M', 0, 0], ['L', 420, 0], ['L', 420, 34.2],
+          ['Q', 320, 7.2, 210, 21.6], ['Q', 100, 36, 0, 48.6]
         ]);
         pdf.setFillColor(249, 115, 22);
-        drawVectorWavePoly(pdf, x, y, u, [
-          [0, 42], [80, 28], [160, 25], [240, 29], [330, 28], [420, 13],
-          [420, 21], [330, 36], [240, 35], [160, 31], [80, 35], [0, 50]
+        drawVectorSmoothPath(pdf, x, y, u, [
+          ['M', 0, 39.6], ['Q', 110, 21.6, 220, 27], ['Q', 330, 32.4, 420, 12.6],
+          ['L', 420, 21.6], ['Q', 330, 39.6, 215, 32.4], ['Q', 105, 27, 0, 50.4]
+        ]);
+        pdf.setFillColor(29, 78, 216);
+        drawVectorSmoothPath(pdf, x, y, u, [
+          ['M', 0, 36], ['Q', 95, 16.2, 190, 23.4], ['Q', 95, 25.2, 0, 43.2]
         ]);
 
         // Lanyard Slot (Vector rounded pill)
@@ -11769,14 +11792,16 @@
           pdf.line(titleCenterX + malW / 2 + lineGap, py(149), titleCenterX + malW / 2 + lineGap + lineLen, py(149));
         }
 
-        // 5. Sweeping Ribbon + STUDENT ID CARD Banner (100% Vector)
+        // 5. Sweeping Ribbon + STUDENT ID CARD Banner (100% Smooth Bezier Vector — exact SVG match)
         pdf.setFillColor(11, 44, 117);
-        drawVectorWavePoly(pdf, x, y, u, [
-          [0, 184], [65, 168], [164, 174], [164, 184], [65, 178], [0, 198]
+        drawVectorSmoothPath(pdf, x, y, u, [
+          ['M', 0, 184], ['Q', 75, 164, 166, 174],
+          ['L', 166, 184], ['Q', 75, 174, 0, 198]
         ]);
         pdf.setFillColor(249, 115, 22);
-        drawVectorWavePoly(pdf, x, y, u, [
-          [0, 196], [68, 180], [164, 184], [164, 190], [68, 186], [0, 204]
+        drawVectorSmoothPath(pdf, x, y, u, [
+          ['M', 0, 196], ['Q', 78, 176, 166, 180],
+          ['L', 166, 186], ['Q', 78, 182, 0, 204]
         ]);
         pdf.setFillColor(11, 44, 117);
         pdf.roundedRect(px(162), py(166), ps(232), ps(32), ps(5), ps(5), 'F');
@@ -11863,18 +11888,20 @@
           curY += Math.max(1, linesToShow.length) * 15 + 12;
         });
 
-        // 9. Bottom Decorative Wave (100% Vector)
+        // 9. Bottom Decorative Wave (100% Smooth Bezier Vector — exact SVG match)
         pdf.setFillColor(249, 115, 22);
-        drawVectorWavePoly(pdf, x, y, u, [
-          [0, 480], [115, 490], [235, 464], [340, 444], [420, 438], [420, 496], [0, 496]
+        drawVectorSmoothPath(pdf, x, y, u, [
+          ['M', 0, 484], ['Q', 115, 494, 235, 468], ['Q', 340, 446, 420, 440],
+          ['L', 420, 496], ['L', 0, 496]
         ]);
         pdf.setFillColor(11, 44, 117);
-        drawVectorWavePoly(pdf, x, y, u, [
-          [0, 474], [105, 490], [225, 472], [330, 456], [420, 448], [420, 496], [0, 496]
+        drawVectorSmoothPath(pdf, x, y, u, [
+          ['M', 0, 476], ['Q', 105, 494, 225, 476], ['Q', 330, 458, 420, 450],
+          ['L', 420, 496], ['L', 0, 496]
         ]);
         pdf.setFillColor(29, 78, 216);
-        drawVectorWavePoly(pdf, x, y, u, [
-          [0, 468], [65, 484], [140, 482], [65, 478], [0, 460]
+        drawVectorSmoothPath(pdf, x, y, u, [
+          ['M', 0, 472], ['Q', 65, 488, 140, 486], ['Q', 65, 482, 0, 464]
         ]);
 
         // 10. Vector Barcode Box (100% Sharp Vector Rectangles)
@@ -17124,7 +17151,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.10-v78';
+      const APP_VERSION = '2026.12.10-v79';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
