@@ -1,80 +1,196 @@
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.10-v82';
-const CDN_CACHE_NAME = 'mayurakshi-cdn-v1';
-const CORE_ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
-const CORE_CDN_ASSETS = [
+/* Mayurakshi Result Sheet & Report Card Maker - service worker (v83) */
+
+// Bump CACHE_NAME together with <meta name="app-version"> on every release.
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.10-v83';
+// Long-lived cache for version-pinned CDN files that came back as verifiable (CORS) responses.
+// It is NOT deleted on release, so libraries are not re-downloaded after every update.
+const LIB_CACHE = 'mayurakshi-libs-v1';
+// Only caches with this prefix are cleaned up on activate (never touch other apps' caches
+// when several Mayurakshi apps live on the same origin).
+const CACHE_PREFIX = 'mayurakshi-pwa-';
+
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
+
+// Exact URLs used in the <head> of index.html. Precached on install so the first offline start is styled.
+const CDN_PRECACHE = [
   'https://cdn.tailwindcss.com/3.4.17',
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
-  'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js'
+  'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'
 ];
-const NET_TIMEOUT_MS = 3500;
+
+// Cross-origin hosts we cache at runtime (lazy libraries: Excel, PDF, OCR, fonts).
+const CDN_HOSTS = [
+  'cdn.tailwindcss.com',
+  'cdn.jsdelivr.net',
+  'unpkg.com',
+  'cdnjs.cloudflare.com',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com'
+];
+// If a host does not send CORS headers the response is opaque and cannot be checked.
+// Only this host is allowed to be cached that way (kept in the per-release cache, wiped every release).
 const OPAQUE_ALLOW_HOSTS = ['cdn.tailwindcss.com'];
+
+const BYPASS_HOSTS = [
+  'firebasedatabase.app',
+  'firebaseio.com',
+  'identitytoolkit.googleapis.com',
+  'securetoken.googleapis.com'
+];
+
+const NET_TIMEOUT_MS = 3500;     // app shell: wait this long for the network, then use the cached copy
+const ASSET_TIMEOUT_MS = 8000;   // same-origin assets and precache
+const CDN_TIMEOUT_MS = 10000;    // CDN libraries
+
+const ROOT_PATH = new URL('./', self.registration.scope).pathname;
+const SHELL_PATH = new URL('./index.html', self.registration.scope).pathname;
+
+function warn(tag, err) {
+  console.warn('[SW] ' + tag, err && err.message ? err.message : err);
+}
 
 function fetchWithTimeout(req, ms) {
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
-  const opts = ctrl ? { signal: ctrl.signal } : undefined;
-  return fetch(req, opts).finally(() => {
+  return fetch(req, ctrl ? { signal: ctrl.signal } : undefined).finally(() => {
     if (timer) clearTimeout(timer);
   });
 }
 
-function isCacheableAssetResponse(res, hostname) {
-  if (!res) return false;
-  if (res.ok && res.type !== 'opaque') return true;
-  if (res.type === 'opaque' && OPAQUE_ALLOW_HOSTS.includes(hostname)) return true;
-  return false;
+function isShell(u) {
+  return u.pathname === ROOT_PATH || u.pathname === SHELL_PATH;
 }
 
-function isHtmlNavigation(req, u) {
-  return req.mode === 'navigate' || (u.origin === self.location.origin && (u.pathname.endsWith('/') || u.pathname.endsWith('.html')));
+// The page's own update check (./index.html?_ver=..., cache: 'no-store') reads only the first bytes
+// and cancels. Let it go straight to the network so the worker does not download the whole file.
+function isVersionCheck(req, u) {
+  return req.mode !== 'navigate' && (req.cache === 'no-store' || u.searchParams.has('_ver'));
+}
+
+// Freshest copy first: navigations refresh './index.html', so look there before './'.
+async function cachedShell(req) {
+  return (
+    (await caches.match('./index.html', { ignoreSearch: true })) ||
+    (await caches.match(req, { ignoreSearch: true })) ||
+    (await caches.match('./', { ignoreSearch: true }))
+  );
+}
+
+// ---------- CDN helpers ----------
+
+// Try a verifiable CORS request first; fall back to the original (possibly opaque) request.
+async function fetchCdn(url, fallbackReq) {
+  try {
+    return await fetchWithTimeout(new Request(url, { mode: 'cors', credentials: 'omit' }), CDN_TIMEOUT_MS);
+  } catch (_) {
+    return fetchWithTimeout(fallbackReq || new Request(url, { mode: 'no-cors' }), CDN_TIMEOUT_MS);
+  }
+}
+
+// `res` must already be a clone that nobody else is reading.
+async function storeCdn(url, res) {
+  if (res.ok && res.type === 'cors') {
+    const lib = await caches.open(LIB_CACHE);
+    await lib.put(url, res);
+  } else if (res.type === 'opaque' && OPAQUE_ALLOW_HOSTS.includes(new URL(url).hostname)) {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(url, res);
+  }
+  // anything else (404/500, opaque from other hosts) is never cached
+}
+
+async function cdnAsset(e) {
+  const req = e.request;
+  // Exact URL match (no ignoreSearch: Google Fonts css2?family=... must not collide).
+  const hit = await caches.match(req, { ignoreVary: true });
+  if (hit) return hit;
+  const res = await fetchCdn(req.url, req);
+  e.waitUntil(storeCdn(req.url, res.clone()).catch((err) => warn('CDN cache put failed:', err)));
+  return res;
+}
+
+// ---------- app shell and same-origin assets ----------
+
+async function shellResponse(e) {
+  const req = e.request;
+  try {
+    const res = await fetchWithTimeout(req, NET_TIMEOUT_MS);
+    if (res.type === 'opaqueredirect') return res; // let the browser follow the redirect
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    if (res.ok && res.type !== 'opaque' && (!ct || ct.includes('text/html'))) {
+      const copy = res.clone(); // clone synchronously, before the body is consumed
+      e.waitUntil(
+        caches.open(CACHE_NAME)
+          .then((c) => c.put('./index.html', copy))
+          .catch((err) => warn('Cache put failed:', err))
+      );
+      return res;
+    }
+    // Server answered, but not with a good page (404/500/wrong type): prefer the cached shell.
+    return (await cachedShell(req)) || res;
+  } catch (err) {
+    // Timeout or offline.
+    const cached = await cachedShell(req);
+    if (cached) return cached;
+    // Nothing cached yet (first visit / cache cleared): do not give up after 3.5s, wait for the real network.
+    return fetch(req);
+  }
+}
+
+async function sameOriginAsset(e) {
+  const req = e.request;
+  const cache = await caches.open(CACHE_NAME);
+  const hit = await cache.match(req, { ignoreSearch: true }); // ignoreSearch only for our own ?v=XX files
+  if (hit) return hit;
+  const res = await fetchWithTimeout(req, ASSET_TIMEOUT_MS);
+  if (res.ok && res.type === 'basic') {
+    e.waitUntil(cache.put(req, res.clone()).catch((err) => warn('Asset cache put failed:', err)));
+  }
+  return res;
+}
+
+// ---------- lifecycle ----------
+
+async function precacheCore() {
+  const cache = await caches.open(CACHE_NAME);
+  await Promise.allSettled(
+    CORE_ASSETS.map(async (asset) => {
+      try {
+        const res = await fetchWithTimeout(new Request(asset, { cache: 'reload' }), ASSET_TIMEOUT_MS);
+        if (res && res.ok && res.type !== 'opaque') await cache.put(asset, res);
+      } catch (err) {
+        warn('Precache skipped: ' + asset, err);
+      }
+    })
+  );
+}
+
+async function precacheCdn(url) {
+  try {
+    const lib = await caches.open(LIB_CACHE);
+    if (await lib.match(url)) return;
+    const res = await fetchCdn(url);
+    await storeCdn(url, res);
+  } catch (err) {
+    warn('CDN precache skipped: ' + url, err);
+  }
 }
 
 self.addEventListener('install', (e) => {
+  // The page shows an "update available" banner on controllerchange, it never force-reloads.
   self.skipWaiting();
-  e.waitUntil(
-    Promise.all([
-      caches.open(CACHE_NAME).then((cache) =>
-        Promise.allSettled(
-          CORE_ASSETS.map(async (asset) => {
-            try {
-              const res = await fetchWithTimeout(new Request(asset, { cache: 'reload' }), 8000);
-              if (res && res.ok && res.type !== 'opaque') {
-                await cache.put(asset, res);
-              }
-            } catch (err) {
-              console.warn('[SW] Precache skipped:', asset, err && err.message ? err.message : err);
-            }
-          })
-        )
-      ),
-      caches.open(CDN_CACHE_NAME).then((cdnCache) =>
-        Promise.allSettled(
-          CORE_CDN_ASSETS.map(async (url) => {
-            try {
-              const existing = await cdnCache.match(url);
-              if (existing) return;
-              const u = new URL(url);
-              const useNoCors = OPAQUE_ALLOW_HOSTS.includes(u.hostname);
-              const req = new Request(url, { mode: useNoCors ? 'no-cors' : 'cors' });
-              const res = await fetchWithTimeout(req, 10000);
-              if (isCacheableAssetResponse(res, u.hostname)) {
-                await cdnCache.put(url, res);
-              }
-            } catch (err) {
-              console.warn('[SW] CDN precache skipped:', url, err && err.message ? err.message : err);
-            }
-          })
-        )
-      )
-    ])
-  );
+  e.waitUntil(Promise.allSettled([precacheCore(), ...CDN_PRECACHE.map(precacheCdn)]));
 });
 
 self.addEventListener('activate', (e) => {
-  const keep = new Set([CACHE_NAME, CDN_CACHE_NAME]);
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
+      .then((ks) =>
+        Promise.all(
+          ks.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k))
+        )
+      )
       .then(() => self.clients.claim())
   );
 });
@@ -83,51 +199,21 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
-  if (
-    u.hostname.includes('firebasedatabase.app') ||
-    u.hostname.includes('firebaseio.com') ||
-    u.hostname.includes('identitytoolkit.googleapis.com') ||
-    u.hostname.includes('securetoken.googleapis.com')
-  ) return;
+  if (BYPASS_HOSTS.some((h) => u.hostname.includes(h))) return;
 
-  // 1. HTML Navigation: Network-first with 3.5s timeout + ./index.html canonical cache + slow first-load fallback
-  if (isHtmlNavigation(req, u)) {
-    e.respondWith(
-      fetchWithTimeout(req, NET_TIMEOUT_MS)
-        .then((res) => {
-          const ct = (res.headers.get('content-type') || '').toLowerCase();
-          if (res && res.ok && res.type !== 'opaque' && (!ct || ct.includes('text/html'))) {
-            const cp = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put('./index.html', cp)).catch((err) => console.warn('[SW] Cache put failed:', err));
-            return res;
-          }
-          return caches.match('./index.html', { ignoreSearch: true }).then((cached) => cached || res);
-        })
-        .catch(() =>
-          caches.match('./index.html', { ignoreSearch: true })
-            .then((cached) => cached || fetch(req))
-        )
-    );
+  if (u.origin === self.location.origin) {
+    if (isVersionCheck(req, u)) return;
+    if (isShell(u)) {
+      e.respondWith(shellResponse(e));
+      return;
+    }
+    if (req.mode === 'navigate') return; // any other page: normal network behaviour
+    e.respondWith(sameOriginAsset(e));
     return;
   }
 
-  // 2. Static & CDN Assets: ignoreSearch ONLY on same-origin; long-lived CDN_CACHE_NAME for cross-origin
-  const isSameOrigin = u.origin === self.location.origin;
-  const matchOpts = isSameOrigin ? { ignoreSearch: true } : undefined;
-  const targetCacheName = isSameOrigin ? CACHE_NAME : CDN_CACHE_NAME;
-
-  e.respondWith(
-    caches.match(req, matchOpts).then((cached) => {
-      if (cached) return cached;
-      return fetchWithTimeout(req, 10000)
-        .then((res) => {
-          if (isCacheableAssetResponse(res, u.hostname)) {
-            const cp = res.clone();
-            caches.open(targetCacheName).then((ca) => ca.put(req, cp)).catch((err) => console.warn('[SW] Asset cache put failed:', err));
-          }
-          return res;
-        })
-        .catch(() => fetch(req));
-    })
-  );
+  if (CDN_HOSTS.includes(u.hostname)) {
+    e.respondWith(cdnAsset(e));
+  }
+  // every other cross-origin request (wa.me, translate API, ...) is left alone
 });
