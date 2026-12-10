@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.10-v80" />
+  <meta name="app-version" content="2026.12.10-v81" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=80" />
-  <link rel="icon" href="favicon.ico?v=80" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=80" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=80" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=80" />
+    <link rel="manifest" href="manifest.json?v=81" />
+  <link rel="icon" href="favicon.ico?v=81" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=81" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=81" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=81" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -23,6 +23,7 @@
   <style>
     @media screen { html, body { overflow-x: clip; max-width: 100%; } html[data-fontsize="lg"] { font-size: 18px; } }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hidden { display: none; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: #f8fafc;
@@ -393,7 +394,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v80</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v81</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -8743,17 +8744,18 @@
       const _lazyScriptPromises = {};
       function loadExternalScriptOnce(url) {
         if (_lazyScriptPromises[url]) return _lazyScriptPromises[url];
-        _lazyScriptPromises[url] = new Promise((resolve, reject) => {
+        const inject = (useCors) => new Promise((resolve, reject) => {
           const s = document.createElement('script');
           s.src = url;
-          s.crossOrigin = 'anonymous';
+          if (useCors) s.crossOrigin = 'anonymous';
           s.async = true;
           s.onload = () => resolve();
-          s.onerror = () => {
-            delete _lazyScriptPromises[url];
-            reject(new Error('Failed to load ' + url));
-          };
+          s.onerror = () => { s.remove(); reject(new Error('Failed to load ' + url)); };
           document.head.appendChild(s);
+        });
+        _lazyScriptPromises[url] = inject(true).catch(() => inject(false)).catch((err) => {
+          delete _lazyScriptPromises[url];
+          throw err;
         });
         return _lazyScriptPromises[url];
       }
@@ -17195,7 +17197,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.10-v80';
+      const APP_VERSION = '2026.12.10-v81';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);

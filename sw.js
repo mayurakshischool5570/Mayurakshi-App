@@ -1,6 +1,7 @@
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.10-v80';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.10-v81';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
 const NET_TIMEOUT_MS = 3500;
+const OPAQUE_ALLOW_HOSTS = ['cdn.tailwindcss.com'];
 
 function fetchWithTimeout(req, ms) {
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -11,8 +12,12 @@ function fetchWithTimeout(req, ms) {
   });
 }
 
-function isCacheableOkResponse(res) {
-  return Boolean(res && res.ok && res.type !== 'opaque');
+function isCacheableAssetResponse(res, hostname) {
+  if (!res) return false;
+  if (res.ok && res.type !== 'opaque') return true;
+  // cdn.tailwindcss.com does not send CORS headers; allow caching it for offline UI styling
+  if (res.type === 'opaque' && OPAQUE_ALLOW_HOSTS.includes(hostname)) return true;
+  return false;
 }
 
 function isHtmlNavigation(req, u) {
@@ -27,7 +32,7 @@ self.addEventListener('install', (e) => {
         CORE_ASSETS.map(async (asset) => {
           try {
             const res = await fetchWithTimeout(new Request(asset, { cache: 'reload' }), 8000);
-            if (isCacheableOkResponse(res)) {
+            if (res && res.ok && res.type !== 'opaque') {
               await cache.put(asset, res);
             }
           } catch (err) {
@@ -64,12 +69,11 @@ self.addEventListener('fetch', (e) => {
       fetchWithTimeout(req, NET_TIMEOUT_MS)
         .then((res) => {
           const ct = (res.headers.get('content-type') || '').toLowerCase();
-          if (isCacheableOkResponse(res) && (!ct || ct.includes('text/html'))) {
+          if (res && res.ok && res.type !== 'opaque' && (!ct || ct.includes('text/html'))) {
             const cp = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put('./index.html', cp)).catch((err) => console.warn('[SW] Cache put failed:', err));
             return res;
           }
-          // Non-200 or non-HTML error page: fall back to good cached index.html
           return caches.match('./index.html', { ignoreSearch: true }).then((cached) => cached || res);
         })
         .catch(() =>
@@ -80,12 +84,12 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 2. Static & CDN Assets: Cache-first (ignoreSearch for ?v=XX) + CORS/ok-only caching (no opaque bloat)
+  // 2. Static & CDN Assets: Cache-first (ignoreSearch for ?v=XX) + verified ok/CORS caching
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
       return fetchWithTimeout(req, 8000).then((res) => {
-        if (isCacheableOkResponse(res)) {
+        if (isCacheableAssetResponse(res, u.hostname)) {
           const cp = res.clone();
           caches.open(CACHE_NAME).then((ca) => ca.put(req, cp)).catch((err) => console.warn('[SW] Asset cache put failed:', err));
         }
