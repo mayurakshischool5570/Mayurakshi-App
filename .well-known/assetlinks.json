@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.mayurakshischool5570.twa",
+        "sha256_cert_fingerprints": ["30:C0:7B:A0:84:D0:D6:F2:44:DA:A7:61:EB:C2:33:AC:63:16:C7:5D:3D:A4:72:52:2C:4A:80:36:4D:D6:84:1F"]
+      }
+    }]
