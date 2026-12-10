@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v74" />
+  <meta name="app-version" content="2026.12.09-v75" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=74" />
-  <link rel="icon" href="favicon.ico?v=74" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=74" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=74" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=74" />
+    <link rel="manifest" href="manifest.json?v=75" />
+  <link rel="icon" href="favicon.ico?v=75" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=75" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=75" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=75" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v74</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v75</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-8 h-8 sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -456,6 +456,20 @@
         <i data-lucide="corner-up-left" class="w-3.5 h-3.5"></i>
         <span id="btnReturnToMainSessionLabel">Back to Active Session</span>
       </button>
+    </div>
+  </div>
+
+  <!-- MULTI-TAB OVERWRITE WARNING BANNER (v75) -->
+  <div id="multiTabWarnBanner" class="no-print hidden bg-rose-50 border-b border-rose-300 text-rose-950 px-3 sm:px-6 py-2 text-xs font-bold shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-2 py-0.5 rounded-full bg-rose-200 text-rose-950 text-[10px] font-extrabold shrink-0">2 TABS OPEN</span>
+        <span id="multiTabWarnText" class="truncate">App dusre browser tab mein bhi khula hai — data overwrite se bachne ke liye sirf 1 tab use karein.</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnMultiTabReload" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition">Reload Latest</button>
+        <button id="btnMultiTabDismiss" type="button" class="px-2 py-1 rounded-lg bg-white border border-rose-200 hover:bg-rose-100 text-rose-800 text-xs font-bold transition">Hide</button>
+      </div>
     </div>
   </div>
 
@@ -1333,9 +1347,9 @@
 
           <div class="mt-3 pt-3 border-t border-slate-100 bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
             <div class="text-xs text-emerald-900">
-              <strong>High-Capacity Storage (IndexedDB):</strong> <span id="storageUsageText">Active (1 GB+ capacity for all classes &amp; photos)</span>
+              <strong>High-Capacity Storage (IndexedDB):</strong> <span id="storageUsageText">Active (Device IndexedDB storage)</span>
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shrink-0">1 GB+</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shrink-0">IndexedDB</span>
           </div>
 
           <div class="mt-3 pt-3 border-t border-slate-100 space-y-2">
@@ -3388,7 +3402,15 @@
               }
             };
             req.onsuccess = (ev) => {
-              idbInstance = ev.target.result;
+              const db = ev.target.result;
+              db.onversionchange = () => {
+                try { db.close(); } catch (_) {}
+                if (idbInstance === db) idbInstance = null;
+              };
+              db.onclose = () => {
+                if (idbInstance === db) idbInstance = null;
+              };
+              idbInstance = db;
               resolve(idbInstance);
             };
             req.onerror = () => resolve(null);
@@ -3436,8 +3458,14 @@
       function mirrorLeanToLocalStorage(leanObj) {
         try {
           const serialized = JSON.stringify(leanObj);
-          if (serialized.length < 3500000) localStorage.setItem(STORAGE_KEY, serialized);
-        } catch (e) { /* IndexedDB handles large storage */ }
+          if (serialized.length < 3500000) {
+            localStorage.setItem(STORAGE_KEY, serialized);
+          } else {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          }
+        } catch (e) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        }
       }
 
       function rehydratePhotosIntoState(dataObj, photoMap) {
@@ -3548,13 +3576,16 @@
           const approxMB = (new Blob([JSON.stringify(state)]).size / (1024 * 1024)).toFixed(2);
           if (navigator.storage && navigator.storage.estimate) {
             const est = await navigator.storage.estimate();
-            const quotaGB = est.quota ? (est.quota / (1024 * 1024 * 1024)).toFixed(1) : '1.0+';
-            el.textContent = `Used: ${approxMB} MB · Available Capacity: ~${quotaGB} GB`;
+            const usedMB = (typeof est.usage === 'number' && est.usage > 0) ? (est.usage / (1024 * 1024)).toFixed(2) : approxMB;
+            const quotaGB = est.quota ? (est.quota / (1024 * 1024 * 1024)).toFixed(1) : null;
+            el.textContent = quotaGB
+              ? `Used: ${usedMB} MB · Device Quota: ~${quotaGB} GB`
+              : `Used: ${usedMB} MB · IndexedDB Active`;
           } else {
-            el.textContent = `Used: ${approxMB} MB · High-Capacity IndexedDB Active (1 GB+)`;
+            el.textContent = `Used: ${approxMB} MB · IndexedDB Active`;
           }
         } catch (e) {
-          el.textContent = 'High-Capacity IndexedDB Active (1 GB+)';
+          el.textContent = 'Device IndexedDB Storage Active';
         }
       }
 
@@ -3650,8 +3681,9 @@
         sanitizeAndHealState(state);
       }
 
-      // ==================== AUTO SAFETY SNAPSHOT (1-CLICK ROLLBACK IN INDEXEDDB) ====================
+      // ==================== AUTO SAFETY SNAPSHOTS (ROLLING LAST 5 ROLLBACKS IN INDEXEDDB) ====================
       const AUTO_SNAP_META_KEY = 'mayurakshi_auto_snap_meta_v1';
+      const MAX_SAFETY_SNAPSHOTS = 5;
       async function saveAutoSafetySnapshot(reason) {
         try {
           const db = await openResultDB();
@@ -3659,21 +3691,34 @@
           const snapObj = buildLeanBackupObject();
           snapObj._snapReason = String(reason || 'Bulk Action');
           snapObj._snapSavedAt = new Date().toISOString();
+
+          const existingList = await new Promise((resolve) => {
+            try {
+              const tx = db.transaction([IDB_STORE], 'readonly');
+              const req = tx.objectStore(IDB_STORE).get('autoSafetySnapshotsList');
+              req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+              req.onerror = () => resolve([]);
+            } catch (e) { resolve([]); }
+          });
+          const nextList = [snapObj, ...existingList].slice(0, MAX_SAFETY_SNAPSHOTS);
+
           const ok = await new Promise((resolve) => {
             try {
               const tx = db.transaction([IDB_STORE], 'readwrite');
               tx.objectStore(IDB_STORE).put(snapObj, 'autoSafetySnapshot');
+              tx.objectStore(IDB_STORE).put(nextList, 'autoSafetySnapshotsList');
               tx.oncomplete = () => resolve(true);
               tx.onerror = () => resolve(false);
-            tx.onabort = () => resolve(false);
-            } catch (e) { resolve(false); }
+              tx.onabort = () => resolve(false);
+            } catch (e) { idbInstance = null; resolve(false); }
           });
           if (ok) {
             try {
               localStorage.setItem(AUTO_SNAP_META_KEY, JSON.stringify({
                 reason: snapObj._snapReason,
                 savedAt: snapObj._snapSavedAt,
-                classes: Object.keys(snapObj.classStore || {}).length
+                classes: Object.keys(snapObj.classStore || {}).length,
+                count: nextList.length
               }));
             } catch (e) {}
             if (typeof refreshSafetySnapshotUI === 'function') refreshSafetySnapshotUI();
@@ -3686,27 +3731,46 @@
         if (!requireAdminAccess('rollback the safety snapshot')) return;
         const db = await openResultDB();
         if (!db) { showToast('IndexedDB unavailable on this browser.', 'error'); return; }
-        const snap = await new Promise((resolve) => {
+        const snaps = await new Promise((resolve) => {
           try {
             const tx = db.transaction([IDB_STORE], 'readonly');
-            const req = tx.objectStore(IDB_STORE).get('autoSafetySnapshot');
-            req.onsuccess = () => resolve(req.result || null);
-            req.onerror = () => resolve(null);
-          } catch (e) { resolve(null); }
+            const reqList = tx.objectStore(IDB_STORE).get('autoSafetySnapshotsList');
+            const reqSingle = tx.objectStore(IDB_STORE).get('autoSafetySnapshot');
+            let listRes = null, singleRes = null;
+            reqList.onsuccess = () => { listRes = Array.isArray(reqList.result) ? reqList.result : null; };
+            reqSingle.onsuccess = () => { singleRes = reqSingle.result || null; };
+            tx.oncomplete = () => {
+              if (listRes && listRes.length) resolve(listRes);
+              else if (singleRes && singleRes.classStore) resolve([singleRes]);
+              else resolve([]);
+            };
+            tx.onerror = () => resolve([]);
+          } catch (e) { resolve([]); }
         });
-        if (!snap || !snap.classStore) {
+        if (!snaps.length) {
           showToast('Abhi koi Safety Snapshot save nahi hai.', 'info');
           return;
         }
-        const when = snap._snapSavedAt ? new Date(snap._snapSavedAt).toLocaleString() : 'Unknown time';
-        const ok = confirm(`Rollback Confirmation:
-
-Snapshot: ${snap._snapReason || 'Bulk Action'}
-Saved: ${when}
-Classes: ${Object.keys(snap.classStore).length}
-
-Kya aap is snapshot par wapas jaana chahte hain?`);
-        if (!ok) return;
+        let snap = snaps[0];
+        if (snaps.length > 1) {
+          const menu = snaps.map((s, i) => {
+            const dt = s._snapSavedAt ? new Date(s._snapSavedAt).toLocaleString('en-IN') : 'Unknown';
+            const cls = s.classStore ? Object.keys(s.classStore).length : 0;
+            return `${i + 1}. ${s._snapReason || 'Bulk Action'} (${dt} · ${cls} cls)`;
+          }).join('\n');
+          const pick = prompt(`Last ${snaps.length} Safety Snapshots available:\n\n${menu}\n\nRollback karne ke liye number (1-${snaps.length}) likhein:`, '1');
+          if (pick === null) return;
+          const idx = Number(pick) - 1;
+          if (!Number.isInteger(idx) || idx < 0 || idx >= snaps.length) {
+            showToast('Invalid snapshot number.', 'error');
+            return;
+          }
+          snap = snaps[idx];
+        } else {
+          const when = snap._snapSavedAt ? new Date(snap._snapSavedAt).toLocaleString('en-IN') : 'Unknown time';
+          const ok = confirm(`Rollback Confirmation:\n\nSnapshot: ${snap._snapReason || 'Bulk Action'}\nSaved: ${when}\nClasses: ${Object.keys(snap.classStore).length}\n\nKya aap is snapshot par wapas jaana chahte hain?`);
+          if (!ok) return;
+        }
         const clsKeys = Object.keys(snap.classStore);
         const activeKey = (snap.config && snap.config.className ? snap.config.className : clsKeys[0] || 'SIXTH').toUpperCase();
         const chosen = snap.classStore[activeKey] || snap.classStore[clsKeys[0]];
@@ -3775,7 +3839,13 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
           showToast('Storage read error — auto-save paused to protect existing data. Please export JSON backup.', 'error');
           return;
         }
-        if (!window._idbHydrated) return;
+        if (!window._idbHydrated) {
+          if (!window._earlyEditWarned) {
+            window._earlyEditWarned = true;
+            showToast('Loading saved data — please wait 1 second before editing.', 'info');
+          }
+          return;
+        }
         window._localEditSeq = (Number(window._localEditSeq) || 0) + 1;
         window._hasPendingCloudChanges = true;
         if (typeof markClassDirtyForCloud === 'function') markClassDirtyForCloud(clsKey);
@@ -3790,15 +3860,65 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
               try {
                 const serialized = JSON.stringify(payload.lean);
                 if (serialized.length < 3500000) localStorage.setItem(STORAGE_KEY, serialized);
-                else throw new Error('Quota exceeded');
+                else { try { localStorage.removeItem(STORAGE_KEY); } catch (_) {} throw new Error('Quota exceeded'); }
               } catch (e) {
                 showToast('Storage full! Please click Save As → JSON Backup to keep your data safe.', 'error');
               }
             }
           });
           mirrorLeanToLocalStorage(payload.lean);
+          if (typeof notifyOtherTabsOfSave === 'function') notifyOtherTabsOfSave();
         }, 350);
       }
+
+      // ==================== v75: MULTI-TAB OVERWRITE GUARD (BroadcastChannel + storage event) ====================
+      const TAB_GUARD_ID = 'tab_' + Math.random().toString(36).slice(2, 10);
+      const TAB_GUARD_PING_KEY = 'mayurakshi_tab_ping_v1';
+      let _tabGuardChannel = null;
+      function showMultiTabWarning(msg) {
+        const b = document.getElementById('multiTabWarnBanner');
+        const t = document.getElementById('multiTabWarnText');
+        if (t && msg) t.textContent = msg;
+        if (b) b.classList.remove('hidden');
+      }
+      function notifyOtherTabsOfSave() {
+        try { if (_tabGuardChannel) _tabGuardChannel.postMessage({ type: 'saved', from: TAB_GUARD_ID, at: Date.now() }); } catch (e) {}
+        try { localStorage.setItem(TAB_GUARD_PING_KEY, JSON.stringify({ type: 'saved', from: TAB_GUARD_ID, at: Date.now() })); } catch (e) {}
+      }
+      (function initMultiTabGuard() {
+        const reloadBtn = document.getElementById('btnMultiTabReload');
+        const hideBtn = document.getElementById('btnMultiTabDismiss');
+        if (reloadBtn) reloadBtn.addEventListener('click', () => window.location.reload());
+        if (hideBtn) hideBtn.addEventListener('click', () => document.getElementById('multiTabWarnBanner')?.classList.add('hidden'));
+        try {
+          if (typeof BroadcastChannel !== 'undefined') {
+            _tabGuardChannel = new BroadcastChannel('mayurakshi_tab_guard_v1');
+            _tabGuardChannel.onmessage = (ev) => {
+              const d = ev && ev.data;
+              if (!d || d.from === TAB_GUARD_ID) return;
+              if (d.type === 'ping') {
+                _tabGuardChannel.postMessage({ type: 'pong', from: TAB_GUARD_ID });
+                showMultiTabWarning('App dusre browser tab mein bhi khula hai — data overwrite se bachne ke liye sirf 1 tab use karein.');
+              } else if (d.type === 'pong') {
+                showMultiTabWarning('App dusre browser tab mein bhi khula hai — data overwrite se bachne ke liye sirf 1 tab use karein.');
+              } else if (d.type === 'saved') {
+                showMultiTabWarning('Dusre tab mein naya data save hua hai — latest data dekhne ke liye Reload Latest dabaiye.');
+              }
+            };
+            _tabGuardChannel.postMessage({ type: 'ping', from: TAB_GUARD_ID });
+          }
+        } catch (e) {}
+        window.addEventListener('storage', (ev) => {
+          if (ev.key === TAB_GUARD_PING_KEY && ev.newValue) {
+            try {
+              const d = JSON.parse(ev.newValue);
+              if (d && d.from !== TAB_GUARD_ID && d.type === 'saved') {
+                showMultiTabWarning('Dusre tab mein naya data save hua hai — latest data dekhne ke liye Reload Latest dabaiye.');
+              }
+            } catch (e) {}
+          }
+        });
+      })();
 
       window.addEventListener('beforeunload', flushPendingLocalSave);
       window.addEventListener('pagehide', flushPendingLocalSave);
@@ -16967,7 +17087,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v74';
+      const APP_VERSION = '2026.12.09-v75';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -17103,9 +17223,7 @@ Kya aap is snapshot par wapas jaana chahte hain?`);
       })();
 
       // ==================== v48: PERSISTENT STORAGE + A+ FONT + TEST CLOUD LOCK + .VCF EXPORT ====================
-      try {
-        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-      } catch (e) {}
+      // Storage persistence requested once cleanly during boot hydration
 
       (function initLargeFontToggle() {
         try {
