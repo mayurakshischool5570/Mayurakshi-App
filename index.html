@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.09-v76" />
+  <meta name="app-version" content="2026.12.09-v77" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=76" />
-  <link rel="icon" href="favicon.ico?v=76" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=76" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=76" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=76" />
+    <link rel="manifest" href="manifest.json?v=77" />
+  <link rel="icon" href="favicon.ico?v=77" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=77" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=77" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=77" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -393,7 +393,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v76</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v77</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -1048,14 +1048,14 @@
               <span class="text-xs font-bold text-slate-700">Logo Left / Right (↔)</span>
               <b id="idLogoXVal" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">0</b>
             </div>
-            <input id="idLogoOffsetX" type="range" min="-18" max="18" step="1" value="0" class="w-full accent-indigo-600" />
+            <input id="idLogoOffsetX" type="range" min="-35" max="35" step="1" value="0" class="w-full accent-indigo-600" />
           </div>
           <div class="bg-white border border-indigo-200/80 rounded-lg p-2.5 space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-slate-700">Logo Up / Down (↕)</span>
               <b id="idLogoYVal" class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">0</b>
             </div>
-            <input id="idLogoOffsetY" type="range" min="-18" max="18" step="1" value="0" class="w-full accent-indigo-600" />
+            <input id="idLogoOffsetY" type="range" min="-35" max="35" step="1" value="0" class="w-full accent-indigo-600" />
           </div>
         </div>
       </div>
@@ -10822,12 +10822,12 @@
         const idPosY = (st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15;
         const idCfg = (state.config && state.config.idCardDesign) || {};
         const idLogoPx = Math.min(138, Math.max(70, Number(idCfg.logoSize) || 122));
-        const idLogoOffX = Math.min(18, Math.max(-18, Number(idCfg.logoOffsetX) || 0));
-        const idLogoOffY = Math.min(18, Math.max(-18, Number(idCfg.logoOffsetY) || 0));
+        const idLogoOffX = Math.min(35, Math.max(-35, Number(idCfg.logoOffsetX) || 0));
+        const idLogoOffY = Math.min(35, Math.max(-35, Number(idCfg.logoOffsetY) || 0));
         const idNameScalePct = Math.min(130, Math.max(75, Number(idCfg.schoolNameScale) || 112));
         const idNameMul = idNameScalePct / 100;
-        const safeLogoX = Math.max(idLogoPx / 2 + 6, Math.min(152 - idLogoPx / 2, 72 + idLogoOffX));
-        const safeLogoY = Math.max(idLogoPx / 2 + 1, Math.min(133 - idLogoPx / 2, 67 + idLogoOffY));
+        const safeLogoX = Math.max(24, Math.min(156, 72 + idLogoOffX));
+        const safeLogoY = Math.max(20, Math.min(114, 67 + idLogoOffY));
         const htmlTextLeft = Math.round(Math.max(134, safeLogoX + idLogoPx / 2 + 4));
         const htmlTextW = Math.max(228, 414 - htmlTextLeft);
         const autoFitMul = Math.min(idNameMul, htmlTextW / 228);
@@ -10853,7 +10853,7 @@
             </div>
 
             <!-- School Logo + Name Block (Auto-Clamped Safe Fit: Logo never clips left/ribbon, School Name never overflows right) -->
-            <div style="position:relative;width:420px;height:134px;background:#ffffff;overflow:hidden;">
+            <div style="position:relative;width:420px;height:134px;background:#ffffff;overflow:visible;">
               <img src="${SCHOOL_LOGO_SRC}" alt="School Logo" style="position:absolute;left:${safeLogoX.toFixed(1)}px;top:${safeLogoY.toFixed(1)}px;width:${idLogoPx}px;height:${idLogoPx}px;max-width:none !important;max-height:none !important;transform:translate(-50%,-50%);object-fit:contain;display:block;z-index:2;pointer-events:none;" />
               <div style="position:absolute;left:${htmlTextLeft}px;width:${htmlTextW}px;top:50%;transform:translateY(-50%);text-align:center;z-index:3;">
                 <div style="font-size:${(30 * autoFitMul).toFixed(1)}px;font-weight:900;color:#0b2c75;letter-spacing:0.3px;line-height:1.02;white-space:nowrap;">MAYURAKSHI</div>
@@ -10978,8 +10978,8 @@
         // Always sync Logo & School Name controls (visible in both Single & All Cards mode)
         const idCfgUi = (state.config && state.config.idCardDesign) || {};
         const curLogoPx = Math.min(138, Math.max(70, Number(idCfgUi.logoSize) || 122));
-        const curLogoX = Math.min(18, Math.max(-18, Number(idCfgUi.logoOffsetX) || 0));
-        const curLogoY = Math.min(18, Math.max(-18, Number(idCfgUi.logoOffsetY) || 0));
+        const curLogoX = Math.min(35, Math.max(-35, Number(idCfgUi.logoOffsetX) || 0));
+        const curLogoY = Math.min(35, Math.max(-35, Number(idCfgUi.logoOffsetY) || 0));
         const curNamePct = Math.min(130, Math.max(75, Number(idCfgUi.schoolNameScale) || 112));
         const elLogo = document.getElementById('idLogoSize'); if (elLogo) elLogo.value = String(curLogoPx);
         const elLogoLbl = document.getElementById('idLogoSizeVal'); if (elLogoLbl) elLogoLbl.textContent = `${curLogoPx}px`;
@@ -11653,8 +11653,8 @@
 
         const idCfg = (state.config && state.config.idCardDesign) || {};
         const idLogoPx = Math.min(138, Math.max(70, Number(idCfg.logoSize) || 122));
-        const idLogoOffX = Math.min(18, Math.max(-18, Number(idCfg.logoOffsetX) || 0));
-        const idLogoOffY = Math.min(18, Math.max(-18, Number(idCfg.logoOffsetY) || 0));
+        const idLogoOffX = Math.min(35, Math.max(-35, Number(idCfg.logoOffsetX) || 0));
+        const idLogoOffY = Math.min(35, Math.max(-35, Number(idCfg.logoOffsetY) || 0));
         const idNameMul = Math.min(130, Math.max(75, Number(idCfg.schoolNameScale) || 112)) / 100;
 
         // 1. White Card Background
@@ -11683,12 +11683,8 @@
         pdf.roundedRect(px(174), py(9), ps(72), ps(12.5), ps(6.25), ps(6.25), 'FD');
 
         // 3. School Logo (Maximized Safe White Header Zone: up to 138px, never clips left border or bottom ribbon!)
-        const minCenterX = idLogoPx / 2 + 6;
-        const maxCenterX = Math.max(minCenterX, 152 - idLogoPx / 2);
-        const logoCenterX = Math.max(minCenterX, Math.min(maxCenterX, 72 + idLogoOffX));
-        const minCenterY = 38 + idLogoPx / 2;
-        const maxCenterY = Math.max(minCenterY, 172 - idLogoPx / 2);
-        const logoCenterY = Math.max(minCenterY, Math.min(maxCenterY, 105 + idLogoOffY));
+        const logoCenterX = Math.max(24, Math.min(156, 72 + idLogoOffX));
+        const logoCenterY = Math.max(58, Math.min(152, 105 + idLogoOffY));
         const logoRightVirtual = logoCenterX + idLogoPx / 2;
         try {
           pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', px(logoCenterX - idLogoPx / 2), py(logoCenterY - idLogoPx / 2), ps(idLogoPx), ps(idLogoPx), 'MEA_SCHOOL_LOGO', 'NONE');
@@ -17087,7 +17083,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.09-v76';
+      const APP_VERSION = '2026.12.09-v77';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -17812,8 +17808,8 @@
       function updateIdCardHeaderDesign(logoPx, nameScalePct, logoOffX, logoOffY) {
         state.config.idCardDesign = {
           logoSize: Math.min(138, Math.max(70, Number(logoPx) || 122)),
-          logoOffsetX: Math.min(18, Math.max(-18, Number(logoOffX) || 0)),
-          logoOffsetY: Math.min(18, Math.max(-18, Number(logoOffY) || 0)),
+          logoOffsetX: Math.min(35, Math.max(-35, Number(logoOffX) || 0)),
+          logoOffsetY: Math.min(35, Math.max(-35, Number(logoOffY) || 0)),
           schoolNameScale: Math.min(130, Math.max(75, Number(nameScalePct) || 112))
         };
         state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
