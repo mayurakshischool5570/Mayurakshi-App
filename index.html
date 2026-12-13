@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.13-v97" />
+  <meta name="app-version" content="2026.12.13-v98" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=97" />
-  <link rel="icon" href="favicon.ico?v=97" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=97" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=97" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=97" />
+    <link rel="manifest" href="manifest.json?v=98" />
+  <link rel="icon" href="favicon.ico?v=98" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=98" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=98" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=98" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=97" />
+  <link rel="stylesheet" href="styles.css?v=98" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -216,35 +216,165 @@
     }
       table td, table th { vertical-align: middle; }
   
-    /* v96 Dark Mode (keeps Report Cards, ID Cards & Print strictly crisp light) */
-    body.dark-mode { background-color: #0f172a !important; color: #f1f5f9 !important; }
-    body.dark-mode header,
-    body.dark-mode .bg-white { background-color: #1e293b !important; color: #f1f5f9 !important; border-color: #334155 !important; }
-    body.dark-mode .bg-slate-50,
-    body.dark-mode .bg-slate-100,
-    body.dark-mode .bg-indigo-50\/70,
-    body.dark-mode .bg-sky-50\/70 { background-color: #0f172a !important; color: #e2e8f0 !important; border-color: #334155 !important; }
-    body.dark-mode .text-slate-900,
-    body.dark-mode .text-slate-800,
-    body.dark-mode .text-slate-700 { color: #f1f5f9 !important; }
-    body.dark-mode .text-slate-600,
-    body.dark-mode .text-slate-500 { color: #94a3b8 !important; }
-    body.dark-mode input,
-    body.dark-mode select,
-    body.dark-mode textarea { background-color: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
-    body.dark-mode table tbody tr:hover { background-color: #26354d !important; }
-    body.dark-mode .report-card-page,
-    body.dark-mode .report-card-page *,
-    body.dark-mode .id-card-unit,
-    body.dark-mode .id-card-unit *,
-    body.dark-mode .id-card-back-unit,
-    body.dark-mode .id-card-back-unit * { color: revert; }
-    body.dark-mode .report-card-page,
-    body.dark-mode .id-card-unit,
-    body.dark-mode .id-card-back-unit { background-color: #ffffff !important; color: #0f172a !important; }
+    /* v98 True Dark Mode — Strictly isolated from Report Cards, ID Cards, Master Sheet & Print */
+    body.dark-mode {
+      background-color: #0b1120 !important;
+      color: #f1f5f9 !important;
+      color-scheme: dark;
+    }
+    body.dark-mode header {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #1e293b !important;
+    }
+    /* Mobile & Desktop Tab Bars in Dark Mode */
+    body.dark-mode header > div.md\:hidden,
+    body.dark-mode header nav {
+      background-color: #0f172a !important;
+      border-color: #1e293b !important;
+    }
+    body.dark-mode .tab-btn,
+    body.dark-mode .tab-btn-mobile {
+      color: #94a3b8 !important;
+      background-color: transparent !important;
+    }
+    body.dark-mode .tab-btn:hover,
+    body.dark-mode .tab-btn-mobile:hover {
+      color: #f8fafc !important;
+    }
+    body.dark-mode .tab-btn.bg-white,
+    body.dark-mode .tab-btn-mobile.bg-indigo-50 {
+      background-color: #3730a3 !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35) !important;
+    }
+    /* App Surfaces & Soft Panels (NEVER inside .print-container) */
+    body.dark-mode .bg-white:not(.print-container):not(.print-container *):not(#bannerLogoImg):not(.logo-white-badge) {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .bg-slate-50:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-slate-50\/70:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-slate-100:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-slate-200:not(.print-container):not(.print-container *) {
+      background-color: #111827 !important;
+      color: #e2e8f0 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .bg-indigo-50:not(.print-container):not(.print-container *):not(.tab-btn-mobile),
+    body.dark-mode .bg-indigo-50\/50:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-indigo-50\/70:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-indigo-50\/80:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-indigo-100:not(.print-container):not(.print-container *) {
+      background-color: #172038 !important;
+      color: #e0e7ff !important;
+      border-color: #312e81 !important;
+    }
+    body.dark-mode .bg-sky-50:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-sky-50\/70:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-sky-100:not(.print-container):not(.print-container *) {
+      background-color: #0c2238 !important;
+      color: #e0f2fe !important;
+      border-color: #1e3a5f !important;
+    }
+    body.dark-mode .bg-emerald-50:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-emerald-100:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-teal-50:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-teal-100:not(.print-container):not(.print-container *) {
+      background-color: #0b2922 !important;
+      color: #d1fae5 !important;
+      border-color: #115e59 !important;
+    }
+    body.dark-mode .bg-amber-50:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-amber-100:not(.print-container):not(.print-container *) {
+      background-color: #2b1f0a !important;
+      color: #fef3c7 !important;
+      border-color: #78350f !important;
+    }
+    body.dark-mode .bg-rose-50:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-rose-100:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-purple-50:not(.print-container):not(.print-container *),
+    body.dark-mode .bg-purple-100:not(.print-container):not(.print-container *) {
+      background-color: #2b1220 !important;
+      color: #ffe4e6 !important;
+      border-color: #881337 !important;
+    }
+    /* Dashboard KPI Gradient Cards */
+    body.dark-mode #kpiStrip > div {
+      background-image: none !important;
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    /* Borders (outside .print-container) */
+    body.dark-mode .border-slate-100:not(.print-container):not(.print-container *),
+    body.dark-mode .border-slate-200:not(.print-container):not(.print-container *),
+    body.dark-mode .border-slate-300:not(.print-container):not(.print-container *),
+    body.dark-mode .border-indigo-100:not(.print-container):not(.print-container *),
+    body.dark-mode .border-indigo-200:not(.print-container):not(.print-container *),
+    body.dark-mode .border-sky-200:not(.print-container):not(.print-container *) {
+      border-color: #334155 !important;
+    }
+    /* Text Contrast (strictly outside .print-container) */
+    body.dark-mode .text-slate-900:not(.print-container):not(.print-container *),
+    body.dark-mode .text-slate-800:not(.print-container):not(.print-container *),
+    body.dark-mode .text-slate-700:not(.print-container):not(.print-container *) { color: #f1f5f9 !important; }
+    body.dark-mode .text-slate-600:not(.print-container):not(.print-container *),
+    body.dark-mode .text-slate-500:not(.print-container):not(.print-container *) { color: #94a3b8 !important; }
+    body.dark-mode .text-indigo-950:not(.print-container):not(.print-container *),
+    body.dark-mode .text-indigo-900:not(.print-container):not(.print-container *),
+    body.dark-mode .text-indigo-800:not(.print-container):not(.print-container *),
+    body.dark-mode .text-indigo-700:not(.print-container):not(.print-container *):not(.tab-btn):not(.tab-btn-mobile) { color: #a5b4fc !important; }
+    body.dark-mode .text-sky-900:not(.print-container):not(.print-container *),
+    body.dark-mode .text-sky-800:not(.print-container):not(.print-container *),
+    body.dark-mode .text-sky-700:not(.print-container):not(.print-container *) { color: #7dd3fc !important; }
+    body.dark-mode .text-emerald-900:not(.print-container):not(.print-container *),
+    body.dark-mode .text-emerald-800:not(.print-container):not(.print-container *),
+    body.dark-mode .text-emerald-700:not(.print-container):not(.print-container *) { color: #6ee7b7 !important; }
+    body.dark-mode .text-amber-950:not(.print-container):not(.print-container *),
+    body.dark-mode .text-amber-900:not(.print-container):not(.print-container *),
+    body.dark-mode .text-amber-800:not(.print-container):not(.print-container *),
+    body.dark-mode .text-amber-700:not(.print-container):not(.print-container *) { color: #fcd34d !important; }
+    body.dark-mode .text-rose-950:not(.print-container):not(.print-container *),
+    body.dark-mode .text-rose-800:not(.print-container):not(.print-container *),
+    body.dark-mode .text-rose-600:not(.print-container):not(.print-container *) { color: #fda4af !important; }
+    body.dark-mode .text-purple-900:not(.print-container):not(.print-container *) { color: #d8b4fe !important; }
+    /* Inputs, Selects & App Tables (outside .print-container) */
+    body.dark-mode input:not(.print-container *),
+    body.dark-mode select:not(.print-container *),
+    body.dark-mode textarea:not(.print-container *) {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #475569 !important;
+    }
+    body.dark-mode input::placeholder,
+    body.dark-mode textarea::placeholder { color: #64748b !important; }
+    body.dark-mode table:not(.print-container table) tbody tr:hover { background-color: #26354d !important; }
+    /* Dark Mode Toggle Active Indicator */
+    body.dark-mode #btnToggleDarkMode {
+      background-color: #312e81 !important;
+      border-color: #6366f1 !important;
+      color: #fde047 !important;
+    }
+    /* STRICT PRINT-PAPER ISOLATION: Report Cards, ID Cards & Master Sheet ALWAYS crisp white paper */
+    body.dark-mode .print-container {
+      color-scheme: light;
+    }
+    body.dark-mode #reportCardsContainer .page-break,
+    body.dark-mode #reportCardsContainer .sheet-outer-frame,
+    body.dark-mode #reportCardsContainer .sheet-border,
+    body.dark-mode #broadsheetPreview,
+    body.dark-mode #broadsheetPreview .sheet-outer-frame,
+    body.dark-mode #idCardsContainer .id-card-unit,
+    body.dark-mode #idCardsContainer .id-card-back-unit {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
     .call-chip-v96 { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; background: #dcfce7; color: #166534; border: 1px solid #86efac; text-decoration: none; white-space: nowrap; }
     .call-chip-v96:hover { background: #bbf7d0; }
+    body.dark-mode .call-chip-v96 { background: #14532d !important; color: #bbf7d0 !important; border-color: #16a34a !important; }
     .dup-badge-v96 { display: inline-block; margin-top: 2px; padding: 1px 5px; border-radius: 999px; font-size: 9px; font-weight: 800; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    body.dark-mode .dup-badge-v96 { background: #450a0a !important; color: #fecaca !important; border-color: #dc2626 !important; }
     @media print { body.dark-mode, body.dark-mode * { background-color: #ffffff !important; color: #000000 !important; } }
 </style>
   <style>
@@ -430,7 +560,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v97</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v98</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -3233,9 +3363,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=97', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=97', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=97', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=98', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=98', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=98', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -18506,7 +18636,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.13-v97';
+      const APP_VERSION = '2026.12.13-v98';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -20916,6 +21046,8 @@
       function applyDarkModeV96(on) {
         document.body.classList.toggle('dark-mode', !!on);
         try { localStorage.setItem('mea_dark_mode_v96', on ? '1' : '0'); } catch (_) {}
+        const tm = document.querySelector('meta[name="theme-color"]');
+        if (tm) tm.setAttribute('content', on ? '#0f172a' : '#4f46e5');
       }
       try { if (localStorage.getItem('mea_dark_mode_v96') === '1') applyDarkModeV96(true); } catch (_) {}
       document.getElementById('btnToggleDarkMode')?.addEventListener('click', () => {
