@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.13-v94" />
+  <meta name="app-version" content="2026.12.13-v95" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=94" />
-  <link rel="icon" href="favicon.ico?v=94" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=94" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=94" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=94" />
+    <link rel="manifest" href="manifest.json?v=95" />
+  <link rel="icon" href="favicon.ico?v=95" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=95" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=95" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=95" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=94" />
+  <link rel="stylesheet" href="styles.css?v=95" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -396,7 +396,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v94</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v95</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -2912,14 +2912,25 @@
             </select>
           </div>
         </div>
-        <div>
-          <label for="designWatermarkSelect" class="block text-xs font-bold text-slate-700 mb-1">Watermark Strength</label>
-          <select id="designWatermarkSelect" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold bg-white">
-            <option value="0.08">Normal (Default)</option>
-            <option value="0.04">Very Light</option>
-            <option value="0.14">Medium Strong</option>
-            <option value="0">Off (No Watermark)</option>
-          </select>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="designWatermarkSelect" class="block text-xs font-bold text-slate-700 mb-1">Watermark Strength</label>
+            <select id="designWatermarkSelect" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold bg-white">
+              <option value="0.08">Normal (Default)</option>
+              <option value="0.04">Very Light</option>
+              <option value="0.14">Medium Strong</option>
+              <option value="0">Off (No Watermark)</option>
+            </select>
+          </div>
+          <div>
+            <label for="designQrModeSelect" class="block text-xs font-bold text-slate-700 mb-1">Verification QR Code</label>
+            <select id="designQrModeSelect" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold bg-white">
+              <option value="both">ON — Report Card &amp; ID Card</option>
+              <option value="rc">Report Card Only</option>
+              <option value="id">ID Card Only</option>
+              <option value="off">OFF — Hide QR Code</option>
+            </select>
+          </div>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-slate-200">
           <button id="btnResetDesignStudio" type="button" class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold">Reset to Original</button>
@@ -3144,9 +3155,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=94', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=94', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=94', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=95', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=95', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=95', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -5259,6 +5270,348 @@
         if (window.lucide) lucide.createIcons();
       }
 
+      // =========================================================================
+      // OFFLINE VERIFICATION QR CODE ENGINE (ISO/IEC 18004, Zero-Dependency, v94)
+      // Generates 100% scannable inline SVG & crisp jsPDF Vector QR Codes offline
+      // =========================================================================
+      const __MEA_QR = (() => {
+        const EXP = new Uint8Array(512);
+        const LOG = new Uint8Array(256);
+        for (let i = 0, x = 1; i < 255; i++) {
+          EXP[i] = x; LOG[x] = i; x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+        const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]);
+        const rsGenPoly = (deg) => {
+          let poly = [1];
+          for (let i = 0; i < deg; i++) {
+            const next = new Array(poly.length + 1).fill(0);
+            for (let j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], EXP[i]);
+            }
+            poly = next;
+          }
+          return poly;
+        };
+        const rsEncode = (data, ecLen) => {
+          const gen = rsGenPoly(ecLen);
+          const rem = new Uint8Array(ecLen);
+          for (let i = 0; i < data.length; i++) {
+            const factor = data[i] ^ rem[0];
+            for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1] ^ gfMul(gen[j + 1], factor);
+            rem[ecLen - 1] = gfMul(gen[ecLen], factor);
+          }
+          return rem;
+        };
+        const VER_L = [
+          null,
+          [19, 7, [[1, 19]]], [34, 10, [[1, 34]]], [55, 15, [[1, 55]]], [80, 20, [[1, 80]]],
+          [108, 26, [[1, 108]]], [136, 18, [[2, 68]]], [156, 20, [[2, 78]]], [194, 24, [[2, 97]]],
+          [232, 30, [[2, 116]]], [274, 18, [[2, 68], [2, 69]]]
+        ];
+        const VER_M = [
+          null,
+          [16, 10, [[1, 16]]], [28, 16, [[1, 28]]], [44, 26, [[1, 44]]], [64, 18, [[2, 32]]],
+          [86, 24, [[2, 43]]], [108, 16, [[4, 27]]], [124, 18, [[4, 31]]], [154, 22, [[2, 38], [2, 39]]],
+          [182, 22, [[3, 36], [2, 37]]], [216, 26, [[4, 43], [1, 44]]]
+        ];
+        const ALIGN_POS = [
+          null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+          [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
+        ];
+        const FMT_L = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
+        const FMT_M = [0x5412, 0x5125, 0x5e7c, 0x5b4b, 0x45f9, 0x40ce, 0x4f97, 0x4aa0];
+        const VER_INFO = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
+        const _cache = new Map();
+
+        function toUtf8Bytes(str) {
+          if (typeof TextEncoder !== 'undefined') return Array.from(new TextEncoder().encode(String(str || '')));
+          const out = [];
+          for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); out.push(c < 128 ? c : 63); }
+          return out;
+        }
+
+        function makeMatrix(text, preferM = false) {
+          const cacheKey = (preferM ? 'M|' : 'L|') + text;
+          if (_cache.has(cacheKey)) return _cache.get(cacheKey);
+          const rawBytes = toUtf8Bytes(text);
+          let useM = preferM;
+          let tbl = useM ? VER_M : VER_L;
+          const findVer = (t, len) => {
+            for (let v = 1; v <= 10; v++) {
+              const overhead = v >= 10 ? 3 : 2;
+              if (len + overhead <= t[v][0]) return v;
+            }
+            return 0;
+          };
+          let ver = findVer(tbl, rawBytes.length);
+          if (!ver && useM) { useM = false; tbl = VER_L; ver = findVer(tbl, rawBytes.length); }
+          const bytes = ver ? rawBytes : rawBytes.slice(0, 270);
+          if (!ver) ver = 10;
+
+          const [totalDataCW, ecPerBlock, groups] = tbl[ver];
+          const bits = [];
+          const pushBits = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+          pushBits(0b0100, 4);
+          pushBits(bytes.length, ver >= 10 ? 16 : 8);
+          for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+          const maxBits = totalDataCW * 8;
+          for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+          while (bits.length % 8 !== 0) bits.push(0);
+          const dataCW = [];
+          for (let i = 0; i < bits.length; i += 8) {
+            let b = 0;
+            for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+            dataCW.push(b);
+          }
+          const pads = [0xec, 0x11];
+          for (let p = 0; dataCW.length < totalDataCW; p++) dataCW.push(pads[p & 1]);
+
+          const dataBlocks = [], ecBlocks = [];
+          let offset = 0;
+          for (const [cnt, cwLen] of groups) {
+            for (let b = 0; b < cnt; b++) {
+              const blk = dataCW.slice(offset, offset + cwLen);
+              offset += cwLen;
+              dataBlocks.push(blk);
+              ecBlocks.push(rsEncode(blk, ecPerBlock));
+            }
+          }
+          const finalCW = [];
+          const maxDataLen = Math.max(...dataBlocks.map((b) => b.length));
+          for (let i = 0; i < maxDataLen; i++) {
+            for (let b = 0; b < dataBlocks.length; b++) if (i < dataBlocks[b].length) finalCW.push(dataBlocks[b][i]);
+          }
+          for (let i = 0; i < ecPerBlock; i++) {
+            for (let b = 0; b < ecBlocks.length; b++) finalCW.push(ecBlocks[b][i]);
+          }
+
+          const size = ver * 4 + 17;
+          const mod = Array.from({ length: size }, () => new Uint8Array(size));
+          const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+          const setFn = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { mod[r][c] = v ? 1 : 0; isFunc[r][c] = 1; } };
+
+          const drawFinder = (r0, c0) => {
+            for (let dr = -1; dr <= 7; dr++) {
+              for (let dc = -1; dc <= 7; dc++) {
+                const r = r0 + dr, c = c0 + dc;
+                if (r < 0 || r >= size || c < 0 || c >= size) continue;
+                const on = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) &&
+                  (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+                setFn(r, c, on ? 1 : 0);
+              }
+            }
+          };
+          drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+
+          const pos = ALIGN_POS[ver];
+          for (let i = 0; i < pos.length; i++) {
+            for (let j = 0; j < pos.length; j++) {
+              const cr = pos[i], cc = pos[j];
+              if (isFunc[cr][cc]) continue;
+              for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+                setFn(cr + dr, cc + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1 ? 1 : 0);
+              }
+            }
+          }
+          for (let i = 8; i < size - 8; i++) {
+            if (!isFunc[6][i]) setFn(6, i, (i & 1) === 0 ? 1 : 0);
+            if (!isFunc[i][6]) setFn(i, 6, (i & 1) === 0 ? 1 : 0);
+          }
+          setFn(size - 8, 8, 1);
+          for (let i = 0; i < 9; i++) { if (!isFunc[8][i]) setFn(8, i, 0); if (!isFunc[i][8]) setFn(i, 8, 0); }
+          for (let i = size - 8; i < size; i++) { if (!isFunc[8][i]) setFn(8, i, 0); if (!isFunc[i][8]) setFn(i, 8, 0); }
+          if (ver >= 7) {
+            const vi = VER_INFO[ver];
+            for (let i = 0; i < 18; i++) {
+              const bit = (vi >> i) & 1;
+              const a = Math.floor(i / 3), b = size - 11 + (i % 3);
+              setFn(a, b, bit); setFn(b, a, bit);
+            }
+          }
+
+          let bitIdx = 0;
+          const totalBits = finalCW.length * 8;
+          for (let right = size - 1; right >= 1; right -= 2) {
+            if (right === 6) right = 5;
+            const upward = (((size - 1 - right) >> 1) & 1) === 0;
+            for (let step = 0; step < size; step++) {
+              const r = upward ? (size - 1 - step) : step;
+              for (let k = 0; k < 2; k++) {
+                const c = right - k;
+                if (isFunc[r][c]) continue;
+                let bit = 0;
+                if (bitIdx < totalBits) { bit = (finalCW[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1; bitIdx++; }
+                mod[r][c] = bit;
+              }
+            }
+          }
+
+          const writeFormat = (m, maskId) => {
+            const fmt = (useM ? FMT_M : FMT_L)[maskId];
+            for (let i = 0; i <= 5; i++) m[8][i] = (fmt >> (14 - i)) & 1;
+            m[8][7] = (fmt >> 8) & 1;
+            m[8][8] = (fmt >> 7) & 1;
+            m[7][8] = (fmt >> 6) & 1;
+            for (let i = 9; i < 15; i++) m[14 - i][8] = (fmt >> (14 - i)) & 1;
+            for (let i = 0; i < 8; i++) m[8][size - 1 - i] = (fmt >> i) & 1;
+            for (let i = 0; i < 7; i++) m[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+          };
+          const maskPred = [
+            (r, c) => ((r + c) & 1) === 0, (r, c) => (r & 1) === 0,
+            (r, c) => c % 3 === 0, (r, c) => (r + c) % 3 === 0,
+            (r, c) => (((r >> 1) + Math.floor(c / 3)) & 1) === 0,
+            (r, c) => ((r * c) & 1) + ((r * c) % 3) === 0,
+            (r, c) => ((((r * c) & 1) + ((r * c) % 3)) & 1) === 0,
+            (r, c) => ((((r + c) & 1) + ((r * c) % 3)) & 1) === 0
+          ];
+          const penalty = (m) => {
+            let score = 0;
+            for (let r = 0; r < size; r++) {
+              let run = 1;
+              for (let c = 1; c < size; c++) { if (m[r][c] === m[r][c - 1]) { run++; if (run === 5) score += 3; else if (run > 5) score += 1; } else run = 1; }
+            }
+            for (let c = 0; c < size; c++) {
+              let run = 1;
+              for (let r = 1; r < size; r++) { if (m[r][c] === m[r - 1][c]) { run++; if (run === 5) score += 3; else if (run > 5) score += 1; } else run = 1; }
+            }
+            for (let r = 0; r < size - 1; r++) for (let c = 0; c < size - 1; c++) {
+              const v = m[r][c]; if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) score += 3;
+            }
+            let dark = 0;
+            for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (m[r][c]) dark++;
+            score += Math.floor(Math.abs(Math.floor((dark * 100) / (size * size)) - 50) / 5) * 10;
+            return score;
+          };
+
+          let bestMat = null, bestScore = Infinity;
+          for (let mk = 0; mk < 8; mk++) {
+            const cand = mod.map((row) => Uint8Array.from(row));
+            const fn = maskPred[mk];
+            for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (!isFunc[r][c] && fn(r, c)) cand[r][c] ^= 1;
+            writeFormat(cand, mk);
+            const sc = penalty(cand);
+            if (sc < bestScore) { bestScore = sc; bestMat = cand; }
+          }
+          if (_cache.size > 160) _cache.clear();
+          _cache.set(cacheKey, bestMat);
+          return bestMat;
+        }
+
+        function toSvg(text, pxSize = 112, fg = '#0f172a', bg = '#ffffff') {
+          try {
+            const mat = makeMatrix(text, false);
+            const n = mat.length;
+            const q = 2;
+            const vb = n + q * 2;
+            let d = '';
+            for (let r = 0; r < n; r++) {
+              for (let c = 0; c < n; c++) if (mat[r][c]) d += `M${c + q},${r + q}h1v1h-1z`;
+            }
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="${pxSize}" height="${pxSize}" viewBox="0 0 ${vb} ${vb}" shape-rendering="crispEdges" style="display:block;width:${pxSize}px;height:${pxSize}px;margin:0 auto;"><rect width="${vb}" height="${vb}" fill="${bg}"/><path d="${d}" fill="${fg}"/></svg>`;
+          } catch (e) {
+            return '';
+          }
+        }
+
+        function drawToPdf(pdf, text, x, y, sizeMm, fgRgb = [15, 23, 42]) {
+          try {
+            const mat = makeMatrix(text, false);
+            const n = mat.length;
+            const q = 2;
+            const cell = sizeMm / (n + q * 2);
+            pdf.setFillColor(255, 255, 255);
+            pdf.rect(x, y, sizeMm, sizeMm, 'F');
+            pdf.setFillColor(fgRgb[0], fgRgb[1], fgRgb[2]);
+            for (let r = 0; r < n; r++) {
+              let runStart = -1;
+              for (let c = 0; c <= n; c++) {
+                const on = c < n && mat[r][c] === 1;
+                if (on && runStart === -1) runStart = c;
+                else if (!on && runStart !== -1) {
+                  pdf.rect(x + (runStart + q) * cell, y + (r + q) * cell, (c - runStart) * cell + 0.02, cell + 0.02, 'F');
+                  runStart = -1;
+                }
+              }
+            }
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        return { makeMatrix, toSvg, drawToPdf };
+      })();
+
+      function __meaVerifyCode(raw) {
+        let h = 0x811c9dc5;
+        const s = String(raw || '').toUpperCase();
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 0x01000193) >>> 0;
+        }
+        return 'MEA-' + h.toString(16).toUpperCase().padStart(8, '0').slice(0, 6);
+      }
+
+      function isQrEnabledFor(target) {
+        const dp = (typeof getDesignPrefs === 'function') ? getDesignPrefs() : { qrMode: 'both' };
+        const mode = dp.qrMode || 'both';
+        if (mode === 'off') return false;
+        if (target === 'rc') return mode === 'both' || mode === 'rc';
+        if (target === 'id') return mode === 'both' || mode === 'id';
+        return true;
+      }
+
+      function buildReportCardQrPayload(st) {
+        const sch = String((state.config && state.config.schoolName) || 'MAYURAKSHI ENGLISH ACADEMY').trim().toUpperCase().slice(0, 38);
+        const cls = String((state.config && state.config.className) || '').trim().toUpperCase();
+        const exm = String((state.config && state.config.examName) || 'ANNUAL EXAM').trim().toUpperCase().slice(0, 26);
+        const ses = String((state.config && state.config.session) || '').trim().toUpperCase();
+        const nm = String(st.name || '-').trim().toUpperCase().slice(0, 28);
+        const fa = String(st.father || '-').trim().toUpperCase().slice(0, 26);
+        const sr = String(st.sr || '-').trim();
+        const rl = String(st.roll || '-').trim();
+        const pct = Number.isFinite(Number(st.pct)) ? Number(st.pct).toFixed(2) : '0.00';
+        const tot = `${st.total ?? 0}/${st.grandMax ?? 0}`;
+        const grd = String(st.grade || '-').trim().toUpperCase();
+        const res = String(st.status || '-').trim().toUpperCase();
+        const code = __meaVerifyCode(`${sch}|${ses}|${exm}|${cls}|${sr}|${rl}|${nm}|${tot}|${res}`);
+        const text = [
+          sch,
+          'REPORT CARD VERIFIED',
+          `Name: ${nm}`,
+          `Father: ${fa}`,
+          `Class: ${cls} | Roll: ${rl} | SR: ${sr}`,
+          `${exm} (${ses})`,
+          `Marks: ${tot} (${pct}%) | ${grd} | ${res}`,
+          `ID: ${code}`
+        ].join('\n');
+        return { text, code };
+      }
+
+      function buildIdCardQrPayload(st) {
+        const sch = String((state.config && state.config.schoolName) || 'MAYURAKSHI ENGLISH ACADEMY').trim().toUpperCase().slice(0, 38);
+        const cls = String((state.config && state.config.className) || '').trim().toUpperCase();
+        const nm = String(st.name || '-').trim().toUpperCase().slice(0, 28);
+        const fa = String(st.father || '-').trim().toUpperCase().slice(0, 26);
+        const sr = String(st.sr || st.roll || '-').trim();
+        const dob = String((typeof formatDobDisplay === 'function' ? formatDobDisplay(st.dob) : st.dob) || '-').trim();
+        const mob = String((st.mobile && st.mobile.trim()) ? st.mobile.trim() : '-');
+        const code = __meaVerifyCode(`${sch}|ID|${cls}|${sr}|${nm}|${dob}|${mob}`);
+        const text = [
+          sch,
+          'STUDENT ID VERIFIED',
+          `Name: ${nm}`,
+          `Father: ${fa}`,
+          `Class: ${cls} | SR: ${sr}`,
+          `DOB: ${dob} | Mob: ${mob}`,
+          `ID: ${code}`
+        ].join('\n');
+        return { text, code };
+      }
+
       function buildSingleReportCardHtml(st) {
         const pat = getPattern();
         const dp = getDesignPrefs();
@@ -5272,6 +5625,9 @@
         const coList = pat.coScholastic || [];
         const showWm = state.config.showWatermark !== false && Number(dp.watermarkOpacity) > 0;
         const scaleAttr = dp.fontScale && dp.fontScale !== 100 ? ` data-rc-scale="${dp.fontScale}"` : '';
+        const showRcQr = isQrEnabledFor('rc');
+        const rcQr = showRcQr ? buildReportCardQrPayload(st) : null;
+        const rcQrSvg = rcQr ? __MEA_QR.toSvg(rcQr.text, 114, '#0f172a', '#ffffff') : '';
 
         return `
           <div class="page-break bg-white rounded-xl border border-slate-200 shadow-sm p-3 sm:p-5 max-w-6xl mx-auto overflow-x-auto">
@@ -5298,6 +5654,12 @@
                             </tr>
                           </table>
                         </td>
+                        ${showRcQr && rcQrSvg ? `
+                        <td style="width:152px;border-left:1.5px solid #000000;vertical-align:middle;text-align:center;padding:6px 5px;background:rgba(255,255,255,0.88);">
+                          <div style="display:inline-block;background:#ffffff;padding:3px;border:1px solid #cbd5e1;border-radius:4px;">${rcQrSvg}</div>
+                          <div style="font-size:9px;font-weight:900;letter-spacing:0.5px;color:#0f172a;margin-top:3px;line-height:1.15;">SCAN TO VERIFY</div>
+                          <div style="font-size:8.5px;font-weight:800;color:#475569;letter-spacing:0.3px;line-height:1.15;">${escapeHtml(rcQr.code)}</div>
+                        </td>` : ''}
                       </tr>
                     </table>
                   </div>
@@ -11346,6 +11708,9 @@
         const mobileVal = (st.mobile && st.mobile.trim()) ? st.mobile.trim() : '—';
         const addrVal = ((st.address && st.address.trim()) ? st.address.trim() : 'MALWARA (R), JALORE').toUpperCase();
         const barcodeVal = st.nic || st.sr || ('MEA' + (st.roll || '001'));
+        const showIdQr = isQrEnabledFor('id');
+        const idQr = showIdQr ? buildIdCardQrPayload(st) : null;
+        const idQrSvg = idQr ? __MEA_QR.toSvg(idQr.text, 58, '#0f172a', '#ffffff') : '';
 
         return `
           <div class="id-card-unit" style="width:420px;min-width:420px;background:#ffffff;border-radius:20px;overflow:hidden;border:1.5px solid #cbd5e1;box-shadow:0 8px 24px rgba(15,23,42,0.12);position:relative;font-family:'Inter',sans-serif;margin:0 auto;">
@@ -11448,10 +11813,15 @@
                 <path d="M0,36 Q105,54 225,36 Q330,18 420,10 L420,56 L0,56 Z" fill="#0b2c75"/>
                 <path d="M0,32 Q65,48 140,46 Q65,42 0,24 Z" fill="#1d4ed8"/>
               </svg>
-              <div style="position:relative;z-index:1;display:flex;justify-content:flex-end;padding:0 18px 8px 18px;margin-top:-18px;">
+              <div style="position:relative;z-index:1;display:flex;justify-content:flex-end;align-items:flex-end;gap:8px;padding:0 16px 8px 16px;margin-top:${showIdQr && idQrSvg ? '-34px' : '-18px'};">
                 <div style="background:#ffffff;padding:3px 6px;border-radius:4px;border:1px solid #cbd5e1;box-shadow:0 1px 4px rgba(0,0,0,0.15);">
                   ${buildBarcodeSvg(barcodeVal)}
                 </div>
+                ${showIdQr && idQrSvg ? `
+                <div style="background:#ffffff;padding:3px 3px 2px 3px;border-radius:6px;border:1.2px solid #cbd5e1;box-shadow:0 2px 6px rgba(15,23,42,0.18);text-align:center;">
+                  ${idQrSvg}
+                  <div style="font-size:7px;font-weight:900;color:#0b2c75;letter-spacing:0.4px;margin-top:1px;line-height:1;">VERIFY</div>
+                </div>` : ''}
               </div>
               <div style="position:relative;z-index:2;background:#0b2c75;color:#ffffff;text-align:center;font-size:13.5px;font-weight:800;letter-spacing:0.8px;padding:7px 12px 10px 12px;">
                 <span style="color:#f97316;">★</span>&nbsp;&nbsp; LEARN &nbsp;<span style="color:#f97316;">|</span>&nbsp; GROW &nbsp;<span style="color:#f97316;">|</span>&nbsp; SUCCEED &nbsp;&nbsp;<span style="color:#f97316;">★</span>
@@ -11657,6 +12027,13 @@
         pdf.setFillColor(255, 255, 255);
         pdf.rect(innerX, y, 28, hdrH, 'F');
 
+        const showRcQr = isQrEnabledFor('rc');
+        const qrCellW = showRcQr ? 26 : 0;
+        if (showRcQr) {
+          pdf.setFillColor(255, 255, 255);
+          pdf.rect(innerX + innerW - qrCellW, y, qrCellW, hdrH, 'F');
+        }
+
         pdf.setDrawColor(0, 0, 0);
         pdf.setLineWidth(0.4);
         pdf.rect(innerX, y, innerW, hdrH, 'S');
@@ -11664,8 +12041,24 @@
         if (typeof SCHOOL_LOGO_SRC === 'string' && SCHOOL_LOGO_SRC.startsWith('data:')) {
           try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', innerX + 2, y + 1, 24, 24, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
         }
+        if (showRcQr) {
+          const qrX0 = innerX + innerW - qrCellW;
+          pdf.setDrawColor(0, 0, 0);
+          pdf.setLineWidth(0.4);
+          pdf.line(qrX0, y, qrX0, y + hdrH);
+          const rcQr = buildReportCardQrPayload(st);
+          const qrSz = 19;
+          __MEA_QR.drawToPdf(pdf, rcQr.text, qrX0 + (qrCellW - qrSz) / 2, y + 1.1, qrSz, [15, 23, 42]);
+          pdf.setFont('helvetica', 'bold');
+          pdf.setTextColor(15, 23, 42);
+          pdf.setFontSize(5.2);
+          pdf.text('SCAN TO VERIFY', qrX0 + qrCellW / 2, y + 22.4, { align: 'center' });
+          pdf.setTextColor(71, 85, 105);
+          pdf.setFontSize(5.0);
+          pdf.text(rcQr.code, qrX0 + qrCellW / 2, y + 24.7, { align: 'center' });
+        }
 
-        const hdrCenterX = innerX + 28 + (innerW - 28) / 2;
+        const hdrCenterX = innerX + 28 + (innerW - 28 - qrCellW) / 2;
         pdf.setFont('helvetica', 'bold');
         pdf.setTextColor(pal.title[0], pal.title[1], pal.title[2]);
         pdf.setFontSize(14.5);
@@ -11676,7 +12069,7 @@
 
         const pillText = sanitizePdfLatin(`${String(state.config.examName || 'ANNUAL RESULT').toUpperCase()}  |  SESSION ${String(state.config.session || '').toUpperCase()}`);
         pdf.setFontSize(9);
-        const pillW = Math.min(innerW - 40, pdf.getTextWidth(pillText) + 14);
+        const pillW = Math.min(innerW - 40 - qrCellW, pdf.getTextWidth(pillText) + 14);
         pdf.setFillColor(pal.pill[0], pal.pill[1], pal.pill[2]);
         pdf.roundedRect(hdrCenterX - pillW / 2, y + 16.5, pillW, 7.2, 3.6, 3.6, 'F');
         pdf.setTextColor(255, 255, 255);
@@ -12427,28 +12820,45 @@
           ['M', 0, 472], ['Q', 65, 488, 140, 486], ['Q', 65, 482, 0, 464]
         ]);
 
-        // 10. Vector Barcode Box (100% Sharp Vector Rectangles)
-        const bcX = px(214), bcY = py(450), bcW = ps(188), bcH = ps(38);
+        // 10. Vector Barcode Box + Offline Verification QR Code (100% Sharp Vector)
+        const showIdQr = isQrEnabledFor('id');
+        const bcLeftU = showIdQr ? 186 : 214;
+        const bcWidthU = showIdQr ? 142 : 188;
+        const bcX = px(bcLeftU), bcY = py(450), bcW = ps(bcWidthU), bcH = ps(38);
         pdf.setFillColor(255, 255, 255);
         pdf.setDrawColor(203, 213, 225);
         pdf.setLineWidth(ps(1));
         pdf.roundedRect(bcX, bcY, bcW, bcH, ps(4), ps(4), 'FD');
         const bcStr = String(st.nic || st.sr || ('MEA' + (st.roll || '001'))).toUpperCase();
         pdf.setFillColor(15, 23, 42);
-        let bx = 8;
+        let bx = 7;
+        const bcLimit = bcWidthU - 10;
         for (let i = 0; i < bcStr.length; i++) {
           const code = bcStr.charCodeAt(i);
           const widths = [(code % 3) + 1.5, ((code >> 2) % 2) + 1, ((code >> 4) % 3) + 1.2, 1.4];
           widths.forEach((bw, idx) => {
-            if (idx % 2 === 0 && bx < 178) {
+            if (idx % 2 === 0 && bx < bcLimit) {
               pdf.rect(bcX + ps(bx), bcY + ps(5), ps(bw), ps(28), 'F');
             }
             bx += bw + 1.1;
           });
         }
-        while (bx < 174) {
+        while (bx < bcLimit - 4) {
           pdf.rect(bcX + ps(bx), bcY + ps(5), ps(1.8), ps(28), 'F');
           bx += 4.2;
+        }
+        if (showIdQr) {
+          const idQr = buildIdCardQrPayload(st);
+          const qrBoxX = px(334), qrBoxY = py(421), qrBoxW = ps(68), qrBoxH = ps(70);
+          pdf.setFillColor(255, 255, 255);
+          pdf.setDrawColor(203, 213, 225);
+          pdf.setLineWidth(ps(1.1));
+          pdf.roundedRect(qrBoxX, qrBoxY, qrBoxW, qrBoxH, ps(5), ps(5), 'FD');
+          __MEA_QR.drawToPdf(pdf, idQr.text, qrBoxX + ps(4.5), qrBoxY + ps(3.5), ps(59), [15, 23, 42]);
+          pdf.setFont('helvetica', 'bold');
+          pdf.setTextColor(11, 44, 117);
+          pdf.setFontSize(pt(6.8));
+          pdf.text('VERIFY', qrBoxX + qrBoxW / 2, qrBoxY + ps(67.5), { align: 'center' });
         }
 
         // 11. Bottom Motto Bar (100% Vector Text + Vector Stars)
@@ -17948,7 +18358,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.13-v94';
+      const APP_VERSION = '2026.12.13-v95';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -18569,7 +18979,8 @@
           border: d.border || 'classic',
           fontScale: Number(d.fontScale) || 100,
           density: d.density || 'normal',
-          watermarkOpacity: (d.watermarkOpacity !== undefined && d.watermarkOpacity !== null) ? Number(d.watermarkOpacity) : 0.08
+          watermarkOpacity: (d.watermarkOpacity !== undefined && d.watermarkOpacity !== null) ? Number(d.watermarkOpacity) : 0.08,
+          qrMode: d.qrMode || 'both'
         };
       }
 
@@ -18580,6 +18991,7 @@
         const fSel = document.getElementById('designFontScaleSelect'); if (fSel) fSel.value = String(dp.fontScale);
         const dSel = document.getElementById('designDensitySelect'); if (dSel) dSel.value = dp.density;
         const wSel = document.getElementById('designWatermarkSelect'); if (wSel) wSel.value = String(dp.watermarkOpacity);
+        const qSel = document.getElementById('designQrModeSelect'); if (qSel) qSel.value = dp.qrMode || 'both';
         openModal('modalDesignStudio');
         if (window.lucide) lucide.createIcons();
       });
@@ -18590,20 +19002,23 @@
           border: document.getElementById('designBorderSelect')?.value || 'classic',
           fontScale: Number(document.getElementById('designFontScaleSelect')?.value) || 100,
           density: document.getElementById('designDensitySelect')?.value || 'normal',
-          watermarkOpacity: Number(document.getElementById('designWatermarkSelect')?.value ?? 0.08)
+          watermarkOpacity: Number(document.getElementById('designWatermarkSelect')?.value ?? 0.08),
+          qrMode: document.getElementById('designQrModeSelect')?.value || 'both'
         };
         state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         renderAll();
+        if (typeof renderIdCardsTab === 'function') renderIdCardsTab(computeAllResults());
         closeModal('modalDesignStudio');
-        showToast('Report Card Design settings applied & saved!');
+        showToast('Report Card & QR Design settings applied & saved!');
       });
 
       document.getElementById('btnResetDesignStudio')?.addEventListener('click', () => {
-        state.config.designPrefs = { theme: 'classic', border: 'classic', fontScale: 100, density: 'normal', watermarkOpacity: 0.08 };
+        state.config.designPrefs = { theme: 'classic', border: 'classic', fontScale: 100, density: 'normal', watermarkOpacity: 0.08, qrMode: 'both' };
         state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         renderAll();
+        if (typeof renderIdCardsTab === 'function') renderIdCardsTab(computeAllResults());
         closeModal('modalDesignStudio');
         showToast('Report Card restored to original classic design.');
       });
