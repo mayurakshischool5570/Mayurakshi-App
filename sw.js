@@ -1,7 +1,7 @@
-/* Mayurakshi Result Sheet & Report Card Maker - service worker (v92) */
+/* Mayurakshi Result Sheet & Report Card Maker - service worker (v94) */
 
 // Bump CACHE_NAME together with <meta name="app-version"> on every release.
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.13-v92';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.13-v94';
 // Long-lived cache for version-pinned CDN files that came back as verifiable (CORS) responses.
 // It is NOT deleted on release, so libraries are not re-downloaded after every update.
 const LIB_CACHE = 'mayurakshi-libs-v1';
@@ -37,7 +37,6 @@ const BYPASS_HOSTS = [
   'securetoken.googleapis.com'
 ];
 
-const NET_TIMEOUT_MS = 3500;     // app shell: race network against this timer; never abort the background refresh
 const ASSET_TIMEOUT_MS = 8000;   // same-origin assets and precache
 const CDN_TIMEOUT_MS = 10000;    // CDN libraries
 
@@ -103,9 +102,14 @@ async function cdnAsset(e) {
   // Exact URL match (no ignoreSearch: Google Fonts css2?family=... must not collide).
   const hit = await caches.match(req, { ignoreVary: true });
   if (hit) return hit;
-  const res = await fetchCdn(req.url, req);
-  e.waitUntil(storeCdn(req.url, res.clone()).catch((err) => warn('CDN cache put failed:', err)));
-  return res;
+  try {
+    const res = await fetchCdn(req.url, req);
+    e.waitUntil(storeCdn(req.url, res.clone()).catch((err) => warn('CDN cache put failed:', err)));
+    return res;
+  } catch (err) {
+    warn('CDN fetch failed offline:', err);
+    return new Response('Offline CDN', { status: 503, statusText: 'Service Unavailable' });
+  }
 }
 
 // ---------- app shell and same-origin assets ----------
@@ -126,7 +130,7 @@ async function shellResponse(e) {
   // v89 Instant-Open Stale-While-Revalidate:
   // If cached, return immediately (<20ms) and refresh './index.html' silently in the background.
   // The page's live version check + SW controllerchange banner notifies the user on new releases.
-  const netTask = fetch(req).then(async (res) => {
+  const netTask = fetchWithTimeout(req, ASSET_TIMEOUT_MS).then(async (res) => {
     if (res.type === 'opaqueredirect') return res;
     const ct = (res.headers.get('content-type') || '').toLowerCase();
     if (res.ok && res.type !== 'opaque' && (!ct || ct.includes('text/html'))) {

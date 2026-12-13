@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.13-v92" />
+  <meta name="app-version" content="2026.12.13-v94" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=92" />
-  <link rel="icon" href="favicon.ico?v=92" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=92" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=92" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=92" />
+    <link rel="manifest" href="manifest.json?v=94" />
+  <link rel="icon" href="favicon.ico?v=94" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=94" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=94" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=94" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=92" />
+  <link rel="stylesheet" href="styles.css?v=94" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -396,7 +396,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v92</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v94</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -3144,9 +3144,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=92', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=92', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=92', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=94', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=94', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=94', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -3211,6 +3211,74 @@
         return _brandAssetsPromise;
       }
       ensureBrandAssetsLoaded();
+
+      const _pdfWmPngCache = new Map();
+      async function getPdfWatermarkPng(opacity) {
+        await ensureBrandAssetsLoaded();
+        if (typeof SCHOOL_LOGO_SRC !== 'string' || !SCHOOL_LOGO_SRC.startsWith('data:')) return null;
+        const op = Math.max(0.05, Math.min(0.30, Number(opacity) || 0.11));
+        const key = op.toFixed(2);
+        if (_pdfWmPngCache.has(key)) return _pdfWmPngCache.get(key);
+        const pngUrl = await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const size = 560;
+              const c = document.createElement('canvas');
+              c.width = size; c.height = size;
+              const ctx = c.getContext('2d');
+              ctx.clearRect(0, 0, size, size);
+              ctx.drawImage(img, 0, 0, size, size);
+              const imgData = ctx.getImageData(0, 0, size, size);
+              const d = imgData.data;
+              for (let i = 0; i < d.length; i += 4) {
+                const r = d[i], g = d[i + 1], b = d[i + 2];
+                // Strip near-white background pixels so ONLY the circular crest floats over tables
+                if (r > 238 && g > 238 && b > 238) {
+                  d[i + 3] = 0;
+                } else {
+                  d[i + 3] = Math.round(d[i + 3] * op);
+                }
+              }
+              ctx.putImageData(imgData, 0, 0);
+              resolve(c.toDataURL('image/png'));
+            } catch (_) { resolve(null); }
+          };
+          img.onerror = () => resolve(null);
+          img.src = SCHOOL_LOGO_SRC;
+        });
+        if (pngUrl) _pdfWmPngCache.set(key, pngUrl);
+        return pngUrl;
+      }
+
+      let _pdfHeaderBgSoftCache = null;
+      async function getPdfHeaderBgSoftJpg() {
+        await ensureBrandAssetsLoaded();
+        if (_pdfHeaderBgSoftCache) return _pdfHeaderBgSoftCache;
+        if (typeof RC_HEADER_BG_SRC !== 'string' || !RC_HEADER_BG_SRC.startsWith('data:')) return null;
+        const jpgUrl = await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const w = Math.min(1200, img.naturalWidth || 1000);
+              const h = Math.min(320, img.naturalHeight || 240);
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              const ctx = c.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.globalAlpha = 0.22;
+              ctx.drawImage(img, 0, 0, w, h);
+              ctx.globalAlpha = 1.0;
+              resolve(c.toDataURL('image/jpeg', 0.90));
+            } catch (_) { resolve(null); }
+          };
+          img.onerror = () => resolve(null);
+          img.src = RC_HEADER_BG_SRC;
+        });
+        if (jpgUrl) _pdfHeaderBgSoftCache = jpgUrl;
+        return jpgUrl;
+      }
 
       const CLASS_TO_PATTERN = {
         'PP3': 'pp3_5', 'PP.4+': 'pp3_5', 'PP.5+': 'pp3_5',
@@ -11564,22 +11632,6 @@
         pdf.setFillColor(255, 255, 255);
         pdf.rect(0, 0, pw, ph, 'F');
 
-        // 0. Center School Logo Watermark (respects Design Studio watermark toggle & opacity)
-        const wmOpacity = Number(dp.watermarkOpacity);
-        const showWm = state.config.showWatermark !== false && (!Number.isNaN(wmOpacity) ? wmOpacity > 0 : true);
-        if (showWm && typeof SCHOOL_LOGO_SRC === 'string' && SCHOOL_LOGO_SRC.startsWith('data:')) {
-          const effOpacity = Math.max(0.03, Math.min(0.25, (!Number.isNaN(wmOpacity) && wmOpacity > 0) ? wmOpacity : 0.08));
-          try {
-            if (typeof pdf.GState === 'function' && typeof pdf.saveGraphicsState === 'function') {
-              pdf.saveGraphicsState();
-              pdf.setGState(new pdf.GState({ opacity: effOpacity }));
-              const wmSize = 94;
-              pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', (pw - wmSize) / 2, (ph - wmSize) / 2 + 6, wmSize, wmSize, 'MEA_SCHOOL_LOGO', 'NONE');
-              pdf.restoreGraphicsState();
-            }
-          } catch (e) {}
-        }
-
         // Outer & Inner Borders (respects Design Studio theme + border style)
         const isModernBorder = dp.border === 'modern';
         const isDoubleBorder = dp.border === 'double' || dp.border === 'ornate';
@@ -11596,28 +11648,14 @@
         const innerW = pw - innerX * 2;
         let y = m + 3;
 
-        // 1. Header Box + Header Background Template (rc-header-bg.jpg) + Full-Res 600x600 School Logo
+        // 1. Header Box + Baked Soft Header Background Template (works in ALL mobile PDF viewers without GState)
         const hdrH = 26;
-        if (typeof RC_HEADER_BG_SRC === 'string' && RC_HEADER_BG_SRC.startsWith('data:')) {
-          try {
-            if (typeof pdf.GState === 'function' && typeof pdf.saveGraphicsState === 'function') {
-              pdf.saveGraphicsState();
-              pdf.setGState(new pdf.GState({ opacity: 0.18 }));
-              pdf.addImage(RC_HEADER_BG_SRC, 'JPEG', innerX, y, innerW, hdrH, 'MEA_RC_HEADER_BG', 'NONE');
-              pdf.restoreGraphicsState();
-            }
-          } catch (e) {}
+        const softHdrBg = await getPdfHeaderBgSoftJpg();
+        if (softHdrBg) {
+          try { pdf.addImage(softHdrBg, 'JPEG', innerX, y, innerW, hdrH, 'MEA_RC_HEADER_BG_SOFT', 'NONE'); } catch (e) {}
         }
-        // Soft white backing for left logo cell so logo pops cleanly over template
-        try {
-          if (typeof pdf.GState === 'function' && typeof pdf.saveGraphicsState === 'function') {
-            pdf.saveGraphicsState();
-            pdf.setGState(new pdf.GState({ opacity: 0.72 }));
-            pdf.setFillColor(255, 255, 255);
-            pdf.rect(innerX, y, 28, hdrH, 'F');
-            pdf.restoreGraphicsState();
-          }
-        } catch (e) {}
+        pdf.setFillColor(255, 255, 255);
+        pdf.rect(innerX, y, 28, hdrH, 'F');
 
         pdf.setDrawColor(0, 0, 0);
         pdf.setLineWidth(0.4);
@@ -11819,6 +11857,18 @@
             pdf.text(`RESULT DATE: ${sanitizePdfLatin(state.config.resultDate)}`, innerX + innerW - 3, y + 4.8, { align: 'right' });
           }
         }
+
+        // 7. Center School Logo Watermark Overlay (Transparent RGBA PNG drawn AFTER tables so opaque cells never hide it!)
+        const wmOpacityRaw = Number(dp.watermarkOpacity);
+        const showWm = state.config.showWatermark !== false && (!Number.isNaN(wmOpacityRaw) ? wmOpacityRaw > 0 : true);
+        if (showWm) {
+          const effOp = Math.max(0.08, Math.min(0.25, (!Number.isNaN(wmOpacityRaw) && wmOpacityRaw > 0) ? Math.max(wmOpacityRaw, 0.10) : 0.11));
+          const wmPng = await getPdfWatermarkPng(effOp);
+          if (wmPng) {
+            const wmSize = 96;
+            try { pdf.addImage(wmPng, 'PNG', (pw - wmSize) / 2, (ph - wmSize) / 2 + 6, wmSize, wmSize, 'MEA_WM_PNG_' + effOp.toFixed(2), 'NONE'); } catch (e) {}
+          }
+        }
       }
 
       async function buildVectorReportCardsPdf(studentsList, onProgress) {
@@ -11845,16 +11895,6 @@
         const computed = computeAllResults();
         const pw = 297, m = 8;
 
-        if (state.config.showWatermark !== false && typeof SCHOOL_LOGO_SRC === 'string' && SCHOOL_LOGO_SRC.startsWith('data:')) {
-          try {
-            if (typeof pdf.GState === 'function' && typeof pdf.saveGraphicsState === 'function') {
-              pdf.saveGraphicsState();
-              pdf.setGState(new pdf.GState({ opacity: 0.07 }));
-              pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', (pw - 90) / 2, 65, 90, 90, 'MEA_SCHOOL_LOGO', 'NONE');
-              pdf.restoreGraphicsState();
-            }
-          } catch (e) {}
-        }
         pdf.setDrawColor(0, 0, 0); pdf.setLineWidth(0.4);
         pdf.rect(m, m, pw - m * 2, 22, 'S');
         try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', m + 2, m + 1, 20, 20, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
@@ -11898,6 +11938,16 @@
         pdf.text(sanitizePdfLatin(state.config.teacherName || 'CLASS TEACHER'), m + 25, fy, { align: 'center' });
         pdf.text('EXAM INCHARGE', pw / 2, fy, { align: 'center' });
         pdf.text(sanitizePdfLatin(state.config.principalName || 'PRINCIPAL'), pw - m - 25, fy, { align: 'center' });
+        if (state.config.showWatermark !== false) {
+          const wmPng = await getPdfWatermarkPng(0.09);
+          if (wmPng) {
+            const pageCount = pdf.internal.getNumberOfPages();
+            for (let p = 1; p <= pageCount; p++) {
+              pdf.setPage(p);
+              try { pdf.addImage(wmPng, 'PNG', (pw - 92) / 2, 62, 92, 92, 'MEA_WM_PNG_0.09', 'NONE'); } catch (e) {}
+            }
+          }
+        }
         return pdf;
       }
 
@@ -15140,7 +15190,7 @@
       window.addEventListener('online', async () => {
         const cfg = getCloudConfig();
         if (!cfg.connected || !cfg.auto) return;
-        if (window._hasPendingCloudChanges || Object.keys(readDirtyClassesMap()).length > 0) {
+        if (window._hasPendingCloudChanges || (Number(window._pendingOfflineEdits) || 0) > 0 || Object.keys(readDirtyClassesMap()).length > 0) {
           await cloudPushAllOrClass(null, true);
           showToast('Back online — offline changes synced to Cloud!', 'info');
         } else {
@@ -17898,7 +17948,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.13-v92';
+      const APP_VERSION = '2026.12.13-v94';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -19786,15 +19836,9 @@
         document.getElementById('graceMarksBanner')?.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-jump-sub]');
           if (!btn) return;
-          entryMode = 'subject';
+          entryMode = 'detailed';
           activeSubId = btn.dataset.jumpSub;
-          renderMarksTable(computeAllResults());
-        });
-
-        window.addEventListener('online', () => {
-          if ((Number(window._pendingOfflineEdits) || 0) > 0 && typeof getCloudConfig === 'function' && getCloudConfig().connected && getCloudConfig().auto) {
-            setTimeout(() => { if (typeof cloudPushAllOrClass === 'function') cloudPushAllOrClass(null, true); }, 1200);
-          }
+          renderAll();
         });
 
         function openAdmitCardModal() {
@@ -19832,6 +19876,7 @@
             if (v) dates[inp.dataset.admitSubDate] = v;
           });
           state.config.admitSchedule = { examTitle, examTime, dates };
+          state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
           saveState();
           const scopeVal = document.getElementById('admitStudentScope')?.value || '__ALL__';
           const students = scopeVal === '__ALL__'
@@ -19892,7 +19937,7 @@
           const { examTitle, examTime, dates, students } = saveAndReadAdmitConfig();
           if (!students.length) { showToast('No students in active class.', 'error'); return; }
           const schName = state.config.schoolName || 'MAYURAKSHI ENGLISH ACADEMY';
-          const schAddr = state.config.address || 'MALWARA (R)';
+          const schAddr = state.config.schoolAddress || 'MALWARA (R), JALORE, RAJASTHAN';
           const clsName = state.config.className || '';
           const ttRows = (state.subjects || []).filter((s) => dates[s.id]);
           const pages = [];
@@ -19902,8 +19947,9 @@
               const pZoom = Number(st.photoZoom) || 1;
               const pX = (st.photoPosX !== undefined && st.photoPosX !== '') ? Number(st.photoPosX) : 50;
               const pY = (st.photoPosY !== undefined && st.photoPosY !== '') ? Number(st.photoPosY) : 25;
-              const photoHtml = st.photo
-                ? `<img src="${st.photo}" style="object-position:${pX}% ${pY}%;transform:scale(${pZoom});transform-origin:${pX}% ${pY}%;" alt="" />`
+              const safeImg = safePhotoSrc(st.photo);
+              const photoHtml = safeImg
+                ? `<img src="${safeImg}" style="object-position:${pX}% ${pY}%;transform:scale(${pZoom});transform-origin:${pX}% ${pY}%;" alt="" />`
                 : '<span>Photo</span>';
               const ttHtml = ttRows.length
                 ? `<table class="ac-tt"><thead><tr><th>Subject</th><th>Date / Day</th></tr></thead><tbody>${ttRows.map((s) => `<tr><td>${escapeHtml(s.name)}</td><td>${escapeHtml(dates[s.id])}</td></tr>`).join('')}</tbody></table>`
