@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.13-v91" />
+  <meta name="app-version" content="2026.12.13-v92" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=91" />
-  <link rel="icon" href="favicon.ico?v=91" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=91" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=91" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=91" />
+    <link rel="manifest" href="manifest.json?v=92" />
+  <link rel="icon" href="favicon.ico?v=92" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=92" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=92" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=92" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=91" />
+  <link rel="stylesheet" href="styles.css?v=92" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -396,7 +396,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v91</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v92</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -3144,23 +3144,73 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=91', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=91', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=91', window.location.href).href;
-      (async function hydrateStaticBrandAssets() {
-        try {
-          const res = await fetch(SCHOOL_LOGO_SRC);
-          if (!res.ok) return;
-          const blob = await res.blob();
-          const dataUrl = await new Promise((resolve) => {
-            const fr = new FileReader();
-            fr.onload = () => resolve(typeof fr.result === 'string' ? fr.result : null);
-            fr.onerror = () => resolve(null);
-            fr.readAsDataURL(blob);
-          });
-          if (dataUrl) SCHOOL_LOGO_SRC = dataUrl;
-        } catch (_) {}
-      })();
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=92', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=92', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=92', window.location.href).href;
+      let _brandAssetsPromise = null;
+
+      async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
+        if (typeof urlWithQuery === 'string' && urlWithQuery.startsWith('data:')) return urlWithQuery;
+        const candidates = [urlWithQuery];
+        if (fallbackRelative) {
+          try { candidates.push(new URL(fallbackRelative, window.location.href).href); } catch (_) {}
+        }
+        for (const u of candidates) {
+          try {
+            const res = await fetch(u, { cache: 'force-cache' });
+            if (!res.ok) continue;
+            const blob = await res.blob();
+            if (!blob || !blob.size) continue;
+            const dataUrl = await new Promise((resolve) => {
+              const fr = new FileReader();
+              fr.onload = () => resolve(typeof fr.result === 'string' ? fr.result : null);
+              fr.onerror = () => resolve(null);
+              fr.readAsDataURL(blob);
+            });
+            if (dataUrl && dataUrl.startsWith('data:')) return dataUrl;
+          } catch (_) {}
+        }
+        // Fallback: load via Image + canvas (works even on file:// or cached img elements)
+        for (const u of candidates) {
+          try {
+            const dataUrl = await new Promise((resolve) => {
+              const img = new Image();
+              img.crossOrigin = 'anonymous';
+              img.onload = () => {
+                try {
+                  const c = document.createElement('canvas');
+                  c.width = img.naturalWidth || 600;
+                  c.height = img.naturalHeight || 600;
+                  const ctx = c.getContext('2d');
+                  ctx.drawImage(img, 0, 0);
+                  resolve(c.toDataURL('image/jpeg', 0.94));
+                } catch (_) { resolve(null); }
+              };
+              img.onerror = () => resolve(null);
+              img.src = u;
+            });
+            if (dataUrl && dataUrl.startsWith('data:')) return dataUrl;
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      function ensureBrandAssetsLoaded() {
+        if (!_brandAssetsPromise) {
+          _brandAssetsPromise = (async () => {
+            const [logoData, hdrData, bannerData] = await Promise.all([
+              fetchAssetAsDataUrl(SCHOOL_LOGO_SRC, './school-logo.jpg'),
+              fetchAssetAsDataUrl(RC_HEADER_BG_SRC, './rc-header-bg.jpg'),
+              fetchAssetAsDataUrl(BANNER_IMG_SRC, './school-banner.jpg')
+            ]);
+            if (logoData) SCHOOL_LOGO_SRC = logoData;
+            if (hdrData) RC_HEADER_BG_SRC = hdrData;
+            if (bannerData) BANNER_IMG_SRC = bannerData;
+          })();
+        }
+        return _brandAssetsPromise;
+      }
+      ensureBrandAssetsLoaded();
 
       const CLASS_TO_PATTERN = {
         'PP3': 'pp3_5', 'PP.4+': 'pp3_5', 'PP.5+': 'pp3_5',
@@ -11495,43 +11545,101 @@
       }
 
       async function drawVectorReportCard(pdf, st) {
+        await ensureBrandAssetsLoaded();
         const pat = getPattern();
+        const dp = (typeof getDesignPrefs === 'function') ? getDesignPrefs() : { theme: 'classic', border: 'classic', watermarkOpacity: 0.08 };
         const coList = pat.coScholastic || [];
         const pw = 297, ph = 210;
         const m = 6;
 
+        const themeMap = {
+          classic: { outer: [15, 23, 42], inner: [15, 23, 42], title: [0, 0, 0], pill: [30, 27, 75] },
+          royal:   { outer: [30, 58, 138], inner: [29, 78, 216], title: [30, 58, 138], pill: [30, 58, 138] },
+          maroon:  { outer: [127, 29, 29], inner: [153, 27, 27], title: [127, 29, 29], pill: [127, 29, 29] },
+          emerald: { outer: [6, 95, 70], inner: [4, 120, 87], title: [6, 95, 70], pill: [6, 95, 70] },
+          navy:    { outer: [15, 23, 42], inner: [30, 41, 59], title: [15, 23, 42], pill: [15, 23, 42] }
+        };
+        const pal = themeMap[dp.theme] || themeMap.classic;
+
         pdf.setFillColor(255, 255, 255);
         pdf.rect(0, 0, pw, ph, 'F');
-        pdf.setDrawColor(15, 23, 42);
-        pdf.setLineWidth(0.7);
-        pdf.rect(m, m, pw - m * 2, ph - m * 2, 'S');
-        pdf.setLineWidth(0.25);
-        pdf.rect(m + 1.4, m + 1.4, pw - (m + 1.4) * 2, ph - (m + 1.4) * 2, 'S');
+
+        // 0. Center School Logo Watermark (respects Design Studio watermark toggle & opacity)
+        const wmOpacity = Number(dp.watermarkOpacity);
+        const showWm = state.config.showWatermark !== false && (!Number.isNaN(wmOpacity) ? wmOpacity > 0 : true);
+        if (showWm && typeof SCHOOL_LOGO_SRC === 'string' && SCHOOL_LOGO_SRC.startsWith('data:')) {
+          const effOpacity = Math.max(0.03, Math.min(0.25, (!Number.isNaN(wmOpacity) && wmOpacity > 0) ? wmOpacity : 0.08));
+          try {
+            if (typeof pdf.GState === 'function' && typeof pdf.saveGraphicsState === 'function') {
+              pdf.saveGraphicsState();
+              pdf.setGState(new pdf.GState({ opacity: effOpacity }));
+              const wmSize = 94;
+              pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', (pw - wmSize) / 2, (ph - wmSize) / 2 + 6, wmSize, wmSize, 'MEA_SCHOOL_LOGO', 'NONE');
+              pdf.restoreGraphicsState();
+            }
+          } catch (e) {}
+        }
+
+        // Outer & Inner Borders (respects Design Studio theme + border style)
+        const isModernBorder = dp.border === 'modern';
+        const isDoubleBorder = dp.border === 'double' || dp.border === 'ornate';
+        pdf.setDrawColor(pal.outer[0], pal.outer[1], pal.outer[2]);
+        pdf.setLineWidth(isDoubleBorder ? 1.0 : 0.7);
+        if (isModernBorder) pdf.roundedRect(m, m, pw - m * 2, ph - m * 2, 3, 3, 'S');
+        else pdf.rect(m, m, pw - m * 2, ph - m * 2, 'S');
+        pdf.setDrawColor(pal.inner[0], pal.inner[1], pal.inner[2]);
+        pdf.setLineWidth(isDoubleBorder ? 0.45 : 0.25);
+        if (isModernBorder) pdf.roundedRect(m + 1.5, m + 1.5, pw - (m + 1.5) * 2, ph - (m + 1.5) * 2, 2.2, 2.2, 'S');
+        else pdf.rect(m + 1.4, m + 1.4, pw - (m + 1.4) * 2, ph - (m + 1.4) * 2, 'S');
 
         const innerX = m + 3;
         const innerW = pw - innerX * 2;
         let y = m + 3;
 
-        // 1. Header Box + Full-Res 600x600 School Logo
+        // 1. Header Box + Header Background Template (rc-header-bg.jpg) + Full-Res 600x600 School Logo
         const hdrH = 26;
+        if (typeof RC_HEADER_BG_SRC === 'string' && RC_HEADER_BG_SRC.startsWith('data:')) {
+          try {
+            if (typeof pdf.GState === 'function' && typeof pdf.saveGraphicsState === 'function') {
+              pdf.saveGraphicsState();
+              pdf.setGState(new pdf.GState({ opacity: 0.18 }));
+              pdf.addImage(RC_HEADER_BG_SRC, 'JPEG', innerX, y, innerW, hdrH, 'MEA_RC_HEADER_BG', 'NONE');
+              pdf.restoreGraphicsState();
+            }
+          } catch (e) {}
+        }
+        // Soft white backing for left logo cell so logo pops cleanly over template
+        try {
+          if (typeof pdf.GState === 'function' && typeof pdf.saveGraphicsState === 'function') {
+            pdf.saveGraphicsState();
+            pdf.setGState(new pdf.GState({ opacity: 0.72 }));
+            pdf.setFillColor(255, 255, 255);
+            pdf.rect(innerX, y, 28, hdrH, 'F');
+            pdf.restoreGraphicsState();
+          }
+        } catch (e) {}
+
         pdf.setDrawColor(0, 0, 0);
         pdf.setLineWidth(0.4);
         pdf.rect(innerX, y, innerW, hdrH, 'S');
         pdf.line(innerX + 28, y, innerX + 28, y + hdrH);
-        try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', innerX + 2, y + 1, 24, 24, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
+        if (typeof SCHOOL_LOGO_SRC === 'string' && SCHOOL_LOGO_SRC.startsWith('data:')) {
+          try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', innerX + 2, y + 1, 24, 24, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
+        }
 
         const hdrCenterX = innerX + 28 + (innerW - 28) / 2;
         pdf.setFont('helvetica', 'bold');
-        pdf.setTextColor(0, 0, 0);
+        pdf.setTextColor(pal.title[0], pal.title[1], pal.title[2]);
         pdf.setFontSize(14.5);
         pdf.text(sanitizePdfLatin(String(state.config.schoolName || '').toUpperCase()), hdrCenterX, y + 7.2, { align: 'center' });
+        pdf.setTextColor(0, 0, 0);
         pdf.setFontSize(10.2);
         pdf.text(sanitizePdfLatin(String(state.config.schoolAddress || '').toUpperCase()), hdrCenterX, y + 13.2, { align: 'center' });
 
         const pillText = sanitizePdfLatin(`${String(state.config.examName || 'ANNUAL RESULT').toUpperCase()}  |  SESSION ${String(state.config.session || '').toUpperCase()}`);
         pdf.setFontSize(9);
         const pillW = Math.min(innerW - 40, pdf.getTextWidth(pillText) + 14);
-        pdf.setFillColor(30, 27, 75);
+        pdf.setFillColor(pal.pill[0], pal.pill[1], pal.pill[2]);
         pdf.roundedRect(hdrCenterX - pillW / 2, y + 16.5, pillW, 7.2, 3.6, 3.6, 'F');
         pdf.setTextColor(255, 255, 255);
         pdf.text(pillText, hdrCenterX, y + 21.3, { align: 'center' });
@@ -11714,6 +11822,7 @@
       }
 
       async function buildVectorReportCardsPdf(studentsList, onProgress) {
+        await ensureBrandAssetsLoaded();
         if (!(await ensureJsPdfLoaded(true))) return null;
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
@@ -11728,6 +11837,7 @@
       }
 
       async function buildVectorBroadsheetPdf() {
+        await ensureBrandAssetsLoaded();
         if (!(await ensureJsPdfLoaded(true))) return null;
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
@@ -11735,6 +11845,16 @@
         const computed = computeAllResults();
         const pw = 297, m = 8;
 
+        if (state.config.showWatermark !== false && typeof SCHOOL_LOGO_SRC === 'string' && SCHOOL_LOGO_SRC.startsWith('data:')) {
+          try {
+            if (typeof pdf.GState === 'function' && typeof pdf.saveGraphicsState === 'function') {
+              pdf.saveGraphicsState();
+              pdf.setGState(new pdf.GState({ opacity: 0.07 }));
+              pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', (pw - 90) / 2, 65, 90, 90, 'MEA_SCHOOL_LOGO', 'NONE');
+              pdf.restoreGraphicsState();
+            }
+          } catch (e) {}
+        }
         pdf.setDrawColor(0, 0, 0); pdf.setLineWidth(0.4);
         pdf.rect(m, m, pw - m * 2, 22, 'S');
         try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', m + 2, m + 1, 20, 20, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
@@ -11782,6 +11902,7 @@
       }
 
       async function buildVectorBlankSheetsPdf(units) {
+        await ensureBrandAssetsLoaded();
         if (!(await ensureJsPdfLoaded(true))) return null;
         const { jsPDF } = window.jspdf;
         const orient = units[0]?.dataset?.orient === 'portrait' ? 'portrait' : 'landscape';
@@ -11834,6 +11955,7 @@
       }
 
       async function drawVectorMeritCert(pdf, st, rankNum) {
+        await ensureBrandAssetsLoaded();
         const pw = 297, ph = 210, m = 8;
         const ordinal = rankNum === 1 ? '1ST POSITION' : rankNum === 2 ? '2ND POSITION' : '3RD POSITION';
         pdf.setFillColor(255, 253, 246); pdf.rect(0, 0, pw, ph, 'F');
@@ -11901,6 +12023,7 @@
       }
 
       async function drawVectorSchoolCert(pdf, certType, clsName, st, refNo, issueDate, purposeText) {
+        await ensureBrandAssetsLoaded();
         const pw = 297, ph = 210, m = 9;
         const isChar = certType === 'character';
         const titleBadge = isChar ? 'CHARACTER CERTIFICATE' : 'BONAFIDE STUDENT CERTIFICATE';
@@ -12296,6 +12419,7 @@
       }
 
       async function buildVectorIdCardsPdf(studentsList, onProgress) {
+        await ensureBrandAssetsLoaded();
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
         if (studentsList.length === 1) {
@@ -17774,7 +17898,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.13-v91';
+      const APP_VERSION = '2026.12.13-v92';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
