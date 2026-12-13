@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.13-v86" />
+  <meta name="app-version" content="2026.12.13-v87" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=86" />
-  <link rel="icon" href="favicon.ico?v=86" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=86" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=86" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=86" />
+    <link rel="manifest" href="manifest.json?v=87" />
+  <link rel="icon" href="favicon.ico?v=87" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=87" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=87" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=87" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -394,7 +394,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v86</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v87</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -3490,6 +3490,23 @@
         }
         if (typeof lastDeletedRecord !== 'undefined' && lastDeletedRecord && lastDeletedRecord.student && lastDeletedRecord.student.id) {
           referencedIds.add(lastDeletedRecord.student.id);
+        }
+        // Protect photos referenced by Ctrl+Z undoStack entries
+        if (typeof undoStack !== 'undefined' && Array.isArray(undoStack)) {
+          undoStack.forEach((snap) => {
+            if (!snap || typeof snap !== 'object') return;
+            const addUndoIds = (arr) => {
+              if (!Array.isArray(arr)) return;
+              arr.forEach((st) => {
+                if (st && st.id) referencedIds.add(st.id);
+                if (st && st._photoRef) referencedIds.add(st._photoRef);
+              });
+            };
+            addUndoIds(snap.students);
+            if (snap.targetClassBackup && Array.isArray(snap.targetClassBackup.students)) {
+              addUndoIds(snap.targetClassBackup.students);
+            }
+          });
         }
         // Prune orphaned photos of permanently deleted students from IndexedDB studentPhotos store
         for (const cachedSid of _idbPhotoCache.keys()) {
@@ -14074,6 +14091,10 @@
       }
 
       async function cloudPushAllOrClass(onlyClsKey, silent) {
+        if (window._idbReadFailed) {
+          if (!silent) showToast('Storage read error — Cloud Push paused to protect existing data. Reload page or export JSON backup.', 'error');
+          return false;
+        }
         const cfg = getCloudConfig();
         if (!cfg.url || !cfg.key) return false;
         if (cloudSyncBusy) {
@@ -14451,6 +14472,10 @@
       }
 
       async function cloudPullFromCloud(silent) {
+        if (window._idbReadFailed) {
+          if (!silent) showToast('Storage read error — Cloud Pull paused to protect existing data. Reload page or export JSON backup.', 'error');
+          return false;
+        }
         const cfg = getCloudConfig();
         if (!cfg.url || !cfg.key) return false;
         if (cloudSyncBusy) return false;
@@ -17338,7 +17363,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.13-v86';
+      const APP_VERSION = '2026.12.13-v87';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -17369,7 +17394,7 @@
           try {
             if ('caches' in window) {
               const keys = await caches.keys();
-              await Promise.all(keys.filter((k) => !k.startsWith('mayurakshi-cdn-')).map((k) => caches.delete(k)));
+              await Promise.all(keys.filter((k) => k.startsWith('mayurakshi-pwa-')).map((k) => caches.delete(k)));
             }
             if ('serviceWorker' in navigator) {
               const regs = await navigator.serviceWorker.getRegistrations();
@@ -17925,12 +17950,24 @@
           const data = await res.json();
           const parsed = (data && typeof data.json === 'string') ? JSON.parse(data.json) : data;
           if (!parsed || !parsed.config) throw new Error('Invalid snapshot data');
+          const preRestoreSaved = await saveAutoSafetySnapshot('Before Cloud Snapshot Restore');
+          if (!preRestoreSaved) {
+            showToast('Restore cancelled: current data ka safety snapshot save nahi ho paya. Pehle JSON Backup download karein.', 'error');
+            return;
+          }
           if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot(`Restore ${snapId}`);
+          const clsKeys = (parsed.classStore && typeof parsed.classStore === 'object') ? Object.keys(parsed.classStore) : [];
+          const activeKey = (parsed.config && parsed.config.className ? parsed.config.className : (clsKeys[0] || 'SIXTH')).toUpperCase();
+          const chosenCls = (parsed.classStore && (parsed.classStore[activeKey] || (clsKeys[0] ? parsed.classStore[clsKeys[0]] : null))) || null;
+          if (chosenCls && Array.isArray(chosenCls.students)) parsed.students = chosenCls.students;
+          if (chosenCls && Array.isArray(chosenCls.subjects) && chosenCls.subjects.length) parsed.subjects = chosenCls.subjects;
+          if (chosenCls && chosenCls.patternId) parsed.patternId = chosenCls.patternId;
           const fallbackPid = parsed.patternId || state.patternId || 'cls_6_8';
           const fallbackSubs = JSON.parse(JSON.stringify((PATTERNS[fallbackPid] || PATTERNS.cls_6_8).subjects));
           if (!Array.isArray(parsed.subjects) || !parsed.subjects.length) parsed.subjects = fallbackSubs;
           if (!Array.isArray(parsed.students)) parsed.students = [];
           state = parsed;
+          if (typeof sanitizeAndHealState === 'function') sanitizeAndHealState(state);
           saveState();
           renderAll();
           showToast(`Snapshot "${snapId}" restored successfully!`);

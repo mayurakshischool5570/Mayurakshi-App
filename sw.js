@@ -1,7 +1,7 @@
-/* Mayurakshi Result Sheet & Report Card Maker - service worker (v86) */
+/* Mayurakshi Result Sheet & Report Card Maker - service worker (v87) */
 
 // Bump CACHE_NAME together with <meta name="app-version"> on every release.
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.13-v86';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.13-v87';
 // Long-lived cache for version-pinned CDN files that came back as verifiable (CORS) responses.
 // It is NOT deleted on release, so libraries are not re-downloaded after every update.
 const LIB_CACHE = 'mayurakshi-libs-v1';
@@ -112,6 +112,15 @@ async function cdnAsset(e) {
 
 // ---------- app shell and same-origin assets ----------
 
+function offlineFallbackResponse() {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline - Mayurakshi Result Maker</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;padding:24px;text-align:center}.card{max-width:360px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.08)}h1{font-size:20px;margin:0 0 8px}p{font-size:14px;color:#475569;margin:0 0 18px;line-height:1.5}button{background:#1e3a8a;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer}</style></head><body><div class="card"><h1>Offline Mode</h1><p>Internet connect karke app ko ek baar open karein, uske baad ye offline bhi chalega.</p><button onclick="location.reload()">Dobara Try Karein</button></div></body></html>`;
+  return new Response(html, {
+    status: 503,
+    statusText: 'Offline',
+    headers: { 'Content-Type': 'text/html; charset=utf-8' }
+  });
+}
+
 async function shellResponse(e) {
   const req = e.request;
   const cachedPromise = cachedShell(req);
@@ -138,8 +147,8 @@ async function shellResponse(e) {
 
   const cached = await cachedPromise;
   if (!cached) {
-    // Nothing cached yet (first visit / cache cleared): wait for the real network response.
-    return netTask;
+    // Nothing cached yet (first visit / cache cleared): wait for network, or show friendly offline page.
+    return netTask.catch(() => offlineFallbackResponse());
   }
 
   let timer = null;
@@ -182,7 +191,7 @@ async function sameOriginAsset(e) {
     e.waitUntil(revalidate.catch((err) => warn('Asset background refresh skipped:', err)));
     return hit;
   }
-  return revalidate;
+  return revalidate.catch(() => new Response('Offline', { status: 503, statusText: 'Service Unavailable' }));
 }
 
 // ---------- lifecycle ----------
