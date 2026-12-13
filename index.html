@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.13-v95" />
+  <meta name="app-version" content="2026.12.13-v96" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=95" />
-  <link rel="icon" href="favicon.ico?v=95" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=95" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=95" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=95" />
+    <link rel="manifest" href="manifest.json?v=96" />
+  <link rel="icon" href="favicon.ico?v=96" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=96" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=96" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=96" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=95" />
+  <link rel="stylesheet" href="styles.css?v=96" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -215,7 +215,38 @@
       }
     }
       table td, table th { vertical-align: middle; }
-  </style>
+  
+    /* v96 Dark Mode (keeps Report Cards, ID Cards & Print strictly crisp light) */
+    body.dark-mode { background-color: #0f172a !important; color: #f1f5f9 !important; }
+    body.dark-mode header,
+    body.dark-mode .bg-white { background-color: #1e293b !important; color: #f1f5f9 !important; border-color: #334155 !important; }
+    body.dark-mode .bg-slate-50,
+    body.dark-mode .bg-slate-100,
+    body.dark-mode .bg-indigo-50\/70,
+    body.dark-mode .bg-sky-50\/70 { background-color: #0f172a !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+    body.dark-mode .text-slate-900,
+    body.dark-mode .text-slate-800,
+    body.dark-mode .text-slate-700 { color: #f1f5f9 !important; }
+    body.dark-mode .text-slate-600,
+    body.dark-mode .text-slate-500 { color: #94a3b8 !important; }
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea { background-color: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
+    body.dark-mode table tbody tr:hover { background-color: #26354d !important; }
+    body.dark-mode .report-card-page,
+    body.dark-mode .report-card-page *,
+    body.dark-mode .id-card-unit,
+    body.dark-mode .id-card-unit *,
+    body.dark-mode .id-card-back-unit,
+    body.dark-mode .id-card-back-unit * { color: revert; }
+    body.dark-mode .report-card-page,
+    body.dark-mode .id-card-unit,
+    body.dark-mode .id-card-back-unit { background-color: #ffffff !important; color: #0f172a !important; }
+    .call-chip-v96 { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; background: #dcfce7; color: #166534; border: 1px solid #86efac; text-decoration: none; white-space: nowrap; }
+    .call-chip-v96:hover { background: #bbf7d0; }
+    .dup-badge-v96 { display: inline-block; margin-top: 2px; padding: 1px 5px; border-radius: 999px; font-size: 9px; font-weight: 800; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    @media print { body.dark-mode, body.dark-mode * { background-color: #ffffff !important; color: #000000 !important; } }
+</style>
   <style>
     /* v34 Report Card Design Studio Themes, Borders, Density & Watermark Opacity */
     .sheet-outer-frame[data-rc-theme="royal"] { border-color: #1e3a8a !important; box-shadow: inset 0 0 0 2px #3b82f6; }
@@ -393,10 +424,11 @@
           <i data-lucide="smartphone" class="w-4 h-4"></i>
           <span>Install</span>
         </button>
+        <button aria-label="Toggle Dark / Light Mode" id="btnToggleDarkMode" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Dark / Light Mode">◐</button>
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v95</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v96</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -626,6 +658,9 @@
             </button>
             <button aria-label="Promote Pass Students to Next Class for New Session" id="btnOpenPromoteModal" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Promote Pass Students to Next Class for New Session">
               <i data-lucide="arrow-up-circle" class="w-4 h-4"></i> Promote Class
+            </button>
+            <button aria-label="Live Photo Proof Sheet PNG for Principal Approval" id="btnOpenPhotoProofSheet" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="12 Students/Page Photo Proof Sheet PNG (Principal Approval)">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i> Photo Proof Sheet
             </button>
             <button aria-label="Assign Roll Numbers safely (New Admissions Only or Fresh A-Z)" id="btnOpenAutoRollModal" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Assign Roll Numbers safely (New Admissions Only or Fresh A-Z)">
               <i data-lucide="hash" class="w-4 h-4"></i> Auto Roll No.
@@ -980,11 +1015,25 @@
             <input id="idCardShowAllToggle" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
             <span>Show All Class ID Cards (A4 Batch Print)</span>
           </label>
+          <select id="idCardSideSelect" title="ID Card Side &amp; Duplex PDF Mode" class="px-2.5 py-1.5 text-xs sm:text-sm border border-indigo-200 rounded-lg bg-indigo-50/70 text-indigo-900 font-bold focus:outline-none">
+            <option value="front">Side: Front Only</option>
+            <option value="back">Side: Back Only</option>
+            <option value="both">Side: Front + Back (Duplex)</option>
+          </select>
+          <select id="idCardStyleSelect" title="ID Card Color / Header Style" class="px-2.5 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-lg bg-white text-slate-800 font-semibold focus:outline-none">
+            <option value="navy">Style: Classic Navy</option>
+            <option value="royal">Style: Royal Emerald</option>
+            <option value="gold">Style: Executive Gold</option>
+            <option value="crimson">Style: Crimson Crest</option>
+          </select>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <button id="btnIdCardPhoto" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="image" class="w-4 h-4"></i> Save ID Photo (PNG)
+          </button>
+          <button id="btnIdCardBatchZip" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Download all ID Cards as individual HD PNG files in 1 offline ZIP">
+            <i data-lucide="archive" class="w-4 h-4"></i> Batch PNG (.ZIP)
           </button>
           <button id="btnIdCardPdf" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="file-text" class="w-4 h-4"></i> Download PDF
@@ -3078,6 +3127,33 @@
   </div>
 
   <!-- MODAL: GLOBAL SMART SEARCH & QUICK COMMANDS (Ctrl+K) -->
+  <!-- Live Photo Proof Sheet PNG Modal (v96: 12 Students/Page Principal Approval) -->
+  <div id="modalPhotoProofSheet" class="no-print fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Live Photo Proof Sheet (Principal Approval)</h3>
+          <p class="text-[11px] text-slate-500">12 Students per A4 sheet — verify spelling, Roll, SR &amp; photos before printing.</p>
+        </div>
+        <button type="button" data-close-modal="modalPhotoProofSheet" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">✕</button>
+      </div>
+      <div class="px-4 py-2.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="btnProofPrev" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-bold hover:bg-slate-50">◀ Prev</button>
+          <span id="proofPageLabel" class="text-xs font-extrabold text-slate-700">Page 1 / 1</span>
+          <button id="btnProofNext" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-bold hover:bg-slate-50">Next ▶</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnProofDownloadPng" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">Download Sheet PNG</button>
+          <button id="btnProofShareWa" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">Share on WhatsApp</button>
+        </div>
+      </div>
+      <div class="p-3 bg-slate-900 overflow-auto flex-1 text-center">
+        <img id="proofSheetPreviewImg" alt="Photo Proof Sheet Preview" class="max-w-full h-auto mx-auto rounded-lg shadow-lg" />
+      </div>
+    </div>
+  </div>
+
   <div id="modalGlobalSearch" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-start justify-center pt-12 sm:pt-20 p-3" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[78vh] flex flex-col overflow-hidden">
       <div class="px-4 py-3 border-b border-slate-200 flex items-center gap-2.5 bg-slate-50">
@@ -3155,9 +3231,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=95', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=95', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=95', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=96', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=96', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=96', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -6114,21 +6190,47 @@
           return;
         }
 
-        tbody.innerHTML = rows.map((st) => `
+        const _srCounts = {}, _rollCounts = {};
+        (state.students || []).forEach((s) => {
+          const sk = String(s.sr || '').trim().toUpperCase();
+          const rk = String(s.roll || '').trim().toUpperCase();
+          if (sk) _srCounts[sk] = (_srCounts[sk] || 0) + 1;
+          if (rk) _rollCounts[rk] = (_rollCounts[rk] || 0) + 1;
+        });
+
+        tbody.innerHTML = rows.map((st) => {
+          const _sk = String(st.sr || '').trim().toUpperCase();
+          const _rk = String(st.roll || '').trim().toUpperCase();
+          const _dupSr = _sk && _srCounts[_sk] > 1;
+          const _dupRoll = _rk && _rollCounts[_rk] > 1;
+          const _mobDigits = String(st.mobile || '').replace(/\D/g, '');
+          const _telHref = _mobDigits.length === 10 ? `tel:+91${_mobDigits}` : (_mobDigits.length > 10 ? `tel:+${_mobDigits}` : '');
+          return `
           <tr class="hover:bg-slate-50/80 transition-colors">
             <td class="py-1.5 px-2 text-center">
               <button aria-label="Upload student photo" type="button" data-sd-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Upload student photo">
                 ${renderPhotoAvatar(st, 'w-9 h-9')}
               </button>
             </td>
-            <td class="py-1.5 px-1.5"><input type="text" data-sd-field="sr" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.sr || '')}" placeholder="SR" class="w-16 text-center px-1.5 py-1.5 text-xs font-medium border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
+            <td class="py-1.5 px-1.5 text-center">
+              <input type="text" data-sd-field="sr" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.sr || '')}" placeholder="SR" class="w-16 text-center px-1.5 py-1.5 text-xs font-medium border ${_dupSr ? 'border-rose-500 bg-rose-50' : 'border-slate-200 bg-white'} rounded-md focus:border-indigo-500 focus:outline-none" />
+              ${_dupSr ? '<div><span class="dup-badge-v96">Dup SR</span></div>' : ''}
+            </td>
             <td class="py-1.5 px-1.5"><input type="text" data-sd-field="nic" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.nic || '')}" placeholder="NIC Code" class="w-28 text-center px-1.5 py-1.5 text-xs font-mono font-semibold text-indigo-800 border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
-            <td class="py-1.5 px-1.5"><input type="text" data-sd-field="roll" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.roll)}" placeholder="Roll" class="w-16 text-center px-1.5 py-1.5 text-xs font-bold border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
+            <td class="py-1.5 px-1.5 text-center">
+              <input type="text" data-sd-field="roll" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.roll)}" placeholder="Roll" class="w-16 text-center px-1.5 py-1.5 text-xs font-bold border ${_dupRoll ? 'border-rose-500 bg-rose-50' : 'border-slate-200 bg-white'} rounded-md focus:border-indigo-500 focus:outline-none" />
+              ${_dupRoll ? '<div><span class="dup-badge-v96">Dup Roll</span></div>' : ''}
+            </td>
             <td class="py-1.5 px-1.5"><input type="text" data-sd-field="name" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.name)}" placeholder="Student Name" class="w-full px-2 py-1.5 text-xs sm:text-sm font-semibold border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
             <td class="py-1.5 px-1.5"><input type="text" data-sd-field="father" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.father || '')}" placeholder="Father's Name" class="w-full px-2 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
             <td class="py-1.5 px-1.5"><input type="text" data-sd-field="mother" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.mother || '')}" placeholder="Mother's Name" class="w-full px-2 py-1.5 text-xs sm:text-sm border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
             <td class="py-1.5 px-1.5"><input type="text" data-sd-field="dob" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.dob || '')}" placeholder="DD/MM/YYYY" class="w-full text-center px-2 py-1.5 text-xs border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
-            <td class="py-1.5 px-1.5"><input type="text" data-sd-field="mobile" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.mobile || '')}" placeholder="98290XXXXX" class="w-full text-center px-2 py-1.5 text-xs font-mono border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
+            <td class="py-1.5 px-1.5">
+              <div class="flex items-center gap-1">
+                <input type="text" data-sd-field="mobile" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.mobile || '')}" placeholder="98290XXXXX" class="w-full text-center px-1.5 py-1.5 text-xs font-mono border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" />
+                ${_telHref ? `<a href="${_telHref}" class="call-chip-v96" title="Call Parent">Call</a>` : ''}
+              </div>
+            </td>
             <td class="py-1.5 px-1.5"><input type="text" data-sd-field="address" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.address || '')}" placeholder="Village / City" class="w-full px-2 py-1.5 text-xs border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
             <td class="py-1.5 px-1.5"><input type="text" data-sd-field="attendance" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.attendance || '')}" placeholder="${savedMaxAtt ? `Present / ${escapeHtml(savedMaxAtt)}` : `328 / 352`}" class="w-full text-center px-2 py-1.5 text-xs border border-slate-200 rounded-md bg-white focus:border-indigo-500 focus:outline-none" /></td>
             <td class="py-1.5 px-1.5 text-center">
@@ -6148,7 +6250,7 @@
               </div>
             </td>
           </tr>
-        `).join('');
+        `; }).join('');
         if (window.lucide) lucide.createIcons();
       }
 
@@ -11868,11 +11970,21 @@
         const elName = document.getElementById('idSchoolNameScale'); if (elName) elName.value = String(curNamePct);
         const elNameLbl = document.getElementById('idSchoolScaleVal'); if (elNameLbl) elNameLbl.textContent = `${curNamePct}%`;
 
+        const _idSide = (idCfgUi.side === 'back' || idCfgUi.side === 'both') ? idCfgUi.side : 'front';
+        const _idStyle = idCfgUi.style || 'navy';
+        const elSideSel = document.getElementById('idCardSideSelect'); if (elSideSel) elSideSel.value = _idSide;
+        const elStyleSel = document.getElementById('idCardStyleSelect'); if (elStyleSel) elStyleSel.value = _idStyle;
+        const _renderCardPair = (st) => {
+          const fHtml = (_idSide === 'front' || _idSide === 'both') ? applyIdCardStyleTheme(buildSingleIdCardHtml(st), _idStyle) : '';
+          const bHtml = (_idSide === 'back' || _idSide === 'both') ? buildSingleIdCardBackHtml(st, _idStyle) : '';
+          return _idSide === 'both' ? `<div class="flex flex-wrap gap-4 justify-center items-start">${fHtml}${bHtml}</div>` : (fHtml || bHtml);
+        };
+
         if (showAllIdCards) {
           editor.classList.add('hidden');
           container.innerHTML = `
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 justify-items-center py-2">
-              ${computed.map((st) => buildSingleIdCardHtml(st)).join('')}
+            <div class="grid grid-cols-1 ${_idSide === 'both' ? 'xl:grid-cols-1' : 'md:grid-cols-2 xl:grid-cols-3'} gap-6 justify-items-center py-2">
+              ${computed.map((st) => _renderCardPair(st)).join('')}
             </div>
           `;
         } else {
@@ -11883,7 +11995,7 @@
           document.getElementById('idEdAddress').value = active.address || '';
           const iZoom = document.getElementById('idPhotoZoom'); if (iZoom) iZoom.value = String(Number(active.photoZoom) || 1);
           const iPos = document.getElementById('idPhotoPosY'); if (iPos) iPos.value = String((active.photoPosY !== undefined && active.photoPosY !== null && active.photoPosY !== '') ? Number(active.photoPosY) : 15);
-          container.innerHTML = `<div class="py-3 flex justify-center overflow-x-auto">${buildSingleIdCardHtml(active)}</div>`;
+          container.innerHTML = `<div class="py-3 flex justify-center overflow-x-auto">${_renderCardPair(active)}</div>`;
         }
         if (window.lucide) lucide.createIcons();
       }
@@ -12882,9 +12994,28 @@
         await ensureBrandAssetsLoaded();
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+        const idCfg = (state.config && state.config.idCardDesign) || {};
+        const side = (idCfg.side === 'back' || idCfg.side === 'both') ? idCfg.side : 'front';
+        const styleId = idCfg.style || 'navy';
+        const drawCrop = (x, y, w, h) => {
+          pdf.setDrawColor(148, 163, 184); pdf.setLineWidth(0.2);
+          const m = 2.5;
+          pdf.line(x - m, y, x - 0.5, y); pdf.line(x, y - m, x, y - 0.5);
+          pdf.line(x + w + 0.5, y, x + w + m, y); pdf.line(x + w, y - m, x + w, y - 0.5);
+          pdf.line(x - m, y + h, x - 0.5, y + h); pdf.line(x, y + h + 0.5, x, y + h + m);
+          pdf.line(x + w + 0.5, y + h, x + w + m, y + h); pdf.line(x + w, y + h + 0.5, x + w, y + h + m);
+        };
         if (studentsList.length === 1) {
           const cardW = 70, cardH = (528 / 420) * cardW;
-          await drawVectorIdCard(pdf, studentsList[0], (210 - cardW) / 2, 24, cardW, cardH);
+          if (side === 'front' || side === 'both') {
+            await drawVectorIdCard(pdf, studentsList[0], (210 - cardW) / 2, 24, cardW, cardH);
+            drawCrop((210 - cardW) / 2, 24, cardW, cardH);
+          }
+          if (side === 'back' || side === 'both') {
+            if (side === 'both') pdf.addPage();
+            drawVectorIdCardBack(pdf, studentsList[0], (210 - cardW) / 2, 24, cardW, cardH, styleId);
+            drawCrop((210 - cardW) / 2, 24, cardW, cardH);
+          }
           return pdf;
         }
         const cols = 2, rowsPerPage = 3, perPage = 6;
@@ -12892,16 +13023,31 @@
         const gapX = 18, gapY = 8;
         const marginX = (210 - (cols * cardW + (cols - 1) * gapX)) / 2;
         const marginY = (297 - (rowsPerPage * cardH + (rowsPerPage - 1) * gapY)) / 2;
-        for (let i = 0; i < studentsList.length; i++) {
-          if (typeof onProgress === 'function') onProgress(i + 1, studentsList.length);
-          const slot = i % perPage;
-          if (i > 0 && slot === 0) pdf.addPage();
-          const col = slot % cols;
-          const row = Math.floor(slot / cols);
-          const cx = marginX + col * (cardW + gapX);
-          const cy = marginY + row * (cardH + gapY);
-          await drawVectorIdCard(pdf, studentsList[i], cx, cy, cardW, cardH);
-          if (i % 6 === 5) await new Promise((r) => setTimeout(r, 4));
+        let firstPage = true;
+        for (let p = 0; p < studentsList.length; p += perPage) {
+          const chunk = studentsList.slice(p, p + perPage);
+          if (side === 'front' || side === 'both') {
+            if (!firstPage) pdf.addPage();
+            firstPage = false;
+            for (let i = 0; i < chunk.length; i++) {
+              if (typeof onProgress === 'function') onProgress(p + i + 1, studentsList.length);
+              const col = i % cols, row = Math.floor(i / cols);
+              const cx = marginX + col * (cardW + gapX), cy = marginY + row * (cardH + gapY);
+              await drawVectorIdCard(pdf, chunk[i], cx, cy, cardW, cardH);
+              drawCrop(cx, cy, cardW, cardH);
+            }
+          }
+          if (side === 'back' || side === 'both') {
+            if (!firstPage) pdf.addPage();
+            firstPage = false;
+            for (let i = 0; i < chunk.length; i++) {
+              const col = (cols - 1) - (i % cols), row = Math.floor(i / cols); // Mirrored for Duplex A4
+              const cx = marginX + col * (cardW + gapX), cy = marginY + row * (cardH + gapY);
+              drawVectorIdCardBack(pdf, chunk[i], cx, cy, cardW, cardH, styleId);
+              drawCrop(cx, cy, cardW, cardH);
+            }
+          }
+          await new Promise((r) => setTimeout(r, 4));
         }
         return pdf;
       }
@@ -18358,7 +18504,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.13-v95';
+      const APP_VERSION = '2026.12.13-v96';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -18794,6 +18940,7 @@
               <div class="text-[11px] text-slate-500">Roll: <b>${escapeHtml(st.roll || '—')}</b> · SR: <b>${escapeHtml(st.sr || '—')}</b> · Father: ${escapeHtml(st.father || '—')}</div>
             </div>
             <div class="flex items-center gap-1.5">
+              ${(() => { const d = String(st.mobile || '').replace(/\D/g, ''); const h = d.length === 10 ? 'tel:+91' + d : (d.length > 10 ? 'tel:+' + d : ''); return h ? `<a href="${h}" class="call-chip-v96" title="Call Parent">Call</a>` : ''; })()}
               <button type="button" data-gjump="reportcard" data-gcls="${escapeHtml(clsKey)}" data-gst="${escapeHtml(st.id)}" class="px-2 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold hover:bg-indigo-700">Report Card</button>
               <button type="button" data-gjump="idcard" data-gcls="${escapeHtml(clsKey)}" data-gst="${escapeHtml(st.id)}" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold hover:bg-emerald-700">ID Card</button>
               <button type="button" data-gjump="students" data-gcls="${escapeHtml(clsKey)}" data-gst="${escapeHtml(st.id)}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 text-[11px] font-bold hover:bg-slate-100">Open</button>
@@ -20430,7 +20577,350 @@
           setTimeout(() => { checkCloudForUpdatesSilent(); startCloudLiveStream(); }, 1200);
         }
       });
-    })();
+    
+      // ==================== v96 UPGRADES (DARK MODE, DUPLEX ID BACK + STYLES, PURE-JS ZIP, PHOTO PROOF SHEET) ====================
+      const __MEA_ID_STYLES = {
+        navy:    { pri: '#0b2c75', priRgb: [11, 44, 117], acc: '#1d4ed8', accRgb: [29, 78, 216] },
+        royal:   { pri: '#065f46', priRgb: [6, 95, 70],   acc: '#059669', accRgb: [5, 150, 105] },
+        gold:    { pri: '#78350f', priRgb: [120, 53, 15], acc: '#d97706', accRgb: [217, 119, 6] },
+        crimson: { pri: '#881337', priRgb: [136, 19, 55], acc: '#e11d48', accRgb: [225, 29, 72] }
+      };
+
+      function applyIdCardStyleTheme(cardHtml, styleId) {
+        const pal = __MEA_ID_STYLES[styleId] || __MEA_ID_STYLES.navy;
+        if (!styleId || styleId === 'navy') return cardHtml;
+        return String(cardHtml || '')
+          .replace(/#0b2c75/gi, pal.pri)
+          .replace(/#1d4ed8/gi, pal.acc);
+      }
+
+      function buildSingleIdCardBackHtml(st, styleId = 'navy') {
+        const pal = __MEA_ID_STYLES[styleId] || __MEA_ID_STYLES.navy;
+        const sch = String((state.config && state.config.schoolName) || 'MAYURAKSHI ENGLISH ACADEMY').toUpperCase();
+        const addr = String((state.config && state.config.address) || 'MALWARA (R), JALORE, RAJASTHAN').toUpperCase();
+        const ses = String((state.config && state.config.session) || '2026-27');
+        const qrData = buildIdCardQrPayload(st);
+        const qrSvg = isQrEnabledFor('id') ? __MEA_QR.toSvg(qrData.text, 108, '#0f172a', '#ffffff') : '';
+        return `
+          <div class="id-card-back-unit id-card-unit" data-side="back" style="width:420px;height:528px;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,0.14);display:flex;flex-direction:column;justify-content:space-between;font-family:system-ui,-apple-system,sans-serif;">
+            <div style="background:${pal.pri};color:#ffffff;padding:14px 16px;text-align:center;border-bottom:4px solid ${pal.acc};">
+              <div style="font-size:13px;font-weight:900;letter-spacing:0.8px;">IMPORTANT INSTRUCTIONS</div>
+              <div style="font-size:10px;font-weight:700;opacity:0.9;margin-top:2px;">SESSION ${escapeHtml(ses)} • STUDENT IDENTITY CARD (BACK)</div>
+            </div>
+            <div style="flex:1;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <ol style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.65;color:#1e293b;font-weight:600;">
+                <li>Student must carry this ID Card daily to school in uniform.</li>
+                <li>This card is strictly non-transferable and property of the school.</li>
+                <li>Loss or damage of this card must be reported to the school office immediately.</li>
+                <li>If found, please return to the school office address printed below.</li>
+              </ol>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;background:#f8fafc;border:1.2px solid #cbd5e1;border-radius:10px;padding:10px 12px;">
+                <div style="font-size:11.5px;line-height:1.55;color:#0f172a;">
+                  <div><strong style="color:${pal.pri};">Student:</strong> ${escapeHtml((st.name || '-').toUpperCase())}</div>
+                  <div><strong style="color:${pal.pri};">Class / SR:</strong> ${escapeHtml((state.config.className || '').toUpperCase())} | SR ${escapeHtml(st.sr || '-')}</div>
+                  <div><strong style="color:${pal.pri};">Parent Mob:</strong> ${escapeHtml(st.mobile || '-')}</div>
+                  <div><strong style="color:${pal.pri};">Verify Code:</strong> <span style="font-family:monospace;font-weight:800;">${escapeHtml(qrData.code)}</span></div>
+                </div>
+                ${qrSvg ? `<div style="background:#ffffff;padding:4px;border:1px solid #cbd5e1;border-radius:6px;text-align:center;flex-shrink:0;">${qrSvg}<div style="font-size:8px;font-weight:900;color:${pal.pri};margin-top:2px;">SCAN TO VERIFY</div></div>` : ''}
+              </div>
+              <div style="text-align:right;padding-top:6px;">
+                <div style="display:inline-block;border-top:1.5px solid #475569;padding-top:3px;font-size:11px;font-weight:800;color:#334155;min-width:120px;text-align:center;">PRINCIPAL / ISSUING AUTHORITY</div>
+              </div>
+            </div>
+            <div style="background:${pal.pri};color:#ffffff;padding:11px 14px;text-align:center;">
+              <div style="font-size:12.5px;font-weight:900;letter-spacing:0.4px;">${escapeHtml(sch)}</div>
+              <div style="font-size:10px;font-weight:600;opacity:0.92;margin-top:2px;">${escapeHtml(addr)}</div>
+            </div>
+          </div>`;
+      }
+
+      function drawVectorIdCardBack(pdf, st, x, y, w, h, styleId = 'navy') {
+        const pal = __MEA_ID_STYLES[styleId] || __MEA_ID_STYLES.navy;
+        const sch = sanitizePdfLatin(String((state.config && state.config.schoolName) || 'MAYURAKSHI ENGLISH ACADEMY').toUpperCase());
+        const addr = sanitizePdfLatin(String((state.config && state.config.address) || 'MALWARA (R), JALORE, RAJASTHAN').toUpperCase());
+        const ses = sanitizePdfLatin(String((state.config && state.config.session) || '2026-27'));
+        pdf.setFillColor(255, 255, 255);
+        pdf.rect(x, y, w, h, 'F');
+        // Header
+        pdf.setFillColor(pal.priRgb[0], pal.priRgb[1], pal.priRgb[2]);
+        pdf.rect(x, y, w, 12, 'F');
+        pdf.setFillColor(pal.accRgb[0], pal.accRgb[1], pal.accRgb[2]);
+        pdf.rect(x, y + 12, w, 1.4, 'F');
+        pdf.setTextColor(255, 255, 255);
+        pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.2);
+        pdf.text('IMPORTANT INSTRUCTIONS', x + w / 2, y + 6.2, { align: 'center' });
+        pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.0);
+        pdf.text(`SESSION ${ses}  |  STUDENT ID CARD (BACK)`, x + w / 2, y + 10.2, { align: 'center' });
+        // Rules
+        pdf.setTextColor(30, 41, 59);
+        pdf.setFont('helvetica', 'normal'); pdf.setFontSize(6.6);
+        const rules = [
+          '1. Carry this ID Card daily to school in uniform.',
+          '2. Non-transferable and property of the school.',
+          '3. Report loss/damage immediately to school office.',
+          '4. If found, please return to the school address below.'
+        ];
+        let ry = y + 19;
+        rules.forEach((line) => {
+          const wrapped = pdf.splitTextToSize(line, w - 8);
+          pdf.text(wrapped, x + 4, ry);
+          ry += wrapped.length * 3.6 + 1.4;
+        });
+        // Verification Box + Vector QR
+        const bx = x + 3.5, by = y + 46, bw = w - 7, bh = 23;
+        pdf.setFillColor(248, 250, 252); pdf.setDrawColor(203, 213, 225); pdf.setLineWidth(0.3);
+        pdf.roundedRect(bx, by, bw, bh, 1.5, 1.5, 'FD');
+        const qrData = buildIdCardQrPayload(st);
+        pdf.setTextColor(15, 23, 42); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(6.4);
+        pdf.text(sanitizePdfLatin(String(st.name || '-').toUpperCase()).slice(0, 22), bx + 2.5, by + 5.5);
+        pdf.setFont('helvetica', 'normal'); pdf.setFontSize(5.9);
+        pdf.text(`Class: ${sanitizePdfLatin(String(state.config.className || '').toUpperCase())} | SR: ${sanitizePdfLatin(st.sr || '-')}`, bx + 2.5, by + 10.2);
+        pdf.text(`Mobile: ${sanitizePdfLatin(st.mobile || '-')}`, bx + 2.5, by + 14.5);
+        pdf.setFont('helvetica', 'bold'); pdf.setTextColor(pal.priRgb[0], pal.priRgb[1], pal.priRgb[2]);
+        pdf.text(`ID: ${qrData.code}`, bx + 2.5, by + 19.2);
+        if (isQrEnabledFor('id')) {
+          const qsz = 18.5;
+          __MEA_QR.drawToPdf(pdf, qrData.text, bx + bw - qsz - 2, by + 2.2, qsz, [15, 23, 42]);
+        }
+        // Signature line
+        pdf.setDrawColor(100, 116, 139); pdf.setLineWidth(0.3);
+        pdf.line(x + w - 28, y + h - 14.5, x + w - 4, y + h - 14.5);
+        pdf.setTextColor(71, 85, 105); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(5.5);
+        pdf.text('PRINCIPAL SIGN', x + w - 16, y + h - 11.5, { align: 'center' });
+        // Footer
+        pdf.setFillColor(pal.priRgb[0], pal.priRgb[1], pal.priRgb[2]);
+        pdf.rect(x, y + h - 9.5, w, 9.5, 'F');
+        pdf.setTextColor(255, 255, 255); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(6.6);
+        pdf.text(sch.slice(0, 36), x + w / 2, y + h - 5.2, { align: 'center' });
+        pdf.setFont('helvetica', 'normal'); pdf.setFontSize(5.4);
+        pdf.text(addr.slice(0, 46), x + w / 2, y + h - 1.8, { align: 'center' });
+        // Outer Border
+        pdf.setDrawColor(148, 163, 184); pdf.setLineWidth(0.3);
+        pdf.rect(x, y, w, h, 'S');
+      }
+
+      // Pure-JS Zero-Dependency ZIP Writer (CRC32 + STORE)
+      const __MEA_ZIP = (() => {
+        const crcTable = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          crcTable[i] = c >>> 0;
+        }
+        const crc32 = (bytes) => {
+          let c = 0xffffffff;
+          for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+          return (c ^ 0xffffffff) >>> 0;
+        };
+        function build(files) {
+          const enc = new TextEncoder();
+          const localParts = [], centralParts = [];
+          let offset = 0;
+          const now = new Date();
+          const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+          const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+          for (const f of files) {
+            const nameBytes = enc.encode(f.name);
+            const data = f.data instanceof Uint8Array ? f.data : new Uint8Array(f.data);
+            const crc = crc32(data);
+            const lhdr = new Uint8Array(30 + nameBytes.length);
+            const lv = new DataView(lhdr.buffer);
+            lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+            lv.setUint16(8, 0, true); lv.setUint16(10, dosTime, true); lv.setUint16(12, dosDate, true);
+            lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+            lv.setUint16(26, nameBytes.length, true); lv.setUint16(28, 0, true);
+            lhdr.set(nameBytes, 30);
+            localParts.push(lhdr, data);
+            const chdr = new Uint8Array(46 + nameBytes.length);
+            const cv = new DataView(chdr.buffer);
+            cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+            cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true); cv.setUint16(12, dosTime, true);
+            cv.setUint16(14, dosDate, true); cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true);
+            cv.setUint32(24, data.length, true); cv.setUint16(28, nameBytes.length, true);
+            cv.setUint32(42, offset, true);
+            chdr.set(nameBytes, 46);
+            centralParts.push(chdr);
+            offset += lhdr.length + data.length;
+          }
+          let centralSize = 0;
+          for (const p of centralParts) centralSize += p.length;
+          const eocd = new Uint8Array(22);
+          const ev = new DataView(eocd.buffer);
+          ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+          ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true);
+          return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+        }
+        return { build };
+      })();
+
+      // Wire ID Card Side & Style Selectors
+      document.getElementById('idCardSideSelect')?.addEventListener('change', (e) => {
+        if (!state.config.idCardDesign) state.config.idCardDesign = {};
+        state.config.idCardDesign.side = e.target.value;
+        saveState();
+        renderIdCardsTab(computeAllResults());
+      });
+      document.getElementById('idCardStyleSelect')?.addEventListener('change', (e) => {
+        if (!state.config.idCardDesign) state.config.idCardDesign = {};
+        state.config.idCardDesign.style = e.target.value;
+        saveState();
+        renderIdCardsTab(computeAllResults());
+      });
+
+      // Wire Batch HD PNG (.ZIP) Export
+      document.getElementById('btnIdCardBatchZip')?.addEventListener('click', async () => {
+        const computed = computeAllResults();
+        if (!computed.length) { showToast('No ID cards available.', 'error'); return; }
+        const idCfg = (state.config && state.config.idCardDesign) || {};
+        const side = (idCfg.side === 'back' || idCfg.side === 'both') ? idCfg.side : 'front';
+        const styleId = idCfg.style || 'navy';
+        const active = computed.find((s) => s.id === selectedIdCardStudentId) || computed[0];
+        const targets = showAllIdCards ? computed : [active];
+        showToast(`Preparing ${targets.length} HD ID Card PNG(s) for ZIP...`, 'info');
+        const files = [];
+        const clsSafe = String(state.config.className || 'Class').replace(/[^a-z0-9]+/gi, '_');
+        const toBytes = (dUrl) => { const b = atob(dUrl.split(',')[1]); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
+        const renderOffscreen = async (cardHtml) => {
+          const host = document.createElement('div');
+          host.style.cssText = 'position:fixed;left:-9999px;top:0;z-index:-1;';
+          host.innerHTML = cardHtml;
+          document.body.appendChild(host);
+          try { return await captureIdCardCanvas(host.firstElementChild); } finally { host.remove(); }
+        };
+        for (let i = 0; i < targets.length; i++) {
+          const st = targets[i];
+          const base = `${clsSafe}_${String(st.roll || i + 1).replace(/[^a-z0-9]+/gi, '')}_${String(st.name || 'Student').replace(/[^a-z0-9]+/gi, '_')}`;
+          if (side === 'front' || side === 'both') {
+            const cv = await renderOffscreen(applyIdCardStyleTheme(buildSingleIdCardHtml(st), styleId));
+            if (cv) { files.push({ name: `${base}_Front.png`, data: toBytes(cv.toDataURL('image/png')) }); cv.width = 0; cv.height = 0; }
+          }
+          if (side === 'back' || side === 'both') {
+            const cv = await renderOffscreen(buildSingleIdCardBackHtml(st, styleId));
+            if (cv) { files.push({ name: `${base}_Back.png`, data: toBytes(cv.toDataURL('image/png')) }); cv.width = 0; cv.height = 0; }
+          }
+        }
+        if (!files.length) { showToast('Could not render PNGs.', 'error'); return; }
+        const blob = __MEA_ZIP.build(files);
+        const a = document.createElement('a');
+        const u = URL.createObjectURL(blob);
+        a.href = u; a.download = `${getSafeFileBase('ID_Cards_PNGs')}.zip`;
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { a.remove(); URL.revokeObjectURL(u); }, 1000);
+        showToast(`Downloaded ${files.length} HD ID Card PNG(s) in ZIP!`);
+      });
+
+      // Live Photo Proof Sheet PNG (12 Students/Page Principal Approval)
+      let _v96ProofPage = 0, _v96ProofDataUrl = '';
+      async function renderPhotoProofSheetPage(pageIdx = 0) {
+        const list = computeAllResults();
+        if (!list.length) { showToast('No students in active class.', 'error'); return false; }
+        const perPage = 12;
+        const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+        _v96ProofPage = Math.max(0, Math.min(pageIdx, totalPages - 1));
+        const lbl = document.getElementById('proofPageLabel');
+        if (lbl) lbl.textContent = `Page ${_v96ProofPage + 1} / ${totalPages}`;
+        const prevBtn = document.getElementById('btnProofPrev'); if (prevBtn) prevBtn.disabled = _v96ProofPage === 0;
+        const nextBtn = document.getElementById('btnProofNext'); if (nextBtn) nextBtn.disabled = _v96ProofPage >= totalPages - 1;
+
+        const W = 1240, H = 1754;
+        const cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#0b2c75'; ctx.fillRect(0, 0, W, 118);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px system-ui, Arial, sans-serif';
+        ctx.fillText(String((state.config && state.config.schoolName) || 'MAYURAKSHI ENGLISH ACADEMY').toUpperCase().slice(0, 46), 36, 56);
+        ctx.fillStyle = '#e0f2fe'; ctx.font = '600 22px system-ui, Arial, sans-serif';
+        ctx.fillText(`PHOTO PROOF SHEET  •  CLASS ${String(state.config.className || '').toUpperCase()}  •  SESSION ${state.config.session || ''}  •  PAGE ${_v96ProofPage + 1}/${totalPages}`, 36, 94);
+
+        const loadIm = (src) => new Promise((res) => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+        const chunk = list.slice(_v96ProofPage * perPage, (_v96ProofPage + 1) * perPage);
+        const cols = 3, cardW = 376, cardH = 368, gapX = 20, gapY = 22, startX = 36, startY = 146;
+        for (let i = 0; i < chunk.length; i++) {
+          const st = chunk[i];
+          const x = startX + (i % cols) * (cardW + gapX), y = startY + Math.floor(i / cols) * (cardH + gapY);
+          ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+          ctx.fillRect(x, y, cardW, cardH); ctx.strokeRect(x, y, cardW, cardH);
+          const px = x + 16, py = y + 16, pw = 144, ph = 176;
+          ctx.fillStyle = '#e2e8f0'; ctx.fillRect(px, py, pw, ph);
+          const phSrc = st.photo ? safePhotoSrc(st.photo) : '';
+          const im = await loadIm(phSrc);
+          if (im) {
+            const sc = Math.max(pw / im.width, ph / im.height);
+            const sw = pw / sc, sh = ph / sc;
+            const sx = (im.width - sw) * ((Number(st.photoPosX) || 50) / 100);
+            const sy = (im.height - sh) * ((st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '' ? Number(st.photoPosY) : 15) / 100);
+            ctx.drawImage(im, Math.max(0, sx), Math.max(0, sy), Math.min(im.width, sw), Math.min(im.height, sh), px, py, pw, ph);
+          } else {
+            ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 18px system-ui, Arial, sans-serif';
+            ctx.fillText('NO PHOTO', px + 26, py + 94);
+          }
+          ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(px, py, pw, ph);
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px system-ui, Arial, sans-serif';
+          ctx.fillText(`Roll: ${st.roll || '-'}`, x + 174, y + 44);
+          ctx.fillStyle = '#334155'; ctx.font = '600 17px system-ui, Arial, sans-serif';
+          ctx.fillText(`SR: ${st.sr || '-'}`, x + 174, y + 76);
+          ctx.fillText(`DOB: ${st.dob || '-'}`, x + 174, y + 108);
+          ctx.fillText(`NIC: ${String(st.nic || '-').slice(0, 12)}`, x + 174, y + 140);
+          ctx.fillStyle = im ? '#16a34a' : '#dc2626'; ctx.font = 'bold 16px system-ui, Arial, sans-serif';
+          ctx.fillText(im ? 'PHOTO OK' : 'NO PHOTO', x + 174, y + 178);
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 21px system-ui, Arial, sans-serif';
+          ctx.fillText(String(st.name || '-').toUpperCase().slice(0, 26), x + 16, y + 226);
+          ctx.fillStyle = '#475569'; ctx.font = '18px system-ui, Arial, sans-serif';
+          ctx.fillText(`F: ${String(st.father || '-').toUpperCase().slice(0, 28)}`, x + 16, y + 258);
+          ctx.fillText(`M: ${String(st.mother || '-').toUpperCase().slice(0, 28)}`, x + 16, y + 286);
+          ctx.fillText(`Mob: ${st.mobile || '-'}`, x + 16, y + 314);
+          ctx.fillStyle = '#64748b'; ctx.font = '15px system-ui, Arial, sans-serif';
+          ctx.fillText(String(st.address || '').toUpperCase().slice(0, 36), x + 16, y + 344);
+        }
+        ctx.fillStyle = '#64748b'; ctx.font = '16px system-ui, Arial, sans-serif';
+        ctx.fillText('Verify all names, spellings, roll numbers, SR & photos before printing Report Cards / ID Cards.', 36, H - 24);
+        _v96ProofDataUrl = cv.toDataURL('image/png');
+        const imgEl = document.getElementById('proofSheetPreviewImg');
+        if (imgEl) imgEl.src = _v96ProofDataUrl;
+        return true;
+      }
+
+      document.getElementById('btnOpenPhotoProofSheet')?.addEventListener('click', async () => {
+        if (await renderPhotoProofSheetPage(0)) openModal('modalPhotoProofSheet');
+      });
+      document.getElementById('btnProofPrev')?.addEventListener('click', () => renderPhotoProofSheetPage(_v96ProofPage - 1));
+      document.getElementById('btnProofNext')?.addEventListener('click', () => renderPhotoProofSheetPage(_v96ProofPage + 1));
+      document.getElementById('btnProofDownloadPng')?.addEventListener('click', () => {
+        if (!_v96ProofDataUrl) return;
+        const a = document.createElement('a');
+        a.href = _v96ProofDataUrl;
+        a.download = `${getSafeFileBase('Photo_Proof_Sheet')}_P${_v96ProofPage + 1}.png`;
+        document.body.appendChild(a); a.click(); a.remove();
+        showToast('Photo Proof Sheet PNG downloaded!');
+      });
+      document.getElementById('btnProofShareWa')?.addEventListener('click', async () => {
+        if (!_v96ProofDataUrl) return;
+        const fname = `${getSafeFileBase('Photo_Proof_Sheet')}_P${_v96ProofPage + 1}.png`;
+        try {
+          const blob = await (await fetch(_v96ProofDataUrl)).blob();
+          const file = new File([blob], fname, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: `Photo Proof Sheet — ${state.config.className}`, text: `Please verify student spellings & photos for Class ${state.config.className} (Page ${_v96ProofPage + 1}).` });
+            return;
+          }
+        } catch (_) {}
+        const a = document.createElement('a'); a.href = _v96ProofDataUrl; a.download = fname;
+        document.body.appendChild(a); a.click(); a.remove();
+        showToast('Sheet PNG saved — attach it in WhatsApp to share!');
+      });
+
+      // Dark / Light Mode Toggle (v96)
+      function applyDarkModeV96(on) {
+        document.body.classList.toggle('dark-mode', !!on);
+        try { localStorage.setItem('mea_dark_mode_v96', on ? '1' : '0'); } catch (_) {}
+      }
+      try { if (localStorage.getItem('mea_dark_mode_v96') === '1') applyDarkModeV96(true); } catch (_) {}
+      document.getElementById('btnToggleDarkMode')?.addEventListener('click', () => {
+        applyDarkModeV96(!document.body.classList.contains('dark-mode'));
+      });
+
+})();
   </script>
 </body>
 </html>
