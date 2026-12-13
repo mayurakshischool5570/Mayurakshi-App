@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.13-v90" />
+  <meta name="app-version" content="2026.12.13-v91" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=90" />
-  <link rel="icon" href="favicon.ico?v=90" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=90" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=90" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=90" />
+    <link rel="manifest" href="manifest.json?v=91" />
+  <link rel="icon" href="favicon.ico?v=91" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=91" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=91" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=91" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=90" />
+  <link rel="stylesheet" href="styles.css?v=91" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -395,7 +396,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v90</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v91</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -2535,6 +2536,15 @@
           📇 Contacts (.vcf)
         </button>
       </div>
+      <div id="parentWaQueueBar" class="px-4 py-2 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span id="parentWaProgressBadge" class="px-2.5 py-1 rounded-full bg-white border border-emerald-200 text-emerald-900 font-bold">Sent: 0 / 0</span>
+          <button id="btnParentWaResetQueue" type="button" class="px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold transition" title="Reset sent checkmarks for this class &amp; template">↺ Reset</button>
+        </div>
+        <button id="btnParentWaSendNext" type="button" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm transition flex items-center gap-1.5">
+          <span>⚡ Send Next Pending</span>
+        </button>
+      </div>
       <div class="flex-1 overflow-y-auto p-3 sm:p-4">
         <div class="overflow-x-auto">
           <table class="w-full text-xs sm:text-sm border-collapse">
@@ -3134,9 +3144,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=90', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=90', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=90', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=91', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=91', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=91', window.location.href).href;
       (async function hydrateStaticBrandAssets() {
         try {
           const res = await fetch(SCHOOL_LOGO_SRC);
@@ -14578,7 +14588,7 @@
           const metaPatchRes = await fbFetch(`${base}/meta.json`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ updatedAt: { '.sv': 'timestamp' }, updatedBy: CLOUD_DEVICE_ID })
+            body: JSON.stringify({ updatedAt: { '.sv': 'timestamp' }, updatedBy: CLOUD_DEVICE_ID, rev: Date.now() })
           });
           let serverMetaTs = syncedNow();
           if (metaPatchRes && metaPatchRes.ok) {
@@ -14712,11 +14722,15 @@
           const changedSafeKeys = (silent && metaTsMap && seenKeysCount > 0)
             ? Object.keys(metaTsMap).filter((sk) => (Number(metaTsMap[sk]) || 0) > (Number(_lastSeenClassTimestamps[sk]) || 0))
             : [];
+          const skipClassesPull = Boolean(silent && metaTsMap && seenKeysCount > 0 && changedSafeKeys.length === 0);
           const useDeltaPull = Boolean(silent && changedSafeKeys.length > 0 && changedSafeKeys.length <= 4);
 
           const cfgPromise = fbFetch(`${base}/config.json`);
           let remoteClasses = null;
-          if (useDeltaPull) {
+          if (skipClassesPull) {
+            var _cfgRes = await cfgPromise;
+            remoteClasses = {};
+          } else if (useDeltaPull) {
             const [cfgRes, ...deltaResList] = await Promise.all([
               cfgPromise,
               ...changedSafeKeys.map((sk) => fbFetch(`${base}/classes/${sk}.json`).then((r) => (r.ok ? r.json().catch(() => null) : null)).catch(() => null))
@@ -14731,6 +14745,7 @@
             var _cfgRes = cfgRes;
             remoteClasses = clsRes.ok ? await clsRes.json() : null;
           }
+          if (meta && meta.rev) _lastSeenMetaRev = Number(meta.rev) || _lastSeenMetaRev;
           const remoteCfg = _cfgRes && _cfgRes.ok ? await _cfgRes.json() : null;
 
           if (remoteCfg && typeof remoteCfg === 'object') {
@@ -14811,6 +14826,7 @@
         }
       }
 
+      let _lastSeenMetaRev = 0;
       async function checkCloudForUpdatesSilent() {
         const cfg = getCloudConfig();
         if (!cfg.connected || !cfg.auto || cloudSyncBusy) return;
@@ -14819,6 +14835,11 @@
           if (!res.ok) return;
           const meta = await res.json();
           if (!meta) return;
+          const remoteRev = Number(meta.rev) || 0;
+          if (remoteRev && remoteRev === _lastSeenMetaRev && meta.updatedAt <= cloudLastSyncedTs) {
+            if (Object.keys(readDirtyClassesMap()).length > 0 && navigator.onLine) scheduleCloudAutoPush(null);
+            return;
+          }
           let classChanged = false;
           if (meta.classTimestamps && typeof meta.classTimestamps === 'object') {
             for (const sk of Object.keys(meta.classTimestamps)) {
@@ -15080,9 +15101,64 @@
 
       // ==================== 5. PRIVATE SCHOOL PIN LOCK (ADMIN & STAFF) ====================
       const PIN_SESSION_KEY = 'mayurakshi_unlocked_role_v1';
+      const PIN_SESSION_PROOF_KEY = 'mayurakshi_unlocked_proof_v1';
+      const PIN_LAST_ACTIVE_KEY = 'mayurakshi_pin_last_active_v1';
+      const PIN_NONCE_KEY = 'mayurakshi_pin_tab_nonce_v1';
+      const PIN_INACTIVITY_MS = 30 * 60 * 1000; // 30 minutes auto-lock
+      let _pinWasUnlockedInTab = false;
+
+      function getPinTabNonce() {
+        try {
+          let n = sessionStorage.getItem(PIN_NONCE_KEY);
+          if (!n) {
+            const arr = new Uint8Array(12);
+            if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(arr);
+            else for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+            n = Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
+            sessionStorage.setItem(PIN_NONCE_KEY, n);
+          }
+          return n;
+        } catch (e) { return 'fallback_nonce'; }
+      }
+
+      function computePinSessionProof(role) {
+        const cfg = (typeof state !== 'undefined' && state && state.config) ? state.config : {};
+        const fp = String(cfg.adminPinHash || cfg.adminPin || '').slice(0, 18) + '|' + String(cfg.staffPinHash || cfg.staffPin || '').slice(0, 12);
+        return hashPinSync(String(role || '') + '|' + getPinTabNonce() + '|' + fp);
+      }
+
+      function touchPinActivity(force) {
+        try {
+          if (!sessionStorage.getItem(PIN_SESSION_KEY)) return;
+          const now = Date.now();
+          const prev = Number(sessionStorage.getItem(PIN_LAST_ACTIVE_KEY) || 0);
+          if (force || (now - prev) > 15000) {
+            sessionStorage.setItem(PIN_LAST_ACTIVE_KEY, String(now));
+          }
+        } catch (e) {}
+      }
 
       function getUnlockedRole() {
-        try { return sessionStorage.getItem(PIN_SESSION_KEY) || ''; } catch (e) { return ''; }
+        try {
+          const role = sessionStorage.getItem(PIN_SESSION_KEY) || '';
+          if (role !== 'admin' && role !== 'staff') return '';
+          const proof = sessionStorage.getItem(PIN_SESSION_PROOF_KEY) || '';
+          const expected = computePinSessionProof(role);
+          if (!proof || proof !== expected) {
+            sessionStorage.removeItem(PIN_SESSION_KEY);
+            sessionStorage.removeItem(PIN_SESSION_PROOF_KEY);
+            sessionStorage.removeItem(PIN_LAST_ACTIVE_KEY);
+            return '';
+          }
+          const lastAct = Number(sessionStorage.getItem(PIN_LAST_ACTIVE_KEY) || 0);
+          if (lastAct > 0 && (Date.now() - lastAct) > PIN_INACTIVITY_MS) {
+            sessionStorage.removeItem(PIN_SESSION_KEY);
+            sessionStorage.removeItem(PIN_SESSION_PROOF_KEY);
+            sessionStorage.removeItem(PIN_LAST_ACTIVE_KEY);
+            return '';
+          }
+          return role;
+        } catch (e) { return ''; }
       }
 
       function requireAdminAccess(actionLabel) {
@@ -15094,10 +15170,42 @@
 
       function setUnlockedRole(role) {
         try {
-          if (role) sessionStorage.setItem(PIN_SESSION_KEY, role);
-          else sessionStorage.removeItem(PIN_SESSION_KEY);
+          if (role === 'admin' || role === 'staff') {
+            sessionStorage.setItem(PIN_SESSION_KEY, role);
+            sessionStorage.setItem(PIN_SESSION_PROOF_KEY, computePinSessionProof(role));
+            sessionStorage.setItem(PIN_LAST_ACTIVE_KEY, String(Date.now()));
+            _pinWasUnlockedInTab = true;
+          } else {
+            sessionStorage.removeItem(PIN_SESSION_KEY);
+            sessionStorage.removeItem(PIN_SESSION_PROOF_KEY);
+            sessionStorage.removeItem(PIN_LAST_ACTIVE_KEY);
+            _pinWasUnlockedInTab = false;
+          }
         } catch (e) {}
       }
+
+      function checkPinInactivityAutoLock() {
+        const pinActive = Boolean(typeof state !== 'undefined' && state && state.config && state.config.pinEnabled && (state.config.adminPin || state.config.adminPinHash));
+        if (!pinActive) return;
+        try {
+          const rawRole = sessionStorage.getItem(PIN_SESSION_KEY);
+          if (!rawRole) return;
+          const lastAct = Number(sessionStorage.getItem(PIN_LAST_ACTIVE_KEY) || 0);
+          if (lastAct > 0 && (Date.now() - lastAct) > PIN_INACTIVITY_MS) {
+            setUnlockedRole('');
+            applyPinLockUI();
+            if (typeof showToast === 'function') showToast('30 min inactivity — App auto-locked for security.', 'info');
+          }
+        } catch (e) {}
+      }
+
+      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach((evName) => {
+        window.addEventListener(evName, () => touchPinActivity(false), { passive: true });
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkPinInactivityAutoLock();
+      });
+      setInterval(checkPinInactivityAutoLock, 30000);
 
       function applyPinLockUI() {
         const lockBtn = document.getElementById('btnLockAppNow');
@@ -15412,6 +15520,10 @@
 
       function buildParentSingleWaMessage(st) {
         const tpl = document.getElementById('parentWaTemplateSelect')?.value || 'result_en';
+        const _rankTxt = (st.status === 'Pass' && st.rank && st.rank !== '—') ? ` | Rank: *#${st.rank}*` : '';
+        const _attVal = String(st.attendance || '').trim();
+        const _attLineEn = _attVal ? `📅 Attendance: *${_attVal}*` : '';
+        const _attLineHi = _attVal ? `📅 उपस्थिति (Attendance): *${_attVal}*` : '';
         if (tpl === 'result_hi') {
           return [
             `🎓 *${state.config.schoolName}*`,
@@ -15422,7 +15534,8 @@
             ...state.subjects.map((sb) => `• ${sb.name}: *${st.subResults[sb.id].grandTotal}/${getPattern().subjectMax || 200}* (${st.subResults[sb.id].grade})`),
             `------------------------`,
             `📊 कुल अंक: *${st.total} / ${st.grandMax}* (${st.pct.toFixed(2)}%)`,
-            `🏅 ग्रेड: *${st.grade}* | परिणाम: *${st.status}*`,
+            `🏅 ग्रेड: *${st.grade}* | परिणाम: *${st.status}*${_rankTxt}`,
+            ...(_attLineHi ? [_attLineHi] : []),
             `✨ उज्ज्वल भविष्य की शुभकामनाएँ!`
           ].join('\n');
         }
@@ -15465,23 +15578,73 @@
           ...state.subjects.map((sb) => `• ${sb.name}: *${st.subResults[sb.id].grandTotal}/${getPattern().subjectMax || 200}* (${st.subResults[sb.id].grade})`),
           `------------------------`,
           `📊 Total: *${st.total} / ${st.grandMax}* (${st.pct.toFixed(2)}%)`,
-          `🏅 Grade: *${st.grade}* | Result: *${st.status}*`,
+          `🏅 Grade: *${st.grade}* | Result: *${st.status}*${_rankTxt}`,
+          ...(_attLineEn ? [_attLineEn] : []),
           `✨ Heartiest Congratulations!`
         ].join('\n');
       }
 
+      const WA_SENT_TRACK_KEY = 'mayurakshi_wa_sent_v1';
+      function getWaSentBucketKey() {
+        const tpl = document.getElementById('parentWaTemplateSelect')?.value || 'result_en';
+        return `${state.config.session || 's'}|${state.config.className || 'c'}|${tpl}`;
+      }
+      function readWaSentSet() {
+        try {
+          const all = JSON.parse(localStorage.getItem(WA_SENT_TRACK_KEY) || '{}');
+          const arr = all[getWaSentBucketKey()];
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) { return new Set(); }
+      }
+      function writeWaSentSet(setObj) {
+        try {
+          const all = JSON.parse(localStorage.getItem(WA_SENT_TRACK_KEY) || '{}');
+          all[getWaSentBucketKey()] = Array.from(setObj);
+          localStorage.setItem(WA_SENT_TRACK_KEY, JSON.stringify(all));
+        } catch (e) {}
+      }
+      function markWaStudentSent(stId, isSent) {
+        const s = readWaSentSet();
+        if (isSent) s.add(stId);
+        else s.delete(stId);
+        writeWaSentSet(s);
+      }
+
       function renderParentWaListModal() {
         const computed = computeAllResults().sort((a, b) => String(a.roll).localeCompare(String(b.roll), undefined, { numeric: true }));
+        const sentSet = readWaSentSet();
         const sub = document.getElementById('parentWaSub');
-        if (sub) sub.textContent = `Class ${state.config.className} · ${computed.length} student(s) — tap Send to open parent's WhatsApp directly!`;
+        if (sub) sub.textContent = `Class ${state.config.className} · ${computed.length} student(s) — tap Send Next for guided WhatsApp dispatch!`;
+        const sentCount = computed.filter((st) => sentSet.has(st.id)).length;
+        const badge = document.getElementById('parentWaProgressBadge');
+        if (badge) badge.textContent = `Sent: ${sentCount} / ${computed.length}`;
+        const nextPending = computed.find((st) => !sentSet.has(st.id) && cleanIndianPhoneForWa(st.mobile))
+          || computed.find((st) => !sentSet.has(st.id));
+        const nextBtn = document.getElementById('btnParentWaSendNext');
+        if (nextBtn) {
+          if (nextPending) {
+            nextBtn.disabled = false;
+            nextBtn.dataset.nextStId = nextPending.id;
+            const shortName = String(nextPending.name || '').slice(0, 18);
+            nextBtn.innerHTML = `<span>⚡ Send Next (Roll ${escapeHtml(nextPending.roll)} · ${escapeHtml(shortName)})</span>`;
+          } else {
+            nextBtn.disabled = true;
+            delete nextBtn.dataset.nextStId;
+            nextBtn.innerHTML = `<span>✅ All ${computed.length} Sent!</span>`;
+          }
+        }
         const tbody = document.getElementById('parentWaTableBody');
         if (!tbody) return;
         tbody.innerHTML = computed.map((st) => {
           const ph = cleanIndianPhoneForWa(st.mobile);
+          const isSent = sentSet.has(st.id);
           return `
-            <tr class="hover:bg-emerald-50/40">
+            <tr class="${isSent ? 'bg-emerald-50/40' : ''} hover:bg-emerald-50/40">
               <td class="py-2 px-2 text-center font-bold text-slate-700">${escapeHtml(st.roll)}</td>
-              <td class="py-2 px-3 font-bold text-slate-900 uppercase">${escapeHtml(st.name)}</td>
+              <td class="py-2 px-3 font-bold text-slate-900 uppercase">
+                ${escapeHtml(st.name)}
+                ${isSent ? `<button type="button" data-pwa-toggle-sent="${escapeHtml(st.id)}" class="ml-1.5 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold" title="Click to mark pending">✓ Sent</button>` : ''}
+              </td>
               <td class="py-2 px-2 text-center font-semibold">
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${st.status === 'Pass' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${st.pct.toFixed(1)}% · ${st.grade}</span>
               </td>
@@ -15491,8 +15654,8 @@
               </td>
               <td class="py-2 px-3 text-right whitespace-nowrap">
                 ${ph ? `<a href="tel:+${ph}" class="inline-flex items-center px-2 py-1 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 text-xs font-bold mr-1" title="Call +${ph}">📞</a>` : ''}
-                <button type="button" data-pwa-send-text="${escapeHtml(st.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition mr-1">
-                  ${ph ? 'WhatsApp Text' : 'Send (No No.)'}
+                <button type="button" data-pwa-send-text="${escapeHtml(st.id)}" class="px-2.5 py-1 rounded-lg ${isSent ? 'bg-slate-200 hover:bg-slate-300 text-slate-700' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} text-xs font-bold shadow-sm transition mr-1">
+                  ${isSent ? 'Resend' : (ph ? 'WhatsApp Text' : 'Send (No No.)')}
                 </button>
                 <button type="button" data-pwa-send-pdf="${escapeHtml(st.id)}" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
                   Card PDF
@@ -15509,6 +15672,31 @@
         if (window.lucide) lucide.createIcons();
       });
 
+      document.getElementById('parentWaTemplateSelect')?.addEventListener('change', () => {
+        renderParentWaListModal();
+      });
+
+      document.getElementById('btnParentWaResetQueue')?.addEventListener('click', () => {
+        writeWaSentSet(new Set());
+        renderParentWaListModal();
+        showToast('WhatsApp queue reset for this class.', 'info');
+      });
+
+      document.getElementById('btnParentWaSendNext')?.addEventListener('click', () => {
+        const nextId = document.getElementById('btnParentWaSendNext')?.dataset?.nextStId;
+        if (!nextId) return;
+        const st = computeAllResults().find((s) => s.id === nextId);
+        if (!st) return;
+        const ph = cleanIndianPhoneForWa(st.mobile);
+        const msg = buildParentSingleWaMessage(st);
+        const url = ph
+          ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}`
+          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        markWaStudentSent(st.id, true);
+        renderParentWaListModal();
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
       document.getElementById('parentWaTableBody').addEventListener('change', (e) => {
         const inp = e.target;
         if (!inp.dataset.pwaPhoneId) return;
@@ -15521,6 +15709,12 @@
       });
 
       document.getElementById('parentWaTableBody').addEventListener('click', async (e) => {
+        const togBtn = e.target.closest('[data-pwa-toggle-sent]');
+        if (togBtn) {
+          markWaStudentSent(togBtn.dataset.pwaToggleSent, false);
+          renderParentWaListModal();
+          return;
+        }
         const txtBtn = e.target.closest('[data-pwa-send-text]');
         if (txtBtn) {
           const st = computeAllResults().find((s) => s.id === txtBtn.dataset.pwaSendText);
@@ -15530,12 +15724,15 @@
           const url = ph
             ? `https://wa.me/${ph}?text=${encodeURIComponent(msg)}`
             : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          markWaStudentSent(st.id, true);
+          renderParentWaListModal();
           window.open(url, '_blank', 'noopener,noreferrer');
           return;
         }
         const pdfBtn = e.target.closest('[data-pwa-send-pdf]');
         if (pdfBtn) {
           const stId = pdfBtn.dataset.pwaSendPdf;
+          markWaStudentSent(stId, true);
           selectedReportStudentId = stId;
           closeModal('modalParentWaList');
           switchTab('reportcard');
@@ -17577,7 +17774,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.13-v90';
+      const APP_VERSION = '2026.12.13-v91';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
