@@ -1,7 +1,7 @@
-/* Mayurakshi Result Sheet & Report Card Maker - service worker (v84) */
+/* Mayurakshi Result Sheet & Report Card Maker - service worker (v85) */
 
 // Bump CACHE_NAME together with <meta name="app-version"> on every release.
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.10-v84';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.13-v85';
 // Long-lived cache for version-pinned CDN files that came back as verifiable (CORS) responses.
 // It is NOT deleted on release, so libraries are not re-downloaded after every update.
 const LIB_CACHE = 'mayurakshi-libs-v1';
@@ -39,7 +39,7 @@ const BYPASS_HOSTS = [
   'securetoken.googleapis.com'
 ];
 
-const NET_TIMEOUT_MS = 3500;     // app shell: wait this long for the network, then use the cached copy
+const NET_TIMEOUT_MS = 3500;     // app shell: race network against this timer; never abort the background refresh
 const ASSET_TIMEOUT_MS = 8000;   // same-origin assets and precache
 const CDN_TIMEOUT_MS = 10000;    // CDN libraries
 
@@ -114,40 +114,75 @@ async function cdnAsset(e) {
 
 async function shellResponse(e) {
   const req = e.request;
-  try {
-    const res = await fetchWithTimeout(req, NET_TIMEOUT_MS);
+  const cachedPromise = cachedShell(req);
+
+  // Never abort the shell fetch: if a cached copy wins the 3.5s race, let the network fetch
+  // finish in the background via e.waitUntil so the next open gets the fresh HTML.
+  const netTask = fetch(req).then(async (res) => {
     if (res.type === 'opaqueredirect') return res; // let the browser follow the redirect
     const ct = (res.headers.get('content-type') || '').toLowerCase();
     if (res.ok && res.type !== 'opaque' && (!ct || ct.includes('text/html'))) {
       const copy = res.clone(); // clone synchronously, before the body is consumed
-      e.waitUntil(
-        caches.open(CACHE_NAME)
-          .then((c) => c.put('./index.html', copy))
-          .catch((err) => warn('Cache put failed:', err))
-      );
+      const putPromise = caches.open(CACHE_NAME)
+        .then((c) => c.put('./index.html', copy))
+        .catch((err) => warn('Cache put failed:', err));
+      e.waitUntil(putPromise);
       return res;
     }
     // Server answered, but not with a good page (404/500/wrong type): prefer the cached shell.
-    return (await cachedShell(req)) || res;
-  } catch (err) {
-    // Timeout or offline.
-    const cached = await cachedShell(req);
-    if (cached) return cached;
-    // Nothing cached yet (first visit / cache cleared): do not give up after 3.5s, wait for the real network.
-    return fetch(req);
+    return (await cachedPromise) || res;
+  });
+
+  // Keep the background refresh alive even if the timeout race returns the cached copy first.
+  e.waitUntil(netTask.catch(() => {}));
+
+  const cached = await cachedPromise;
+  if (!cached) {
+    // Nothing cached yet (first visit / cache cleared): wait for the real network response.
+    return netTask;
+  }
+
+  let timer = null;
+  const fallbackTimer = new Promise((resolve) => {
+    timer = setTimeout(() => resolve(cached), NET_TIMEOUT_MS);
+  });
+
+  try {
+    return await Promise.race([
+      netTask.then((res) => {
+        if (timer) clearTimeout(timer);
+        return res;
+      }).catch(() => {
+        if (timer) clearTimeout(timer);
+        return cached;
+      }),
+      fallbackTimer
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 
 async function sameOriginAsset(e) {
   const req = e.request;
   const cache = await caches.open(CACHE_NAME);
-  const hit = await cache.match(req, { ignoreSearch: true }); // ignoreSearch only for our own ?v=XX files
-  if (hit) return hit;
-  const res = await fetchWithTimeout(req, ASSET_TIMEOUT_MS);
-  if (res.ok && res.type === 'basic') {
-    e.waitUntil(cache.put(req, res.clone()).catch((err) => warn('Asset cache put failed:', err)));
+  const hit = (await cache.match(req)) || (await cache.match(req, { ignoreSearch: true })); // exact ?v=XX match first, then fallback
+
+  // Stale-while-revalidate: serve cached asset immediately, refresh in the background so
+  // updated icons/manifest/assets stay fresh even before a CACHE_NAME bump.
+  const revalidate = fetchWithTimeout(req, ASSET_TIMEOUT_MS).then((res) => {
+    if (res.ok && res.type === 'basic') {
+      const copy = res.clone();
+      e.waitUntil(cache.put(req, copy).catch((err) => warn('Asset cache put failed:', err)));
+    }
+    return res;
+  });
+
+  if (hit) {
+    e.waitUntil(revalidate.catch((err) => warn('Asset background refresh skipped:', err)));
+    return hit;
   }
-  return res;
+  return revalidate;
 }
 
 // ---------- lifecycle ----------
