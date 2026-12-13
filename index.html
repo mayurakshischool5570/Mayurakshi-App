@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.13-v87" />
+  <meta name="app-version" content="2026.12.13-v88" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=87" />
-  <link rel="icon" href="favicon.ico?v=87" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=87" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=87" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=87" />
+    <link rel="manifest" href="manifest.json?v=88" />
+  <link rel="icon" href="favicon.ico?v=88" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=88" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=88" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=88" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
@@ -394,7 +394,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v87</span>
+          <span id="headerUpdateBtnLabel" class="hidden sm:inline">v88</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -619,6 +619,9 @@
             <button aria-label="Generate Bonafide or Character Certificate" id="btnOpenSchoolCertModal" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Generate Bonafide or Character Certificate">
               <i data-lucide="award" class="w-4 h-4"></i> Bonafide / Character
             </button>
+            <button aria-label="Generate Exam Admit Cards (4 per A4) & Desk Roll-No Slips" id="btnOpenAdmitCardModal" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Generate Exam Admit Cards (4 per A4) & Desk Roll-No Slips">
+              <i data-lucide="ticket" class="w-4 h-4"></i> Admit Cards &amp; Desk Slips
+            </button>
             <button aria-label="Promote Pass Students to Next Class for New Session" id="btnOpenPromoteModal" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Promote Pass Students to Next Class for New Session">
               <i data-lucide="arrow-up-circle" class="w-4 h-4"></i> Promote Class
             </button>
@@ -799,8 +802,22 @@
           <span>🔒 Marks for this class are LOCKED (Read-Only). Only Admin can unlock to edit.</span>
         </div>
         Tip: Click the <strong>Photo</strong> circle on any row to upload a student's passport photo — it automatically appears on their Report Card!</span>
-        <span class="text-slate-400">Type <strong>AB</strong> for absent · Press <strong>Enter</strong> to move down</span>
+        <span class="text-slate-400">Type <strong>AB</strong> for absent · Press <strong>Enter / ↑ / ↓</strong> to jump rows</span>
       </div>
+
+      <!-- v88: Single-Exam Focus Bar (shown in Subject Term-Wise Entry Mode) -->
+      <div id="examFocusBar" class="no-print hidden bg-indigo-50/80 border border-indigo-200 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-900 mr-1">Exam Focus:</span>
+          <div id="examFocusPills" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+        <button id="btnQuickAdmitFromMarks" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 hover:bg-indigo-100 text-indigo-800 text-xs font-semibold flex items-center gap-1 transition">
+          <i data-lucide="ticket" class="w-3.5 h-3.5"></i> Admit Cards
+        </button>
+      </div>
+
+      <!-- v88: Borderline / Grace Marks Alert Banner -->
+      <div id="graceMarksBanner" class="no-print hidden bg-amber-50 border border-amber-300 rounded-xl px-3.5 py-2.5 text-xs text-amber-950 flex flex-wrap items-center gap-2 shadow-sm"></div>
 
       <!-- Marking Sheet Table -->
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
@@ -3058,6 +3075,56 @@
     </div>
   </div>
 
+  <!-- v88: Exam Admit Cards (4/A4) & Desk Roll-No Slips (8/A4) Modal -->
+  <div id="modalAdmitCards" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-indigo-900 to-blue-800 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="ticket" class="w-5 h-5 text-amber-300"></i>
+          <div>
+            <h3 class="font-bold text-base leading-tight">Exam Admit Cards &amp; Desk Roll-No. Slips</h3>
+            <p class="text-[11px] text-indigo-200">Uses saved Students, Photos, School Logo &amp; Principal Sign — 1-click A4 Print / PDF</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('modalAdmitCards')" class="p-1.5 rounded-lg hover:bg-white/15 text-white/80 hover:text-white transition" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="admitExamTitleInput" class="block text-xs font-bold text-slate-700 mb-1">Exam Name</label>
+            <input id="admitExamTitleInput" type="text" placeholder="e.g. ANNUAL EXAMINATION 2026-27" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="admitExamTimeInput" class="block text-xs font-bold text-slate-700 mb-1">Exam Timing</label>
+            <input id="admitExamTimeInput" type="text" placeholder="e.g. 09:00 AM – 12:15 PM" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <label for="admitStudentScope" class="block text-xs font-bold text-slate-700 mb-1">Students to Print</label>
+          <select id="admitStudentScope" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-indigo-500"></select>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold text-slate-700">Subject Timetable (Optional — prints on Admit Card)</label>
+            <span class="text-[11px] text-slate-400">Auto-saved for this class</span>
+          </div>
+          <div id="admitTimetableRows" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2.5">
+        <button type="button" onclick="closeModal('modalAdmitCards')" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition">Cancel</button>
+        <button id="btnPrintDeskSlips" type="button" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="tag" class="w-4 h-4"></i> Desk Roll-No. Slips (8/A4)
+        </button>
+        <button id="btnPrintAdmitCards" type="button" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+          <i data-lucide="printer" class="w-4 h-4"></i> Print Admit Cards (4/A4)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -3979,6 +4046,11 @@
         window._lsMirrorDirty = true;
         window._localEditSeq = (Number(window._localEditSeq) || 0) + 1;
         window._hasPendingCloudChanges = true;
+        window._pendingOfflineEdits = (Number(window._pendingOfflineEdits) || 0) + 1;
+        if (typeof getCloudConfig === 'function' && getCloudConfig().connected && typeof updateCloudSyncBadges === 'function') {
+          const n = window._pendingOfflineEdits;
+          updateCloudSyncBadges(`${n} edit${n > 1 ? 's' : ''} pending sync`, 'warn');
+        }
         if (typeof markClassDirtyForCloud === 'function') markClassDirtyForCloud(clsKey);
         // Debounced IndexedDB write (350ms) — LS mirror is deferred to pagehide/hidden to keep main thread fast!
         if (typeof scheduleCloudAutoPush === 'function') scheduleCloudAutoPush(clsKey);
@@ -4507,11 +4579,15 @@
         const scaled200 = subMax > 0 ? (grandTotal / subMax) * 200 : 0;
         const isAbsentAll = hyW.isAbsent && yrW.isAbsent;
         const isFail = isAbsentAll || scaled200 < gs.d;
+        const passMarks = Math.ceil((gs.d / 200) * subMax);
+        const graceShort = (isFail && !isAbsentAll && grandTotal > 0 && (passMarks - grandTotal) >= 1 && (passMarks - grandTotal) <= 3)
+          ? (passMarks - grandTotal)
+          : 0;
         const grade = getGradeFrom200(scaled200, isFail);
 
         return {
           m, testTotal, hyTotal, totalAtHy, yrTotal, grandTotal,
-          isFail, isAbsentAll, grade
+          isFail, isAbsentAll, graceShort, passMarks, grade
         };
       }
 
@@ -4698,13 +4774,74 @@
         return rows;
       }
 
+      let examFocusFilter = 'all';
+
+      function renderGraceMarksBanner(computed) {
+        const banner = document.getElementById('graceMarksBanner');
+        if (!banner) return;
+        const hits = [];
+        (computed || []).forEach((st) => {
+          state.subjects.forEach((sub) => {
+            const sr = st.subResults && st.subResults[sub.id];
+            if (sr && sr.graceShort > 0) {
+              hits.push({ studentName: st.name, roll: st.roll, subId: sub.id, subName: sub.name, short: sr.graceShort });
+            }
+          });
+        });
+        if (!hits.length) {
+          banner.classList.add('hidden');
+          banner.innerHTML = '';
+          return;
+        }
+        banner.classList.remove('hidden');
+        const shown = hits.slice(0, 8);
+        const more = hits.length > 8 ? ` <span class="text-amber-700 font-semibold">+${hits.length - 8} more</span>` : '';
+        banner.innerHTML = `
+          <span class="font-extrabold text-amber-900 flex items-center gap-1 shrink-0">⚡ Grace Marks Alert (${hits.length}):</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${shown.map((h) => `
+              <button type="button" data-jump-sub="${escapeHtml(h.subId)}" class="px-2 py-0.5 rounded-full bg-white border border-amber-300 hover:bg-amber-100 text-amber-950 font-semibold text-[11px] transition" title="Click to open ${escapeHtml(h.subName)} marks">
+                ${escapeHtml(h.studentName)} <span class="text-rose-700 font-bold">(${h.short} short in ${escapeHtml(h.subName)})</span>
+              </button>
+            `).join('')}${more}
+          </div>
+        `;
+      }
+
+      function renderExamFocusBar(pat, show) {
+        const bar = document.getElementById('examFocusBar');
+        const pills = document.getElementById('examFocusPills');
+        if (!bar || !pills) return;
+        if (!show) {
+          bar.classList.add('hidden');
+          return;
+        }
+        const opts = [{ id: 'all', label: 'All Exams' }];
+        if (pat.hasTests) {
+          opts.push({ id: 't1', label: 'Test 1' });
+          opts.push({ id: 't2', label: 'Test 2' });
+          opts.push({ id: 't3', label: 'Test 3' });
+        }
+        opts.push({ id: 'hy', label: 'Half-Yearly' });
+        opts.push({ id: 'yr', label: 'Yearly' });
+        if (!opts.some((o) => o.id === examFocusFilter)) examFocusFilter = 'all';
+        bar.classList.remove('hidden');
+        pills.innerHTML = opts.map((o) => `
+          <button type="button" data-exam-focus="${o.id}" class="px-2.5 py-1 rounded-full text-xs font-bold transition ${examFocusFilter === o.id ? 'bg-indigo-700 text-white shadow-sm' : 'bg-white text-indigo-800 border border-indigo-200 hover:bg-indigo-100'}">
+            ${o.label}
+          </button>
+        `).join('');
+      }
+
       function renderMarksTable(computed) {
         renderModeButtons();
+        renderGraceMarksBanner(computed);
         const thead = document.getElementById('marksTableHead');
         const tbody = document.getElementById('marksTableBody');
         const tfoot = document.getElementById('marksTableFoot');
         const pat = getPattern();
         const rows = getFilteredSorted(computed);
+        renderExamFocusBar(pat, entryMode !== 'overview' && activeSubId !== '__details__' && activeSubId !== '__coscholastic__');
 
         if (entryMode === 'overview') {
           thead.innerHTML = `
@@ -4878,16 +5015,21 @@
         } else {
           // TERM-WISE DETAILED MARKS ENTRY FOR ACTIVE SUBJECT
           const activeSub = state.subjects.find((s) => s.id === activeSubId) || state.subjects[0];
-          const cols = [];
+          const allCols = [];
           if (pat.hasTests) {
-            cols.push({ key: 't1', label: `Test 1 (${pat.t1Max})`, max: pat.t1Max });
-            cols.push({ key: 't2', label: `Test 2 (${pat.t2Max})`, max: pat.t2Max });
-            cols.push({ key: 't3', label: `Test 3 (${pat.t3Max})`, max: pat.t3Max });
+            allCols.push({ key: 't1', group: 't1', label: `Test 1 (${pat.t1Max})`, max: pat.t1Max });
+            allCols.push({ key: 't2', group: 't2', label: `Test 2 (${pat.t2Max})`, max: pat.t2Max });
+            allCols.push({ key: 't3', group: 't3', label: `Test 3 (${pat.t3Max})`, max: pat.t3Max });
           }
-          if (pat.hyOralMax > 0) cols.push({ key: 'hyO', label: `HY Oral (${pat.hyOralMax})`, max: pat.hyOralMax });
-          cols.push({ key: 'hyW', label: `HY Written (${pat.hyWrittenMax})`, max: pat.hyWrittenMax });
-          if (pat.yrOralMax > 0) cols.push({ key: 'yrO', label: `Yearly Oral (${pat.yrOralMax})`, max: pat.yrOralMax });
-          cols.push({ key: 'yrW', label: `Yearly Written (${pat.yrWrittenMax})`, max: pat.yrWrittenMax });
+          if (pat.hyOralMax > 0) allCols.push({ key: 'hyO', group: 'hy', label: `HY Oral (${pat.hyOralMax})`, max: pat.hyOralMax });
+          allCols.push({ key: 'hyW', group: 'hy', label: `HY Written (${pat.hyWrittenMax})`, max: pat.hyWrittenMax });
+          if (pat.yrOralMax > 0) allCols.push({ key: 'yrO', group: 'yr', label: `Yearly Oral (${pat.yrOralMax})`, max: pat.yrOralMax });
+          allCols.push({ key: 'yrW', group: 'yr', label: `Yearly Written (${pat.yrWrittenMax})`, max: pat.yrWrittenMax });
+
+          const cols = examFocusFilter === 'all' ? allCols : allCols.filter((c) => c.group === examFocusFilter);
+          const showHyTot = examFocusFilter === 'all' || examFocusFilter === 'hy' || examFocusFilter === 't1' || examFocusFilter === 't2' || examFocusFilter === 't3';
+          const showYrTot = examFocusFilter === 'all' || examFocusFilter === 'yr';
+          const extraCols = (showHyTot ? 1 : 0) + (showYrTot ? 1 : 0) + 5;
 
           thead.innerHTML = `
             <tr>
@@ -4895,20 +5037,23 @@
               <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase w-16">Roll</th>
               <th class="py-2.5 px-3 text-left font-semibold text-xs uppercase min-w-[165px]">Student (${escapeHtml(activeSub.name)})</th>
               ${cols.map((c) => `<th class="py-2.5 px-1.5 text-center font-semibold text-xs min-w-[72px]">${c.label}</th>`).join('')}
-              <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-indigo-50/70 text-indigo-800">HY Total (${getPattern().hyTotalMax || 100})</th>
-              <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-indigo-50/70 text-indigo-800">Yearly Total (${getPattern().yrTotalMax || 100})</th>
+              ${showHyTot ? `<th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-indigo-50/70 text-indigo-800">HY Total (${getPattern().hyTotalMax || 100})</th>` : ''}
+              ${showYrTot ? `<th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-indigo-50/70 text-indigo-800">Yearly Total (${getPattern().yrTotalMax || 100})</th>` : ''}
               <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-slate-100">Grand Total (${getPattern().subjectMax || 200})</th>
               <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase bg-slate-100">Grade</th>
             </tr>
           `;
 
           if (rows.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="${cols.length + 7}" class="py-10 text-center text-slate-400">No students found.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="${cols.length + extraCols}" class="py-10 text-center text-slate-400">No students found.</td></tr>`;
           } else {
             tbody.innerHTML = rows.map((st) => {
               const sr = st.subResults[activeSub.id];
+              const gracePill = sr.graceShort > 0
+                ? `<div class="text-[10px] font-extrabold text-amber-800 bg-amber-100 border border-amber-300 rounded px-1 mt-0.5 whitespace-nowrap">⚡ -${sr.graceShort}</div>`
+                : '';
               return `
-                <tr class="hover:bg-slate-50/80 transition-colors">
+                <tr class="hover:bg-slate-50/80 transition-colors ${sr.graceShort > 0 ? 'bg-amber-50/40' : ''}">
                   <td class="py-1.5 px-1.5 text-center">
                     <button aria-label="Upload student photo" type="button" data-upload-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Upload student photo">
                       ${renderPhotoAvatar(st, 'w-8 h-8')}
@@ -4932,9 +5077,9 @@
                       </td>
                     `;
                   }).join('')}
-                  <td class="py-1.5 px-2 text-center font-semibold text-indigo-700 bg-indigo-50/40">${sr.totalAtHy}</td>
-                  <td class="py-1.5 px-2 text-center font-semibold text-indigo-700 bg-indigo-50/40">${sr.yrTotal}</td>
-                  <td class="py-1.5 px-2 text-center font-bold ${sr.isFail ? 'text-rose-700 bg-rose-50' : 'text-slate-900 bg-slate-50'}">${sr.grandTotal}</td>
+                  ${showHyTot ? `<td class="py-1.5 px-2 text-center font-semibold text-indigo-700 bg-indigo-50/40">${sr.totalAtHy}</td>` : ''}
+                  ${showYrTot ? `<td class="py-1.5 px-2 text-center font-semibold text-indigo-700 bg-indigo-50/40">${sr.yrTotal}</td>` : ''}
+                  <td class="py-1.5 px-2 text-center font-bold ${sr.graceShort > 0 ? 'text-amber-900 bg-amber-50' : (sr.isFail ? 'text-rose-700 bg-rose-50' : 'text-slate-900 bg-slate-50')}">${sr.grandTotal}${gracePill}</td>
                   <td class="py-1.5 px-2 text-center font-bold ${sr.isFail ? 'text-rose-700 bg-rose-50' : 'text-emerald-700 bg-slate-50'}">${sr.grade}</td>
                 </tr>
               `;
@@ -4943,8 +5088,8 @@
 
           tfoot.innerHTML = `
             <tr>
-              <td colspan="${cols.length + 7}" class="py-2 px-3 text-xs text-slate-500">
-                Editing <strong>${escapeHtml(activeSub.name)}</strong> · Switch subjects using the pills above or go back to <strong>All Subjects Overview</strong>.
+              <td colspan="${cols.length + extraCols}" class="py-2 px-3 text-xs text-slate-500">
+                Editing <strong>${escapeHtml(activeSub.name)}</strong> · Switch exams or subjects using the pills above.
               </td>
             </tr>
           `;
@@ -5703,18 +5848,45 @@
       });
 
       marksTbody.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && e.target.dataset.termStudent) {
+        const isDown = e.key === 'Enter' || e.key === 'ArrowDown';
+        const isUp = e.key === 'ArrowUp';
+        if (!isDown && !isUp) return;
+
+        const target = e.target;
+        const currentRow = target.closest('tr');
+        const siblingRow = currentRow ? (isDown ? currentRow.nextElementSibling : currentRow.previousElementSibling) : null;
+
+        // 1. Term-wise marks input
+        if (target.dataset.termStudent) {
           e.preventDefault();
-          const colIdx = e.target.dataset.colIdx;
-          const currentRow = e.target.closest('tr');
-          const nextRow = currentRow ? currentRow.nextElementSibling : null;
-          const nextStudentId = nextRow ? (nextRow.querySelector('input[data-term-student]')?.dataset.termStudent || '') : '';
-          e.target.dispatchEvent(new Event('change', { bubbles: true }));
-          if (nextStudentId) {
-            const safeId = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(nextStudentId) : nextStudentId.replace(/"/g, '\"');
-            const nextInput = marksTbody.querySelector(`input[data-term-student="${safeId}"][data-col-idx="${colIdx}"]`);
-            if (nextInput) { nextInput.focus(); nextInput.select(); }
+          const colIdx = target.dataset.colIdx;
+          const targetId = siblingRow ? (siblingRow.querySelector('input[data-term-student]')?.dataset.termStudent || '') : '';
+          target.dispatchEvent(new Event('change', { bubbles: true }));
+          if (targetId) {
+            const safeId = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(targetId) : targetId.replace(/"/g, '\"');
+            const dest = marksTbody.querySelector(`input[data-term-student="${safeId}"][data-col-idx="${colIdx}"]`);
+            if (dest && !dest.disabled) { dest.focus(); dest.select(); }
           }
+          return;
+        }
+
+        // 2. Student details / inline field inputs
+        if (target.dataset.field && siblingRow) {
+          e.preventDefault();
+          const f = target.dataset.field;
+          const dest = siblingRow.querySelector(`input[data-field="${f}"]`);
+          if (dest && !dest.disabled) { dest.focus(); dest.select(); }
+          return;
+        }
+
+        // 3. Co-scholastic evaluation inputs
+        if (target.dataset.coStudent && siblingRow) {
+          e.preventDefault();
+          const item = target.dataset.coItem;
+          const idx = target.dataset.coIdx;
+          const safeItem = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(item) : item.replace(/"/g, '\"');
+          const dest = siblingRow.querySelector(`input[data-co-item="${safeItem}"][data-co-idx="${idx}"]`);
+          if (dest && !dest.disabled) { dest.focus(); dest.select(); }
         }
       });
 
@@ -13517,18 +13689,22 @@
           badge.textContent = statusText;
           badge.className = tone === 'ok'
             ? 'px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold'
-            : tone === 'busy'
-              ? 'px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-bold'
-              : tone === 'err'
-                ? 'px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold'
-                : 'px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold';
+            : tone === 'warn'
+              ? 'px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold'
+              : tone === 'busy'
+                ? 'px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-bold'
+                : tone === 'err'
+                  ? 'px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold'
+                  : 'px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold';
         }
         if (topBtn) {
           topBtn.className = tone === 'ok'
             ? 'shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition'
-            : tone === 'err'
-              ? 'shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition'
-              : 'shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition';
+            : tone === 'warn'
+              ? 'shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition'
+              : tone === 'err'
+                ? 'shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition'
+                : 'shrink-0 whitespace-nowrap w-[29px] h-[29px] sm:w-auto sm:h-auto p-0 sm:px-2.5 sm:py-2 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition';
         }
       }
 
@@ -14383,6 +14559,7 @@
             window._hasPendingCloudChanges = true;
           }
           if (mergedFromRemoteCount > 0) saveToIndexedDB(state);
+          if (!window._hasPendingCloudChanges) window._pendingOfflineEdits = 0;
           updateCloudSyncBadges(window._hasPendingCloudChanges ? 'Syncing ↑...' : 'Synced ✓', window._hasPendingCloudChanges ? 'busy' : 'ok');
           try {
             const _lastSnap = Number(localStorage.getItem('mayurakshi_last_cloud_snap') || 0);
@@ -17363,7 +17540,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.13-v87';
+      const APP_VERSION = '2026.12.13-v88';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -19238,6 +19415,190 @@
           window._idbHydrated = true;
           showToast('Storage read error — auto-save paused to protect your data. Reload page or export JSON backup.', 'error');
         }
+        // v88: Wire Exam Focus pills, Grace Marks jump, Offline Sync auto-flush, and Admit Cards / Desk Slips
+        document.getElementById('examFocusPills')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-exam-focus]');
+          if (!btn) return;
+          examFocusFilter = btn.dataset.examFocus || 'all';
+          renderMarksTable(computeAllResults());
+        });
+
+        document.getElementById('graceMarksBanner')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-jump-sub]');
+          if (!btn) return;
+          entryMode = 'subject';
+          activeSubId = btn.dataset.jumpSub;
+          renderMarksTable(computeAllResults());
+        });
+
+        window.addEventListener('online', () => {
+          if ((Number(window._pendingOfflineEdits) || 0) > 0 && typeof getCloudConfig === 'function' && getCloudConfig().connected && getCloudConfig().auto) {
+            setTimeout(() => { if (typeof cloudPushAllOrClass === 'function') cloudPushAllOrClass(null, true); }, 1200);
+          }
+        });
+
+        function openAdmitCardModal() {
+          const titleInp = document.getElementById('admitExamTitleInput');
+          const timeInp = document.getElementById('admitExamTimeInput');
+          const scopeSel = document.getElementById('admitStudentScope');
+          const rowsBox = document.getElementById('admitTimetableRows');
+          const saved = (state.config && state.config.admitSchedule) || {};
+          if (titleInp) titleInp.value = saved.examTitle || `ANNUAL EXAMINATION ${state.config.session || '2026-27'}`;
+          if (timeInp) timeInp.value = saved.examTime || '09:00 AM – 12:15 PM';
+          if (scopeSel) {
+            const list = state.students || [];
+            scopeSel.innerHTML = `<option value="__ALL__">All Students in ${escapeHtml(state.config.className || 'Class')} (${list.length})</option>` +
+              list.map((st) => `<option value="${escapeHtml(st.id)}">Roll ${escapeHtml(st.roll || '-')} — ${escapeHtml(st.name)}</option>`).join('');
+          }
+          if (rowsBox) {
+            const dates = saved.dates || {};
+            rowsBox.innerHTML = (state.subjects || []).map((sub) => `
+              <div class="grid grid-cols-12 gap-2 items-center">
+                <span class="col-span-5 text-xs font-bold text-slate-700 truncate">${escapeHtml(sub.name)}</span>
+                <input type="text" data-admit-sub-date="${escapeHtml(sub.id)}" value="${escapeHtml(dates[sub.id] || '')}" placeholder="e.g. 15 Mar (Mon)" class="col-span-7 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500" />
+              </div>
+            `).join('');
+          }
+          openModal('modalAdmitCards');
+          if (window.lucide) lucide.createIcons();
+        }
+
+        function saveAndReadAdmitConfig() {
+          const examTitle = (document.getElementById('admitExamTitleInput')?.value || '').trim() || `ANNUAL EXAMINATION ${state.config.session || '2026-27'}`;
+          const examTime = (document.getElementById('admitExamTimeInput')?.value || '').trim() || '09:00 AM – 12:15 PM';
+          const dates = {};
+          document.querySelectorAll('[data-admit-sub-date]').forEach((inp) => {
+            const v = (inp.value || '').trim();
+            if (v) dates[inp.dataset.admitSubDate] = v;
+          });
+          state.config.admitSchedule = { examTitle, examTime, dates };
+          saveState();
+          const scopeVal = document.getElementById('admitStudentScope')?.value || '__ALL__';
+          const students = scopeVal === '__ALL__'
+            ? (state.students || [])
+            : (state.students || []).filter((s) => s.id === scopeVal);
+          return { examTitle, examTime, dates, students };
+        }
+
+        function openPrintWindowWithHtml(title, bodyHtml) {
+          const w = window.open('', '_blank');
+          if (!w) { showToast('Pop-up blocked! Browser me pop-ups allow karein.', 'error'); return; }
+          w.document.open();
+          w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><style>
+            @page { size: A4 portrait; margin: 8mm; }
+            * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+            body { margin: 0; background: #fff; color: #0f172a; }
+            .page { width: 100%; display: grid; gap: 6mm; page-break-after: always; }
+            .page:last-child { page-break-after: auto; }
+            .admit-grid { grid-template-columns: repeat(2, 1fr); }
+            .admit-card { border: 1.5px solid #1e3a8a; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; min-height: 132mm; }
+            .ac-hdr { display: flex; align-items: center; gap: 8px; border-bottom: 1.5px solid #ea580c; padding-bottom: 5px; margin-bottom: 6px; }
+            .ac-logo { width: 38px; height: 38px; object-fit: contain; border-radius: 50%; }
+            .ac-school { font-size: 11px; font-weight: 800; color: #1e3a8a; line-height: 1.15; text-transform: uppercase; }
+            .ac-sub { font-size: 9px; color: #475569; font-weight: 600; }
+            .ac-badge { background: #1e3a8a; color: #fff; font-size: 9px; font-weight: 800; text-align: center; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.4px; margin-bottom: 6px; }
+            .ac-body { display: flex; gap: 8px; margin-bottom: 6px; }
+            .ac-photo { width: 58px; height: 70px; border: 1px solid #94a3b8; border-radius: 4px; overflow: hidden; flex-shrink: 0; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #64748b; }
+            .ac-photo img { width: 100%; height: 100%; object-fit: cover; }
+            .ac-info { flex: 1; font-size: 10px; line-height: 1.45; }
+            .ac-info b { color: #1e293b; }
+            .ac-tt { width: 100%; border-collapse: collapse; font-size: 9px; margin-top: 4px; }
+            .ac-tt th, .ac-tt td { border: 1px solid #cbd5e1; padding: 2px 4px; text-align: left; }
+            .ac-tt th { background: #f1f5f9; color: #1e3a8a; font-weight: 700; }
+            .ac-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px; padding-top: 4px; font-size: 9px; font-weight: 700; color: #1e3a8a; }
+            .ac-sig { border-top: 1px solid #475569; padding-top: 2px; min-width: 72px; text-align: center; }
+            .desk-grid { grid-template-columns: repeat(2, 1fr); gap: 5mm; }
+            .desk-slip { border: 2px dashed #1e3a8a; border-radius: 8px; padding: 10px 12px; text-align: center; min-height: 62mm; display: flex; flex-direction: column; justify-content: center; }
+            .ds-school { font-size: 10px; font-weight: 800; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.3px; }
+            .ds-exam { font-size: 9px; font-weight: 700; color: #ea580c; margin: 2px 0 6px; }
+            .ds-roll { font-size: 30px; font-weight: 900; color: #0f172a; line-height: 1.05; border: 2px solid #1e3a8a; border-radius: 6px; display: inline-block; padding: 3px 16px; margin: 0 auto 6px; background: #eff6ff; }
+            .ds-name { font-size: 13px; font-weight: 800; color: #0f172a; }
+            .ds-meta { font-size: 10px; color: #334155; font-weight: 600; margin-top: 2px; }
+            .no-print-bar { padding: 10px 16px; background: #1e293b; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+            .no-print-bar button { background: #10b981; color: #fff; border: 0; border-radius: 8px; padding: 7px 14px; font-weight: 700; cursor: pointer; }
+            @media print { .no-print-bar { display: none !important; } }
+          </style></head><body>
+            <div class="no-print-bar"><span><strong>${escapeHtml(title)}</strong> — Ready for A4 Print / Save as PDF</span><button onclick="window.print()">Print / Save PDF</button></div>
+            ${bodyHtml}
+          </body></html>`);
+          w.document.close();
+          setTimeout(() => { try { w.focus(); w.print(); } catch (_) {} }, 350);
+        }
+
+        document.getElementById('btnOpenAdmitCardModal')?.addEventListener('click', openAdmitCardModal);
+        document.getElementById('btnQuickAdmitFromMarks')?.addEventListener('click', openAdmitCardModal);
+
+        document.getElementById('btnPrintAdmitCards')?.addEventListener('click', () => {
+          const { examTitle, examTime, dates, students } = saveAndReadAdmitConfig();
+          if (!students.length) { showToast('No students in active class.', 'error'); return; }
+          const schName = state.config.schoolName || 'MAYURAKSHI ENGLISH ACADEMY';
+          const schAddr = state.config.address || 'MALWARA (R)';
+          const clsName = state.config.className || '';
+          const ttRows = (state.subjects || []).filter((s) => dates[s.id]);
+          const pages = [];
+          for (let i = 0; i < students.length; i += 4) {
+            const chunk = students.slice(i, i + 4);
+            pages.push(`<div class="page admit-grid">${chunk.map((st) => {
+              const pZoom = Number(st.photoZoom) || 1;
+              const pX = (st.photoPosX !== undefined && st.photoPosX !== '') ? Number(st.photoPosX) : 50;
+              const pY = (st.photoPosY !== undefined && st.photoPosY !== '') ? Number(st.photoPosY) : 25;
+              const photoHtml = st.photo
+                ? `<img src="${st.photo}" style="object-position:${pX}% ${pY}%;transform:scale(${pZoom});transform-origin:${pX}% ${pY}%;" alt="" />`
+                : '<span>Photo</span>';
+              const ttHtml = ttRows.length
+                ? `<table class="ac-tt"><thead><tr><th>Subject</th><th>Date / Day</th></tr></thead><tbody>${ttRows.map((s) => `<tr><td>${escapeHtml(s.name)}</td><td>${escapeHtml(dates[s.id])}</td></tr>`).join('')}</tbody></table>`
+                : '';
+              return `<div class="admit-card">
+                <div>
+                  <div class="ac-hdr">
+                    <img class="ac-logo" src="${SCHOOL_LOGO_SRC}" alt="" />
+                    <div><div class="ac-school">${escapeHtml(schName)}</div><div class="ac-sub">${escapeHtml(schAddr)} · Time: ${escapeHtml(examTime)}</div></div>
+                  </div>
+                  <div class="ac-badge">ADMIT CARD — ${escapeHtml(examTitle)}</div>
+                  <div class="ac-body">
+                    <div class="ac-photo">${photoHtml}</div>
+                    <div class="ac-info">
+                      <div><b>Roll No.:</b> <span style="font-size:12px;font-weight:900;color:#1e3a8a;">${escapeHtml(st.roll || '—')}</span> &nbsp; <b>Class:</b> ${escapeHtml(clsName)}</div>
+                      <div><b>Name:</b> ${escapeHtml(st.name || '')}</div>
+                      <div><b>Father:</b> ${escapeHtml(st.father || '—')}</div>
+                      <div><b>SR No.:</b> ${escapeHtml(st.sr || '—')}</div>
+                    </div>
+                  </div>
+                  ${ttHtml}
+                </div>
+                <div class="ac-foot">
+                  <div class="ac-sig">Student Sign</div>
+                  <div class="ac-sig">Principal / Exam Incharge</div>
+                </div>
+              </div>`;
+            }).join('')}</div>`);
+          }
+          closeModal('modalAdmitCards');
+          openPrintWindowWithHtml(`Admit Cards - ${clsName}`, pages.join(''));
+        });
+
+        document.getElementById('btnPrintDeskSlips')?.addEventListener('click', () => {
+          const { examTitle, students } = saveAndReadAdmitConfig();
+          if (!students.length) { showToast('No students in active class.', 'error'); return; }
+          const schName = state.config.schoolName || 'MAYURAKSHI ENGLISH ACADEMY';
+          const clsName = state.config.className || '';
+          const pages = [];
+          for (let i = 0; i < students.length; i += 8) {
+            const chunk = students.slice(i, i + 8);
+            pages.push(`<div class="page desk-grid">${chunk.map((st) => `
+              <div class="desk-slip">
+                <div class="ds-school">${escapeHtml(schName)}</div>
+                <div class="ds-exam">${escapeHtml(examTitle)}</div>
+                <div class="ds-roll">ROLL: ${escapeHtml(st.roll || '—')}</div>
+                <div class="ds-name">${escapeHtml(st.name || '')}</div>
+                <div class="ds-meta">Father: ${escapeHtml(st.father || '—')} · Class: ${escapeHtml(clsName)}</div>
+              </div>
+            `).join('')}</div>`);
+          }
+          closeModal('modalAdmitCards');
+          openPrintWindowWithHtml(`Desk Roll-No Slips - ${clsName}`, pages.join(''));
+        });
+
         await restoreFbAuthFromIdbIfMissing();
         refreshBackupReminderUI();
         populateCloudSetupInputs();
