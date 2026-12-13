@@ -1,7 +1,7 @@
-/* Mayurakshi Result Sheet & Report Card Maker - service worker (v88) */
+/* Mayurakshi Result Sheet & Report Card Maker - service worker (v90) */
 
 // Bump CACHE_NAME together with <meta name="app-version"> on every release.
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.13-v88';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.13-v90';
 // Long-lived cache for version-pinned CDN files that came back as verifiable (CORS) responses.
 // It is NOT deleted on release, so libraries are not re-downloaded after every update.
 const LIB_CACHE = 'mayurakshi-libs-v1';
@@ -9,11 +9,10 @@ const LIB_CACHE = 'mayurakshi-libs-v1';
 // when several Mayurakshi apps live on the same origin).
 const CACHE_PREFIX = 'mayurakshi-pwa-';
 
-const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
+const CORE_ASSETS = ['./', './index.html', './styles.css', './school-logo.jpg', './school-banner.jpg', './rc-header-bg.jpg', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
 
 // Exact URLs used in the <head> of index.html. Precached on install so the first offline start is styled.
 const CDN_PRECACHE = [
-  'https://cdn.tailwindcss.com/3.4.17',
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
   'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'
@@ -21,7 +20,6 @@ const CDN_PRECACHE = [
 
 // Cross-origin hosts we cache at runtime (lazy libraries: Excel, PDF, OCR, fonts).
 const CDN_HOSTS = [
-  'cdn.tailwindcss.com',
   'cdn.jsdelivr.net',
   'unpkg.com',
   'cdnjs.cloudflare.com',
@@ -30,7 +28,7 @@ const CDN_HOSTS = [
 ];
 // If a host does not send CORS headers the response is opaque and cannot be checked.
 // Only this host is allowed to be cached that way (kept in the per-release cache, wiped every release).
-const OPAQUE_ALLOW_HOSTS = ['cdn.tailwindcss.com'];
+const OPAQUE_ALLOW_HOSTS = [];
 
 const BYPASS_HOSTS = [
   'firebasedatabase.app',
@@ -123,53 +121,32 @@ function offlineFallbackResponse() {
 
 async function shellResponse(e) {
   const req = e.request;
-  const cachedPromise = cachedShell(req);
+  const cached = await cachedShell(req);
 
-  // Never abort the shell fetch: if a cached copy wins the 3.5s race, let the network fetch
-  // finish in the background via e.waitUntil so the next open gets the fresh HTML.
+  // v89 Instant-Open Stale-While-Revalidate:
+  // If cached, return immediately (<20ms) and refresh './index.html' silently in the background.
+  // The page's live version check + SW controllerchange banner notifies the user on new releases.
   const netTask = fetch(req).then(async (res) => {
-    if (res.type === 'opaqueredirect') return res; // let the browser follow the redirect
+    if (res.type === 'opaqueredirect') return res;
     const ct = (res.headers.get('content-type') || '').toLowerCase();
     if (res.ok && res.type !== 'opaque' && (!ct || ct.includes('text/html'))) {
-      const copy = res.clone(); // clone synchronously, before the body is consumed
+      const copy = res.clone();
       const putPromise = caches.open(CACHE_NAME)
         .then((c) => c.put('./index.html', copy))
         .catch((err) => warn('Cache put failed:', err));
       e.waitUntil(putPromise);
       return res;
     }
-    // Server answered, but not with a good page (404/500/wrong type): prefer the cached shell.
-    return (await cachedPromise) || res;
+    return cached || res;
   });
 
-  // Keep the background refresh alive even if the timeout race returns the cached copy first.
-  e.waitUntil(netTask.catch(() => {}));
-
-  const cached = await cachedPromise;
-  if (!cached) {
-    // Nothing cached yet (first visit / cache cleared): wait for network, or show friendly offline page.
-    return netTask.catch(() => offlineFallbackResponse());
+  if (cached) {
+    e.waitUntil(netTask.catch(() => {}));
+    return cached;
   }
 
-  let timer = null;
-  const fallbackTimer = new Promise((resolve) => {
-    timer = setTimeout(() => resolve(cached), NET_TIMEOUT_MS);
-  });
-
-  try {
-    return await Promise.race([
-      netTask.then((res) => {
-        if (timer) clearTimeout(timer);
-        return res;
-      }).catch(() => {
-        if (timer) clearTimeout(timer);
-        return cached;
-      }),
-      fallbackTimer
-    ]);
-  } finally {
-    if (timer) clearTimeout(timer);
-  }
+  // First visit / cleared cache: wait for network, or show friendly offline page.
+  return netTask.catch(() => offlineFallbackResponse());
 }
 
 async function sameOriginAsset(e) {
