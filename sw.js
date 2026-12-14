@@ -1,7 +1,7 @@
-/* Mayurakshi Result Sheet & Report Card Maker - service worker (v110) */
+/* Mayurakshi Result Sheet & Report Card Maker - service worker (v111) */
 
 // Bump CACHE_NAME together with <meta name="app-version"> on every release.
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.14-v110';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.14-v111';
 // Long-lived cache for version-pinned CDN files that came back as verifiable (CORS) responses.
 // It is NOT deleted on release, so libraries are not re-downloaded after every update.
 const LIB_CACHE = 'mayurakshi-libs-v1';
@@ -125,6 +125,21 @@ function offlineFallbackResponse() {
 
 async function shellResponse(e) {
   const req = e.request;
+  const u = new URL(req.url);
+  const forceFresh = u.searchParams.has('refresh');
+  if (forceFresh) {
+    try {
+      const freshRes = await fetchWithTimeout(new Request('./index.html', { cache: 'reload' }), ASSET_TIMEOUT_MS);
+      const ct = (freshRes.headers.get('content-type') || '').toLowerCase();
+      if (freshRes.ok && freshRes.type !== 'opaque' && (!ct || ct.includes('text/html'))) {
+        const copy = freshRes.clone();
+        e.waitUntil(caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch((err) => warn('Fresh cache put failed:', err)));
+        return freshRes;
+      }
+    } catch (err) {
+      warn('Forced refresh network fetch failed:', err);
+    }
+  }
   const cached = await cachedShell(req);
 
   // v89 Instant-Open Stale-While-Revalidate:
@@ -201,6 +216,12 @@ async function precacheCdn(url) {
     warn('CDN precache skipped: ' + url, err);
   }
 }
+
+self.addEventListener('message', (e) => {
+  if (e && e.data && e.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
 
 self.addEventListener('install', (e) => {
   // The page shows an "update available" banner on controllerchange, it never force-reloads.
