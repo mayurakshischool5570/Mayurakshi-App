@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.14-v101" />
+  <meta name="app-version" content="2026.12.14-v103" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=101" />
-  <link rel="icon" href="favicon.ico?v=101" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=101" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=101" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=101" />
+    <link rel="manifest" href="manifest.json?v=103" />
+  <link rel="icon" href="favicon.ico?v=103" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=103" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=103" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=103" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=101" />
+  <link rel="stylesheet" href="styles.css?v=103" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -544,7 +544,7 @@
           <span class="hidden xl:inline text-[11px] text-slate-400">Ctrl+K</span>
         </button>
         <button aria-label="Undo last change (Ctrl+Z)" id="btnQuickUndo" class="hidden shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center justify-center gap-1 transition" title="Undo last change (Ctrl+Z)">
-          <i data-lucide="undo-2" class="w-4 h-4"></i>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
           <span class="hidden sm:inline">Undo</span>
         </button>
         <button aria-label="Lock App Now" id="btnLockAppNow" class="hidden shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold flex items-center justify-center gap-1 transition" title="Lock App Now">
@@ -560,7 +560,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v101</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v103</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -776,8 +776,8 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button aria-label="Analyze Photo, PDF, or Excel to auto-fill Student Details" id="btnSmartDetailsImport" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Analyze Photo, PDF, or Excel to auto-fill Student Details">
-              <i data-lucide="sparkles" class="w-4 h-4"></i> Auto-Fill (Photo/PDF/Excel)
+            <button aria-label="Add or update all students from Excel, PDF, or Photo files" id="btnSmartDetailsImport" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Add or update all students (Single Class or All Classes) from Excel, CSV, PDF, or Photos">
+              <i data-lucide="file-plus-2" class="w-4 h-4"></i> All Students Add (Excel/PDF/Photo)
             </button>
             <button aria-label="Select multiple photos named by Roll No. (e.g. 601.jpg, 602.jpg) to auto-match" id="btnBulkPhotos" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Select multiple photos named by Roll No. (e.g. 601.jpg, 602.jpg) to auto-match">
               <i data-lucide="images" class="w-4 h-4"></i> Bulk Photos
@@ -798,7 +798,7 @@
               <i data-lucide="hash" class="w-4 h-4"></i> Auto Roll No.
             </button>
             <button id="btnUndoTab_students" data-undo-tab="students" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
-              <i data-lucide="undo-2" class="w-4 h-4"></i> <span data-undo-label="students">Undo (0/7)</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="students">Undo (0/7)</span>
             </button>
             <button id="btnAddStudentFromDetails" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
               <i data-lucide="user-plus" class="w-4 h-4"></i> Add New Student
@@ -914,7 +914,7 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <button id="btnUndoTab_marks" data-undo-tab="marks" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
-              <i data-lucide="undo-2" class="w-4 h-4"></i> <span data-undo-label="marks">Undo (0/7)</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="marks">Undo (0/7)</span>
             </button>
             <button aria-label="Scan Photo or PDF to auto-add students and marks" id="btnQuickAdd" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition shadow-sm" title="Scan Photo or PDF to auto-add students and marks">
               <i data-lucide="scan-text" class="w-4 h-4"></i> Quick Add (Photo/PDF)
@@ -1048,7 +1048,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <button id="btnUndoTab_reportcard" data-undo-tab="reportcard" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
-              <i data-lucide="undo-2" class="w-4 h-4"></i> <span data-undo-label="reportcard">Undo (0/7)</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="reportcard">Undo (0/7)</span>
             </button>
           <button id="btnOpenCertFromRc" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="medal" class="w-4 h-4"></i> Certificates / Poster
@@ -1190,7 +1190,7 @@
 
         <div class="flex flex-wrap items-center gap-2">
             <button id="btnUndoTab_idcard" data-undo-tab="idcard" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
-              <i data-lucide="undo-2" class="w-4 h-4"></i> <span data-undo-label="idcard">Undo (0/7)</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="idcard">Undo (0/7)</span>
             </button>
           <button id="btnIdCardPhoto" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="image" class="w-4 h-4"></i> Save ID Photo (PNG)
@@ -1334,7 +1334,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <button id="btnUndoTab_broadsheet" data-undo-tab="broadsheet" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
-              <i data-lucide="undo-2" class="w-4 h-4"></i> <span data-undo-label="broadsheet">Undo (0/7)</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="broadsheet">Undo (0/7)</span>
             </button>
           <button id="btnBroadsheetPdf" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="file-text" class="w-4 h-4"></i> Download PDF
@@ -1398,7 +1398,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <button id="btnUndoTab_analytics" data-undo-tab="analytics" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
-              <i data-lucide="undo-2" class="w-4 h-4"></i> <span data-undo-label="analytics">Undo (0/7)</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="analytics">Undo (0/7)</span>
             </button>
           <button id="btnOpenSchoolOverview" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="View all classes (PP3 to 10th) strength, Pass %, Avg % &amp; Marks Completion in one place">
             <i data-lucide="layout-grid" class="w-4 h-4"></i> All Classes Overview
@@ -2141,8 +2141,8 @@
             <i data-lucide="sparkles" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 class="text-base font-bold text-slate-900">Auto-Fill Students Details (Photo / PDF / Excel)</h3>
-            <p class="text-[11px] text-slate-500">Excel (.xlsx/.csv), PDF, ya Photo upload karein — app SR No., Roll No., Name, Father, Mother, DOB auto-extract karke Marking Sheet &amp; Report Card update kar dega</p>
+            <h3 class="text-base font-bold text-slate-900">All Students Add / Auto-Fill (Excel / PDF / Photo)</h3>
+            <p class="text-[11px] text-slate-500">Excel (.xlsx/.xls/.csv), multi-page PDF, ya Register Photos upload karein — Single Class ya All Classes ke sabhi students ek saath add/update ho jayenge</p>
           </div>
         </div>
         <button aria-label="Close modal" data-close-modal="modalSmartDetails" class="p-1 rounded-lg hover:bg-slate-200/60 text-slate-500">
@@ -2155,6 +2155,7 @@
         <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
           <label for="smartTargetClassSelect" class="text-xs font-bold text-indigo-900">Kis Class me Students Add / Update Karne Hain (Target Class):</label>
           <select id="smartTargetClassSelect" class="px-3 py-1.5 text-xs sm:text-sm font-bold border border-indigo-300 rounded-lg bg-white text-indigo-900 focus:outline-none focus:border-indigo-500">
+            <option value="ALL_AUTO">ALL CLASSES — Auto-Detect Class from File / Sheets</option>
             <option value="PP3">PP3 (Nursery)</option>
             <option value="PP.4+">PP.4+ (LKG)</option>
             <option value="PP.5+">PP.5+ (UKG)</option>
@@ -2171,16 +2172,32 @@
           </select>
         </div>
 
-        <!-- Upload Drop Zone -->
-        <div class="border-2 border-dashed border-amber-300 bg-amber-50/30 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div class="text-center sm:text-left">
-            <div class="font-semibold text-slate-800 text-sm">Upload Excel (.xlsx / .csv), PDF, ya Register Photo (JPG/PNG)</div>
-            <div class="text-xs text-slate-500 mt-0.5">Excel sheets, multi-page PDFs, ya ek saath kai Register Photos upload karein — auto contrast &amp; table-grid OCR se accurate scan!</div>
+        <!-- Upload Drop Zone (All File Types: Excel / CSV / PDF / Photos) -->
+        <div class="border-2 border-dashed border-amber-300 bg-amber-50/30 rounded-xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-center sm:text-left">
+              <div class="font-semibold text-slate-800 text-sm">Upload Excel (.xlsx / .xls / .csv), PDF, ya Register Photo (JPG / PNG)</div>
+              <div class="text-xs text-slate-500 mt-0.5">Ek ya kai files ek saath select karein — multi-sheet Excel, multi-page PDF, aur kai Register Photos sab support hain!</div>
+            </div>
+            <label class="cursor-pointer shrink-0 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="upload-cloud" class="w-4 h-4"></i> All Files
+              <input id="smartDetailsFileInput" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,image/*,application/pdf,text/csv" class="hidden" />
+            </label>
           </div>
-          <label class="cursor-pointer shrink-0 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
-            <i data-lucide="upload-cloud" class="w-4 h-4"></i> Choose File
-            <input id="smartDetailsFileInput" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,image/*,application/pdf,text/csv" class="hidden" />
-          </label>
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 border-t border-amber-200/70">
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Excel / CSV
+              <input id="smartQuickExcelInput" type="file" multiple accept=".xlsx,.xls,.csv,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden" />
+            </label>
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> PDF File(s)
+              <input id="smartQuickPdfInput" type="file" multiple accept=".pdf,application/pdf" class="hidden" />
+            </label>
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="image" class="w-3.5 h-3.5"></i> Register Photo(s)
+              <input id="smartQuickPhotoInput" type="file" multiple accept="image/*" class="hidden" />
+            </label>
+          </div>
         </div>
 
         <!-- Excel Sheet Selector & Interactive Column Mapper (Eliminates Wrong Column Mapping!) -->
@@ -2199,6 +2216,7 @@
             <div><label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Date of Birth</label><select id="mapColDob" class="w-full px-2 py-1 border border-emerald-200 rounded bg-white text-xs"></select></div>
             <div><label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Mobile No.</label><select id="mapColMobile" class="w-full px-2 py-1 border border-emerald-200 rounded bg-white text-xs"></select></div>
             <div><label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Attendance</label><select id="mapColAttendance" class="w-full px-2 py-1 border border-emerald-200 rounded bg-white text-xs"></select></div>
+            <div><label class="block text-[10px] font-bold text-indigo-800 mb-0.5">Class (Auto-Route)</label><select id="mapColClass" class="w-full px-2 py-1 border border-indigo-200 rounded bg-white text-xs font-semibold"></select></div>
           </div>
         </div>
 
@@ -2239,6 +2257,7 @@
             <table class="w-full text-xs border-collapse">
               <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 sticky top-0">
                 <tr>
+                  <th class="py-2 px-1.5 text-center w-20">Class</th>
                   <th class="py-2 px-1.5 text-center w-14">SR</th>
                   <th class="py-2 px-1.5 text-center w-24">NIC Code</th>
                   <th class="py-2 px-1.5 text-center w-14">Roll</th>
@@ -2252,7 +2271,7 @@
                 </tr>
               </thead>
               <tbody id="smartDetailsPreviewBody" class="divide-y divide-slate-100">
-                <tr><td colspan="10" class="py-6 text-center text-slate-400">Upload an Excel, PDF, or Photo file to auto-detect student details.</td></tr>
+                <tr><td colspan="11" class="py-6 text-center text-slate-400">Upload an Excel, PDF, or Photo file to auto-detect student details.</td></tr>
               </tbody>
             </table>
           </div>
@@ -2264,7 +2283,7 @@
         <div class="flex items-center gap-2">
           <button aria-label="Close modal" data-close-modal="modalSmartDetails" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Cancel</button>
           <button id="btnConfirmSmartDetails" class="px-4 py-2 text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm flex items-center gap-1.5">
-            <i data-lucide="check-circle" class="w-4 h-4"></i> Auto-Update Students
+            <i data-lucide="check-circle" class="w-4 h-4"></i> Add / Update All Students
           </button>
         </div>
       </div>
@@ -3407,9 +3426,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=101', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=101', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=101', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=103', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=103', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=103', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -10339,6 +10358,7 @@
         if (!count) return;
         const clsName = state.config.className || 'Active Class';
         if (!confirm(`Delete ${count} selected student(s) from Class ${clsName}?\n\nYou can Undo within 10 seconds.`)) return;
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Delete Selected Students', { tab: 'students' });
         const clsKey = clsName.toUpperCase();
         const nowTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         if (!state.classStore) state.classStore = {};
@@ -10375,6 +10395,7 @@
         }
         const ok1 = confirm(`⚠️ Delete FULL Class Data for "${clsName}" (${ses})?\n\nThis will remove ALL ${total} student(s), their marks, attendance & photos from this class.\n(10-second Undo Restore will be available.)`);
         if (!ok1) return;
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Delete Full Class Data', { tab: 'students' });
         const clsKey = clsName.toUpperCase();
         const nowTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         if (!state.classStore) state.classStore = {};
@@ -10415,15 +10436,52 @@
         return formatDobDisplay(val);
       }
 
+      const SMART_CLASS_OPTIONS = ['PP3', 'PP.4+', 'PP.5+', 'FIRST', 'SECOND', 'THIRD', 'FOURTH', 'FIFTH', 'SIXTH', 'SEVENTH', 'EIGHTH', 'NINTH', 'TENTH'];
+
+      function normalizeSmartClassKey(raw) {
+        if (!raw) return '';
+        let s = String(raw).toUpperCase().trim();
+        s = s.replace(/^(CLASS|STD|STANDARD|GRADE|KAKSHA|CLS)[\s.:\-_]*/i, '').trim();
+        // Strip trailing section like "6-A", "6 (A)", "VI B", "SIXTH A"
+        s = s.replace(/[\s\-_]*\([A-Z]\)\s*$/, '').replace(/[\s\-_]+[A-D]\s*$/, '').trim();
+        if (CLASS_TO_PATTERN[s]) return s;
+        const compact = s.replace(/[\s.\-_]/g, '');
+        if (/^(PP3|NURSERY|NUR|PLAY|PLAYGROUP|PG|PREPRIMARY3)$/.test(compact)) return 'PP3';
+        if (/^(PP4|PP4\+|LKG|KG1|PREPRIMARY4|PREP1)$/.test(compact)) return 'PP.4+';
+        if (/^(PP5|PP5\+|UKG|KG2|HKG|PREPRIMARY5|PREP2|PREP)$/.test(compact)) return 'PP.5+';
+        const map = {
+          '1': 'FIRST', '01': 'FIRST', 'I': 'FIRST', '1ST': 'FIRST', 'FIRST': 'FIRST', 'ONE': 'FIRST',
+          '2': 'SECOND', '02': 'SECOND', 'II': 'SECOND', '2ND': 'SECOND', 'SECOND': 'SECOND', 'TWO': 'SECOND',
+          '3': 'THIRD', '03': 'THIRD', 'III': 'THIRD', '3RD': 'THIRD', 'THIRD': 'THIRD', 'THREE': 'THIRD',
+          '4': 'FOURTH', '04': 'FOURTH', 'IV': 'FOURTH', '4TH': 'FOURTH', 'FOURTH': 'FOURTH', 'FOUR': 'FOURTH',
+          '5': 'FIFTH', '05': 'FIFTH', 'V': 'FIFTH', '5TH': 'FIFTH', 'FIFTH': 'FIFTH', 'FIVE': 'FIFTH',
+          '6': 'SIXTH', '06': 'SIXTH', 'VI': 'SIXTH', '6TH': 'SIXTH', 'SIXTH': 'SIXTH', 'SIX': 'SIXTH',
+          '7': 'SEVENTH', '07': 'SEVENTH', 'VII': 'SEVENTH', '7TH': 'SEVENTH', 'SEVENTH': 'SEVENTH', 'SEVEN': 'SEVENTH',
+          '8': 'EIGHTH', '08': 'EIGHTH', 'VIII': 'EIGHTH', '8TH': 'EIGHTH', 'EIGHTH': 'EIGHTH', 'EIGHT': 'EIGHTH',
+          '9': 'NINTH', '09': 'NINTH', 'IX': 'NINTH', '9TH': 'NINTH', 'NINTH': 'NINTH', 'NINETH': 'NINTH', 'NINE': 'NINTH',
+          '10': 'TENTH', 'X': 'TENTH', '10TH': 'TENTH', 'TENTH': 'TENTH', 'TEN': 'TENTH'
+        };
+        if (map[compact]) return map[compact];
+        // Also handle compact number+section like "6A", "10B"
+        const numSec = compact.match(/^(\d{1,2})[A-D]$/);
+        if (numSec && map[numSec[1]]) return map[numSec[1]];
+        return '';
+      }
+
       function renderSmartDetailsPreview() {
         document.getElementById('smartDetailsCount').textContent = smartDetailsRows.length;
         const body = document.getElementById('smartDetailsPreviewBody');
         if (smartDetailsRows.length === 0) {
-          body.innerHTML = '<tr><td colspan="10" class="py-6 text-center text-slate-400">No student details detected yet. Upload a file or paste rows and click <strong>Analyze Text</strong>.</td></tr>';
+          body.innerHTML = '<tr><td colspan="11" class="py-6 text-center text-slate-400">No student details detected yet. Upload an Excel, PDF, or Photo file, or paste rows and click <strong>Analyze Text</strong>.</td></tr>';
           return;
         }
+        const buildClsOpts = (val) => {
+          const norm = normalizeSmartClassKey(val);
+          return `<option value="">Auto</option>` + SMART_CLASS_OPTIONS.map((c) => `<option value="${c}" ${norm === c ? 'selected' : ''}>${c}</option>`).join('');
+        };
         body.innerHTML = smartDetailsRows.map((r, idx) => `
           <tr>
+            <td class="p-1"><select data-sm-row="${idx}" data-sm-f="targetClass" class="w-20 px-1 py-1 border border-indigo-200 rounded bg-indigo-50/40 text-[11px] font-bold text-indigo-900">${buildClsOpts(r.targetClass)}</select></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="sr" value="${escapeHtml(r.sr || '')}" class="w-12 text-center px-1 py-1 border border-slate-200 rounded bg-white" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="nic" value="${escapeHtml(r.nic || '')}" class="w-24 text-center px-1 py-1 font-mono text-indigo-800 border border-slate-200 rounded bg-white" placeholder="NIC" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="roll" value="${escapeHtml(r.roll || '')}" class="w-12 text-center px-1 py-1 border border-slate-200 rounded bg-white font-bold" /></td>
@@ -10440,12 +10498,102 @@
       }
 
       document.getElementById('btnAddSmartRow')?.addEventListener('click', () => {
+        const tSel = document.getElementById('smartTargetClassSelect');
+        const defCls = (tSel && tSel.value && tSel.value !== 'ALL_AUTO') ? tSel.value : (state.config.className || 'SIXTH');
         smartDetailsRows.push({
+          targetClass: defCls,
           sr: '', nic: '', roll: String(601 + smartDetailsRows.length),
           name: '', father: '', mother: '', dob: '', mobile: '', attendance: ''
         });
         renderSmartDetailsPreview();
       });
+
+      let loadedSmartSheetFallbackClass = '';
+
+      function detectExcelSheetColumns(aoa) {
+        let headerIdx = -1;
+        let bestScore = 0;
+        let maxCols = 0;
+        for (let r = 0; r < Math.min(aoa.length, 20); r++) {
+          const row = (aoa[r] || []).map((c) => String(c || '').trim().toUpperCase());
+          maxCols = Math.max(maxCols, row.length);
+          let score = 0;
+          if (row.some((c) => c.includes('STUDENT') || c === 'NAME' || c.includes('PUPIL'))) score += 3;
+          if (row.some((c) => c.includes('FATHER') || c.includes('FAHTER'))) score += 2;
+          if (row.some((c) => c.includes('MOTHER'))) score += 2;
+          if (row.some((c) => c.includes('SR') || c.includes('SCHOLAR') || c.includes('NIC'))) score += 2;
+          if (row.some((c) => c.includes('ROLL') || c.includes('DOB') || c.includes('BIRTH') || c.includes('MOBILE') || c === 'CLASS' || c.includes('STD'))) score += 1;
+          if (score > bestScore && score >= 3) {
+            bestScore = score;
+            headerIdx = r;
+          }
+        }
+        const headerRow = headerIdx >= 0 ? aoa[headerIdx] : (aoa[0] || []);
+        const colLabels = [];
+        const colCount = Math.min(Math.max(headerRow.length, maxCols, 10), 28);
+        for (let c = 0; c < colCount; c++) {
+          const hText = String(headerRow[c] || '').trim();
+          const colLetter = XLSX.utils.encode_col(c);
+          colLabels.push({ idx: c, upper: hText.toUpperCase(), label: hText ? `${colLetter}: ${hText}` : `Col ${colLetter}` });
+        }
+        const findCol = (pred) => {
+          const found = colLabels.find(pred);
+          return found ? found.idx : -1;
+        };
+        const nameExact = findCol((c) => (c.upper.includes('STUDENT') && c.upper.includes('NAME')) || c.upper === 'NAME' || c.upper.includes('PUPIL') || c.upper.includes('CANDIDATE'));
+        const autoMap = {
+          mapColName: nameExact !== -1 ? nameExact : findCol((c) => c.upper.includes('NAME') && !c.upper.includes('FATHER') && !c.upper.includes('FAHTER') && !c.upper.includes('MOTHER') && !c.upper.includes('SCHOOL')),
+          mapColFather: findCol((c) => c.upper.includes('FATHER') || c.upper.includes('FAHTER') || c.upper === 'F.NAME' || c.upper.includes('GUARDIAN')),
+          mapColMother: findCol((c) => c.upper.includes('MOTHER') || c.upper === 'M.NAME'),
+          mapColNic: findCol((c) => c.upper.includes('NIC') || c.upper.includes('SHALA') || c.upper.includes('SD ID') || c.upper.includes('PEN') || c.upper.includes('APAAR') || c.upper.includes('STUDENT ID')),
+          mapColSr: findCol((c) => (c.upper.includes('SR') && !c.upper.includes('SANSKRIT')) || c.upper.includes('SCHOLAR') || c.upper.includes('ADM')),
+          mapColRoll: findCol((c) => c.upper.includes('ROLL')),
+          mapColDob: findCol((c) => c.upper.includes('BIRTH') || c.upper === 'DOB' || c.upper === 'D.O.B' || c.upper.includes('D.O.B')),
+          mapColMobile: findCol((c) => c.upper.includes('MOBILE') || c.upper.includes('PHONE') || c.upper.includes('CONTACT') || c.upper === 'MOB'),
+          mapColAttendance: findCol((c) => c.upper.includes('ATTEND') || c.upper.includes('PRESENT')),
+          mapColClass: findCol((c) => c.upper === 'CLASS' || c.upper === 'CLS' || c.upper === 'STD' || c.upper.includes('STANDARD') || c.upper.includes('GRADE') || c.upper.includes('KAKSHA') || (c.upper.includes('CLASS') && !c.upper.includes('TEACHER')))
+        };
+        return { headerIdx, colLabels, autoMap };
+      }
+
+      function extractRowsFromAoa(aoa, headerIdx, colMap, fallbackClass) {
+        const extracted = [];
+        const startR = headerIdx >= 0 ? headerIdx + 1 : 0;
+        const badNameWords = ['NAME OF STUDENT', 'STUDENT NAME', 'PUPIL NAME', 'CLASS AVERAGE', 'TOTAL', 'GRAND TOTAL'];
+        for (let r = startR; r < aoa.length; r++) {
+          const row = aoa[r];
+          if (!row || row.every((c) => String(c || '').trim() === '')) continue;
+          const nameVal = colMap.name >= 0 ? String(row[colMap.name] || '').trim() : '';
+          if (!nameVal || !/[a-zA-Z]/.test(nameVal) || badNameWords.some((w) => nameVal.toUpperCase() === w)) continue;
+          const rawCls = colMap.cls >= 0 ? String(row[colMap.cls] || '').trim() : '';
+          const normCls = normalizeSmartClassKey(rawCls) || fallbackClass || '';
+          extracted.push({
+            targetClass: normCls,
+            sr: colMap.sr >= 0 ? String(row[colMap.sr] || '').trim() : '',
+            nic: colMap.nic >= 0 ? String(row[colMap.nic] || '').trim() : '',
+            roll: colMap.roll >= 0 ? String(row[colMap.roll] || '').trim() : '',
+            name: nameVal,
+            father: colMap.father >= 0 ? String(row[colMap.father] || '').trim() : '',
+            mother: colMap.mother >= 0 ? String(row[colMap.mother] || '').trim() : '',
+            dob: colMap.dob >= 0 ? formatExcelDateCell(row[colMap.dob]) : '',
+            mobile: colMap.mobile >= 0 ? String(row[colMap.mobile] || '').replace(/\D/g, '').slice(-10) : '',
+            attendance: colMap.attendance >= 0 ? String(row[colMap.attendance] || '').trim() : ''
+          });
+        }
+        return extracted;
+      }
+
+      function autoSwitchTargetClassIfMultiClass(rows) {
+        const distinctClasses = new Set(rows.map((r) => normalizeSmartClassKey(r.targetClass)).filter(Boolean));
+        const tSel = document.getElementById('smartTargetClassSelect');
+        if (!tSel) return;
+        if (distinctClasses.size >= 2) {
+          tSel.value = 'ALL_AUTO';
+        } else if (distinctClasses.size === 1) {
+          const onlyCls = Array.from(distinctClasses)[0];
+          if (CLASS_TO_PATTERN[onlyCls] && tSel.value !== 'ALL_AUTO') tSel.value = onlyCls;
+        }
+      }
 
       function applyExcelColumnMapping() {
         const getIdx = (id) => {
@@ -10461,86 +10609,21 @@
           mother: getIdx('mapColMother'),
           dob: getIdx('mapColDob'),
           mobile: getIdx('mapColMobile'),
-          attendance: getIdx('mapColAttendance')
+          attendance: getIdx('mapColAttendance'),
+          cls: getIdx('mapColClass')
         };
 
-        const extracted = [];
-        const startR = loadedSmartHeaderIdx >= 0 ? loadedSmartHeaderIdx + 1 : 0;
-        const badNameWords = ['NAME OF STUDENT', 'STUDENT NAME', 'PUPIL NAME', 'CLASS AVERAGE', 'TOTAL', 'GRAND TOTAL'];
-
-        for (let r = startR; r < loadedSmartAoa.length; r++) {
-          const row = loadedSmartAoa[r];
-          if (!row || row.every((c) => String(c || '').trim() === '')) continue;
-
-          const nameVal = colMap.name >= 0 ? String(row[colMap.name] || '').trim() : '';
-          if (!nameVal || !/[a-zA-Z]/.test(nameVal) || badNameWords.some((w) => nameVal.toUpperCase() === w)) continue;
-
-          extracted.push({
-            sr: colMap.sr >= 0 ? String(row[colMap.sr] || '').trim() : '',
-            nic: colMap.nic >= 0 ? String(row[colMap.nic] || '').trim() : '',
-            roll: colMap.roll >= 0 ? String(row[colMap.roll] || '').trim() : '',
-            name: nameVal,
-            father: colMap.father >= 0 ? String(row[colMap.father] || '').trim() : '',
-            mother: colMap.mother >= 0 ? String(row[colMap.mother] || '').trim() : '',
-            dob: colMap.dob >= 0 ? formatExcelDateCell(row[colMap.dob]) : '',
-            mobile: colMap.mobile >= 0 ? String(row[colMap.mobile] || '').replace(/\D/g, '').slice(-10) : '',
-            attendance: colMap.attendance >= 0 ? String(row[colMap.attendance] || '').trim() : ''
-          });
-        }
-
-        smartDetailsRows = extracted;
+        smartDetailsRows = extractRowsFromAoa(loadedSmartAoa, loadedSmartHeaderIdx, colMap, loadedSmartSheetFallbackClass);
+        autoSwitchTargetClassIfMultiClass(smartDetailsRows);
         renderSmartDetailsPreview();
       }
 
-      function parseExcelSheetForStudentDetails(ws) {
+      function parseExcelSheetForStudentDetails(ws, sheetName) {
         const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' });
         loadedSmartAoa = aoa;
-        loadedSmartHeaderIdx = -1;
-
-        let bestScore = 0;
-        let maxCols = 0;
-        for (let r = 0; r < Math.min(aoa.length, 20); r++) {
-          const row = (aoa[r] || []).map((c) => String(c || '').trim().toUpperCase());
-          maxCols = Math.max(maxCols, row.length);
-          let score = 0;
-          if (row.some((c) => c.includes('STUDENT') || c === 'NAME' || c.includes('PUPIL'))) score += 3;
-          if (row.some((c) => c.includes('FATHER') || c.includes('FAHTER'))) score += 2;
-          if (row.some((c) => c.includes('MOTHER'))) score += 2;
-          if (row.some((c) => c.includes('SR') || c.includes('SCHOLAR') || c.includes('NIC'))) score += 2;
-          if (row.some((c) => c.includes('ROLL') || c.includes('DOB') || c.includes('BIRTH') || c.includes('MOBILE'))) score += 1;
-          if (score > bestScore && score >= 3) {
-            bestScore = score;
-            loadedSmartHeaderIdx = r;
-          }
-        }
-
-        const headerRow = loadedSmartHeaderIdx >= 0 ? aoa[loadedSmartHeaderIdx] : (aoa[0] || []);
-        const colLabels = [];
-        const colCount = Math.min(Math.max(headerRow.length, maxCols, 10), 25);
-        for (let c = 0; c < colCount; c++) {
-          const hText = String(headerRow[c] || '').trim();
-          const colLetter = XLSX.utils.encode_col(c);
-          colLabels.push({ idx: c, upper: hText.toUpperCase(), label: hText ? `${colLetter}: ${hText}` : `Col ${colLetter}` });
-        }
-
-        const findCol = (pred) => {
-          const found = colLabels.find(pred);
-          return found ? found.idx : -1;
-        };
-
-        const autoMap = {
-          mapColName: findCol((c) => (c.upper.includes('STUDENT') && c.upper.includes('NAME')) || c.upper === 'NAME' || c.upper.includes('PUPIL') || c.upper.includes('CANDIDATE')) !== -1
-            ? findCol((c) => (c.upper.includes('STUDENT') && c.upper.includes('NAME')) || c.upper === 'NAME' || c.upper.includes('PUPIL') || c.upper.includes('CANDIDATE'))
-            : findCol((c) => c.upper.includes('NAME') && !c.upper.includes('FATHER') && !c.upper.includes('FAHTER') && !c.upper.includes('MOTHER') && !c.upper.includes('SCHOOL')),
-          mapColFather: findCol((c) => c.upper.includes('FATHER') || c.upper.includes('FAHTER') || c.upper === 'F.NAME' || c.upper.includes('GUARDIAN')),
-          mapColMother: findCol((c) => c.upper.includes('MOTHER') || c.upper === 'M.NAME'),
-          mapColNic: findCol((c) => c.upper.includes('NIC') || c.upper.includes('SHALA') || c.upper.includes('SD ID') || c.upper.includes('PEN') || c.upper.includes('APAAR') || c.upper.includes('STUDENT ID')),
-          mapColSr: findCol((c) => (c.upper.includes('SR') && !c.upper.includes('SANSKRIT')) || c.upper.includes('SCHOLAR') || c.upper.includes('ADM')),
-          mapColRoll: findCol((c) => c.upper.includes('ROLL')),
-          mapColDob: findCol((c) => c.upper.includes('BIRTH') || c.upper === 'DOB' || c.upper === 'D.O.B' || c.upper.includes('D.O.B')),
-          mapColMobile: findCol((c) => c.upper.includes('MOBILE') || c.upper.includes('PHONE') || c.upper.includes('CONTACT') || c.upper === 'MOB'),
-          mapColAttendance: findCol((c) => c.upper.includes('ATTEND') || c.upper.includes('PRESENT'))
-        };
+        loadedSmartSheetFallbackClass = normalizeSmartClassKey(sheetName || '');
+        const { headerIdx, colLabels, autoMap } = detectExcelSheetColumns(aoa);
+        loadedSmartHeaderIdx = headerIdx;
 
         const optionsHtml = '<option value="-1">— None —</option>' + colLabels.map((c) => `<option value="${c.idx}">${escapeHtml(c.label)}</option>`).join('');
         Object.keys(autoMap).forEach((selId) => {
@@ -10551,11 +10634,39 @@
         });
 
         document.getElementById('smartExcelSheetWrap').classList.remove('hidden');
+        document.getElementById('smartColMapperGrid').classList.remove('hidden');
         applyExcelColumnMapping();
         showToast(`Analyzed ${smartDetailsRows.length} student(s)! Adjust column dropdowns above if needed.`, smartDetailsRows.length ? 'success' : 'info');
       }
 
-      ['mapColSr', 'mapColNic', 'mapColRoll', 'mapColName', 'mapColFather', 'mapColMother', 'mapColDob', 'mapColMobile', 'mapColAttendance'].forEach((selId) => {
+      function parseAllExcelSheetsForStudentDetails(wb) {
+        const allRows = [];
+        wb.SheetNames.forEach((sName) => {
+          const ws = wb.Sheets[sName];
+          if (!ws) return;
+          const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' });
+          if (!aoa || aoa.length === 0) return;
+          const { headerIdx, autoMap } = detectExcelSheetColumns(aoa);
+          if (autoMap.mapColName < 0) return;
+          const colMap = {
+            sr: autoMap.mapColSr, nic: autoMap.mapColNic, roll: autoMap.mapColRoll,
+            name: autoMap.mapColName, father: autoMap.mapColFather, mother: autoMap.mapColMother,
+            dob: autoMap.mapColDob, mobile: autoMap.mapColMobile, attendance: autoMap.mapColAttendance,
+            cls: autoMap.mapColClass
+          };
+          const rows = extractRowsFromAoa(aoa, headerIdx, colMap, normalizeSmartClassKey(sName));
+          allRows.push(...rows);
+        });
+        smartDetailsRows = allRows;
+        document.getElementById('smartExcelSheetWrap').classList.remove('hidden');
+        document.getElementById('smartColMapperGrid').classList.add('hidden');
+        autoSwitchTargetClassIfMultiClass(smartDetailsRows);
+        renderSmartDetailsPreview();
+        const clsCount = new Set(allRows.map((r) => normalizeSmartClassKey(r.targetClass)).filter(Boolean)).size;
+        showToast(`Loaded ${allRows.length} student(s) from ${wb.SheetNames.length} sheet(s)${clsCount ? ` (${clsCount} classes detected)` : ''}!`, allRows.length ? 'success' : 'info');
+      }
+
+      ['mapColSr', 'mapColNic', 'mapColRoll', 'mapColName', 'mapColFather', 'mapColMother', 'mapColDob', 'mapColMobile', 'mapColAttendance', 'mapColClass'].forEach((selId) => {
         document.getElementById(selId)?.addEventListener('change', applyExcelColumnMapping);
       });
 
@@ -10913,6 +11024,7 @@
             if (/^(STUDENT NAME|NAME OF STUDENT|FATHER|MOTHER|TOTAL)$/i.test(name)) return;
 
             students.push({
+              targetClass: normalizeSmartClassKey(joinCol('cls')),
               sr: joinCol('sr').replace(/[^0-9A-Za-z\/-]/g, ''),
               nic,
               roll: joinCol('roll').replace(/[^0-9A-Za-z-]/g, '') || joinCol('sno').replace(/\D/g, '') || '',
@@ -10934,7 +11046,7 @@
         const nonEmpty = rawLines.filter((l) => l.length > 1);
 
         // Mode A: Key-Value / Labeled Form Mode (e.g. Admission Form / WhatsApp Bio-data)
-        const kvFieldRe = /^(?:SR\.?\s*NO\.?|SCHOLAR\s*NO\.?|ADM\.?\s*NO\.?|ROLL\s*NO\.?|NIC(?:\s*CODE|\s*ID)?|PEN|STUDENT(?:'S)?\s*NAME|PUPIL\s*NAME|NAME|FATHER(?:'S)?\s*NAME|FATHER|F\.?\s*NAME|MOTHER(?:'S)?\s*NAME|MOTHER|M\.?\s*NAME|D\.?O\.?B\.?|DATE\s*OF\s*BIRTH|BIRTH\s*DATE|MOBILE(?:\s*NO\.?)?|PHONE(?:\s*NO\.?)?|CONTACT|ATTENDANCE|ADDRESS)\s*[:=\-]\s*(.+)$/i;
+        const kvFieldRe = /^(?:CLASS|STD|STANDARD|GRADE|KAKSHA|SR\.?\s*NO\.?|SCHOLAR\s*NO\.?|ADM\.?\s*NO\.?|ROLL\s*NO\.?|NIC(?:\s*CODE|\s*ID)?|PEN|STUDENT(?:'S)?\s*NAME|PUPIL\s*NAME|NAME|FATHER(?:'S)?\s*NAME|FATHER|F\.?\s*NAME|MOTHER(?:'S)?\s*NAME|MOTHER|M\.?\s*NAME|D\.?O\.?B\.?|DATE\s*OF\s*BIRTH|BIRTH\s*DATE|MOBILE(?:\s*NO\.?)?|PHONE(?:\s*NO\.?)?|CONTACT|ATTENDANCE|ADDRESS)\s*[:=\-]\s*(.+)$/i;
         const kvHits = nonEmpty.filter((l) => kvFieldRe.test(l)).length;
         if (kvHits >= 2 && kvHits >= nonEmpty.length * 0.45) {
           const cards = [];
@@ -10955,8 +11067,9 @@
             if (!val) return;
             const isNameKey = (key === 'NAME' || key === 'STUDENTNAME' || key === 'PUPILNAME' || key === 'CANDIDATENAME');
             if (isNameKey && cur && cur.name) flushCur();
-            if (!cur) cur = { sr: '', nic: '', roll: '', name: '', father: '', mother: '', dob: '', mobile: '', attendance: '', address: '' };
-            if (isNameKey) cur.name = cleanPersonName(val);
+            if (!cur) cur = { targetClass: '', sr: '', nic: '', roll: '', name: '', father: '', mother: '', dob: '', mobile: '', attendance: '', address: '' };
+            if (key === 'CLASS' || key === 'STD' || key === 'STANDARD' || key === 'GRADE' || key === 'KAKSHA') cur.targetClass = normalizeSmartClassKey(val);
+            else if (isNameKey) cur.name = cleanPersonName(val);
             else if (key.includes('FATHER') || key === 'FNAME') cur.father = cleanPersonName(val);
             else if (key.includes('MOTHER') || key === 'MNAME') cur.mother = cleanPersonName(val);
             else if (key.includes('SR') || key.includes('SCHOLAR') || key.includes('ADM')) cur.sr = val.replace(/[^0-9A-Za-z\/-]/g, '');
@@ -10970,6 +11083,7 @@
           flushCur();
           if (cards.length > 0) {
             smartDetailsRows = cards;
+            autoSwitchTargetClassIfMultiClass(smartDetailsRows);
             renderSmartDetailsPreview();
             return;
           }
@@ -10979,10 +11093,18 @@
         const skipHeaderRe = /\b(MAYURAKSHI|STUDENT NAME|NAME OF STUDENT|FATHER'?S? NAME|MOTHER'?S? NAME|ROLL NO|SR\.?\s*NO|NIC CODE|SESSION\s*20|REPORT CARD|SIGNATURE|RESULT SHEET|SHALADARPAN|PAGE\s*\d+)\b/i;
         const noiseTokenRe = /^(MALE|FEMALE|M|F|BOY|GIRL|GEN|GENERAL|OBC|SC|ST|EWS|MBC|SBC|HINDU|MUSLIM|SIKH|JAIN|YES|NO|VERIFIED|HINDI|ENGLISH|PP\.?\d\+?|FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|NINETH|TENTH|I|II|III|IV|V|VI|VII|VIII|IX|X|CLASS\s*\d+)$/i;
         const parsed = [];
+        let currentSectionClass = '';
 
         nonEmpty.forEach((line) => {
+          // Detect class section header lines like "CLASS: SIXTH" or "Class 5 Students"
+          const clsHdrMatch = line.match(/^(?:CLASS|STD|STANDARD|KAKSHA)\s*[:=\-]?\s*([A-Za-z0-9.+ ]{1,14})$/i);
+          if (clsHdrMatch) {
+            const normHdr = normalizeSmartClassKey(clsHdrMatch[1]);
+            if (normHdr) { currentSectionClass = normHdr; return; }
+          }
           if (skipHeaderRe.test(line)) return;
           let work = line;
+          let rowDetectedClass = currentSectionClass;
 
           // 1. Extract DOB (numeric, ISO, month-name, or OCR-typo date)
           let dob = '';
@@ -11030,7 +11152,13 @@
 
           parts.forEach((p) => {
             const clean = p.replace(/^[:\-–—•]+|[:\-–—•]+$/g, '').trim();
-            if (!clean || noiseTokenRe.test(clean)) return;
+            if (!clean) return;
+            const maybeCls = normalizeSmartClassKey(clean);
+            if (maybeCls && /^(PP\.?\d\+?|NURSERY|LKG|UKG|FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|NINETH|TENTH|I|II|III|IV|V|VI|VII|VIII|IX|X|CLASS\s*\d{1,2}|\d{1,2}(?:ST|ND|RD|TH))$/i.test(clean)) {
+              rowDetectedClass = maybeCls;
+              return;
+            }
+            if (noiseTokenRe.test(clean)) return;
             if (/^\d{1,5}$/.test(clean)) {
               nums.push(clean);
             } else if (/[a-zA-Z]/.test(clean)) {
@@ -11087,6 +11215,7 @@
           }
 
           parsed.push({
+            targetClass: rowDetectedClass || '',
             sr: sr || '',
             nic,
             roll: roll || '',
@@ -11100,6 +11229,7 @@
         });
 
         smartDetailsRows = parsed;
+        autoSwitchTargetClassIfMultiClass(smartDetailsRows);
         renderSmartDetailsPreview();
       }
 
@@ -11116,12 +11246,14 @@
         openModal('modalSmartDetails');
       });
 
-      document.getElementById('smartDetailsPreviewBody').addEventListener('input', (e) => {
+      const _syncSmartPreviewField = (e) => {
         const rIdx = e.target.dataset.smRow;
         if (rIdx === undefined) return;
         const row = smartDetailsRows[Number(rIdx)];
         if (row && e.target.dataset.smF) row[e.target.dataset.smF] = e.target.value;
-      });
+      };
+      document.getElementById('smartDetailsPreviewBody').addEventListener('input', _syncSmartPreviewField);
+      document.getElementById('smartDetailsPreviewBody').addEventListener('change', _syncSmartPreviewField);
 
       document.getElementById('smartDetailsPreviewBody').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-sm-del]');
@@ -11132,8 +11264,12 @@
 
       document.getElementById('smartExcelSheetSelect').addEventListener('change', (e) => {
         if (!loadedSmartWorkbook) return;
+        if (e.target.value === '__ALL_SHEETS__') {
+          parseAllExcelSheetsForStudentDetails(loadedSmartWorkbook);
+          return;
+        }
         const ws = loadedSmartWorkbook.Sheets[e.target.value];
-        if (ws) parseExcelSheetForStudentDetails(ws);
+        if (ws) parseExcelSheetForStudentDetails(ws, e.target.value);
       });
 
       document.getElementById('btnParseSmartDetailsText').addEventListener('click', () => {
@@ -11141,15 +11277,19 @@
         showToast(`Detected ${smartDetailsRows.length} student(s).`, smartDetailsRows.length ? 'success' : 'info');
       });
 
-      document.getElementById('smartDetailsFileInput').addEventListener('change', async (e) => {
-        const files = Array.from(e.target.files || []);
+      async function handleSmartDetailsFiles(fileList) {
+        const files = Array.from(fileList || []);
         if (!files.length) return;
         const file = files[0];
-        const lower = file.name.toLowerCase();
+        const lower = (file.name || '').toLowerCase();
+        const isExcelFile = (f) => {
+          const n = (f.name || '').toLowerCase();
+          return n.endsWith('.xlsx') || n.endsWith('.xls') || n.endsWith('.csv');
+        };
         document.getElementById('smartExcelSheetWrap').classList.add('hidden');
 
         try {
-          if (files.length === 1 && (lower.endsWith('.xlsx') || lower.endsWith('.xls') || lower.endsWith('.csv'))) {
+          if (files.length === 1 && isExcelFile(file)) {
             if (!(await ensureXlsxLoaded())) return;
             setSmartProgress(true, 'Reading Excel / CSV file...', 45);
             const buf = await file.arrayBuffer();
@@ -11157,9 +11297,19 @@
             loadedSmartWorkbook = wb;
             const sheetNames = wb.SheetNames;
             const sel = document.getElementById('smartExcelSheetSelect');
-            sel.innerHTML = sheetNames.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+            const allSheetsOpt = sheetNames.length > 1
+              ? `<option value="__ALL_SHEETS__">ALL SHEETS (All Classes — ${sheetNames.length} sheets)</option>`
+              : '';
+            sel.innerHTML = allSheetsOpt + sheetNames.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
             sel.classList.toggle('hidden', sheetNames.length <= 1);
-            parseExcelSheetForStudentDetails(wb.Sheets[sheetNames[0]]);
+            const classNamedSheets = sheetNames.filter((n) => Boolean(normalizeSmartClassKey(n)));
+            if (sheetNames.length > 1 && classNamedSheets.length >= 2) {
+              sel.value = '__ALL_SHEETS__';
+              parseAllExcelSheetsForStudentDetails(wb);
+            } else {
+              sel.value = sheetNames[0];
+              parseExcelSheetForStudentDetails(wb.Sheets[sheetNames[0]], sheetNames[0]);
+            }
             setSmartProgress(true, 'Done!', 100);
             setTimeout(() => setSmartProgress(false, '', 0), 500);
             return;
@@ -11170,6 +11320,8 @@
           let lastColBounds = null;
 
           const allExtractedChunks = [];
+          const hasAnyExcel = files.some(isExcelFile);
+          if (hasAnyExcel && !(await ensureXlsxLoaded())) return;
           const hasAnyPdf = files.some((f) => f.type === 'application/pdf' || (f.name || '').toLowerCase().endsWith('.pdf'));
           if (hasAnyPdf && typeof pdfjsLib === 'undefined') {
             setSmartProgress(true, 'Loading PDF reader...', 5);
@@ -11187,10 +11339,31 @@
           for (let fi = 0; fi < files.length; fi++) {
             const curFile = files[fi];
             const curLower = (curFile.name || '').toLowerCase();
+            const isExcel = isExcelFile(curFile);
             const isPdf = curFile.type === 'application/pdf' || curLower.endsWith('.pdf');
             const filePrefix = files.length > 1 ? `File ${fi + 1}/${files.length}: ` : '';
 
-            if (isPdf) {
+            if (isExcel) {
+              setSmartProgress(true, `${filePrefix}Reading Excel / CSV...`, 15 + (fi / files.length) * 75);
+              const buf = await curFile.arrayBuffer();
+              const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
+              const fileClsFallback = normalizeSmartClassKey(curFile.name.replace(/\.[^.]+$/, ''));
+              wb.SheetNames.forEach((sName) => {
+                const ws = wb.Sheets[sName];
+                if (!ws) return;
+                const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' });
+                const { headerIdx, autoMap } = detectExcelSheetColumns(aoa);
+                if (autoMap.mapColName < 0) return;
+                const colMap = {
+                  sr: autoMap.mapColSr, nic: autoMap.mapColNic, roll: autoMap.mapColRoll,
+                  name: autoMap.mapColName, father: autoMap.mapColFather, mother: autoMap.mapColMother,
+                  dob: autoMap.mapColDob, mobile: autoMap.mapColMobile, attendance: autoMap.mapColAttendance,
+                  cls: autoMap.mapColClass
+                };
+                const rows = extractRowsFromAoa(aoa, headerIdx, colMap, normalizeSmartClassKey(sName) || fileClsFallback);
+                gridParsedStudents.push(...rows);
+              });
+            } else if (isPdf) {
               setSmartProgress(true, `${filePrefix}Analyzing PDF Table Grid...`, 15);
               const buf = await curFile.arrayBuffer();
               const pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
@@ -11291,9 +11464,10 @@
             setSmartProgress(true, 'Done!', 100);
             setTimeout(() => setSmartProgress(false, '', 0), 500);
             smartDetailsRows = gridParsedStudents;
-            document.getElementById('smartDetailsTextArea').value = gridParsedStudents.map((r) => `${r.sr} | ${r.nic} | ${r.roll} | ${r.name} | ${r.father} | ${r.mother} | ${r.dob} | ${r.mobile || ''}`).join('\n');
+            autoSwitchTargetClassIfMultiClass(smartDetailsRows);
+            document.getElementById('smartDetailsTextArea').value = gridParsedStudents.map((r) => `${r.targetClass ? r.targetClass + ' | ' : ''}${r.sr} | ${r.nic} | ${r.roll} | ${r.name} | ${r.father} | ${r.mother} | ${r.dob} | ${r.mobile || ''}`).join('\n');
             renderSmartDetailsPreview();
-            showToast(`Smart Table Parser detected ${gridParsedStudents.length} student(s)!`);
+            showToast(`Smart Parser detected ${gridParsedStudents.length} student(s)!`);
             return;
           }
           extracted = allExtractedChunks.filter(Boolean).join('\n').trim();
@@ -11307,84 +11481,87 @@
           setSmartProgress(false, '', 0);
           showToast('Could not read file. You can paste details manually above.', 'error');
         }
+      }
+
+      ['smartDetailsFileInput', 'smartQuickExcelInput', 'smartQuickPdfInput', 'smartQuickPhotoInput'].forEach((inpId) => {
+        const el = document.getElementById(inpId);
+        if (!el) return;
+        el.addEventListener('change', async (e) => {
+          const picked = e.target.files;
+          await handleSmartDetailsFiles(picked);
+          e.target.value = '';
+        });
       });
 
       document.getElementById('btnConfirmSmartDetails').addEventListener('click', () => {
         if (smartDetailsRows.length === 0) {
-          showToast('No student rows detected to update.', 'error');
+          showToast('No student rows detected to add/update.', 'error');
           return;
         }
-        // Switch to chosen Target Class before adding/updating!
         const targetCls = document.getElementById('smartTargetClassSelect').value;
-        if (targetCls && targetCls.toUpperCase() !== (state.config.className || '').toUpperCase()) {
-          switchToExactClass(targetCls);
-        }
-        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Smart Student Scan');
         const replace = document.getElementById('smartDetailsReplaceToggle').checked;
+        const activeClsKey = (state.config.className || 'SIXTH').toUpperCase();
+
+        // Group rows by target class (supports BOTH single-class AND ALL_AUTO multi-class imports!)
+        const groupedByClass = new Map();
+        smartDetailsRows.forEach((r) => {
+          let clsKey = activeClsKey;
+          if (targetCls === 'ALL_AUTO') {
+            clsKey = normalizeSmartClassKey(r.targetClass) || activeClsKey;
+          } else if (targetCls && CLASS_TO_PATTERN[targetCls.toUpperCase()]) {
+            clsKey = targetCls.toUpperCase();
+          }
+          if (!groupedByClass.has(clsKey)) groupedByClass.set(clsKey, []);
+          groupedByClass.get(clsKey).push(r);
+        });
+
         let updatedCount = 0;
         let addedCount = 0;
+        const touchedClasses = [];
+        const baseTs = Date.now();
 
-        const defaultStartRoll = (typeof getDefaultStartRollForClass === 'function') ? getDefaultStartRollForClass(state.config.className) : 601;
-        if (replace) {
-          state.students = smartDetailsRows.map((r, idx) => {
-            const marks = {};
-            state.subjects.forEach((sub) => { marks[sub.id] = makeTermMarks('', '', '', '', '', '', ''); });
-            addedCount++;
-            return {
-              id: 'sd_' + Date.now() + '_' + idx,
-              sr: r.sr || '',
-              nic: r.nic || '',
-              roll: String(r.roll || '').trim() || String(defaultStartRoll + idx),
-              name: r.name || 'Student ' + (idx + 1),
-              father: r.father || '',
-              mother: r.mother || '',
-              dob: r.dob || '',
-              mobile: r.mobile || '',
-              address: r.address || '',
-              attendance: r.attendance || '',
-              remark: '',
-              photo: '',
-              coMarks: {},
-              marks
-            };
-          });
-        } else {
-          // Track used numeric rolls so new students with blank scanned rolls never collide with existing rolls
-          const existingRollNums = state.students.map((st) => parseInt(st.roll, 10)).filter((n) => !isNaN(n));
-          let nextFreeRoll = existingRollNums.length > 0 ? Math.max(...existingRollNums) + 1 : defaultStartRoll;
-
-          smartDetailsRows.forEach((r, idx) => {
-            const cleanRoll = String(r.roll || '').trim();
-            const existing = state.students.find((st) =>
-              (r.nic && String(st.nic || '').trim() === String(r.nic).trim()) ||
-              (r.sr && String(st.sr || '').trim() === String(r.sr).trim()) ||
-              (cleanRoll && String(st.roll || '').trim() === cleanRoll) ||
-              (r.name && r.father && String(st.name || '').trim().toUpperCase() === String(r.name).trim().toUpperCase() && String(st.father || '').trim().toUpperCase() === String(r.father).trim().toUpperCase())
-            );
-            if (existing) {
-              const _touch = (f, val) => { existing[f] = val; if (typeof touchStudentField === 'function') touchStudentField(existing, f); };
-              if (r.sr) _touch('sr', r.sr);
-              if (r.nic) _touch('nic', r.nic);
-              if (cleanRoll) _touch('roll', cleanRoll);
-              if (r.name) _touch('name', r.name);
-              if (r.father) _touch('father', r.father);
-              if (r.mother) _touch('mother', r.mother);
-              if (r.dob) _touch('dob', r.dob);
-              if (r.mobile) _touch('mobile', r.mobile);
-              if (r.address) _touch('address', r.address);
-              if (r.attendance) _touch('attendance', r.attendance);
-              existing.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
-              updatedCount++;
+        // Take 1 atomic Undo snapshot covering ALL classes touched by this import
+        if (typeof pushUndoSnapshot === 'function') {
+          const multiClassBackup = {};
+          const curK = (state.config.className || 'SIXTH').toUpperCase();
+          groupedByClass.forEach((_, ck) => {
+            if (ck === curK) {
+              multiClassBackup[ck] = {
+                patternId: state.patternId,
+                className: state.config.className,
+                subjects: JSON.parse(JSON.stringify(state.subjects || [])),
+                students: JSON.parse(JSON.stringify(state.students || [])),
+                deletedIds: JSON.parse(JSON.stringify((state.classStore && state.classStore[ck] && state.classStore[ck].deletedIds) || {}))
+              };
             } else {
+              multiClassBackup[ck] = (state.classStore && state.classStore[ck])
+                ? JSON.parse(JSON.stringify(state.classStore[ck]))
+                : null;
+            }
+          });
+          const importLbl = groupedByClass.size > 1
+            ? `All Students Import (${groupedByClass.size} Classes)`
+            : `All Students Import (${Array.from(groupedByClass.keys())[0] || curK})`;
+          pushUndoSnapshot(importLbl, { tab: 'students', multiClassBackup });
+        }
+
+        groupedByClass.forEach((clsRows, clsKey) => {
+          if (clsKey !== (state.config.className || '').toUpperCase()) {
+            switchToExactClass(clsKey);
+          }
+          const defaultStartRoll = (typeof getDefaultStartRollForClass === 'function') ? getDefaultStartRollForClass(state.config.className) : 601;
+
+          if (replace) {
+            state.students = clsRows.map((r, idx) => {
               const marks = {};
               state.subjects.forEach((sub) => { marks[sub.id] = makeTermMarks('', '', '', '', '', '', ''); });
-              const assignedRoll = cleanRoll || String(nextFreeRoll++);
-              state.students.push({
-                id: 'sd_' + Date.now() + '_' + idx,
+              addedCount++;
+              return {
+                id: 'sd_' + baseTs + '_' + clsKey.replace(/[^A-Z0-9]/g, '') + '_' + idx,
                 sr: r.sr || '',
                 nic: r.nic || '',
-                roll: assignedRoll,
-                name: r.name || 'Student ' + (state.students.length + 1),
+                roll: String(r.roll || '').trim() || String(defaultStartRoll + idx),
+                name: r.name || 'Student ' + (idx + 1),
                 father: r.father || '',
                 mother: r.mother || '',
                 dob: r.dob || '',
@@ -11395,16 +11572,67 @@
                 photo: '',
                 coMarks: {},
                 marks
-              });
-              addedCount++;
-            }
-          });
-        }
+              };
+            });
+          } else {
+            const existingRollNums = state.students.map((st) => parseInt(st.roll, 10)).filter((n) => !isNaN(n));
+            let nextFreeRoll = existingRollNums.length > 0 ? Math.max(...existingRollNums) + 1 : defaultStartRoll;
 
-        saveState();
+            clsRows.forEach((r, idx) => {
+              const cleanRoll = String(r.roll || '').trim();
+              const existing = state.students.find((st) =>
+                (r.nic && String(st.nic || '').trim() === String(r.nic).trim()) ||
+                (r.sr && String(st.sr || '').trim() === String(r.sr).trim()) ||
+                (cleanRoll && String(st.roll || '').trim() === cleanRoll) ||
+                (r.name && r.father && String(st.name || '').trim().toUpperCase() === String(r.name).trim().toUpperCase() && String(st.father || '').trim().toUpperCase() === String(r.father).trim().toUpperCase())
+              );
+              if (existing) {
+                const _touch = (f, val) => { existing[f] = val; if (typeof touchStudentField === 'function') touchStudentField(existing, f); };
+                if (r.sr) _touch('sr', r.sr);
+                if (r.nic) _touch('nic', r.nic);
+                if (cleanRoll) _touch('roll', cleanRoll);
+                if (r.name) _touch('name', r.name);
+                if (r.father) _touch('father', r.father);
+                if (r.mother) _touch('mother', r.mother);
+                if (r.dob) _touch('dob', r.dob);
+                if (r.mobile) _touch('mobile', r.mobile);
+                if (r.address) _touch('address', r.address);
+                if (r.attendance) _touch('attendance', r.attendance);
+                existing.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+                updatedCount++;
+              } else {
+                const marks = {};
+                state.subjects.forEach((sub) => { marks[sub.id] = makeTermMarks('', '', '', '', '', '', ''); });
+                const assignedRoll = cleanRoll || String(nextFreeRoll++);
+                state.students.push({
+                  id: 'sd_' + baseTs + '_' + clsKey.replace(/[^A-Z0-9]/g, '') + '_' + idx,
+                  sr: r.sr || '',
+                  nic: r.nic || '',
+                  roll: assignedRoll,
+                  name: r.name || 'Student ' + (state.students.length + 1),
+                  father: r.father || '',
+                  mother: r.mother || '',
+                  dob: r.dob || '',
+                  mobile: r.mobile || '',
+                  address: r.address || '',
+                  attendance: r.attendance || '',
+                  remark: '',
+                  photo: '',
+                  coMarks: {},
+                  marks
+                });
+                addedCount++;
+              }
+            });
+          }
+          touchedClasses.push(clsKey);
+          saveState();
+        });
+
         closeModal('modalSmartDetails');
         renderAll();
-        showToast(`Auto-Updated ${updatedCount} & Added ${addedCount} student(s) — synced to Marking Sheet & Report Card!`);
+        const clsSummary = touchedClasses.length > 1 ? ` across ${touchedClasses.length} classes (${touchedClasses.join(', ')})` : ` in ${touchedClasses[0] || activeClsKey}`;
+        showToast(`Added ${addedCount} & Updated ${updatedCount} student(s)${clsSummary} — synced to Marking Sheet & Report Card!`);
       });
 
       // Master Sheet & Analytics Class Selectors
@@ -18864,7 +19092,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.14-v101';
+      const APP_VERSION = '2026.12.14-v103';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -19232,6 +19460,9 @@
               ? JSON.parse(JSON.stringify(state.classStore[opts.targetCls]))
               : null;
           }
+          if (opts && opts.multiClassBackup) {
+            snap.multiClassBackup = opts.multiClassBackup;
+          }
           const stack = tabUndoStacks[targetTab];
           stack.push(snap);
           if (stack.length > MAX_TAB_UNDO) stack.shift();
@@ -19255,13 +19486,33 @@
           if (snap.targetClassBackup) state.classStore[snap.targetCls] = snap.targetClassBackup;
           else delete state.classStore[snap.targetCls];
         }
+        if (snap.multiClassBackup && typeof snap.multiClassBackup === 'object') {
+          if (!state.classStore) state.classStore = {};
+          Object.keys(snap.multiClassBackup).forEach((ck) => {
+            const b = snap.multiClassBackup[ck];
+            if (b) {
+              state.classStore[ck] = JSON.parse(JSON.stringify(b));
+              if (state.classStore[ck].deletedIds) {
+                (state.classStore[ck].students || []).forEach((st) => {
+                  if (st && st.id) delete state.classStore[ck].deletedIds[st.id];
+                });
+              }
+            } else {
+              delete state.classStore[ck];
+            }
+          });
+        }
         if (snap.className && snap.className !== state.config.className) switchToExactClass(snap.className);
+        if (snap.patternId) state.patternId = snap.patternId;
         if (snap.config) state.config = Object.assign({}, state.config, snap.config);
         state.students = snap.students;
         state.subjects = snap.subjects;
-        // Clear deletedIds tombstones for any student restored by Undo so Cloud Sync doesn't re-delete them
+        // Clear deletedIds tombstones & sync full class record so Cloud Sync doesn't overwrite or re-delete
         const undoClsKey = (state.config.className || 'SIXTH').toUpperCase();
-        if (state.classStore && state.classStore[undoClsKey]) {
+        if (!state.classStore) state.classStore = {};
+        if (state.classStore[undoClsKey]) {
+          state.classStore[undoClsKey].patternId = state.patternId;
+          state.classStore[undoClsKey].subjects = state.subjects;
           state.classStore[undoClsKey].students = state.students;
           if (state.classStore[undoClsKey].deletedIds) {
             (state.students || []).forEach((st) => {
@@ -19287,10 +19538,6 @@
       document.addEventListener('click', (e) => {
         if (e.target.closest('[data-delete-student]') || e.target.closest('[data-del-student]') || e.target.closest('[data-sd-del]')) {
           pushUndoSnapshot('Delete Student');
-        } else if (e.target.closest('#btnDeleteSelectedStudents')) {
-          pushUndoSnapshot('Delete Selected Students', { tab: 'students' });
-        } else if (e.target.closest('#btnDeleteClassData')) {
-          pushUndoSnapshot('Delete Full Class Data', { tab: 'students' });
         } else if (e.target.closest('#btnAddStudentFromDetails')) {
           pushUndoSnapshot('Add Student', { tab: 'students' });
         } else if (e.target.closest('#btnAddStudent')) {
@@ -19320,14 +19567,14 @@
       bindTabAutoUndo('studentsDetailsTableBody', 'students', 'Student Details Edit', 'beforeinput');
       bindTabAutoUndo('marksTableBody', 'marks', 'Marks Edit', 'beforeinput');
       bindTabAutoUndo('reportCardMetaEditor', 'reportcard', 'Report Card Edit', 'beforeinput');
-      bindTabAutoUndo('rcScannerToggleSelect', 'reportcard', 'Report QR Toggle', 'mousedown');
+      bindTabAutoUndo('rcScannerToggleSelect', 'reportcard', 'Report QR Toggle', 'pointerdown');
       bindTabAutoUndo('idCardMetaEditor', 'idcard', 'ID Card Details Edit', 'beforeinput');
       bindTabAutoUndo('idCardHeaderDesignerCard', 'idcard', 'ID Card Header Design', 'beforeinput');
-      bindTabAutoUndo('idCardSideSelect', 'idcard', 'ID Card Side Change', 'mousedown');
-      bindTabAutoUndo('idCardStyleSelect', 'idcard', 'ID Card Style Change', 'mousedown');
-      bindTabAutoUndo('idCardCodeModeSelect', 'idcard', 'ID Card Barcode/QR Change', 'mousedown');
-      bindTabAutoUndo('view-broadsheet', 'broadsheet', 'Master Sheet Change', 'mousedown');
-      bindTabAutoUndo('view-analytics', 'analytics', 'Analytics Change', 'mousedown');
+      bindTabAutoUndo('idCardSideSelect', 'idcard', 'ID Card Side Change', 'pointerdown');
+      bindTabAutoUndo('idCardStyleSelect', 'idcard', 'ID Card Style Change', 'pointerdown');
+      bindTabAutoUndo('idCardCodeModeSelect', 'idcard', 'ID Card Barcode/QR Change', 'pointerdown');
+      bindTabAutoUndo('view-broadsheet', 'broadsheet', 'Master Sheet Change', 'pointerdown');
+      bindTabAutoUndo('view-analytics', 'analytics', 'Analytics Change', 'pointerdown');
 
       try { refreshAllTabUndoButtons(); } catch (_) {}
 
