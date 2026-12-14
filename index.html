@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.14-v103" />
+  <meta name="app-version" content="2026.12.14-v104" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=103" />
-  <link rel="icon" href="favicon.ico?v=103" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=103" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=103" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=103" />
+    <link rel="manifest" href="manifest.json?v=104" />
+  <link rel="icon" href="favicon.ico?v=104" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=104" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=104" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=104" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=103" />
+  <link rel="stylesheet" href="styles.css?v=104" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -560,7 +560,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v103</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v104</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -748,19 +748,19 @@
           <div class="flex flex-wrap items-center gap-2">
             <label for="studentsPatternSelect" class="text-xs font-bold uppercase tracking-wider text-slate-600">Select Class:</label>
             <select id="studentsPatternSelect" class="px-3 py-1.5 text-sm font-bold border border-indigo-300 rounded-lg bg-indigo-50 text-indigo-900 focus:outline-none focus:border-indigo-500">
-              <option value="PP3">PP3 (Nursery · 600M)</option>
-              <option value="PP.4+">PP.4+ (LKG · 600M)</option>
-              <option value="PP.5+">PP.5+ (UKG · 600M)</option>
-              <option value="FIRST">Class 1 — FIRST (600M)</option>
-              <option value="SECOND">Class 2 — SECOND (600M)</option>
-              <option value="THIRD">Class 3 — THIRD (800M)</option>
-              <option value="FOURTH">Class 4 — FOURTH (800M)</option>
-              <option value="FIFTH">Class 5 — FIFTH (800M)</option>
-              <option value="SIXTH" selected>Class 6 — SIXTH (1200M)</option>
-              <option value="SEVENTH">Class 7 — SEVENTH (1200M)</option>
-              <option value="EIGHTH">Class 8 — EIGHTH (1200M)</option>
-              <option value="NINTH">Class 9 — NINTH (1200M)</option>
-              <option value="TENTH">Class 10 — TENTH (1200M)</option>
+              <option value="PP3">PP3 (Nursery · 0 Students)</option>
+              <option value="PP.4+">PP.4+ (LKG · 0 Students)</option>
+              <option value="PP.5+">PP.5+ (UKG · 0 Students)</option>
+              <option value="FIRST">Class 1 — FIRST (0 Students)</option>
+              <option value="SECOND">Class 2 — SECOND (0 Students)</option>
+              <option value="THIRD">Class 3 — THIRD (0 Students)</option>
+              <option value="FOURTH">Class 4 — FOURTH (0 Students)</option>
+              <option value="FIFTH">Class 5 — FIFTH (0 Students)</option>
+              <option value="SIXTH" selected>Class 6 — SIXTH (0 Students)</option>
+              <option value="SEVENTH">Class 7 — SEVENTH (0 Students)</option>
+              <option value="EIGHTH">Class 8 — EIGHTH (0 Students)</option>
+              <option value="NINTH">Class 9 — NINTH (0 Students)</option>
+              <option value="TENTH">Class 10 — TENTH (0 Students)</option>
             </select>
             <div class="flex flex-wrap items-center gap-1.5">
               <select id="studentsSearchScope" class="px-2.5 py-1.5 text-xs sm:text-sm font-bold border border-indigo-200 rounded-lg bg-indigo-50/70 text-indigo-900 focus:outline-none focus:border-indigo-500" title="Search in current class or across all classes">
@@ -3426,9 +3426,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=103', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=103', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=103', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=104', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=104', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=104', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -6368,14 +6368,49 @@
         if (typeof renderExamComparisonAndImprovement === 'function') renderExamComparisonAndImprovement(computed);
       }
 
-      function renderStudentsDetailsTab(computed) {
+      const STUDENTS_CLASS_BASE_LABELS = {
+        'PP3': 'PP3 (Nursery',
+        'PP.4+': 'PP.4+ (LKG',
+        'PP.5+': 'PP.5+ (UKG',
+        'FIRST': 'Class 1 — FIRST',
+        'SECOND': 'Class 2 — SECOND',
+        'THIRD': 'Class 3 — THIRD',
+        'FOURTH': 'Class 4 — FOURTH',
+        'FIFTH': 'Class 5 — FIFTH',
+        'SIXTH': 'Class 6 — SIXTH',
+        'SEVENTH': 'Class 7 — SEVENTH',
+        'EIGHTH': 'Class 8 — EIGHTH',
+        'NINTH': 'Class 9 — NINTH',
+        'TENTH': 'Class 10 — TENTH'
+      };
+
+      function refreshStudentsClassSelectCounts() {
         const sel = document.getElementById('studentsPatternSelect');
+        const activeClsKey = (state.config.className || 'SIXTH').toUpperCase();
+        let schoolTotal = 0;
+        const seenKeys = new Set();
         if (sel) {
-          const clsKey = (state.config.className || 'SIXTH').toUpperCase();
-          if (CLASS_TO_PATTERN[clsKey]) sel.value = clsKey;
+          Array.from(sel.options).forEach((opt) => {
+            const k = (opt.value || '').toUpperCase();
+            seenKeys.add(k);
+            const cnt = (k === activeClsKey)
+              ? (state.students || []).length
+              : ((state.classStore && state.classStore[k] && Array.isArray(state.classStore[k].students)) ? state.classStore[k].students.length : 0);
+            schoolTotal += cnt;
+            const unit = cnt === 1 ? 'Student' : 'Students';
+            const base = STUDENTS_CLASS_BASE_LABELS[k] || k;
+            opt.textContent = base.includes('(') ? `${base} · ${cnt} ${unit})` : `${base} (${cnt} ${unit})`;
+          });
+          if (CLASS_TO_PATTERN[activeClsKey]) sel.value = activeClsKey;
         }
+        return schoolTotal;
+      }
+
+      function renderStudentsDetailsTab(computed) {
+        const schoolTotal = refreshStudentsClassSelectCounts();
         const badge = document.getElementById('studentsCountBadge');
-        if (badge) badge.textContent = `${state.students.length} Student(s) · ${state.config.className}`;
+        const curCnt = (state.students || []).length;
+        if (badge) badge.textContent = `${curCnt} ${curCnt === 1 ? 'Student' : 'Students'} · ${state.config.className} (All Classes: ${schoolTotal})`;
         const activeClsKeyForAtt = (state.config.className || 'SIXTH').toUpperCase();
         const savedMaxAtt = getClassMaxAttendance(activeClsKeyForAtt);
         const maxAttInp = document.getElementById('classMaxAttendanceInput');
@@ -19092,7 +19127,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.14-v103';
+      const APP_VERSION = '2026.12.14-v104';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
