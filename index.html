@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.14-v105" />
+  <meta name="app-version" content="2026.12.14-v106" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=105" />
@@ -560,7 +560,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v105</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v106</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -748,6 +748,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <label for="studentsPatternSelect" class="text-xs font-bold uppercase tracking-wider text-slate-600">Select Class:</label>
             <select id="studentsPatternSelect" class="px-3 py-1.5 text-sm font-bold border border-indigo-300 rounded-lg bg-indigo-50 text-indigo-900 focus:outline-none focus:border-indigo-500">
+              <option value="__ALL__">ALL STUDENTS (PP3–10th · 0 Students)</option>
               <option value="PP3">PP3 (Nursery · 0 Students)</option>
               <option value="PP.4+">PP.4+ (LKG · 0 Students)</option>
               <option value="PP.5+">PP.5+ (UKG · 0 Students)</option>
@@ -809,6 +810,9 @@
             <button id="btnDeleteClassData" type="button" class="px-3 py-1.5 rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Delete all students &amp; marks of the active class">
               <i data-lucide="trash-2" class="w-4 h-4"></i> Delete Class Data
             </button>
+            <button id="btnDeleteAllData" type="button" class="px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Delete ALL students &amp; marks across ALL classes (PP3 to 10th) in this session">
+              <i data-lucide="trash-2" class="w-4 h-4"></i> Delete All Data
+            </button>
             <button id="btnGoToMarkingSheet" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
               <i data-lucide="arrow-right" class="w-4 h-4"></i> Go to Marking Sheet
             </button>
@@ -856,7 +860,7 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div id="singleClassStudentsTableCard" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-sm border-collapse">
             <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
@@ -5180,6 +5184,10 @@
         const activeClsKey = (state.config.className || 'SIXTH').toUpperCase();
         ['patternSelect', 'studentsPatternSelect', 'reportClassSelect', 'idCardClassSelect', 'broadsheetClassSelect', 'analyticsClassSelect'].forEach((id) => {
           const el = document.getElementById(id);
+          if (id === 'studentsPatternSelect' && typeof studentsViewAllMode !== 'undefined' && studentsViewAllMode) {
+            if (el) el.value = '__ALL__';
+            return;
+          }
           if (el && CLASS_TO_PATTERN[activeClsKey]) el.value = activeClsKey;
         });
 
@@ -6427,15 +6435,17 @@
         'TENTH': 'Class 10 — TENTH'
       };
 
+      let studentsViewAllMode = false;
+
       function refreshStudentsClassSelectCounts() {
         const sel = document.getElementById('studentsPatternSelect');
         const activeClsKey = (state.config.className || 'SIXTH').toUpperCase();
         let schoolTotal = 0;
-        const seenKeys = new Set();
+        let allOptEl = null;
         if (sel) {
           Array.from(sel.options).forEach((opt) => {
+            if (opt.value === '__ALL__') { allOptEl = opt; return; }
             const k = (opt.value || '').toUpperCase();
-            seenKeys.add(k);
             const cnt = (k === activeClsKey)
               ? (state.students || []).length
               : ((state.classStore && state.classStore[k] && Array.isArray(state.classStore[k].students)) ? state.classStore[k].students.length : 0);
@@ -6444,7 +6454,12 @@
             const base = STUDENTS_CLASS_BASE_LABELS[k] || k;
             opt.textContent = base.includes('(') ? `${base} · ${cnt} ${unit})` : `${base} (${cnt} ${unit})`;
           });
-          if (CLASS_TO_PATTERN[activeClsKey]) sel.value = activeClsKey;
+          if (allOptEl) {
+            const uAll = schoolTotal === 1 ? 'Student' : 'Students';
+            allOptEl.textContent = `ALL STUDENTS (PP3–10th · ${schoolTotal} ${uAll})`;
+          }
+          if (studentsViewAllMode) sel.value = '__ALL__';
+          else if (CLASS_TO_PATTERN[activeClsKey]) sel.value = activeClsKey;
         }
         return schoolTotal;
       }
@@ -6466,13 +6481,18 @@
         if (clrBtn) clrBtn.classList.toggle('hidden', !q);
 
         const allPanel = document.getElementById('allClassesSearchPanel');
+        const singleCard = document.getElementById('singleClassStudentsTableCard');
+        const showAllPanel = (scope === 'all' || studentsViewAllMode);
         if (allPanel) {
-          if (scope === 'all') {
+          if (showAllPanel) {
             allPanel.classList.remove('hidden');
             renderAllClassesQuickSearch(q);
           } else {
             allPanel.classList.add('hidden');
           }
+        }
+        if (singleCard) {
+          singleCard.classList.toggle('hidden', studentsViewAllMode);
         }
 
         const rows = [...state.students]
@@ -10169,6 +10189,17 @@
       // Students Details Tab Event Listeners (Synced Live with Marking Sheet & Report Card)
       document.getElementById('studentsPatternSelect').addEventListener('change', (e) => {
         const clsName = e.target.value;
+        const scopeSel = document.getElementById('studentsSearchScope');
+        if (clsName === '__ALL__') {
+          studentsViewAllMode = true;
+          if (scopeSel) scopeSel.value = 'all';
+          renderStudentsDetailsTab();
+          const tot = refreshStudentsClassSelectCounts();
+          showToast(`Showing ALL STUDENTS across PP3–10th (${tot} students).`);
+          return;
+        }
+        studentsViewAllMode = false;
+        if (scopeSel) scopeSel.value = 'class';
         switchToExactClass(clsName);
         renderAll();
         showToast(`Class switched to ${clsName} (${state.students.length} students loaded).`);
@@ -10204,7 +10235,7 @@
           return;
         }
 
-        const shown = allMatches.slice(0, 120);
+        const shown = allMatches.slice(0, 1000);
         tbody.innerHTML = shown.map(({ clsKey, st }) => `
           <tr class="hover:bg-indigo-50/40 transition-colors">
             <td class="py-1.5 px-2 text-center">${renderPhotoAvatar(st, 'w-8 h-8')}</td>
@@ -10221,11 +10252,17 @@
               <button type="button" data-qs-action="idcard" data-qs-cls="${escapeHtml(clsKey)}" data-qs-id="${escapeHtml(st.id)}" class="px-2 py-1 rounded-md bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition">ID Card</button>
             </td>
           </tr>
-        `).join('') + (allMatches.length > 120 ? `<tr><td colspan="9" class="py-2 text-center text-xs text-slate-500 bg-slate-50">Showing first 120 of ${allMatches.length} matches — type a Name or SR No. to narrow results.</td></tr>` : '');
+        `).join('') + (allMatches.length > 1000 ? `<tr><td colspan="9" class="py-2 text-center text-xs text-slate-500 bg-slate-50">Showing first 1000 of ${allMatches.length} matches — type a Name or SR No. to narrow results.</td></tr>` : '');
       }
 
       document.getElementById('studentsSearchInput').addEventListener('input', () => renderStudentsDetailsTab());
-      document.getElementById('studentsSearchScope').addEventListener('change', () => renderStudentsDetailsTab());
+      document.getElementById('studentsSearchScope').addEventListener('change', (e) => {
+        const isAll = e.target.value === 'all';
+        studentsViewAllMode = isAll;
+        const sel = document.getElementById('studentsPatternSelect');
+        if (sel) sel.value = isAll ? '__ALL__' : (state.config.className || 'SIXTH').toUpperCase();
+        renderStudentsDetailsTab();
+      });
       document.getElementById('btnClearStudentSearch').addEventListener('click', () => {
         document.getElementById('studentsSearchInput').value = '';
         renderStudentsDetailsTab();
@@ -10242,6 +10279,7 @@
           renderAll();
           openStudentProfile360(stId);
         } else if (action === 'class') {
+          studentsViewAllMode = false;
           document.getElementById('studentsSearchScope').value = 'class';
           document.getElementById('studentsSearchInput').value = btn.dataset.qsName || '';
           renderAll();
@@ -10492,6 +10530,119 @@
         renderAll();
         syncSdBulkDeleteUi();
         showBulkDeleteUndoToast(`Cleared all ${removed.length} student(s) of Class ${clsName}`, backupRec);
+      });
+
+      // v106 Delete ALL Data Across ALL Classes (PP3–10th) with Cloud Sync Tombstones + Atomic Undo + 10s Restore Toast
+      let lastAllDataDeletedBackup = null;
+      function showAllDataDeleteUndoToast(labelText, backupRec) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = 'toast-enter pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-3 bg-slate-900 text-white';
+        el.innerHTML = `<span>${escapeHtml(labelText)}</span><button type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition shrink-0">Undo Restore</button>`;
+        el.querySelector('button').addEventListener('click', () => {
+          if (!lastAllDataDeletedBackup || lastAllDataDeletedBackup.token !== backupRec.token) return;
+          const nowTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+          const curK = (state.config.className || 'SIXTH').toUpperCase();
+          if (!state.classStore) state.classStore = {};
+          let restoredCount = 0;
+          Object.entries(backupRec.classes).forEach(([ck, stuArr]) => {
+            if (!state.classStore[ck]) {
+              const patId = CLASS_TO_PATTERN[ck] || state.patternId;
+              state.classStore[ck] = { patternId: patId, className: ck, subjects: getSubjectsForPattern(patId), students: [], deletedIds: {} };
+            }
+            if (!state.classStore[ck].deletedIds) state.classStore[ck].deletedIds = {};
+            const restoredList = stuArr.map((s) => {
+              delete state.classStore[ck].deletedIds[s.id];
+              return { ...s, updatedAt: nowTs };
+            });
+            restoredCount += restoredList.length;
+            state.classStore[ck].students = restoredList;
+            if (ck === curK) state.students = restoredList;
+          });
+          lastAllDataDeletedBackup = null;
+          state.config.updatedAt = nowTs;
+          saveState();
+          renderAll();
+          el.remove();
+          showToast(`Restored ALL ${restoredCount} student(s) across all classes!`);
+        });
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 12000);
+      }
+
+      document.getElementById('btnDeleteAllData')?.addEventListener('click', () => {
+        const ses = state.config.session || '';
+        const curK = (state.config.className || 'SIXTH').toUpperCase();
+        const allKeys = Array.from(new Set([
+          'PP3', 'PP.4+', 'PP.5+', 'FIRST', 'SECOND', 'THIRD', 'FOURTH', 'FIFTH', 'SIXTH', 'SEVENTH', 'EIGHTH', 'NINTH', 'TENTH',
+          ...Object.keys(state.classStore || {})
+        ]));
+        let totalStudents = 0;
+        let nonEmptyClasses = 0;
+        const backupClasses = {};
+        const multiClassBackup = {};
+
+        allKeys.forEach((ck) => {
+          const list = (ck === curK)
+            ? (state.students || [])
+            : ((state.classStore && state.classStore[ck] && Array.isArray(state.classStore[ck].students)) ? state.classStore[ck].students : []);
+          if (list.length > 0) {
+            totalStudents += list.length;
+            nonEmptyClasses++;
+            backupClasses[ck] = JSON.parse(JSON.stringify(list));
+          }
+          if (ck === curK) {
+            multiClassBackup[ck] = {
+              patternId: state.patternId,
+              className: state.config.className,
+              subjects: JSON.parse(JSON.stringify(state.subjects || [])),
+              students: JSON.parse(JSON.stringify(state.students || [])),
+              deletedIds: JSON.parse(JSON.stringify((state.classStore && state.classStore[ck] && state.classStore[ck].deletedIds) || {}))
+            };
+          } else if (state.classStore && state.classStore[ck]) {
+            multiClassBackup[ck] = JSON.parse(JSON.stringify(state.classStore[ck]));
+          }
+        });
+
+        if (totalStudents === 0) {
+          showToast('All classes already have 0 students.', 'info');
+          return;
+        }
+
+        const ok1 = confirm(`⚠️ DELETE ALL DATA (${ses})?\n\nThis will permanently remove ALL ${totalStudents} student(s) across ${nonEmptyClasses} class(es) (PP3 to 10th), including their marks, attendance & photos.\n\n(Undo button & 12-second Restore toast will be available.)`);
+        if (!ok1) return;
+        const ok2 = confirm(`Final Confirmation: Clear ALL ${totalStudents} students from ALL classes?`);
+        if (!ok2) return;
+
+        if (typeof pushUndoSnapshot === 'function') {
+          pushUndoSnapshot(`Delete All Data (${totalStudents} Students)`, { tab: 'students', multiClassBackup });
+        }
+
+        const nowTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        if (!state.classStore) state.classStore = {};
+        Object.entries(backupClasses).forEach(([ck, list]) => {
+          if (!state.classStore[ck]) {
+            const patId = CLASS_TO_PATTERN[ck] || state.patternId;
+            state.classStore[ck] = { patternId: patId, className: ck, subjects: getSubjectsForPattern(patId), students: [], deletedIds: {} };
+          }
+          if (!state.classStore[ck].deletedIds) state.classStore[ck].deletedIds = {};
+          list.forEach((s) => { state.classStore[ck].deletedIds[s.id] = nowTs; });
+          state.classStore[ck].students = [];
+        });
+        state.students = [];
+        sdSelectedIds.clear();
+        state.config.updatedAt = nowTs;
+        const backupRec = { token: String(nowTs) + '_' + Math.random(), classes: backupClasses };
+        lastAllDataDeletedBackup = backupRec;
+        saveState();
+        renderAll();
+        syncSdBulkDeleteUi();
+        showAllDataDeleteUndoToast(`Deleted ALL ${totalStudents} student(s) across ${nonEmptyClasses} class(es)`, backupRec);
       });
 
       // Smart Student Details Auto-Fill (Accurate Excel Column Mapper + PDF Column Clustering + Photo OCR + NIC Code!)
@@ -19576,7 +19727,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.14-v105';
+      const APP_VERSION = '2026.12.14-v106';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
