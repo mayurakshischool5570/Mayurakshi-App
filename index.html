@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.13-v98" />
+  <meta name="app-version" content="2026.12.14-v100" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=98" />
-  <link rel="icon" href="favicon.ico?v=98" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=98" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=98" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=98" />
+    <link rel="manifest" href="manifest.json?v=100" />
+  <link rel="icon" href="favicon.ico?v=100" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=100" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=100" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=100" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=98" />
+  <link rel="stylesheet" href="styles.css?v=100" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -560,7 +560,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v98</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v100</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -800,6 +800,12 @@
             <button id="btnAddStudentFromDetails" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
               <i data-lucide="user-plus" class="w-4 h-4"></i> Add New Student
             </button>
+            <button id="btnDeleteSelectedStudents" type="button" class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Delete selected students">
+              <i data-lucide="trash-2" class="w-4 h-4"></i> <span id="btnDeleteSelectedLabel">Delete Selected (0)</span>
+            </button>
+            <button id="btnDeleteClassData" type="button" class="px-3 py-1.5 rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Delete all students &amp; marks of the active class">
+              <i data-lucide="trash-2" class="w-4 h-4"></i> Delete Class Data
+            </button>
             <button id="btnGoToMarkingSheet" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
               <i data-lucide="arrow-right" class="w-4 h-4"></i> Go to Marking Sheet
             </button>
@@ -852,6 +858,9 @@
           <table class="w-full text-sm border-collapse">
             <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
               <tr>
+                <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase w-10">
+                  <input id="sdSelectAllCheckbox" type="checkbox" aria-label="Select all students" title="Select / Deselect All" class="w-4 h-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer" />
+                </th>
                 <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase w-14">Photo</th>
                 <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase w-20">SR No.</th>
                 <th class="py-2.5 px-2 text-center font-semibold text-xs uppercase min-w-[115px]">NIC Code</th>
@@ -1026,6 +1035,10 @@
             <input id="printAllCardsToggle" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
             <span>Show all students (batch PDF/Print)</span>
           </label>
+          <select id="rcScannerToggleSelect" title="Report Card Verification QR Scanner" class="px-2.5 py-1.5 text-xs sm:text-sm border border-violet-200 rounded-lg bg-violet-50 text-violet-900 font-semibold focus:outline-none">
+            <option value="on">QR Scanner: ON</option>
+            <option value="off">QR Scanner: OFF</option>
+          </select>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btnOpenCertFromRc" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
@@ -1157,6 +1170,12 @@
             <option value="royal">Style: Royal Emerald</option>
             <option value="gold">Style: Executive Gold</option>
             <option value="crimson">Style: Crimson Crest</option>
+          </select>
+          <select id="idCardCodeModeSelect" title="ID Card Barcode &amp; QR Scanner" class="px-2.5 py-1.5 text-xs sm:text-sm border border-violet-200 rounded-lg bg-violet-50 text-violet-900 font-semibold focus:outline-none">
+            <option value="both">Code: Barcode + QR</option>
+            <option value="qr">Code: QR Scanner Only</option>
+            <option value="barcode">Code: Barcode Only</option>
+            <option value="off">Code: OFF (Hide Both)</option>
           </select>
         </div>
 
@@ -3112,6 +3131,13 @@
               <option value="off">OFF — Hide QR Code</option>
             </select>
           </div>
+          <div>
+            <label for="designIdBarcodeSelect" class="block text-xs font-bold text-slate-700 mb-1">ID Card Barcode Strip</label>
+            <select id="designIdBarcodeSelect" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold bg-white">
+              <option value="on">ON — Show Barcode</option>
+              <option value="off">OFF — Hide Barcode</option>
+            </select>
+          </div>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-slate-200">
           <button id="btnResetDesignStudio" type="button" class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold">Reset to Original</button>
@@ -3363,9 +3389,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=98', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=98', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=98', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=100', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=100', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=100', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -5772,6 +5798,28 @@
         return true;
       }
 
+      function isIdBarcodeEnabled() {
+        const dp = (typeof getDesignPrefs === 'function') ? getDesignPrefs() : { idBarcode: true };
+        return dp.idBarcode !== false;
+      }
+
+      function syncScannerControlUIs() {
+        const dp = (typeof getDesignPrefs === 'function') ? getDesignPrefs() : { qrMode: 'both', idBarcode: true };
+        const rcOn = isQrEnabledFor('rc');
+        const idQrOn = isQrEnabledFor('id');
+        const idBcOn = isIdBarcodeEnabled();
+        const rcSel = document.getElementById('rcScannerToggleSelect');
+        if (rcSel) rcSel.value = rcOn ? 'on' : 'off';
+        const idSel = document.getElementById('idCardCodeModeSelect');
+        if (idSel) {
+          idSel.value = (idBcOn && idQrOn) ? 'both' : (idQrOn ? 'qr' : (idBcOn ? 'barcode' : 'off'));
+        }
+        const qSel = document.getElementById('designQrModeSelect');
+        if (qSel) qSel.value = dp.qrMode || 'both';
+        const bSel = document.getElementById('designIdBarcodeSelect');
+        if (bSel) bSel.value = idBcOn ? 'on' : 'off';
+      }
+
       function buildReportCardQrPayload(st) {
         const sch = String((state.config && state.config.schoolName) || 'MAYURAKSHI ENGLISH ACADEMY').trim().toUpperCase().slice(0, 38);
         const cls = String((state.config && state.config.className) || '').trim().toUpperCase();
@@ -6318,7 +6366,7 @@
 
         const tbody = document.getElementById('studentsDetailsTableBody');
         if (rows.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="12" class="py-10 text-center text-slate-400">No students found. Click <strong>Add New Student</strong> to enter student details.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="13" class="py-10 text-center text-slate-400">No students found. Click <strong>Add New Student</strong> to enter student details.</td></tr>';
           return;
         }
 
@@ -6337,8 +6385,12 @@
           const _dupRoll = _rk && _rollCounts[_rk] > 1;
           const _mobDigits = String(st.mobile || '').replace(/\D/g, '');
           const _telHref = _mobDigits.length === 10 ? `tel:+91${_mobDigits}` : (_mobDigits.length > 10 ? `tel:+${_mobDigits}` : '');
+          const _sdChecked = (typeof sdSelectedIds !== 'undefined' && sdSelectedIds.has(st.id));
           return `
-          <tr class="hover:bg-slate-50/80 transition-colors">
+          <tr class="hover:bg-slate-50/80 transition-colors ${_sdChecked ? 'bg-rose-50/60' : ''}">
+            <td class="py-1.5 px-2 text-center">
+              <input type="checkbox" data-sd-check="${escapeHtml(st.id)}" ${_sdChecked ? 'checked' : ''} aria-label="Select student" class="w-4 h-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer" />
+            </td>
             <td class="py-1.5 px-2 text-center">
               <button aria-label="Upload student photo" type="button" data-sd-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Upload student photo">
                 ${renderPhotoAvatar(st, 'w-9 h-9')}
@@ -6376,13 +6428,14 @@
                 <button aria-label="View Report Card" type="button" data-sd-rc="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 transition" title="View Report Card">
                   <i data-lucide="award" class="w-4 h-4"></i>
                 </button>
-                <button aria-label="Delete Student" type="button" data-sd-del="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Delete Student">
+                <button aria-label="Delete Student" type="button" data-sd-del="${escapeHtml(st.id)}" class="p-1.5 rounded-lg text-rose-500 hover:text-rose-700 hover:bg-rose-50 transition" title="Delete Student">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
               </div>
             </td>
           </tr>
         `; }).join('');
+        if (typeof syncSdBulkDeleteUi === 'function') syncSdBulkDeleteUi();
         if (window.lucide) lucide.createIcons();
       }
 
@@ -10174,6 +10227,155 @@
         }
       });
 
+      // v100 Multi-Select Student Delete & Full Class Data Delete (with Cloud Sync Tombstones + 10s Undo)
+      const sdSelectedIds = new Set();
+      let lastBulkDeletedRecord = null;
+
+      function syncSdBulkDeleteUi() {
+        const validIds = new Set((state.students || []).map((s) => s.id));
+        for (const id of Array.from(sdSelectedIds)) {
+          if (!validIds.has(id)) sdSelectedIds.delete(id);
+        }
+        const cnt = sdSelectedIds.size;
+        const btn = document.getElementById('btnDeleteSelectedStudents');
+        const lbl = document.getElementById('btnDeleteSelectedLabel');
+        if (lbl) lbl.textContent = `Delete Selected (${cnt})`;
+        if (btn) btn.classList.toggle('hidden', cnt === 0);
+        const selAll = document.getElementById('sdSelectAllCheckbox');
+        if (selAll) {
+          const total = (state.students || []).length;
+          selAll.checked = total > 0 && cnt === total;
+          selAll.indeterminate = cnt > 0 && cnt < total;
+        }
+      }
+
+      function showBulkDeleteUndoToast(labelText, backupRec) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = 'toast-enter pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-3 bg-slate-900 text-white';
+        el.innerHTML = `<span>${escapeHtml(labelText)}</span><button type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition shrink-0">Undo Restore</button>`;
+        el.querySelector('button').addEventListener('click', () => {
+          if (!lastBulkDeletedRecord || lastBulkDeletedRecord.token !== backupRec.token) return;
+          if (backupRec.className !== state.config.className && typeof switchToExactClass === 'function') {
+            switchToExactClass(backupRec.className);
+          }
+          const clsKey = (state.config.className || 'SIXTH').toUpperCase();
+          const nowTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+          if (state.classStore && state.classStore[clsKey] && state.classStore[clsKey].deletedIds) {
+            backupRec.students.forEach((s) => { delete state.classStore[clsKey].deletedIds[s.id]; });
+          }
+          const existingIds = new Set((state.students || []).map((s) => s.id));
+          backupRec.students.forEach((s) => {
+            if (!existingIds.has(s.id)) {
+              s.updatedAt = nowTs;
+              state.students.push(s);
+            }
+          });
+          lastBulkDeletedRecord = null;
+          state.config.updatedAt = nowTs;
+          saveState();
+          renderAll();
+          el.remove();
+          showToast(`Restored ${backupRec.students.length} student(s) with all marks & photos!`);
+        });
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 10000);
+      }
+
+      document.getElementById('studentsDetailsTableBody')?.addEventListener('change', (e) => {
+        const chk = e.target.closest('input[data-sd-check]');
+        if (!chk) return;
+        const id = chk.dataset.sdCheck;
+        if (chk.checked) sdSelectedIds.add(id); else sdSelectedIds.delete(id);
+        const tr = chk.closest('tr');
+        if (tr) tr.classList.toggle('bg-rose-50/60', chk.checked);
+        syncSdBulkDeleteUi();
+      });
+
+      document.getElementById('sdSelectAllCheckbox')?.addEventListener('change', (e) => {
+        const checked = e.target.checked;
+        sdSelectedIds.clear();
+        if (checked) {
+          document.querySelectorAll('#studentsDetailsTableBody input[data-sd-check]').forEach((cb) => {
+            cb.checked = true;
+            sdSelectedIds.add(cb.dataset.sdCheck);
+            cb.closest('tr')?.classList.add('bg-rose-50/60');
+          });
+        } else {
+          document.querySelectorAll('#studentsDetailsTableBody input[data-sd-check]').forEach((cb) => {
+            cb.checked = false;
+            cb.closest('tr')?.classList.remove('bg-rose-50/60');
+          });
+        }
+        syncSdBulkDeleteUi();
+      });
+
+      document.getElementById('btnDeleteSelectedStudents')?.addEventListener('click', () => {
+        const count = sdSelectedIds.size;
+        if (!count) return;
+        const clsName = state.config.className || 'Active Class';
+        if (!confirm(`Delete ${count} selected student(s) from Class ${clsName}?\n\nYou can Undo within 10 seconds.`)) return;
+        const clsKey = clsName.toUpperCase();
+        const nowTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        if (!state.classStore) state.classStore = {};
+        if (!state.classStore[clsKey]) state.classStore[clsKey] = { patternId: state.patternId, className: clsName, subjects: state.subjects, students: [], deletedIds: {} };
+        if (!state.classStore[clsKey].deletedIds) state.classStore[clsKey].deletedIds = {};
+
+        const removed = [];
+        state.students = state.students.filter((s) => {
+          if (sdSelectedIds.has(s.id)) {
+            removed.push(s);
+            state.classStore[clsKey].deletedIds[s.id] = nowTs;
+            return false;
+          }
+          return true;
+        });
+        sdSelectedIds.clear();
+        state.classStore[clsKey].students = state.students;
+        state.config.updatedAt = nowTs;
+        const backupRec = { token: String(nowTs) + '_' + Math.random(), className: clsName, students: removed };
+        lastBulkDeletedRecord = backupRec;
+        saveState();
+        renderAll();
+        syncSdBulkDeleteUi();
+        showBulkDeleteUndoToast(`Deleted ${removed.length} student(s) from ${clsName}`, backupRec);
+      });
+
+      document.getElementById('btnDeleteClassData')?.addEventListener('click', () => {
+        const clsName = state.config.className || 'Active Class';
+        const ses = state.config.session || '';
+        const total = (state.students || []).length;
+        if (!total) {
+          showToast(`Class ${clsName} already has 0 students.`, 'info');
+          return;
+        }
+        const ok1 = confirm(`⚠️ Delete FULL Class Data for "${clsName}" (${ses})?\n\nThis will remove ALL ${total} student(s), their marks, attendance & photos from this class.\n(10-second Undo Restore will be available.)`);
+        if (!ok1) return;
+        const clsKey = clsName.toUpperCase();
+        const nowTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        if (!state.classStore) state.classStore = {};
+        if (!state.classStore[clsKey]) state.classStore[clsKey] = { patternId: state.patternId, className: clsName, subjects: state.subjects, students: [], deletedIds: {} };
+        if (!state.classStore[clsKey].deletedIds) state.classStore[clsKey].deletedIds = {};
+
+        const removed = state.students.slice();
+        removed.forEach((s) => { state.classStore[clsKey].deletedIds[s.id] = nowTs; });
+        state.students = [];
+        state.classStore[clsKey].students = [];
+        sdSelectedIds.clear();
+        state.config.updatedAt = nowTs;
+        const backupRec = { token: String(nowTs) + '_' + Math.random(), className: clsName, students: removed };
+        lastBulkDeletedRecord = backupRec;
+        saveState();
+        renderAll();
+        syncSdBulkDeleteUi();
+        showBulkDeleteUndoToast(`Cleared all ${removed.length} student(s) of Class ${clsName}`, backupRec);
+      });
+
       // Smart Student Details Auto-Fill (Accurate Excel Column Mapper + PDF Column Clustering + Photo OCR + NIC Code!)
       let smartDetailsRows = [];
       let loadedSmartWorkbook = null;
@@ -11942,6 +12144,7 @@
         const mobileVal = (st.mobile && st.mobile.trim()) ? st.mobile.trim() : '—';
         const addrVal = ((st.address && st.address.trim()) ? st.address.trim() : 'MALWARA (R), JALORE').toUpperCase();
         const barcodeVal = st.nic || st.sr || ('MEA' + (st.roll || '001'));
+        const showIdBarcode = isIdBarcodeEnabled();
         const showIdQr = isQrEnabledFor('id');
         const idQr = showIdQr ? buildIdCardQrPayload(st) : null;
         const idQrSvg = idQr ? __MEA_QR.toSvg(idQr.text, 58, '#0f172a', '#ffffff') : '';
@@ -12047,16 +12250,18 @@
                 <path d="M0,36 Q105,54 225,36 Q330,18 420,10 L420,56 L0,56 Z" fill="#0b2c75"/>
                 <path d="M0,32 Q65,48 140,46 Q65,42 0,24 Z" fill="#1d4ed8"/>
               </svg>
+              ${(showIdBarcode || (showIdQr && idQrSvg)) ? `
               <div style="position:relative;z-index:1;display:flex;justify-content:flex-end;align-items:flex-end;gap:8px;padding:0 16px 8px 16px;margin-top:${showIdQr && idQrSvg ? '-34px' : '-18px'};">
+                ${showIdBarcode ? `
                 <div style="background:#ffffff;padding:3px 6px;border-radius:4px;border:1px solid #cbd5e1;box-shadow:0 1px 4px rgba(0,0,0,0.15);">
                   ${buildBarcodeSvg(barcodeVal)}
-                </div>
+                </div>` : ''}
                 ${showIdQr && idQrSvg ? `
                 <div style="background:#ffffff;padding:3px 3px 2px 3px;border-radius:6px;border:1.2px solid #cbd5e1;box-shadow:0 2px 6px rgba(15,23,42,0.18);text-align:center;">
                   ${idQrSvg}
                   <div style="font-size:7px;font-weight:900;color:#0b2c75;letter-spacing:0.4px;margin-top:1px;line-height:1;">VERIFY</div>
                 </div>` : ''}
-              </div>
+              </div>` : `<div style="position:relative;z-index:1;height:26px;"></div>`}
               <div style="position:relative;z-index:2;background:#0b2c75;color:#ffffff;text-align:center;font-size:13.5px;font-weight:800;letter-spacing:0.8px;padding:7px 12px 10px 12px;">
                 <span style="color:#f97316;">★</span>&nbsp;&nbsp; LEARN &nbsp;<span style="color:#f97316;">|</span>&nbsp; GROW &nbsp;<span style="color:#f97316;">|</span>&nbsp; SUCCEED &nbsp;&nbsp;<span style="color:#f97316;">★</span>
               </div>
@@ -12106,6 +12311,7 @@
         const _idStyle = idCfgUi.style || 'navy';
         const elSideSel = document.getElementById('idCardSideSelect'); if (elSideSel) elSideSel.value = _idSide;
         const elStyleSel = document.getElementById('idCardStyleSelect'); if (elStyleSel) elStyleSel.value = _idStyle;
+        if (typeof syncScannerControlUIs === 'function') syncScannerControlUIs();
         const _renderCardPair = (st) => {
           const fHtml = (_idSide === 'front' || _idSide === 'both') ? applyIdCardStyleTheme(buildSingleIdCardHtml(st), _idStyle) : '';
           const bHtml = (_idSide === 'back' || _idSide === 'both') ? buildSingleIdCardBackHtml(st, _idStyle) : '';
@@ -13064,32 +13270,35 @@
           ['M', 0, 472], ['Q', 65, 488, 140, 486], ['Q', 65, 482, 0, 464]
         ]);
 
-        // 10. Vector Barcode Box + Offline Verification QR Code (100% Sharp Vector)
+        // 10. Vector Barcode Box + Offline Verification QR Code (100% Sharp Vector, toggleable)
+        const showIdBarcode = isIdBarcodeEnabled();
         const showIdQr = isQrEnabledFor('id');
-        const bcLeftU = showIdQr ? 186 : 214;
-        const bcWidthU = showIdQr ? 142 : 188;
-        const bcX = px(bcLeftU), bcY = py(450), bcW = ps(bcWidthU), bcH = ps(38);
-        pdf.setFillColor(255, 255, 255);
-        pdf.setDrawColor(203, 213, 225);
-        pdf.setLineWidth(ps(1));
-        pdf.roundedRect(bcX, bcY, bcW, bcH, ps(4), ps(4), 'FD');
-        const bcStr = String(st.nic || st.sr || ('MEA' + (st.roll || '001'))).toUpperCase();
-        pdf.setFillColor(15, 23, 42);
-        let bx = 7;
-        const bcLimit = bcWidthU - 10;
-        for (let i = 0; i < bcStr.length; i++) {
-          const code = bcStr.charCodeAt(i);
-          const widths = [(code % 3) + 1.5, ((code >> 2) % 2) + 1, ((code >> 4) % 3) + 1.2, 1.4];
-          widths.forEach((bw, idx) => {
-            if (idx % 2 === 0 && bx < bcLimit) {
-              pdf.rect(bcX + ps(bx), bcY + ps(5), ps(bw), ps(28), 'F');
-            }
-            bx += bw + 1.1;
-          });
-        }
-        while (bx < bcLimit - 4) {
-          pdf.rect(bcX + ps(bx), bcY + ps(5), ps(1.8), ps(28), 'F');
-          bx += 4.2;
+        if (showIdBarcode) {
+          const bcLeftU = showIdQr ? 186 : 214;
+          const bcWidthU = showIdQr ? 142 : 188;
+          const bcX = px(bcLeftU), bcY = py(450), bcW = ps(bcWidthU), bcH = ps(38);
+          pdf.setFillColor(255, 255, 255);
+          pdf.setDrawColor(203, 213, 225);
+          pdf.setLineWidth(ps(1));
+          pdf.roundedRect(bcX, bcY, bcW, bcH, ps(4), ps(4), 'FD');
+          const bcStr = String(st.nic || st.sr || ('MEA' + (st.roll || '001'))).toUpperCase();
+          pdf.setFillColor(15, 23, 42);
+          let bx = 7;
+          const bcLimit = bcWidthU - 10;
+          for (let i = 0; i < bcStr.length; i++) {
+            const code = bcStr.charCodeAt(i);
+            const widths = [(code % 3) + 1.5, ((code >> 2) % 2) + 1, ((code >> 4) % 3) + 1.2, 1.4];
+            widths.forEach((bw, idx) => {
+              if (idx % 2 === 0 && bx < bcLimit) {
+                pdf.rect(bcX + ps(bx), bcY + ps(5), ps(bw), ps(28), 'F');
+              }
+              bx += bw + 1.1;
+            });
+          }
+          while (bx < bcLimit - 4) {
+            pdf.rect(bcX + ps(bx), bcY + ps(5), ps(1.8), ps(28), 'F');
+            bx += 4.2;
+          }
         }
         if (showIdQr) {
           const idQr = buildIdCardQrPayload(st);
@@ -18636,7 +18845,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.13-v98';
+      const APP_VERSION = '2026.12.14-v100';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -19259,7 +19468,8 @@
           fontScale: Number(d.fontScale) || 100,
           density: d.density || 'normal',
           watermarkOpacity: (d.watermarkOpacity !== undefined && d.watermarkOpacity !== null) ? Number(d.watermarkOpacity) : 0.08,
-          qrMode: d.qrMode || 'both'
+          qrMode: d.qrMode || 'both',
+          idBarcode: d.idBarcode !== false
         };
       }
 
@@ -19271,6 +19481,7 @@
         const dSel = document.getElementById('designDensitySelect'); if (dSel) dSel.value = dp.density;
         const wSel = document.getElementById('designWatermarkSelect'); if (wSel) wSel.value = String(dp.watermarkOpacity);
         const qSel = document.getElementById('designQrModeSelect'); if (qSel) qSel.value = dp.qrMode || 'both';
+        const ibSel = document.getElementById('designIdBarcodeSelect'); if (ibSel) ibSel.value = dp.idBarcode !== false ? 'on' : 'off';
         openModal('modalDesignStudio');
         if (window.lucide) lucide.createIcons();
       });
@@ -19282,7 +19493,8 @@
           fontScale: Number(document.getElementById('designFontScaleSelect')?.value) || 100,
           density: document.getElementById('designDensitySelect')?.value || 'normal',
           watermarkOpacity: Number(document.getElementById('designWatermarkSelect')?.value ?? 0.08),
-          qrMode: document.getElementById('designQrModeSelect')?.value || 'both'
+          qrMode: document.getElementById('designQrModeSelect')?.value || 'both',
+          idBarcode: (document.getElementById('designIdBarcodeSelect')?.value || 'on') !== 'off'
         };
         state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
@@ -19293,7 +19505,7 @@
       });
 
       document.getElementById('btnResetDesignStudio')?.addEventListener('click', () => {
-        state.config.designPrefs = { theme: 'classic', border: 'classic', fontScale: 100, density: 'normal', watermarkOpacity: 0.08, qrMode: 'both' };
+        state.config.designPrefs = { theme: 'classic', border: 'classic', fontScale: 100, density: 'normal', watermarkOpacity: 0.08, qrMode: 'both', idBarcode: true };
         state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         renderAll();
@@ -20898,6 +21110,38 @@
         saveState();
         renderIdCardsTab(computeAllResults());
       });
+
+      // v99 Direct Report Card QR Scanner & ID Card Barcode/QR Toolbar Controls
+      document.getElementById('rcScannerToggleSelect')?.addEventListener('change', (e) => {
+        const wantRc = e.target.value !== 'off';
+        const dp = getDesignPrefs();
+        const idQrOn = isQrEnabledFor('id');
+        dp.qrMode = (wantRc && idQrOn) ? 'both' : (wantRc ? 'rc' : (idQrOn ? 'id' : 'off'));
+        state.config.designPrefs = dp;
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        saveState();
+        syncScannerControlUIs();
+        renderAll();
+        showToast(wantRc ? 'Report Card QR Scanner ON' : 'Report Card QR Scanner OFF');
+      });
+
+      document.getElementById('idCardCodeModeSelect')?.addEventListener('change', (e) => {
+        const val = e.target.value || 'both';
+        const dp = getDesignPrefs();
+        const rcOn = isQrEnabledFor('rc');
+        const wantIdQr = (val === 'both' || val === 'qr');
+        dp.idBarcode = (val === 'both' || val === 'barcode');
+        dp.qrMode = (rcOn && wantIdQr) ? 'both' : (rcOn ? 'rc' : (wantIdQr ? 'id' : 'off'));
+        state.config.designPrefs = dp;
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        saveState();
+        syncScannerControlUIs();
+        if (typeof renderIdCardsTab === 'function') renderIdCardsTab(computeAllResults());
+        const labels = { both: 'ID Card: Barcode + QR ON', qr: 'ID Card: QR Scanner Only', barcode: 'ID Card: Barcode Only', off: 'ID Card: Barcode & QR Hidden' };
+        showToast(labels[val] || 'ID Card code updated');
+      });
+
+      try { syncScannerControlUIs(); } catch (_) {}
 
       // Wire Batch HD PNG (.ZIP) Export
       document.getElementById('btnIdCardBatchZip')?.addEventListener('click', async () => {
