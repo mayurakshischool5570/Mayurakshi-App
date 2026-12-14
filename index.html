@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.14-v108" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'" />
+  <meta name="app-version" content="2026.12.14-v110" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=105" />
   <link rel="icon" href="favicon.ico?v=105" sizes="any" />
@@ -941,6 +941,9 @@
             <button aria-label="Check missing photos, empty marks, missing DOB/SR, or duplicate roll numbers before printing" id="btnOpenMissingCheck" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Check missing photos, empty marks, missing DOB/SR, or duplicate roll numbers before printing">
               <i data-lucide="check-circle-2" class="w-4 h-4"></i> Check Missing Data
             </button>
+            <button aria-label="Find and merge duplicate students in class" id="btnOpenDupFinder" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Duplicate SR, Roll No., ya Student Name find & safe merge karein">
+              <i data-lucide="copy-check" class="w-4 h-4"></i> Find Duplicates
+            </button>
             <button aria-label="Lock verified marks so nobody edits them accidentally" id="btnToggleMarksLock" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="Lock verified marks so nobody edits them accidentally">
               <i data-lucide="lock-open" class="w-4 h-4"></i> <span id="marksLockBtnLabel">Lock Marks</span>
             </button>
@@ -1196,6 +1199,9 @@
             <button id="btnUndoTab_idcard" data-undo-tab="idcard" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="idcard">Undo (0/7)</span>
             </button>
+          <button id="btnIdCardImportExcel" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Excel / CSV / PDF upload karke class-wise student count aur data preview dekhein">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Import / Preview Excel
+          </button>
           <button id="btnIdCardPhoto" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="image" class="w-4 h-4"></i> Save ID Photo (PNG)
           </button>
@@ -1918,6 +1924,7 @@
         <div>
           <input id="csvFileInput" type="file" accept=".csv,.xlsx,.xls,text/csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
         </div>
+        <div id="csvImportPreviewBox" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 space-y-2 text-xs"></div>
         <textarea id="csvPasteArea" rows="6" class="w-full p-3 font-mono text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500" placeholder="501, 601, Aarav Sharma, Ramesh Sharma, Sunita Devi, 12/05/2014&#10;502, 602, Kavya Choudhary, Suresh Choudhary, Kamla Devi, 18/08/2014"></textarea>
         <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
           <input id="csvReplaceToggle" type="checkbox" class="rounded border-slate-300 text-indigo-600" />
@@ -2268,6 +2275,7 @@
             <table class="w-full text-xs border-collapse">
               <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 sticky top-0">
                 <tr>
+                  <th class="py-2 px-1.5 text-center w-14">Status</th>
                   <th class="py-2 px-1.5 text-center w-20">Class</th>
                   <th class="py-2 px-1.5 text-center w-14">SR</th>
                   <th class="py-2 px-1.5 text-center w-24">NIC Code</th>
@@ -2277,12 +2285,13 @@
                   <th class="py-2 px-2 text-left min-w-[125px]">Mother's Name</th>
                   <th class="py-2 px-1.5 text-center w-24">DOB</th>
                   <th class="py-2 px-1.5 text-center w-24">Mobile</th>
+                  <th class="py-2 px-2 text-left min-w-[120px]">Address</th>
                   <th class="py-2 px-1.5 text-center w-20">Attend.</th>
                   <th class="py-2 px-1 text-center w-8"></th>
                 </tr>
               </thead>
               <tbody id="smartDetailsPreviewBody" class="divide-y divide-slate-100">
-                <tr><td colspan="11" class="py-6 text-center text-slate-400">Upload an Excel, PDF, or Photo file to auto-detect student details.</td></tr>
+                <tr><td colspan="13" class="py-6 text-center text-slate-400">Upload an Excel, PDF, or Photo file to auto-detect student details.</td></tr>
               </tbody>
             </table>
           </div>
@@ -2297,6 +2306,39 @@
             <i data-lucide="check-circle" class="w-4 h-4"></i> Add / Update All Students
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL: DUPLICATE STUDENT FINDER & SAFE MERGER (v109) -->
+  <div id="modalDuplicateFinder" class="no-print fixed inset-0 z-[65] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-amber-50/70">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center">
+            <i data-lucide="copy-check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Duplicate Student Finder &amp; Safe Merger</h3>
+            <p class="text-[11px] text-slate-600">Duplicate SR No., Roll No., ya Name+Father check karein — marks &amp; photo safe rakhte hue merge karein</p>
+          </div>
+        </div>
+        <button aria-label="Close modal" data-close-modal="modalDuplicateFinder" class="p-1 rounded-lg hover:bg-slate-200/60 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 space-y-3 overflow-y-auto text-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div id="dupFinderSummaryText" class="text-xs font-semibold text-slate-700">Scanning class...</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnAutoFixDupRolls" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Auto-Fix Duplicate Rolls</button>
+          </div>
+        </div>
+        <div id="dupFinderList" class="space-y-2.5"></div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button aria-label="Close modal" data-close-modal="modalDuplicateFinder" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200/60 rounded-lg">Close</button>
       </div>
     </div>
   </div>
@@ -4989,6 +5031,32 @@
           .replace(/'/g, '&#39;');
       }
 
+      // Formula-injection guard for CSV & Excel string cells (preserves numbers & {f:...} formula objects)
+      function sanitizeExcelCell(v) {
+        if (v === null || v === undefined || typeof v !== 'string') return v;
+        return /^[=+\-@\t\r]/.test(v) ? ("'" + v) : v;
+      }
+
+      function sanitizeAoaForExcel(aoa) {
+        if (!Array.isArray(aoa)) return aoa;
+        return aoa.map((row) => Array.isArray(row) ? row.map((cell) => sanitizeExcelCell(cell)) : row);
+      }
+
+      // Record tombstones in classStore[clsKey].deletedIds so Cloud Sync never resurrects cleared/replaced students
+      function recordDeletedStudentIds(clsKey, removedStudents) {
+        if (!Array.isArray(removedStudents) || !removedStudents.length) return;
+        const k = String(clsKey || (state.config && state.config.className) || 'SIXTH').toUpperCase();
+        if (!state.classStore) state.classStore = {};
+        if (!state.classStore[k]) state.classStore[k] = { deletedIds: {} };
+        if (!state.classStore[k].deletedIds || typeof state.classStore[k].deletedIds !== 'object') {
+          state.classStore[k].deletedIds = {};
+        }
+        const ts = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        removedStudents.forEach((st) => {
+          if (st && st.id) state.classStore[k].deletedIds[st.id] = ts;
+        });
+      }
+
       function parseScore(val) {
         const s = String(val ?? '').trim();
         if (s === '' || s.toUpperCase() === 'AB') return { num: 0, isAbsent: s.toUpperCase() === 'AB', isBlank: s === '', raw: s };
@@ -6899,8 +6967,9 @@
         const marks = {};
         state.subjects.forEach((sub) => { marks[sub.id] = makeTermMarks('', '', '', '', '', '', ''); });
         state.students.push({
-          id: newId, sr: nextSr, roll: nextRoll, name: '', father: '', mother: '',
-          dob: '', attendance: '', remark: '', photo: '', coGrades: {}, marks
+          id: newId, sr: nextSr, nic: '', roll: nextRoll, name: '', father: '', mother: '',
+          dob: '', mobile: '', address: '', attendance: '', remark: '', photo: '', coMarks: {}, marks,
+          updatedAt: (typeof syncedNow === 'function') ? syncedNow() : Date.now()
         });
         saveState();
         entryMode = 'overview';
@@ -7132,11 +7201,99 @@
       });
 
       // Import CSV / Excel Modal
+      let lastCsvWorkbookMeta = null;
+
+      function updateCsvImportPreview() {
+        const box = document.getElementById('csvImportPreviewBox');
+        const raw = (document.getElementById('csvPasteArea')?.value || '').trim();
+        if (!box) return;
+        if (!raw && (!lastCsvWorkbookMeta || !lastCsvWorkbookMeta.sheets.length)) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+        const lines = raw ? raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean) : [];
+        let parsedCount = 0;
+        let dupInFile = 0;
+        let matchExisting = 0;
+        let missingDob = 0;
+        const seenKeys = new Set();
+        const existingKeys = new Set();
+        (state.students || []).forEach((st) => {
+          if (st.sr) existingKeys.add('SR:' + String(st.sr).trim());
+          if (st.roll) existingKeys.add('R:' + String(st.roll).trim());
+        });
+        const sampleRows = [];
+        lines.forEach((line, idx) => {
+          const parts = parseCsvLine(line);
+          if (idx === 0 && (parts[0].toLowerCase().includes('sr') || parts[0].toLowerCase().includes('roll'))) return;
+          if (parts.length < 2) return;
+          parsedCount++;
+          const sr = String(parts[0] || '').trim();
+          const roll = String(parts[1] || '').trim();
+          const name = String(parts[2] || parts[1] || '').trim();
+          const dob = String(parts[5] || '').trim();
+          if (!dob) missingDob++;
+          const key = sr ? 'SR:' + sr : (roll ? 'R:' + roll : '');
+          if (key && seenKeys.has(key)) dupInFile++;
+          else if (key) seenKeys.add(key);
+          if ((sr && existingKeys.has('SR:' + sr)) || (roll && existingKeys.has('R:' + roll))) matchExisting++;
+          if (sampleRows.length < 4) sampleRows.push({ sr, roll, name, father: parts[3] || '', dob });
+        });
+
+        let sheetHtml = '';
+        if (lastCsvWorkbookMeta && lastCsvWorkbookMeta.sheets.length > 0) {
+          const pills = lastCsvWorkbookMeta.sheets.map((s) =>
+            `<span class="px-2 py-0.5 rounded-md bg-white border border-emerald-300 text-emerald-900 font-semibold">${escapeHtml(s.cls || s.name)}: <b>${s.count}</b></span>`
+          ).join('');
+          sheetHtml = `
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-emerald-200">
+              <span class="font-bold text-emerald-900">Workbook Summary (${lastCsvWorkbookMeta.sheets.length} sheet${lastCsvWorkbookMeta.sheets.length > 1 ? 's' : ''} · ${lastCsvWorkbookMeta.totalRows} students):</span>
+              ${lastCsvWorkbookMeta.sheets.length > 1 ? '<button type="button" id="btnSwitchCsvToSmart" class="px-2 py-0.5 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">Open All Classes in Smart Preview</button>' : ''}
+            </div>
+            <div class="flex flex-wrap gap-1.5">${pills}</div>
+          `;
+        }
+
+        const sampleHtml = sampleRows.length ? `
+          <div class="text-[11px] text-slate-600 bg-white/80 rounded-lg border border-emerald-100 p-2 space-y-0.5">
+            <div class="font-bold text-slate-700">First ${sampleRows.length} row(s) for Class ${escapeHtml(state.config.className)}:</div>
+            ${sampleRows.map((r) => `<div>SR <b>${escapeHtml(r.sr || '—')}</b> · Roll <b>${escapeHtml(r.roll || '—')}</b> · ${escapeHtml(r.name)} ${r.father ? '(S/o ' + escapeHtml(r.father) + ')' : ''}</div>`).join('')}
+          </div>
+        ` : '';
+
+        box.innerHTML = `
+          ${sheetHtml}
+          <div class="flex flex-wrap items-center gap-2 font-semibold text-emerald-900">
+            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white">Ready: ${parsedCount}</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700">New: ${Math.max(0, parsedCount - matchExisting)}</span>
+            ${matchExisting ? `<span class="px-2 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-900">Matching Roll/SR: ${matchExisting}</span>` : ''}
+            ${dupInFile ? `<span class="px-2 py-0.5 rounded bg-rose-100 border border-rose-300 text-rose-900">Duplicates in file: ${dupInFile}</span>` : ''}
+            ${missingDob ? `<span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700">Missing DOB: ${missingDob}</span>` : ''}
+          </div>
+          ${sampleHtml}
+        `;
+        box.classList.remove('hidden');
+      }
+
       document.getElementById('btnImportCsv').addEventListener('click', () => {
         document.getElementById('csvExpectedCols').textContent = "SR No, Roll No, Name, Father's Name, Mother's Name, DOB";
         document.getElementById('csvPasteArea').value = '';
         document.getElementById('csvFileInput').value = '';
+        lastCsvWorkbookMeta = null;
+        updateCsvImportPreview();
         openModal('modalImport');
+      });
+
+      document.getElementById('csvPasteArea')?.addEventListener('input', updateCsvImportPreview);
+
+      document.getElementById('csvImportPreviewBox')?.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'btnSwitchCsvToSmart' && lastCsvWorkbookMeta && lastCsvWorkbookMeta.file) {
+          const f = lastCsvWorkbookMeta.file;
+          closeModal('modalImport');
+          openModal('modalSmartDetails');
+          handleSmartDetailsFiles([f]);
+        }
       });
 
       document.getElementById('csvFileInput').addEventListener('change', async (e) => {
@@ -7147,15 +7304,42 @@
           const reader = new FileReader();
           reader.onload = (ev) => {
             const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+            const sheetsMeta = [];
+            let totalRows = 0;
+            wb.SheetNames.forEach((sName) => {
+              const sWs = wb.Sheets[sName];
+              if (!sWs) return;
+              const aoa = XLSX.utils.sheet_to_json(sWs, { header: 1, raw: true, defval: '' });
+              const { headerIdx, autoMap } = detectExcelSheetColumns(aoa);
+              let cnt = 0;
+              if (autoMap.mapColName >= 0) {
+                cnt = extractRowsFromAoa(aoa, headerIdx, {
+                  sr: autoMap.mapColSr, nic: autoMap.mapColNic, roll: autoMap.mapColRoll,
+                  name: autoMap.mapColName, father: autoMap.mapColFather, mother: autoMap.mapColMother,
+                  dob: autoMap.mapColDob, mobile: autoMap.mapColMobile, attendance: autoMap.mapColAttendance,
+                  address: autoMap.mapColAddress, cls: autoMap.mapColClass
+                }, normalizeSmartClassKey(sName)).length;
+              } else {
+                cnt = Math.max(0, aoa.filter((r) => Array.isArray(r) && r.some((c) => String(c || '').trim() !== '')).length - 1);
+              }
+              totalRows += cnt;
+              sheetsMeta.push({ name: sName, cls: normalizeSmartClassKey(sName) || sName, count: cnt });
+            });
+            lastCsvWorkbookMeta = { file, sheets: sheetsMeta, totalRows };
             const ws = wb.Sheets[wb.SheetNames[0]];
             const csv = XLSX.utils.sheet_to_csv(ws);
             document.getElementById('csvPasteArea').value = csv;
-            showToast(`Loaded sheet "${wb.SheetNames[0]}". Click Import Data.`);
+            updateCsvImportPreview();
+            showToast(`Loaded "${wb.SheetNames[0]}" (${sheetsMeta.length} sheet${sheetsMeta.length > 1 ? 's' : ''}). Preview ready!`);
           };
           reader.readAsArrayBuffer(file);
         } else {
+          lastCsvWorkbookMeta = null;
           const reader = new FileReader();
-          reader.onload = () => { document.getElementById('csvPasteArea').value = String(reader.result || ''); };
+          reader.onload = () => {
+            document.getElementById('csvPasteArea').value = String(reader.result || '');
+            updateCsvImportPreview();
+          };
           reader.readAsText(file);
         }
       });
@@ -7195,20 +7379,25 @@
           imported.push({
             id: 'imp_' + Date.now() + '_' + idx,
             sr: parts[0] || String(501 + idx),
+            nic: '',
             roll: parts[1] || String(601 + idx),
             name: parts[2] || parts[1] || 'Student ' + (idx + 1),
             father: parts[3] || '',
             mother: parts[4] || '',
             dob: parts[5] || '',
+            mobile: '',
+            address: '',
             attendance: '',
             remark: '',
             photo: '',
-            coGrades: {},
-            marks
+            coMarks: {},
+            marks,
+            updatedAt: (typeof syncedNow === 'function') ? syncedNow() : Date.now()
           });
         });
 
         if (imported.length === 0) { showToast('No valid rows found.', 'error'); return; }
+        if (replace && state.students.length) recordDeletedStudentIds(state.config.className, state.students);
         state.students = replace ? imported : [...state.students, ...imported];
         saveState();
         closeModal('modalImport');
@@ -7219,6 +7408,8 @@
       // Reset Modal
       document.getElementById('btnResetSample').addEventListener('click', () => openModal('modalReset'));
       document.getElementById('btnConfirmClearBlank').addEventListener('click', () => {
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Clear All Students');
+        if (state.students.length) recordDeletedStudentIds(state.config.className, state.students);
         state.students = [];
         saveState();
         closeModal('modalReset');
@@ -7226,7 +7417,9 @@
         showToast('Cleared all students.', 'info');
       });
       document.getElementById('btnResetCurrentSample').addEventListener('click', () => {
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Restore Class Demo');
         const curCls = state.config.className;
+        if (state.students.length) recordDeletedStudentIds(curCls, state.students);
         const pid = state.patternId;
         state.subjects = JSON.parse(JSON.stringify(PATTERNS[pid].subjects));
         state.students = getDemoStudentsForPattern(pid);
@@ -7330,7 +7523,7 @@
           ...state.subjects.map((s) => st.subResults[s.id].grandTotal),
           st.total, st.grandMax, st.pct.toFixed(2) + '%', st.grade, st.division, st.status, st.rank ?? ''
         ]);
-        const csvContent = [headers, ...rows].map((row) => row.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const csvContent = [headers, ...rows].map((row) => row.map((c) => `"${String(sanitizeExcelCell(String(c ?? ''))).replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -7426,7 +7619,7 @@
         });
 
         const wb = XLSX.utils.book_new();
-        const ws1 = XLSX.utils.aoa_to_sheet(sheet1);
+        const ws1 = XLSX.utils.aoa_to_sheet(sanitizeAoaForExcel(sheet1));
         ws1['!cols'] = [
           { wch: 8 }, { wch: 14 }, { wch: 9 }, { wch: 22 }, { wch: 20 }, { wch: 18 }, { wch: 12 }, { wch: 11 },
           ...state.subjects.map(() => ({ wch: 13 })),
@@ -7483,7 +7676,7 @@
         });
         XLSX.utils.book_append_sheet(wb, ws2, 'Detailed Term Marks');
 
-        const ws3 = XLSX.utils.aoa_to_sheet(sheet3);
+        const ws3 = XLSX.utils.aoa_to_sheet(sanitizeAoaForExcel(sheet3));
         ws3['!cols'] = [{ wch: 18 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 11 }, { wch: 10 }, { wch: 10 }, { wch: 12 }];
         polishExcelSheet(ws3, { orientation: 'portrait' });
         XLSX.utils.book_append_sheet(wb, ws3, 'Subject Summary');
@@ -8098,7 +8291,7 @@
         ]);
 
         const finalSummaryRows = [...summaryRows, ...classWiseTop3Rows];
-        const wsSum = XLSX.utils.aoa_to_sheet(finalSummaryRows);
+        const wsSum = XLSX.utils.aoa_to_sheet(sanitizeAoaForExcel(finalSummaryRows));
         wsSum['!cols'] = [{ wch: 14 }, { wch: 14 }, { wch: 10 }, { wch: 12 }, { wch: 24 }, { wch: 22 }, { wch: 16 }, { wch: 14 }, { wch: 12 }];
         polishExcelSheet(wsSum, { orientation: 'landscape', autoFilter: false });
         XLSX.utils.book_append_sheet(wb, wsSum, 'School Summary & Toppers');
@@ -8139,7 +8332,7 @@
             st.name || '', st.father || '', st.mother || '', st.dob || '', st.attendance || '', st.photo ? '' : 'No Photo'
           ]);
         });
-        const ws1 = XLSX.utils.aoa_to_sheet(s1);
+        const ws1 = XLSX.utils.aoa_to_sheet(sanitizeAoaForExcel(s1));
         ws1['!cols'] = [{ wch: 10 }, { wch: 15 }, { wch: 11 }, { wch: 10 }, { wch: 24 }, { wch: 22 }, { wch: 22 }, { wch: 14 }, { wch: 14 }];
         polishExcelSheet(ws1, { orientation: 'landscape' });
         XLSX.utils.book_append_sheet(wb, ws1, 'Students Details');
@@ -9615,7 +9808,7 @@
           ])
         ];
         const wb = XLSX.utils.book_new();
-        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        const ws = XLSX.utils.aoa_to_sheet(sanitizeAoaForExcel(aoa));
         polishExcelSheet(ws, { orientation: 'landscape' });
         XLSX.utils.book_append_sheet(wb, ws, 'Result_Sheet');
         const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
@@ -10797,38 +10990,119 @@
         `).join('');
       }
 
+      let smartPreviewClassFilter = 'ALL';
+
+      function getExistingStudentsForSmartClass(clsKey) {
+        const activeKey = (state.config && state.config.className ? state.config.className : 'SIXTH').toUpperCase();
+        if (!clsKey || clsKey === activeKey) return state.students || [];
+        return (state.classStore && state.classStore[clsKey] && Array.isArray(state.classStore[clsKey].students))
+          ? state.classStore[clsKey].students
+          : [];
+      }
+
+      function classifySmartRowMatch(r, seenInFile) {
+        const tSel = document.getElementById('smartTargetClassSelect')?.value || 'ALL_AUTO';
+        const activeKey = (state.config && state.config.className ? state.config.className : 'SIXTH').toUpperCase();
+        const resolvedCls = (tSel !== 'ALL_AUTO' && CLASS_TO_PATTERN[tSel.toUpperCase()])
+          ? tSel.toUpperCase()
+          : (normalizeSmartClassKey(r.targetClass) || activeKey);
+        const cleanNic = String(r.nic || '').trim();
+        const cleanSr = String(r.sr || '').trim();
+        const cleanRoll = String(r.roll || '').trim();
+        const cleanNameUp = String(r.name || '').trim().toUpperCase();
+        const cleanFatherUp = String(r.father || '').trim().toUpperCase();
+
+        const fileKey = resolvedCls + '|' + (cleanNic ? 'N:' + cleanNic : (cleanSr ? 'S:' + cleanSr : (cleanRoll ? 'R:' + cleanRoll : cleanNameUp + ':' + cleanFatherUp)));
+        let isDup = false;
+        if (seenInFile && (cleanNic || cleanSr || cleanRoll || cleanNameUp)) {
+          if (seenInFile.has(fileKey)) isDup = true;
+          else seenInFile.add(fileKey);
+        }
+
+        const list = getExistingStudentsForSmartClass(resolvedCls);
+        let match = false;
+        if (cleanNic) match = list.some((st) => String(st.nic || '').trim() === cleanNic);
+        if (!match && cleanSr) match = list.some((st) => String(st.sr || '').trim() === cleanSr);
+        if (!match && cleanNameUp && cleanFatherUp) {
+          match = list.some((st) => String(st.name || '').trim().toUpperCase() === cleanNameUp && String(st.father || '').trim().toUpperCase() === cleanFatherUp);
+        }
+        if (!match && cleanRoll) {
+          match = list.some((st) => String(st.roll || '').trim() === cleanRoll && (!st.name || /^STUDENT\s*\d*$/i.test(String(st.name).trim()) || String(st.name).trim().toUpperCase() === cleanNameUp));
+        }
+        return { resolvedCls, status: isDup ? 'DUP' : (match ? 'UPD' : 'NEW') };
+      }
+
       function renderSmartClassSummaryBar() {
         const bar = document.getElementById('smartClassSummaryBar');
         if (!bar) return;
         if (!smartDetailsRows.length) {
+          smartPreviewClassFilter = 'ALL';
           bar.classList.add('hidden');
           bar.innerHTML = '';
           return;
         }
         const counts = new Map();
+        const newByCls = new Map();
+        const updByCls = new Map();
         let unmapped = 0;
         let lowConf = 0;
+        let totalNew = 0;
+        let totalUpd = 0;
+        let totalDup = 0;
+        let missingDob = 0;
+        let missingMob = 0;
+        const seenInFile = new Set();
+
         smartDetailsRows.forEach((r) => {
           const ck = normalizeSmartClassKey(r.targetClass);
+          const info = classifySmartRowMatch(r, seenInFile);
+          r._previewStatus = info.status;
+          r._resolvedCls = info.resolvedCls;
+          const bucket = ck || info.resolvedCls;
           if (ck) counts.set(ck, (counts.get(ck) || 0) + 1);
           else unmapped++;
+          if (info.status === 'NEW') { totalNew++; newByCls.set(bucket, (newByCls.get(bucket) || 0) + 1); }
+          else if (info.status === 'UPD') { totalUpd++; updByCls.set(bucket, (updByCls.get(bucket) || 0) + 1); }
+          else if (info.status === 'DUP') { totalDup++; }
+          if (!String(r.dob || '').trim()) missingDob++;
+          if (!String(r.mobile || '').trim()) missingMob++;
           if (typeof r.ocrConfidence === 'number' && r.ocrConfidence < 65) lowConf++;
         });
+
+        if (smartPreviewClassFilter !== 'ALL' && !counts.has(smartPreviewClassFilter)) {
+          smartPreviewClassFilter = 'ALL';
+        }
+
         const pills = [];
+        pills.push(`<button type="button" data-sm-filter="ALL" class="px-2 py-0.5 rounded-md border text-[11px] font-bold transition ${smartPreviewClassFilter === 'ALL' ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-100'}">All (${smartDetailsRows.length})</button>`);
         SMART_CLASS_OPTIONS.forEach((c) => {
           if (counts.has(c)) {
-            pills.push(`<span class="px-1.5 py-0.5 rounded bg-white border border-indigo-200 text-indigo-900">${escapeHtml(c)}: <b>${counts.get(c)}</b></span>`);
+            const nCnt = newByCls.get(c) || 0;
+            const uCnt = updByCls.get(c) || 0;
+            const active = smartPreviewClassFilter === c;
+            pills.push(`<button type="button" data-sm-filter="${c}" class="px-2 py-0.5 rounded-md border text-[11px] font-semibold transition ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-indigo-900 border-indigo-200 hover:bg-indigo-100'}">${escapeHtml(c)}: <b>${counts.get(c)}</b> <span class="opacity-75 text-[10px]">(${nCnt}N/${uCnt}U)</span></button>`);
           }
         });
-        if (unmapped > 0) {
-          pills.push(`<span class="px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-900">⚠️ Unassigned: <b>${unmapped}</b></span>`);
-        }
-        if (lowConf > 0) {
-          pills.push(`<span class="px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-900">🔍 Low-Clarity OCR: <b>${lowConf}</b></span>`);
-        }
-        bar.innerHTML = `<span class="text-indigo-700 mr-1">Class Breakdown (${counts.size} cls):</span>` + pills.join('');
+        if (unmapped > 0) pills.push(`<span class="px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-900">Unassigned: <b>${unmapped}</b></span>`);
+        if (totalDup > 0) pills.push(`<span class="px-1.5 py-0.5 rounded bg-rose-100 border border-rose-300 text-rose-900">Dup in File: <b>${totalDup}</b></span>`);
+        if (lowConf > 0) pills.push(`<span class="px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-900">Low OCR: <b>${lowConf}</b></span>`);
+
+        const statsHeader = `
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-indigo-200/80">
+            <span class="text-indigo-900 font-bold">Excel / File Data Preview: <b>${counts.size || 1}</b> Class(es) · <b>${smartDetailsRows.length}</b> Students (<span class="text-emerald-700">${totalNew} New</span> · <span class="text-sky-700">${totalUpd} Update</span>)</span>
+            <span class="text-[10px] text-slate-600">Missing: DOB <b>${missingDob}</b> · Mobile <b>${missingMob}</b></span>
+          </div>
+        `;
+        bar.innerHTML = statsHeader + '<div class="w-full flex flex-wrap items-center gap-1.5 pt-1">' + pills.join('') + '</div>';
         bar.classList.remove('hidden');
       }
+
+      document.getElementById('smartClassSummaryBar')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sm-filter]');
+        if (!btn) return;
+        smartPreviewClassFilter = btn.dataset.smFilter || 'ALL';
+        renderSmartDetailsPreview();
+      });
 
       function renderSmartDetailsPreview() {
         document.getElementById('smartDetailsCount').textContent = smartDetailsRows.length;
@@ -10836,19 +11110,26 @@
         renderSmartSkippedLines();
         const body = document.getElementById('smartDetailsPreviewBody');
         if (smartDetailsRows.length === 0) {
-          body.innerHTML = '<tr><td colspan="11" class="py-6 text-center text-slate-400">No student details detected yet. Upload an Excel, PDF, or Photo file, or paste rows and click <strong>Analyze Text</strong>.</td></tr>';
+          body.innerHTML = '<tr><td colspan="13" class="py-6 text-center text-slate-400">No student details detected yet. Upload an Excel, PDF, or Photo file, or paste rows and click <strong>Analyze Text</strong>.</td></tr>';
           return;
         }
         const buildClsOpts = (val) => {
           const norm = normalizeSmartClassKey(val);
           return `<option value="">Auto</option>` + SMART_CLASS_OPTIONS.map((c) => `<option value="${c}" ${norm === c ? 'selected' : ''}>${c}</option>`).join('');
         };
-        body.innerHTML = smartDetailsRows.map((r, idx) => {
+        const rowsHtml = smartDetailsRows.map((r, idx) => {
+          if (smartPreviewClassFilter !== 'ALL' && normalizeSmartClassKey(r.targetClass) !== smartPreviewClassFilter) return '';
           const isLowConf = typeof r.ocrConfidence === 'number' && r.ocrConfidence < 65;
-          const rowCls = isLowConf ? 'bg-amber-50/90' : '';
-          const confBadge = isLowConf ? `<span title="OCR confidence ${Math.round(r.ocrConfidence)}% — verify spelling" class="inline-block ml-1 px-1 py-0.2 rounded bg-amber-200 text-amber-900 text-[9px] font-bold">⚠️ Check</span>` : '';
+          const rowCls = isLowConf ? 'bg-amber-50/90' : (r._previewStatus === 'DUP' ? 'bg-rose-50/60' : '');
+          const confBadge = isLowConf ? `<span title="OCR confidence ${Math.round(r.ocrConfidence)}% — verify spelling" class="inline-block ml-1 px-1 py-0.2 rounded bg-amber-200 text-amber-900 text-[9px] font-bold">Check</span>` : '';
+          const stBadge = r._previewStatus === 'DUP'
+            ? '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">DUP</span>'
+            : (r._previewStatus === 'UPD'
+              ? '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">UPD</span>'
+              : '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">NEW</span>');
           return `
           <tr class="${rowCls}">
+            <td class="p-1 text-center">${stBadge}</td>
             <td class="p-1"><select data-sm-row="${idx}" data-sm-f="targetClass" class="w-20 px-1 py-1 border border-indigo-200 rounded bg-indigo-50/40 text-[11px] font-bold text-indigo-900">${buildClsOpts(r.targetClass)}</select></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="sr" value="${escapeHtml(r.sr || '')}" class="w-12 text-center px-1 py-1 border border-slate-200 rounded bg-white" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="nic" value="${escapeHtml(r.nic || '')}" class="w-24 text-center px-1 py-1 font-mono text-indigo-800 border border-slate-200 rounded bg-white" placeholder="NIC" /></td>
@@ -10858,23 +11139,30 @@
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="mother" value="${escapeHtml(r.mother || '')}" class="w-full px-1.5 py-1 border border-slate-200 rounded bg-white" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="dob" value="${escapeHtml(r.dob || '')}" class="w-24 text-center px-1 py-1 border border-slate-200 rounded bg-white" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="mobile" value="${escapeHtml(r.mobile || '')}" class="w-24 text-center px-1 py-1 font-mono border border-slate-200 rounded bg-white" placeholder="10-digit" /></td>
+            <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="address" value="${escapeHtml(r.address || '')}" class="w-full px-1.5 py-1 border border-slate-200 rounded bg-white" placeholder="Address" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="attendance" value="${escapeHtml(r.attendance || '')}" class="w-20 text-center px-1 py-1 border border-slate-200 rounded bg-white" /></td>
             <td class="p-1 text-center"><button type="button" aria-label="Remove row" data-sm-del="${idx}" class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></td>
           </tr>
         `;
         }).join('');
+        body.innerHTML = rowsHtml || '<tr><td colspan="13" class="py-4 text-center text-slate-400">No rows in selected class filter.</td></tr>';
         if (window.lucide) lucide.createIcons();
       }
 
       document.getElementById('btnAddSmartRow')?.addEventListener('click', () => {
         const tSel = document.getElementById('smartTargetClassSelect');
         const defCls = (tSel && tSel.value && tSel.value !== 'ALL_AUTO') ? tSel.value : (state.config.className || 'SIXTH');
+        const startRoll = (typeof getDefaultStartRollForClass === 'function') ? getDefaultStartRollForClass(defCls) : 601;
         smartDetailsRows.push({
           targetClass: defCls,
-          sr: '', nic: '', roll: String(601 + smartDetailsRows.length),
-          name: '', father: '', mother: '', dob: '', mobile: '', attendance: ''
+          sr: '', nic: '', roll: String(startRoll + smartDetailsRows.length),
+          name: '', father: '', mother: '', dob: '', mobile: '', address: '', attendance: ''
         });
         renderSmartDetailsPreview();
+      });
+
+      document.getElementById('smartTargetClassSelect')?.addEventListener('change', () => {
+        if (smartDetailsRows.length) renderSmartDetailsPreview();
       });
 
       let loadedSmartSheetFallbackClass = '';
@@ -11841,7 +12129,13 @@
         const rIdx = e.target.dataset.smRow;
         if (rIdx === undefined) return;
         const row = smartDetailsRows[Number(rIdx)];
-        if (row && e.target.dataset.smF) row[e.target.dataset.smF] = e.target.value;
+        const f = e.target.dataset.smF;
+        if (row && f) {
+          row[f] = e.target.value;
+          if (f === 'targetClass' || f === 'sr' || f === 'nic' || f === 'roll' || f === 'dob' || f === 'mobile') {
+            renderSmartClassSummaryBar();
+          }
+        }
       };
       document.getElementById('smartDetailsPreviewBody').addEventListener('input', _syncSmartPreviewField);
       document.getElementById('smartDetailsPreviewBody').addEventListener('change', _syncSmartPreviewField);
@@ -12008,7 +12302,7 @@
                   sr: autoMap.mapColSr, nic: autoMap.mapColNic, roll: autoMap.mapColRoll,
                   name: autoMap.mapColName, father: autoMap.mapColFather, mother: autoMap.mapColMother,
                   dob: autoMap.mapColDob, mobile: autoMap.mapColMobile, attendance: autoMap.mapColAttendance,
-                  cls: autoMap.mapColClass
+                  address: autoMap.mapColAddress, cls: autoMap.mapColClass
                 };
                 const rows = extractRowsFromAoa(aoa, headerIdx, colMap, normalizeSmartClassKey(sName) || fileClsFallback);
                 gridParsedStudents.push(...rows);
@@ -12216,6 +12510,7 @@
           const defaultStartRoll = (typeof getDefaultStartRollForClass === 'function') ? getDefaultStartRollForClass(state.config.className) : 601;
 
           if (replace) {
+            if (state.students.length) recordDeletedStudentIds(clsKey, state.students);
             state.students = clsRows.map((r, idx) => {
               const marks = {};
               state.subjects.forEach((sub) => { marks[sub.id] = makeTermMarks('', '', '', '', '', '', ''); });
@@ -12562,6 +12857,7 @@
         if (!file) return;
         if (!(await ensureXlsxLoaded())) return;
         try {
+          if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Master Excel Sync');
           await saveAutoSafetySnapshot('Before Master Excel Sync');
           const buf = await file.arrayBuffer();
           const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
@@ -12585,11 +12881,13 @@
               const dob = formatExcelDateCell(row[7]);
               const attendance = String(row[8] || '').trim();
 
-              let st = state.students.find((x) => (roll && String(x.roll).trim() === roll) || (nic && String(x.nic || '').trim() === nic) || (sr && String(x.sr || '').trim() === sr));
+              let st = (nic ? state.students.find((x) => String(x.nic || '').trim() === nic) : null)
+                || (sr ? state.students.find((x) => String(x.sr || '').trim() === sr) : null)
+                || (roll ? state.students.find((x) => String(x.roll || '').trim() === roll) : null);
               if (!st) {
                 const marks = {};
                 state.subjects.forEach((sub) => { marks[sub.id] = makeTermMarks('', '', '', '', '', '', ''); });
-                st = { id: 'sync_' + Date.now() + '_' + r, sr, nic, roll: roll || String(601 + state.students.length), name, father, mother, dob, attendance, remark: '', photo: '', coMarks: {}, marks };
+                st = { id: 'sync_' + Date.now() + '_' + r, sr, nic, roll: roll || String(601 + state.students.length), name, father, mother, dob, mobile: '', address: '', attendance, remark: '', photo: '', coMarks: {}, marks, updatedAt: (typeof syncedNow === 'function') ? syncedNow() : Date.now() };
                 state.students.push(st);
               } else {
                 if (sr) { st.sr = sr; touchStudentField(st, 'sr'); }
@@ -13205,6 +13503,15 @@
         `;
       }
 
+      function renderIdCardPairWithDesign(st, sideOpt, styleOpt) {
+        const idCfg = (state.config && state.config.idCardDesign) || {};
+        const _side = sideOpt || ((idCfg.side === 'back' || idCfg.side === 'both') ? idCfg.side : 'front');
+        const _style = styleOpt || idCfg.style || 'navy';
+        const fHtml = (_side === 'front' || _side === 'both') ? applyIdCardStyleTheme(buildSingleIdCardHtml(st), _style) : '';
+        const bHtml = (_side === 'back' || _side === 'both') ? buildSingleIdCardBackHtml(st, _style) : '';
+        return _side === 'both' ? `<div class="flex flex-wrap gap-4 justify-center items-start">${fHtml}${bHtml}</div>` : (fHtml || bHtml);
+      }
+
       function renderIdCardsTab(computed) {
         const sel = document.getElementById('idCardStudentSelect');
         const container = document.getElementById('idCardsContainer');
@@ -13247,11 +13554,7 @@
         const elSideSel = document.getElementById('idCardSideSelect'); if (elSideSel) elSideSel.value = _idSide;
         const elStyleSel = document.getElementById('idCardStyleSelect'); if (elStyleSel) elStyleSel.value = _idStyle;
         if (typeof syncScannerControlUIs === 'function') syncScannerControlUIs();
-        const _renderCardPair = (st) => {
-          const fHtml = (_idSide === 'front' || _idSide === 'both') ? applyIdCardStyleTheme(buildSingleIdCardHtml(st), _idStyle) : '';
-          const bHtml = (_idSide === 'back' || _idSide === 'both') ? buildSingleIdCardBackHtml(st, _idStyle) : '';
-          return _idSide === 'both' ? `<div class="flex flex-wrap gap-4 justify-center items-start">${fHtml}${bHtml}</div>` : (fHtml || bHtml);
-        };
+        const _renderCardPair = (st) => renderIdCardPairWithDesign(st, _idSide, _idStyle);
 
         if (showAllIdCards) {
           editor.classList.add('hidden');
@@ -13316,7 +13619,8 @@
           touchStudentField(st, field);
           saveState();
           if (!showAllIdCards) {
-            document.getElementById('idCardsContainer').innerHTML = `<div class="py-3 flex justify-center overflow-x-auto">${buildSingleIdCardHtml(st)}</div>`;
+            document.getElementById('idCardsContainer').innerHTML = `<div class="py-3 flex justify-center overflow-x-auto">${renderIdCardPairWithDesign(st)}</div>`;
+            if (window.lucide) lucide.createIcons();
           }
         });
       });
@@ -18990,7 +19294,7 @@
         const row = _selectedArchiveStudentRow;
         if (!ar || !row) return;
         const cardHtml = document.getElementById('archiveStudentCardBody')?.innerHTML || '';
-        const win = window.open('', '_blank', 'width=850,height=700');
+        const win = window.open('', '_blank', 'width=850,height=700'); if (win) win.opener = null;
         if (!win) {
           showToast('Popup blocked — allow popups to print archived marksheet.', 'error');
           return;
@@ -19719,7 +20023,7 @@
             r.rank !== '' ? Number(r.rank) : '—'
           ])
         ];
-        const ws1 = XLSX.utils.aoa_to_sheet(aoa1);
+        const ws1 = XLSX.utils.aoa_to_sheet(sanitizeAoaForExcel(aoa1));
         ws1['!merges'] = [
           { s: { r: 0, c: 0 }, e: { r: 0, c: 8 } },
           { s: { r: 1, c: 0 }, e: { r: 1, c: 8 } }
@@ -19750,7 +20054,7 @@
             r.pct !== '' ? r.pct.toFixed(2) + '%' : '—'
           ])
         ];
-        const ws2 = XLSX.utils.aoa_to_sheet(aoa2);
+        const ws2 = XLSX.utils.aoa_to_sheet(sanitizeAoaForExcel(aoa2));
         ws2['!merges'] = [
           { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
           { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } }
@@ -21288,6 +21592,7 @@
         const { rows, summary: s } = computeAllClassesSchoolOverview();
         const w = window.open('', '_blank');
         if (!w) { showToast('Pop-up blocked — allow pop-ups to print.', 'error'); return; }
+        w.opener = null;
         const trs = rows.filter((r) => r.count > 0).map((r) => `
           <tr>
             <td><strong>${escapeHtml(r.clsKey)}</strong></td>
@@ -21848,6 +22153,7 @@
         function openPrintWindowWithHtml(title, bodyHtml) {
           const w = window.open('', '_blank');
           if (!w) { showToast('Pop-up blocked! Browser me pop-ups allow karein.', 'error'); return; }
+          w.opener = null;
           w.document.open();
           w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><style>
             @page { size: A4 portrait; margin: 8mm; }
@@ -22338,6 +22644,189 @@
         const a = document.createElement('a'); a.href = _v96ProofDataUrl; a.download = fname;
         document.body.appendChild(a); a.click(); a.remove();
         showToast('Sheet PNG saved — attach it in WhatsApp to share!');
+      });
+
+
+      // ==================== v109 TOOLS: ID CARD EXCEL SHORTCUT & DUPLICATE FINDER ====================
+      document.getElementById('btnIdCardImportExcel')?.addEventListener('click', () => {
+        const tSel = document.getElementById('smartTargetClassSelect');
+        if (tSel) tSel.value = 'ALL_AUTO';
+        openModal('modalSmartDetails');
+      });
+
+      function findClassDuplicateGroups(students) {
+        const list = Array.isArray(students) ? students : [];
+        const groups = [];
+        const seenPair = new Set();
+
+        const addBucket = (reason, keyFn) => {
+          const map = new Map();
+          list.forEach((st, idx) => {
+            const k = keyFn(st);
+            if (!k) return;
+            if (!map.has(k)) map.set(k, []);
+            map.get(k).push({ st, idx });
+          });
+          map.forEach((arr, k) => {
+            if (arr.length < 2) return;
+            const sig = arr.map((x) => x.st.id).sort().join('|');
+            if (seenPair.has(sig)) return;
+            seenPair.add(sig);
+            groups.push({ reason, key: k, items: arr });
+          });
+        };
+
+        addBucket('Same SR No.', (st) => String(st.sr || '').trim());
+        addBucket('Same Roll No.', (st) => String(st.roll || '').trim());
+        addBucket('Same Name + Father', (st) => {
+          const n = String(st.name || '').trim().toUpperCase();
+          const f = String(st.father || '').trim().toUpperCase();
+          return (n && f) ? (n + '|' + f) : '';
+        });
+        return groups;
+      }
+
+      function safeMergeTwoStudents(primary, secondary) {
+        const out = { ...primary };
+        const fields = ['sr', 'nic', 'roll', 'name', 'father', 'mother', 'dob', 'mobile', 'address', 'attendance', 'remark', 'photo'];
+        const usedSecondaryPhoto = (!out.photo || String(out.photo).trim() === '') && Boolean(secondary.photo && String(secondary.photo).trim() !== '');
+        fields.forEach((f) => {
+          if ((!out[f] || String(out[f]).trim() === '') && secondary[f] && String(secondary[f]).trim() !== '') {
+            out[f] = secondary[f];
+            if (typeof touchStudentField === 'function') touchStudentField(out, f);
+          }
+        });
+        if (usedSecondaryPhoto) {
+          ['photoZoom', 'photoPosX', 'photoPosY'].forEach((pf) => {
+            if (secondary[pf] !== undefined && secondary[pf] !== null && secondary[pf] !== '') {
+              out[pf] = secondary[pf];
+              if (typeof touchStudentField === 'function') touchStudentField(out, pf);
+            }
+          });
+        }
+        const mergedMarks = { ...(secondary.marks || {}), ...(out.marks || {}) };
+        Object.keys(secondary.marks || {}).forEach((sid) => {
+          const sm = secondary.marks[sid] || {};
+          const pm = mergedMarks[sid] || {};
+          const comb = { ...sm, ...pm };
+          Object.keys(sm).forEach((mk) => {
+            if ((comb[mk] === '' || comb[mk] === undefined || comb[mk] === null) && sm[mk] !== '' && sm[mk] !== undefined && sm[mk] !== null) {
+              comb[mk] = sm[mk];
+            }
+          });
+          mergedMarks[sid] = comb;
+        });
+        out.marks = mergedMarks;
+        const mergedCo = { ...(out.coMarks || {}) };
+        Object.keys(secondary.coMarks || {}).forEach((ck) => {
+          const sa = Array.isArray(secondary.coMarks[ck]) ? secondary.coMarks[ck] : null;
+          if (!sa) return;
+          const pa = Array.isArray(mergedCo[ck]) ? [...mergedCo[ck]] : [];
+          const maxLen = Math.max(pa.length, sa.length);
+          for (let i = 0; i < maxLen; i++) {
+            if ((pa[i] === undefined || pa[i] === null || String(pa[i]).trim() === '') && sa[i] !== undefined && sa[i] !== null && String(sa[i]).trim() !== '') {
+              pa[i] = sa[i];
+            }
+          }
+          mergedCo[ck] = pa;
+        });
+        out.coMarks = mergedCo;
+        out.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        return out;
+      }
+
+      function renderDuplicateFinderModal() {
+        const sumEl = document.getElementById('dupFinderSummaryText');
+        const listEl = document.getElementById('dupFinderList');
+        if (!sumEl || !listEl) return;
+        const groups = findClassDuplicateGroups(state.students);
+        if (!groups.length) {
+          sumEl.textContent = `Class ${state.config.className}: Koi duplicate SR, Roll No., ya Name+Father nahi mila (${state.students.length} students clean).`;
+          listEl.innerHTML = '<div class="py-8 text-center text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200 rounded-xl">All Clear — Zero Duplicate Students Found!</div>';
+          return;
+        }
+        sumEl.textContent = `Class ${state.config.className}: ${groups.length} duplicate group(s) mile hain (${state.students.length} total students).`;
+        listEl.innerHTML = groups.map((g, gi) => {
+          const rows = g.items.map(({ st }) => {
+            const filledMarks = Object.values(st.marks || {}).reduce((acc, m) => acc + (m && Object.values(m).some((v) => String(v || '').trim() !== '') ? 1 : 0), 0);
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-2">
+                <div>
+                  <span class="font-bold text-slate-900">${escapeHtml(st.name || 'Unnamed')}</span>
+                  <span class="text-slate-500"> · SR: <b>${escapeHtml(st.sr || '—')}</b> · Roll: <b>${escapeHtml(st.roll || '—')}</b> · Father: ${escapeHtml(st.father || '—')}</span>
+                </div>
+                <div class="text-[11px] text-slate-600">Photo: <b>${st.photo ? 'Yes' : 'No'}</b> · Subjects w/ Marks: <b>${filledMarks}</b></div>
+              </div>
+            `;
+          }).join('');
+          return `
+            <div class="border border-amber-200 bg-amber-50/50 rounded-xl p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-amber-900">${escapeHtml(g.reason)}: <span class="font-mono">${escapeHtml(g.key)}</span> (${g.items.length} entries)</span>
+                <button type="button" data-dup-merge="${gi}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Merge Safely (Keep All Marks &amp; Photo)</button>
+              </div>
+              <div class="space-y-1.5">${rows}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('btnOpenDupFinder')?.addEventListener('click', () => {
+        renderDuplicateFinderModal();
+        openModal('modalDuplicateFinder');
+      });
+
+      document.getElementById('dupFinderList')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-dup-merge]');
+        if (!btn) return;
+        const groups = findClassDuplicateGroups(state.students);
+        const g = groups[Number(btn.dataset.dupMerge)];
+        if (!g || g.items.length < 2) return;
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Merge Duplicate Student');
+        let merged = g.items[0].st;
+        const removeIds = new Set();
+        for (let i = 1; i < g.items.length; i++) {
+          merged = safeMergeTwoStudents(merged, g.items[i].st);
+          removeIds.add(g.items[i].st.id);
+        }
+        const clsKey = (state.config.className || 'SIXTH').toUpperCase();
+        if (state.classStore && state.classStore[clsKey]) {
+          if (!state.classStore[clsKey].deletedIds) state.classStore[clsKey].deletedIds = {};
+          const ts = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+          removeIds.forEach((rid) => { state.classStore[clsKey].deletedIds[rid] = ts; });
+        }
+        state.students = state.students.map((st) => st.id === merged.id ? merged : st).filter((st) => !removeIds.has(st.id));
+        saveState();
+        renderAll();
+        renderDuplicateFinderModal();
+        showToast(`Merged ${g.items.length} duplicate records for ${merged.name || 'student'} safely!`);
+      });
+
+      document.getElementById('btnAutoFixDupRolls')?.addEventListener('click', () => {
+        const used = new Set();
+        const dupIdx = [];
+        let maxRoll = 600;
+        state.students.forEach((st, idx) => {
+          const r = String(st.roll || '').trim();
+          const n = parseInt(r, 10);
+          if (!isNaN(n) && n > maxRoll) maxRoll = n;
+          if (!r || used.has(r)) dupIdx.push(idx);
+          else used.add(r);
+        });
+        if (!dupIdx.length) {
+          showToast('Koi duplicate Roll No. nahi hai!', 'info');
+          return;
+        }
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Auto-Fix Duplicate Rolls');
+        dupIdx.forEach((idx) => {
+          maxRoll++;
+          state.students[idx].roll = String(maxRoll);
+          if (typeof touchStudentField === 'function') touchStudentField(state.students[idx], 'roll');
+        });
+        saveState();
+        renderAll();
+        renderDuplicateFinderModal();
+        showToast(`Fixed ${dupIdx.length} duplicate/blank Roll No.(s)!`);
       });
 
       // Dark / Light Mode Toggle (v96)

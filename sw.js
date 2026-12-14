@@ -1,7 +1,7 @@
-/* Mayurakshi Result Sheet & Report Card Maker - service worker (v94) */
+/* Mayurakshi Result Sheet & Report Card Maker - service worker (v110) */
 
 // Bump CACHE_NAME together with <meta name="app-version"> on every release.
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.14-v108';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.14-v110';
 // Long-lived cache for version-pinned CDN files that came back as verifiable (CORS) responses.
 // It is NOT deleted on release, so libraries are not re-downloaded after every update.
 const LIB_CACHE = 'mayurakshi-libs-v1';
@@ -224,7 +224,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
-  if (BYPASS_HOSTS.some((h) => u.hostname.includes(h))) return;
+  if (BYPASS_HOSTS.some((h) => u.hostname === h || u.hostname.endsWith('.' + h))) return;
 
   if (u.origin === self.location.origin) {
     if (isVersionCheck(req, u)) return;
