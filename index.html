@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.14-v104" />
+  <meta name="app-version" content="2026.12.14-v105" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=104" />
-  <link rel="icon" href="favicon.ico?v=104" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=104" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=104" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=104" />
+    <link rel="manifest" href="manifest.json?v=105" />
+  <link rel="icon" href="favicon.ico?v=105" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=105" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=105" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=105" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=104" />
+  <link rel="stylesheet" href="styles.css?v=105" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -560,7 +560,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v104</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v105</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -2117,6 +2117,11 @@
               </tbody>
             </table>
           </div>
+          <!-- Skipped / Unparsed OCR Lines Rescue Drawer -->
+          <details id="smartSkippedWrap" class="hidden mt-2 bg-amber-50/70 border border-amber-200 rounded-xl px-3 py-2 text-xs">
+            <summary class="cursor-pointer font-bold text-amber-900 select-none">⚠️ Skipped / Unparsed Lines (<span id="smartSkippedCount">0</span>) — Tap to rescue with + Add</summary>
+            <div id="smartSkippedList" class="mt-2 space-y-1.5 max-h-36 overflow-y-auto"></div>
+          </details>
         </div>
       </div>
 
@@ -2216,6 +2221,7 @@
             <div><label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Date of Birth</label><select id="mapColDob" class="w-full px-2 py-1 border border-emerald-200 rounded bg-white text-xs"></select></div>
             <div><label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Mobile No.</label><select id="mapColMobile" class="w-full px-2 py-1 border border-emerald-200 rounded bg-white text-xs"></select></div>
             <div><label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Attendance</label><select id="mapColAttendance" class="w-full px-2 py-1 border border-emerald-200 rounded bg-white text-xs"></select></div>
+            <div><label class="block text-[10px] font-bold text-emerald-800 mb-0.5">Address</label><select id="mapColAddress" class="w-full px-2 py-1 border border-emerald-200 rounded bg-white text-xs"></select></div>
             <div><label class="block text-[10px] font-bold text-indigo-800 mb-0.5">Class (Auto-Route)</label><select id="mapColClass" class="w-full px-2 py-1 border border-indigo-200 rounded bg-white text-xs font-semibold"></select></div>
           </div>
         </div>
@@ -2245,7 +2251,7 @@
         <!-- Preview Table -->
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <div class="flex items-center gap-2"><span class="text-xs font-bold text-slate-700">Detected Students Preview (<span id="smartDetailsCount">0</span> students)</span><button id="btnAddSmartRow" type="button" class="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold border border-indigo-200">+ Row</button></div>
+            <div class="flex flex-wrap items-center gap-2"><span class="text-xs font-bold text-slate-700">Detected Students Preview (<span id="smartDetailsCount">0</span> students)</span><button id="btnAddSmartRow" type="button" class="px-2 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold border border-indigo-200">+ Row</button><button id="btnSmartRotateRetry" type="button" class="hidden px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold border border-amber-300">↻ Rotate 90° &amp; Re-Scan</button></div>
             <div class="flex items-center gap-3 text-xs text-slate-600">
               <label class="inline-flex items-center gap-1.5 cursor-pointer">
                 <input id="smartDetailsReplaceToggle" type="checkbox" class="rounded border-slate-300 text-indigo-600" />
@@ -2253,6 +2259,7 @@
               </label>
             </div>
           </div>
+          <div id="smartClassSummaryBar" class="hidden mb-2 px-2.5 py-1.5 rounded-lg bg-indigo-50/80 border border-indigo-200 text-[11px] font-semibold text-indigo-900 flex flex-wrap items-center gap-1.5"></div>
           <div class="border border-slate-200 rounded-xl overflow-x-auto max-h-56">
             <table class="w-full text-xs border-collapse">
               <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 sticky top-0">
@@ -2285,6 +2292,42 @@
           <button id="btnConfirmSmartDetails" class="px-4 py-2 text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm flex items-center gap-1.5">
             <i data-lucide="check-circle" class="w-4 h-4"></i> Add / Update All Students
           </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PHOTO OCR CROP & ROTATE BEFORE SCAN -->
+  <div id="modalSmartCrop" class="no-print fixed inset-0 z-[60] hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-sky-50">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">Crop &amp; Rotate Register Photo</h3>
+          <p class="text-[11px] text-slate-500">Sirf student table area select karein (aur zaroorat ho to 90° rotate karein) — OCR accuracy double ho jayegi</p>
+        </div>
+        <button id="btnCloseSmartCrop" type="button" aria-label="Close crop modal" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 space-y-3 overflow-y-auto flex-1">
+        <div class="bg-slate-900 rounded-xl p-2 flex items-center justify-center overflow-hidden max-h-[44vh]">
+          <canvas id="smartCropCanvas" class="max-w-full max-h-[41vh] object-contain rounded"></canvas>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <label class="block"><span class="font-bold text-slate-700">Top: <span id="smartCropTopVal">0</span>%</span><input id="smartCropTop" type="range" min="0" max="45" value="0" class="w-full accent-sky-600" /></label>
+          <label class="block"><span class="font-bold text-slate-700">Bottom: <span id="smartCropBotVal">0</span>%</span><input id="smartCropBot" type="range" min="0" max="45" value="0" class="w-full accent-sky-600" /></label>
+          <label class="block"><span class="font-bold text-slate-700">Left: <span id="smartCropLeftVal">0</span>%</span><input id="smartCropLeft" type="range" min="0" max="45" value="0" class="w-full accent-sky-600" /></label>
+          <label class="block"><span class="font-bold text-slate-700">Right: <span id="smartCropRightVal">0</span>%</span><input id="smartCropRight" type="range" min="0" max="45" value="0" class="w-full accent-sky-600" /></label>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <button id="btnSmartCropRotate" type="button" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold border border-amber-300">↻ Rotate 90° (<span id="smartCropRotLabel">0°</span>)</button>
+            <button id="btnSmartCropReset" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnSmartCropSkip" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold">Scan Full</button>
+            <button id="btnSmartCropApply" type="button" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm">Crop &amp; Scan Now</button>
+          </div>
         </div>
       </div>
     </div>
@@ -3426,9 +3469,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=104', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=104', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=104', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=105', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=105', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=105', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -10475,15 +10518,6 @@
 
       function normalizeSmartClassKey(raw) {
         if (!raw) return '';
-        let s = String(raw).toUpperCase().trim();
-        s = s.replace(/^(CLASS|STD|STANDARD|GRADE|KAKSHA|CLS)[\s.:\-_]*/i, '').trim();
-        // Strip trailing section like "6-A", "6 (A)", "VI B", "SIXTH A"
-        s = s.replace(/[\s\-_]*\([A-Z]\)\s*$/, '').replace(/[\s\-_]+[A-D]\s*$/, '').trim();
-        if (CLASS_TO_PATTERN[s]) return s;
-        const compact = s.replace(/[\s.\-_]/g, '');
-        if (/^(PP3|NURSERY|NUR|PLAY|PLAYGROUP|PG|PREPRIMARY3)$/.test(compact)) return 'PP3';
-        if (/^(PP4|PP4\+|LKG|KG1|PREPRIMARY4|PREP1)$/.test(compact)) return 'PP.4+';
-        if (/^(PP5|PP5\+|UKG|KG2|HKG|PREPRIMARY5|PREP2|PREP)$/.test(compact)) return 'PP.5+';
         const map = {
           '1': 'FIRST', '01': 'FIRST', 'I': 'FIRST', '1ST': 'FIRST', 'FIRST': 'FIRST', 'ONE': 'FIRST',
           '2': 'SECOND', '02': 'SECOND', 'II': 'SECOND', '2ND': 'SECOND', 'SECOND': 'SECOND', 'TWO': 'SECOND',
@@ -10496,15 +10530,106 @@
           '9': 'NINTH', '09': 'NINTH', 'IX': 'NINTH', '9TH': 'NINTH', 'NINTH': 'NINTH', 'NINETH': 'NINTH', 'NINE': 'NINTH',
           '10': 'TENTH', 'X': 'TENTH', '10TH': 'TENTH', 'TENTH': 'TENTH', 'TEN': 'TENTH'
         };
-        if (map[compact]) return map[compact];
-        // Also handle compact number+section like "6A", "10B"
-        const numSec = compact.match(/^(\d{1,2})[A-D]$/);
-        if (numSec && map[numSec[1]]) return map[numSec[1]];
+        const matchToken = (token) => {
+          let t = String(token || '').toUpperCase().trim();
+          t = t.replace(/^(CLASS|STD|STANDARD|GRADE|KAKSHA|CLS)[\s.:\-_]*/i, '').trim();
+          t = t.replace(/[\s\-_]+[A-D]\s*$/, '').trim();
+          if (CLASS_TO_PATTERN[t]) return t;
+          const compact = t.replace(/[\s.\-_()]/g, '');
+          if (/^(PP3|PP3\+|NURSERY|NUR|PLAY|PLAYGROUP|PG|PREPRIMARY3|BALVATIKA1)$/.test(compact)) return 'PP3';
+          if (/^(PP4|PP4\+|LKG|KG1|PREPRIMARY4|PREP1|BALVATIKA2)$/.test(compact)) return 'PP.4+';
+          if (/^(PP5|PP5\+|UKG|KG2|HKG|PREPRIMARY5|PREP2|PREP|BALVATIKA3)$/.test(compact)) return 'PP.5+';
+          if (map[compact]) return map[compact];
+          const numSec = compact.match(/^(\d{1,2})[A-D]$/);
+          if (numSec && map[numSec[1]]) return map[numSec[1]];
+          return '';
+        };
+        const upper = String(raw).toUpperCase().trim();
+        // 1. Direct match
+        let hit = matchToken(upper);
+        if (hit) return hit;
+        // 2. Strip any parenthetical alias e.g. "PP3 (NURSERY)", "PP4 (LKG)", "PP5 (UKG)", "CLASS 6 (A)"
+        const withoutParen = upper.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+        if (withoutParen && withoutParen !== upper) {
+          hit = matchToken(withoutParen);
+          if (hit) return hit;
+        }
+        // 3. Check inside parentheses e.g. "PRE-PRIMARY (LKG)"
+        const parenMatch = upper.match(/\(([^)]+)\)/);
+        if (parenMatch && parenMatch[1]) {
+          hit = matchToken(parenMatch[1]);
+          if (hit) return hit;
+        }
+        // 4. Split by dash/slash e.g. "Class 6 — SIXTH" or "PP3 / Nursery"
+        const parts = upper.split(/[—–\-\/|]+/).map((p) => p.trim()).filter(Boolean);
+        for (const p of parts) {
+          hit = matchToken(p);
+          if (hit) return hit;
+        }
         return '';
+      }
+
+      let smartSkippedLines = [];
+      let lastSmartOcrFile = null;
+      let lastSmartOcrRot = 0;
+
+      function renderSmartSkippedLines() {
+        const wrap = document.getElementById('smartSkippedWrap');
+        const cntEl = document.getElementById('smartSkippedCount');
+        const listEl = document.getElementById('smartSkippedList');
+        if (!wrap || !cntEl || !listEl) return;
+        cntEl.textContent = String(smartSkippedLines.length);
+        if (!smartSkippedLines.length) {
+          wrap.classList.add('hidden');
+          listEl.innerHTML = '';
+          return;
+        }
+        wrap.classList.remove('hidden');
+        listEl.innerHTML = smartSkippedLines.map((ln, idx) => `
+          <div class="flex items-center justify-between gap-2 bg-white border border-amber-200 rounded-lg px-2 py-1">
+            <span class="font-mono text-[11px] text-slate-700 truncate flex-1" title="${escapeHtml(ln)}">${escapeHtml(ln)}</span>
+            <button type="button" data-sm-rescue="${idx}" class="shrink-0 px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold">+ Add</button>
+          </div>
+        `).join('');
+      }
+
+      function renderSmartClassSummaryBar() {
+        const bar = document.getElementById('smartClassSummaryBar');
+        if (!bar) return;
+        if (!smartDetailsRows.length) {
+          bar.classList.add('hidden');
+          bar.innerHTML = '';
+          return;
+        }
+        const counts = new Map();
+        let unmapped = 0;
+        let lowConf = 0;
+        smartDetailsRows.forEach((r) => {
+          const ck = normalizeSmartClassKey(r.targetClass);
+          if (ck) counts.set(ck, (counts.get(ck) || 0) + 1);
+          else unmapped++;
+          if (typeof r.ocrConfidence === 'number' && r.ocrConfidence < 65) lowConf++;
+        });
+        const pills = [];
+        SMART_CLASS_OPTIONS.forEach((c) => {
+          if (counts.has(c)) {
+            pills.push(`<span class="px-1.5 py-0.5 rounded bg-white border border-indigo-200 text-indigo-900">${escapeHtml(c)}: <b>${counts.get(c)}</b></span>`);
+          }
+        });
+        if (unmapped > 0) {
+          pills.push(`<span class="px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-900">⚠️ Unassigned: <b>${unmapped}</b></span>`);
+        }
+        if (lowConf > 0) {
+          pills.push(`<span class="px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-900">🔍 Low-Clarity OCR: <b>${lowConf}</b></span>`);
+        }
+        bar.innerHTML = `<span class="text-indigo-700 mr-1">Class Breakdown (${counts.size} cls):</span>` + pills.join('');
+        bar.classList.remove('hidden');
       }
 
       function renderSmartDetailsPreview() {
         document.getElementById('smartDetailsCount').textContent = smartDetailsRows.length;
+        renderSmartClassSummaryBar();
+        renderSmartSkippedLines();
         const body = document.getElementById('smartDetailsPreviewBody');
         if (smartDetailsRows.length === 0) {
           body.innerHTML = '<tr><td colspan="11" class="py-6 text-center text-slate-400">No student details detected yet. Upload an Excel, PDF, or Photo file, or paste rows and click <strong>Analyze Text</strong>.</td></tr>';
@@ -10514,13 +10639,17 @@
           const norm = normalizeSmartClassKey(val);
           return `<option value="">Auto</option>` + SMART_CLASS_OPTIONS.map((c) => `<option value="${c}" ${norm === c ? 'selected' : ''}>${c}</option>`).join('');
         };
-        body.innerHTML = smartDetailsRows.map((r, idx) => `
-          <tr>
+        body.innerHTML = smartDetailsRows.map((r, idx) => {
+          const isLowConf = typeof r.ocrConfidence === 'number' && r.ocrConfidence < 65;
+          const rowCls = isLowConf ? 'bg-amber-50/90' : '';
+          const confBadge = isLowConf ? `<span title="OCR confidence ${Math.round(r.ocrConfidence)}% — verify spelling" class="inline-block ml-1 px-1 py-0.2 rounded bg-amber-200 text-amber-900 text-[9px] font-bold">⚠️ Check</span>` : '';
+          return `
+          <tr class="${rowCls}">
             <td class="p-1"><select data-sm-row="${idx}" data-sm-f="targetClass" class="w-20 px-1 py-1 border border-indigo-200 rounded bg-indigo-50/40 text-[11px] font-bold text-indigo-900">${buildClsOpts(r.targetClass)}</select></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="sr" value="${escapeHtml(r.sr || '')}" class="w-12 text-center px-1 py-1 border border-slate-200 rounded bg-white" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="nic" value="${escapeHtml(r.nic || '')}" class="w-24 text-center px-1 py-1 font-mono text-indigo-800 border border-slate-200 rounded bg-white" placeholder="NIC" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="roll" value="${escapeHtml(r.roll || '')}" class="w-12 text-center px-1 py-1 border border-slate-200 rounded bg-white font-bold" /></td>
-            <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="name" value="${escapeHtml(r.name || '')}" class="w-full px-1.5 py-1 border border-slate-200 rounded bg-white font-semibold" /></td>
+            <td class="p-1"><div class="flex items-center gap-0.5"><input type="text" data-sm-row="${idx}" data-sm-f="name" value="${escapeHtml(r.name || '')}" class="w-full px-1.5 py-1 border ${isLowConf ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200 bg-white'} rounded font-semibold" />${confBadge}</div></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="father" value="${escapeHtml(r.father || '')}" class="w-full px-1.5 py-1 border border-slate-200 rounded bg-white" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="mother" value="${escapeHtml(r.mother || '')}" class="w-full px-1.5 py-1 border border-slate-200 rounded bg-white" /></td>
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="dob" value="${escapeHtml(r.dob || '')}" class="w-24 text-center px-1 py-1 border border-slate-200 rounded bg-white" /></td>
@@ -10528,7 +10657,8 @@
             <td class="p-1"><input type="text" data-sm-row="${idx}" data-sm-f="attendance" value="${escapeHtml(r.attendance || '')}" class="w-20 text-center px-1 py-1 border border-slate-200 rounded bg-white" /></td>
             <td class="p-1 text-center"><button type="button" aria-label="Remove row" data-sm-del="${idx}" class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button></td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
         if (window.lucide) lucide.createIcons();
       }
 
@@ -10586,6 +10716,7 @@
           mapColDob: findCol((c) => c.upper.includes('BIRTH') || c.upper === 'DOB' || c.upper === 'D.O.B' || c.upper.includes('D.O.B')),
           mapColMobile: findCol((c) => c.upper.includes('MOBILE') || c.upper.includes('PHONE') || c.upper.includes('CONTACT') || c.upper === 'MOB'),
           mapColAttendance: findCol((c) => c.upper.includes('ATTEND') || c.upper.includes('PRESENT')),
+          mapColAddress: findCol((c) => c.upper.includes('ADDRESS') || c.upper.includes('VILLAGE') || c.upper === 'ADDR'),
           mapColClass: findCol((c) => c.upper === 'CLASS' || c.upper === 'CLS' || c.upper === 'STD' || c.upper.includes('STANDARD') || c.upper.includes('GRADE') || c.upper.includes('KAKSHA') || (c.upper.includes('CLASS') && !c.upper.includes('TEACHER')))
         };
         return { headerIdx, colLabels, autoMap };
@@ -10612,6 +10743,7 @@
             mother: colMap.mother >= 0 ? String(row[colMap.mother] || '').trim() : '',
             dob: colMap.dob >= 0 ? formatExcelDateCell(row[colMap.dob]) : '',
             mobile: colMap.mobile >= 0 ? String(row[colMap.mobile] || '').replace(/\D/g, '').slice(-10) : '',
+            address: colMap.address >= 0 ? String(row[colMap.address] || '').trim() : '',
             attendance: colMap.attendance >= 0 ? String(row[colMap.attendance] || '').trim() : ''
           });
         }
@@ -10645,6 +10777,7 @@
           dob: getIdx('mapColDob'),
           mobile: getIdx('mapColMobile'),
           attendance: getIdx('mapColAttendance'),
+          address: getIdx('mapColAddress'),
           cls: getIdx('mapColClass')
         };
 
@@ -10687,7 +10820,7 @@
             sr: autoMap.mapColSr, nic: autoMap.mapColNic, roll: autoMap.mapColRoll,
             name: autoMap.mapColName, father: autoMap.mapColFather, mother: autoMap.mapColMother,
             dob: autoMap.mapColDob, mobile: autoMap.mapColMobile, attendance: autoMap.mapColAttendance,
-            cls: autoMap.mapColClass
+            address: autoMap.mapColAddress, cls: autoMap.mapColClass
           };
           const rows = extractRowsFromAoa(aoa, headerIdx, colMap, normalizeSmartClassKey(sName));
           allRows.push(...rows);
@@ -10701,7 +10834,7 @@
         showToast(`Loaded ${allRows.length} student(s) from ${wb.SheetNames.length} sheet(s)${clsCount ? ` (${clsCount} classes detected)` : ''}!`, allRows.length ? 'success' : 'info');
       }
 
-      ['mapColSr', 'mapColNic', 'mapColRoll', 'mapColName', 'mapColFather', 'mapColMother', 'mapColDob', 'mapColMobile', 'mapColAttendance', 'mapColClass'].forEach((selId) => {
+      ['mapColSr', 'mapColNic', 'mapColRoll', 'mapColName', 'mapColFather', 'mapColMother', 'mapColDob', 'mapColMobile', 'mapColAttendance', 'mapColAddress', 'mapColClass'].forEach((selId) => {
         document.getElementById(selId)?.addEventListener('change', applyExcelColumnMapping);
       });
 
@@ -10792,8 +10925,178 @@
         return groups.filter(Boolean);
       }
 
-      // Canvas image preprocessor: upscale small camera photos, grayscale, contrast stretch & clean background
-      async function preprocessImageForOcr(fileOrCanvas) {
+      // Normalize Devanagari digits (०-९) & common OCR digit typos
+      function normalizeOcrDigits(raw) {
+        if (!raw) return '';
+        const devMap = { '०': '0', '१': '1', '२': '2', '३': '3', '४': '4', '५': '5', '६': '6', '७': '7', '८': '8', '९': '9' };
+        return String(raw).replace(/[०-९]/g, (ch) => devMap[ch] || ch);
+      }
+
+      // Adaptive integral-image shadow flattener (removes camera lighting gradients & yellow paper tint)
+      function flattenShadowGray(gray, W, H) {
+        const S = new Float64Array((W + 1) * (H + 1));
+        for (let y = 0; y < H; y++) {
+          let rowSum = 0;
+          const off = y * W;
+          const sRow = (y + 1) * (W + 1);
+          const sPrev = y * (W + 1);
+          for (let x = 0; x < W; x++) {
+            rowSum += gray[off + x];
+            S[sRow + x + 1] = S[sPrev + x + 1] + rowSum;
+          }
+        }
+        const rad = Math.max(18, Math.min(48, Math.round(Math.min(W, H) * 0.032)));
+        const out = new Uint8ClampedArray(W * H);
+        for (let y = 0; y < H; y++) {
+          const y0 = Math.max(0, y - rad);
+          const y1 = Math.min(H - 1, y + rad);
+          const r0 = y0 * (W + 1);
+          const r1 = (y1 + 1) * (W + 1);
+          const off = y * W;
+          for (let x = 0; x < W; x++) {
+            const x0 = Math.max(0, x - rad);
+            const x1 = Math.min(W - 1, x + rad);
+            const area = (y1 - y0 + 1) * (x1 - x0 + 1);
+            const mean = (S[r1 + x1 + 1] - S[r0 + x1 + 1] - S[r1 + x0] + S[r0 + x0]) / area;
+            const ratio = mean > 8 ? (gray[off + x] / mean) * 238 : gray[off + x];
+            out[off + x] = ratio > 224 ? 255 : (ratio < 65 ? Math.max(0, ratio * 0.72) : Math.max(0, Math.min(255, ratio)));
+          }
+        }
+        return out;
+      }
+
+      // 3x3 Unsharp mask to make printed & handwritten ink crisper for OCR
+      function sharpenGray(gray, W, H) {
+        const out = new Uint8ClampedArray(gray.length);
+        out.set(gray);
+        for (let y = 1; y < H - 1; y++) {
+          const off = y * W;
+          for (let x = 1; x < W - 1; x++) {
+            const i = off + x;
+            const v = 5 * gray[i] - gray[i - 1] - gray[i + 1] - gray[i - W] - gray[i + W];
+            out[i] = v < 0 ? 0 : (v > 255 ? 255 : v);
+          }
+        }
+        return out;
+      }
+
+      // Interactive Crop & Rotate Modal before OCR
+      function openSmartPhotoCropModal(file, initialRot = 0) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById('modalSmartCrop');
+          const cv = document.getElementById('smartCropCanvas');
+          const sTop = document.getElementById('smartCropTop');
+          const sBot = document.getElementById('smartCropBot');
+          const sLeft = document.getElementById('smartCropLeft');
+          const sRight = document.getElementById('smartCropRight');
+          const rotLbl = document.getElementById('smartCropRotLabel');
+          if (!modal || !cv) { resolve({ canvas: null, rot: initialRot, cancelled: false }); return; }
+
+          const imgUrl = URL.createObjectURL(file);
+          const img = new Image();
+          let rot = ((initialRot % 360) + 360) % 360;
+          sTop.value = 0; sBot.value = 0; sLeft.value = 0; sRight.value = 0;
+
+          const drawPreview = () => {
+            document.getElementById('smartCropTopVal').textContent = sTop.value;
+            document.getElementById('smartCropBotVal').textContent = sBot.value;
+            document.getElementById('smartCropLeftVal').textContent = sLeft.value;
+            document.getElementById('smartCropRightVal').textContent = sRight.value;
+            rotLbl.textContent = rot + '°';
+            const swap = rot === 90 || rot === 270;
+            const rw = swap ? img.naturalHeight : img.naturalWidth;
+            const rh = swap ? img.naturalWidth : img.naturalHeight;
+            const scale = Math.min(1, 720 / Math.max(rw, rh, 1));
+            cv.width = Math.max(1, Math.round(rw * scale));
+            cv.height = Math.max(1, Math.round(rh * scale));
+            const ctx = cv.getContext('2d');
+            ctx.save();
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, cv.width, cv.height);
+            ctx.translate(cv.width / 2, cv.height / 2);
+            ctx.rotate((rot * Math.PI) / 180);
+            ctx.drawImage(img, -(img.naturalWidth * scale) / 2, -(img.naturalHeight * scale) / 2, img.naturalWidth * scale, img.naturalHeight * scale);
+            ctx.restore();
+
+            const t = (Number(sTop.value) / 100) * cv.height;
+            const b = (Number(sBot.value) / 100) * cv.height;
+            const l = (Number(sLeft.value) / 100) * cv.width;
+            const r = (Number(sRight.value) / 100) * cv.width;
+            const cw = Math.max(10, cv.width - l - r);
+            const ch = Math.max(10, cv.height - t - b);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.52)';
+            ctx.fillRect(0, 0, cv.width, t);
+            ctx.fillRect(0, t + ch, cv.width, cv.height - (t + ch));
+            ctx.fillRect(0, t, l, ch);
+            ctx.fillRect(l + cw, t, cv.width - (l + cw), ch);
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(l, t, cw, ch);
+          };
+
+          const buildCroppedCanvas = (useCrop) => {
+            const swap = rot === 90 || rot === 270;
+            const rw = swap ? img.naturalHeight : img.naturalWidth;
+            const rh = swap ? img.naturalWidth : img.naturalHeight;
+            const maxDim = 2400;
+            const minTargetW = 1600;
+            let sc = 1;
+            if (rw < minTargetW) sc = Math.min(2.2, minTargetW / Math.max(rw, 1));
+            if (Math.max(rw, rh) * sc > maxDim) sc = maxDim / Math.max(rw, rh);
+            const fullCv = document.createElement('canvas');
+            fullCv.width = Math.max(1, Math.round(rw * sc));
+            fullCv.height = Math.max(1, Math.round(rh * sc));
+            const fCtx = fullCv.getContext('2d');
+            fCtx.fillStyle = '#ffffff';
+            fCtx.fillRect(0, 0, fullCv.width, fullCv.height);
+            fCtx.imageSmoothingEnabled = true;
+            fCtx.imageSmoothingQuality = 'high';
+            fCtx.translate(fullCv.width / 2, fullCv.height / 2);
+            fCtx.rotate((rot * Math.PI) / 180);
+            fCtx.drawImage(img, -(img.naturalWidth * sc) / 2, -(img.naturalHeight * sc) / 2, img.naturalWidth * sc, img.naturalHeight * sc);
+
+            if (!useCrop) return fullCv;
+            const t = Math.round((Number(sTop.value) / 100) * fullCv.height);
+            const b = Math.round((Number(sBot.value) / 100) * fullCv.height);
+            const l = Math.round((Number(sLeft.value) / 100) * fullCv.width);
+            const r = Math.round((Number(sRight.value) / 100) * fullCv.width);
+            const cw = Math.max(40, fullCv.width - l - r);
+            const ch = Math.max(40, fullCv.height - t - b);
+            const out = document.createElement('canvas');
+            out.width = cw; out.height = ch;
+            out.getContext('2d').drawImage(fullCv, l, t, cw, ch, 0, 0, cw, ch);
+            return out;
+          };
+
+          const cleanup = () => {
+            modal.classList.add('hidden');
+            URL.revokeObjectURL(imgUrl);
+            [sTop, sBot, sLeft, sRight].forEach((el) => el.removeEventListener('input', drawPreview));
+            document.getElementById('btnSmartCropRotate').onclick = null;
+            document.getElementById('btnSmartCropReset').onclick = null;
+            document.getElementById('btnSmartCropSkip').onclick = null;
+            document.getElementById('btnSmartCropApply').onclick = null;
+            document.getElementById('btnCloseSmartCrop').onclick = null;
+          };
+
+          img.onload = () => {
+            modal.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+            drawPreview();
+            [sTop, sBot, sLeft, sRight].forEach((el) => el.addEventListener('input', drawPreview));
+            document.getElementById('btnSmartCropRotate').onclick = () => { rot = (rot + 90) % 360; drawPreview(); };
+            document.getElementById('btnSmartCropReset').onclick = () => { rot = 0; sTop.value = 0; sBot.value = 0; sLeft.value = 0; sRight.value = 0; drawPreview(); };
+            document.getElementById('btnSmartCropSkip').onclick = () => { const c = buildCroppedCanvas(false); cleanup(); resolve({ canvas: c, rot, cancelled: false }); };
+            document.getElementById('btnSmartCropApply').onclick = () => { const c = buildCroppedCanvas(true); cleanup(); resolve({ canvas: c, rot, cancelled: false }); };
+            document.getElementById('btnCloseSmartCrop').onclick = () => { cleanup(); resolve({ canvas: null, rot, cancelled: true }); };
+          };
+          img.onerror = () => { cleanup(); resolve({ canvas: null, rot, cancelled: false }); };
+          img.src = imgUrl;
+        });
+      }
+
+      // Canvas image preprocessor: upscale, adaptive shadow flattening + sharpening for crisp OCR
+      async function preprocessImageForOcr(fileOrCanvas, rotDeg = 0) {
         let srcCanvas;
         if (fileOrCanvas instanceof HTMLCanvasElement) {
           srcCanvas = fileOrCanvas;
@@ -10806,22 +11109,28 @@
               el.onerror = reject;
               el.src = imgUrl;
             });
+            const rot = ((rotDeg % 360) + 360) % 360;
+            const swap = rot === 90 || rot === 270;
+            const rw = swap ? img.naturalHeight : img.naturalWidth;
+            const rh = swap ? img.naturalWidth : img.naturalHeight;
             const maxDim = 2400;
             const minTargetW = 1600;
             let scale = 1;
-            if (img.naturalWidth < minTargetW) scale = Math.min(2.2, minTargetW / Math.max(img.naturalWidth, 1));
-            if (Math.max(img.naturalWidth, img.naturalHeight) * scale > maxDim) {
-              scale = maxDim / Math.max(img.naturalWidth, img.naturalHeight);
+            if (rw < minTargetW) scale = Math.min(2.2, minTargetW / Math.max(rw, 1));
+            if (Math.max(rw, rh) * scale > maxDim) {
+              scale = maxDim / Math.max(rw, rh);
             }
             srcCanvas = document.createElement('canvas');
-            srcCanvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
-            srcCanvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            srcCanvas.width = Math.max(1, Math.round(rw * scale));
+            srcCanvas.height = Math.max(1, Math.round(rh * scale));
             const ctx0 = srcCanvas.getContext('2d');
             ctx0.fillStyle = '#ffffff';
             ctx0.fillRect(0, 0, srcCanvas.width, srcCanvas.height);
             ctx0.imageSmoothingEnabled = true;
             ctx0.imageSmoothingQuality = 'high';
-            ctx0.drawImage(img, 0, 0, srcCanvas.width, srcCanvas.height);
+            ctx0.translate(srcCanvas.width / 2, srcCanvas.height / 2);
+            ctx0.rotate((rot * Math.PI) / 180);
+            ctx0.drawImage(img, -(img.naturalWidth * scale) / 2, -(img.naturalHeight * scale) / 2, img.naturalWidth * scale, img.naturalHeight * scale);
           } finally {
             URL.revokeObjectURL(imgUrl);
           }
@@ -10834,35 +11143,17 @@
         ctx.drawImage(srcCanvas, 0, 0);
 
         try {
-          const imgData = ctx.getImageData(0, 0, cv.width, cv.height);
+          const W = cv.width, H = cv.height;
+          const imgData = ctx.getImageData(0, 0, W, H);
           const d = imgData.data;
-          // Sample histogram for percentile contrast stretch (removes yellow paper tint & camera shadows)
-          const hist = new Uint32Array(256);
-          const step = Math.max(1, Math.floor((d.length / 4) / 60000));
-          let samples = 0;
-          for (let i = 0; i < d.length; i += 4 * step) {
-            const g = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
-            hist[g]++;
-            samples++;
+          const gray = new Uint8ClampedArray(W * H);
+          for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+            gray[p] = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
           }
-          let low = 0, high = 255, acc = 0;
-          for (let v = 0; v < 256; v++) {
-            acc += hist[v];
-            if (acc >= samples * 0.02) { low = v; break; }
-          }
-          acc = 0;
-          for (let v = 255; v >= 0; v--) {
-            acc += hist[v];
-            if (acc >= samples * 0.05) { high = v; break; }
-          }
-          const span = Math.max(30, high - low);
-          for (let i = 0; i < d.length; i += 4) {
-            const g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-            let v = ((g - low) * 255) / span;
-            // Push bright paper background to pure white while keeping ink crisp
-            if (v > 215) v = 255;
-            else if (v < 40) v = Math.max(0, v * 0.6);
-            else v = Math.max(0, Math.min(255, v));
+          const flat = flattenShadowGray(gray, W, H);
+          const sharp = sharpenGray(flat, W, H);
+          for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+            const v = sharp[p];
             d[i] = d[i + 1] = d[i + 2] = v;
           }
           ctx.putImageData(imgData, 0, 0);
@@ -10870,8 +11161,29 @@
         return cv;
       }
 
-      // Detailed OCR returning BOTH text and word bounding boxes for Table-Grid Column Mapping
-      async function runOcrDetailed(source, labelPrefix) {
+      // Slice tall register photos into overlapping vertical bands so long student lists stay sharp
+      function sliceTallImageBands(canvas) {
+        const W = canvas.width, H = canvas.height;
+        if (H <= 1850 || H / Math.max(W, 1) < 1.35) {
+          return [{ canvas, yOffset: 0 }];
+        }
+        const bandH = 1150;
+        const overlap = 110;
+        const bands = [];
+        for (let y = 0; y < H; y += (bandH - overlap)) {
+          const h = Math.min(bandH, H - y);
+          if (h < 140 && bands.length > 0) break;
+          const bc = document.createElement('canvas');
+          bc.width = W; bc.height = h;
+          bc.getContext('2d').drawImage(canvas, 0, y, W, h, 0, 0, W, h);
+          bands.push({ canvas: bc, yOffset: y });
+          if (y + h >= H) break;
+        }
+        return bands;
+      }
+
+      // Detailed OCR returning BOTH text, word bounding boxes, AND confidence (eng+hin with eng fallback)
+      async function runOcrDetailed(source, labelPrefix, rotDeg = 0) {
         if (typeof Tesseract === 'undefined') {
           setSmartProgress(true, `${labelPrefix} Loading OCR engine...`, 5);
           const ok = await ensureTesseractLoaded();
@@ -10880,28 +11192,49 @@
             return { text: '', words: [], height: 0 };
           }
         }
-        const preCanvas = await preprocessImageForOcr(source);
-        const res = await Tesseract.recognize(preCanvas, 'eng', {
-          logger: (m) => {
-            if (m.status === 'recognizing text') {
-              setSmartProgress(true, `${labelPrefix} Scanning text...`, 15 + (m.progress || 0) * 75);
-            } else if (m.status) {
-              setSmartProgress(true, `${labelPrefix} ${m.status}...`, 15);
+        const preCanvas = await preprocessImageForOcr(source, rotDeg);
+        const bands = sliceTallImageBands(preCanvas);
+        const allWords = [];
+        const allTexts = [];
+
+        const recognizeBand = async (bandCanvas, bIdx) => {
+          const opts = {
+            logger: (m) => {
+              if (m.status === 'recognizing text') {
+                const base = (bIdx / bands.length) * 75;
+                const part = ((m.progress || 0) / bands.length) * 75;
+                setSmartProgress(true, `${labelPrefix} Scanning${bands.length > 1 ? ` part ${bIdx + 1}/${bands.length}` : ''}...`, 15 + base + part);
+              } else if (m.status) {
+                setSmartProgress(true, `${labelPrefix} ${m.status}...`, 15);
+              }
             }
+          };
+          try {
+            return await Tesseract.recognize(bandCanvas, 'eng+hin', opts);
+          } catch (e) {
+            return await Tesseract.recognize(bandCanvas, 'eng', opts);
           }
-        });
-        const data = (res && res.data) ? res.data : {};
-        const words = (Array.isArray(data.words) ? data.words : [])
-          .filter((w) => w && w.text && w.text.trim() && (w.confidence === undefined || w.confidence >= 25))
-          .map((w) => {
-            const b = w.bbox || { x0: 0, y0: 0, x1: 0, y1: 0 };
-            return {
-              x0: b.x0, x1: b.x1, cx: (b.x0 + b.x1) / 2,
-              y: (b.y0 + b.y1) / 2,
-              str: w.text.trim()
-            };
-          });
-        return { text: data.text || '', words, height: preCanvas.height || 1000 };
+        };
+
+        for (let b = 0; b < bands.length; b++) {
+          const res = await recognizeBand(bands[b].canvas, b);
+          const data = (res && res.data) ? res.data : {};
+          if (data.text) allTexts.push(normalizeOcrDigits(data.text));
+          const yOff = bands[b].yOffset;
+          const bWords = (Array.isArray(data.words) ? data.words : [])
+            .filter((w) => w && w.text && w.text.trim() && (w.confidence === undefined || w.confidence >= 22))
+            .map((w) => {
+              const bBox = w.bbox || { x0: 0, y0: 0, x1: 0, y1: 0 };
+              return {
+                x0: bBox.x0, x1: bBox.x1, cx: (bBox.x0 + bBox.x1) / 2,
+                y: yOff + (bBox.y0 + bBox.y1) / 2,
+                conf: typeof w.confidence === 'number' ? w.confidence : 80,
+                str: normalizeOcrDigits(w.text.trim())
+              };
+            });
+          allWords.push(...bWords);
+        }
+        return { text: allTexts.join('\n'), words: allWords, height: preCanvas.height || 1000 };
       }
 
       // Unified Coordinate Table-Grid Parser (works for BOTH Digital PDFs AND Photo/Scanned-PDF OCR!)
@@ -11058,7 +11391,10 @@
             if (!name && !nic) return;
             if (/^(STUDENT NAME|NAME OF STUDENT|FATHER|MOTHER|TOTAL)$/i.test(name)) return;
 
+            const confWords = rowWords.filter((w) => typeof w.conf === 'number');
+            const avgConf = confWords.length ? (confWords.reduce((s, w) => s + w.conf, 0) / confWords.length) : undefined;
             students.push({
+              ocrConfidence: avgConf,
               targetClass: normalizeSmartClassKey(joinCol('cls')),
               sr: joinCol('sr').replace(/[^0-9A-Za-z\/-]/g, ''),
               nic,
@@ -11264,6 +11600,18 @@
         });
 
         smartDetailsRows = parsed;
+        // Collect skipped/unparsed candidate lines for one-tap rescue
+        const matchedNames = new Set(parsed.map((r) => String(r.name || '').toUpperCase().trim()).filter(Boolean));
+        const candidateRawLines = String(rawText || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        smartSkippedLines = candidateRawLines.filter((ln) => {
+          if (ln.length < 4 || !/[A-Za-z\u0900-\u097F]{3,}/.test(ln)) return false;
+          const up = ln.toUpperCase();
+          if (/^(S\.?NO|SR\.?NO|ROLL|STUDENT\s*NAME|FATHER|MOTHER|CLASS|TOTAL|PAGE|SCHOOL|MAYURAKSHI)/.test(up)) return false;
+          for (const nm of matchedNames) {
+            if (nm.length >= 3 && up.includes(nm)) return false;
+          }
+          return true;
+        }).slice(0, 40);
         autoSwitchTargetClassIfMultiClass(smartDetailsRows);
         renderSmartDetailsPreview();
       }
@@ -11277,6 +11625,10 @@
         setSmartProgress(false, '', 0);
         loadedSmartWorkbook = null;
         loadedSmartAoa = [];
+        smartSkippedLines = [];
+        lastSmartOcrFile = null;
+        lastSmartOcrRot = 0;
+        document.getElementById('btnSmartRotateRetry')?.classList.add('hidden');
         renderSmartDetailsPreview();
         openModal('modalSmartDetails');
       });
@@ -11295,6 +11647,65 @@
         if (!btn) return;
         smartDetailsRows.splice(Number(btn.dataset.smDel), 1);
         renderSmartDetailsPreview();
+      });
+
+      document.getElementById('smartSkippedList')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sm-rescue]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.smRescue);
+        const rawLine = smartSkippedLines[idx];
+        if (!rawLine) return;
+        const mobM = rawLine.match(/\b([6-9]\d{9})\b/);
+        const dobM = rawLine.match(/\b(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4})\b/);
+        const cleanTxt = rawLine
+          .replace(mobM ? mobM[0] : '', '')
+          .replace(dobM ? dobM[0] : '', '')
+          .replace(/^\s*\d{1,4}[.)\s\-]+/, '')
+          .replace(/[|]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        const tSel = document.getElementById('smartTargetClassSelect');
+        const defCls = (tSel && tSel.value && tSel.value !== 'ALL_AUTO') ? tSel.value : '';
+        smartDetailsRows.push({
+          targetClass: defCls,
+          sr: '', nic: '', roll: '',
+          name: cleanTxt || rawLine.slice(0, 40),
+          father: '', mother: '',
+          dob: dobM ? normalizeSmartDob(dobM[1]) : '',
+          mobile: mobM ? mobM[1] : '',
+          attendance: '',
+          ocrConfidence: 55
+        });
+        smartSkippedLines.splice(idx, 1);
+        renderSmartDetailsPreview();
+        showToast('Rescued line added to preview! Verify name & father.', 'success');
+      });
+
+      document.getElementById('btnSmartRotateRetry')?.addEventListener('click', async () => {
+        if (!lastSmartOcrFile) return;
+        lastSmartOcrRot = (lastSmartOcrRot + 90) % 360;
+        try {
+          setSmartProgress(true, `Rotating ${lastSmartOcrRot}° & re-scanning...`, 15);
+          const ocrRes = await runOcrDetailed(lastSmartOcrFile, `Rotate ${lastSmartOcrRot}°:`, lastSmartOcrRot);
+          const gRes = parseWordBoxesToStudents(ocrRes.words, ocrRes.height, null);
+          setSmartProgress(true, 'Done!', 100);
+          setTimeout(() => setSmartProgress(false, '', 0), 400);
+          if (gRes.students.length > 0) {
+            smartDetailsRows = gRes.students;
+            smartSkippedLines = [];
+            autoSwitchTargetClassIfMultiClass(smartDetailsRows);
+            document.getElementById('smartDetailsTextArea').value = gRes.students.map((r) => `${r.targetClass ? r.targetClass + ' | ' : ''}${r.sr} | ${r.nic} | ${r.roll} | ${r.name} | ${r.father} | ${r.mother} | ${r.dob} | ${r.mobile || ''}`).join('\n');
+            renderSmartDetailsPreview();
+            showToast(`Rotated ${lastSmartOcrRot}° — detected ${gRes.students.length} student(s)!`, 'success');
+          } else {
+            document.getElementById('smartDetailsTextArea').value = ocrRes.text || '';
+            parseTextToStudentDetails(ocrRes.text || '');
+            showToast(`Rotated ${lastSmartOcrRot}° — detected ${smartDetailsRows.length} student(s).`, smartDetailsRows.length ? 'success' : 'info');
+          }
+        } catch (err) {
+          setSmartProgress(false, '', 0);
+          showToast('Rotate re-scan failed.', 'error');
+        }
       });
 
       document.getElementById('smartExcelSheetSelect').addEventListener('change', (e) => {
@@ -11484,10 +11895,24 @@
                 showToast(`${curFile.name}: ${pdf.numPages} pages mein se pehle ${pdfTruncatedLimit} pages hi scan hue hain.`, 'info');
               }
             } else {
-              // Register Photo with HD contrast preprocessing + Coordinate Grid OCR
+              // Register Photo with Interactive Crop & Rotate + Shadow Flattening + Band OCR
               const lbl = files.length > 1 ? `Photo ${fi + 1}/${files.length}:` : 'Photo OCR:';
-              setSmartProgress(true, `${lbl} Enhancing image contrast...`, 10 + (fi / files.length) * 80);
-              const ocrRes = await runOcrDetailed(curFile, lbl);
+              let ocrSource = curFile;
+              let usedRot = 0;
+              if (files.length === 1) {
+                const cropRes = await openSmartPhotoCropModal(curFile, 0);
+                if (cropRes.cancelled) {
+                  setSmartProgress(false, '', 0);
+                  return;
+                }
+                if (cropRes.canvas) ocrSource = cropRes.canvas;
+                usedRot = cropRes.rot || 0;
+                lastSmartOcrFile = curFile;
+                lastSmartOcrRot = usedRot;
+                document.getElementById('btnSmartRotateRetry')?.classList.remove('hidden');
+              }
+              setSmartProgress(true, `${lbl} Shadow-flattening & sharpening...`, 10 + (fi / files.length) * 80);
+              const ocrRes = await runOcrDetailed(ocrSource, lbl, 0);
               allExtractedChunks.push(ocrRes.text);
               const gRes = parseWordBoxesToStudents(ocrRes.words, ocrRes.height, lastColBounds);
               if (gRes.colBounds) lastColBounds = gRes.colBounds;
@@ -11615,12 +12040,30 @@
 
             clsRows.forEach((r, idx) => {
               const cleanRoll = String(r.roll || '').trim();
-              const existing = state.students.find((st) =>
-                (r.nic && String(st.nic || '').trim() === String(r.nic).trim()) ||
-                (r.sr && String(st.sr || '').trim() === String(r.sr).trim()) ||
-                (cleanRoll && String(st.roll || '').trim() === cleanRoll) ||
-                (r.name && r.father && String(st.name || '').trim().toUpperCase() === String(r.name).trim().toUpperCase() && String(st.father || '').trim().toUpperCase() === String(r.father).trim().toUpperCase())
-              );
+              const cleanNic = String(r.nic || '').trim();
+              const cleanSr = String(r.sr || '').trim();
+              const cleanNameUp = String(r.name || '').trim().toUpperCase();
+              const cleanFatherUp = String(r.father || '').trim().toUpperCase();
+              let existing = null;
+              if (cleanNic) existing = state.students.find((st) => String(st.nic || '').trim() === cleanNic);
+              if (!existing && cleanSr) existing = state.students.find((st) => String(st.sr || '').trim() === cleanSr);
+              if (!existing && cleanNameUp && cleanFatherUp) {
+                existing = state.students.find((st) =>
+                  String(st.name || '').trim().toUpperCase() === cleanNameUp &&
+                  String(st.father || '').trim().toUpperCase() === cleanFatherUp
+                );
+              }
+              if (!existing && cleanRoll) {
+                existing = state.students.find((st) => {
+                  if (String(st.roll || '').trim() !== cleanRoll) return false;
+                  const stNic = String(st.nic || '').trim();
+                  const stSr = String(st.sr || '').trim();
+                  if (cleanNic && stNic && stNic !== cleanNic) return false;
+                  if (cleanSr && stSr && stSr !== cleanSr) return false;
+                  const stNameUp = String(st.name || '').trim().toUpperCase();
+                  return !stNameUp || /^STUDENT\s*\d*$/i.test(stNameUp) || stNameUp === cleanNameUp;
+                });
+              }
               if (existing) {
                 const _touch = (f, val) => { existing[f] = val; if (typeof touchStudentField === 'function') touchStudentField(existing, f); };
                 if (r.sr) _touch('sr', r.sr);
@@ -11664,8 +12107,14 @@
           saveState();
         });
 
+        // Return to user's active class if multiple classes were imported
+        if (touchedClasses.length > 1 && activeClsKey && (state.config.className || '').toUpperCase() !== activeClsKey) {
+          switchToExactClass(activeClsKey);
+        }
+
         closeModal('modalSmartDetails');
         renderAll();
+        if (typeof refreshStudentsClassSelectCounts === 'function') refreshStudentsClassSelectCounts();
         const clsSummary = touchedClasses.length > 1 ? ` across ${touchedClasses.length} classes (${touchedClasses.join(', ')})` : ` in ${touchedClasses[0] || activeClsKey}`;
         showToast(`Added ${addedCount} & Updated ${updatedCount} student(s)${clsSummary} — synced to Marking Sheet & Report Card!`);
       });
@@ -19127,7 +19576,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = '2026.12.14-v104';
+      const APP_VERSION = '2026.12.14-v105';
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
