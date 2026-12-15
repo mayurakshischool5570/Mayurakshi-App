@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.15-v114" />
+  <meta name="app-version" content="2026.12.15-v115" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=105" />
@@ -540,7 +540,7 @@
 
       <!-- Action Buttons (Clean 2-row spacious wrap on mobile, single row on desktop — zero clipping/squishing) -->
       <div class="w-full sm:w-auto flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-end gap-1.5 sm:gap-1.5 sm:shrink-0 pt-0.5 sm:pt-0">
-        <button aria-label="Smart Tools Hub (v114)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
+        <button aria-label="Smart Tools Hub (v115)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
         <button aria-label="Smart Search across ALL classes & quick actions (Ctrl+K)" id="btnGlobalCmdSearch" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center justify-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
           <i data-lucide="search" class="w-4 h-4"></i>
           <span class="hidden xl:inline text-[11px] text-slate-400">Ctrl+K</span>
@@ -562,7 +562,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v114</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v115</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -14388,6 +14388,9 @@
         const pt = (cssPx) => cssPx * u * 2.83465;
 
         const idCfg = (state.config && state.config.idCardDesign) || {};
+        const _idPal = (typeof __MEA_ID_STYLES !== 'undefined' && __MEA_ID_STYLES[idCfg.style]) || { priRgb: [11, 44, 117], accRgb: [29, 78, 216] };
+        const _priRgb = _idPal.priRgb || [11, 44, 117];
+        const _accRgb = _idPal.accRgb || [29, 78, 216];
         const idLogoPx = Math.min(138, Math.max(70, Number(idCfg.logoSize) || 122));
         const idLogoOffX = Math.min(35, Math.max(-35, Number(idCfg.logoOffsetX) || 0));
         const idLogoOffY = Math.min(35, Math.max(-35, Number(idCfg.logoOffsetY) || 0));
@@ -14398,7 +14401,7 @@
         pdf.rect(x, y, w, h, 'F');
 
         // 2. Top Decorative Navy, Orange & Blue Wave Header (100% Smooth Bezier Vector — exact SVG match)
-        pdf.setFillColor(11, 44, 117);
+        pdf.setFillColor(_priRgb[0], _priRgb[1], _priRgb[2]);
         drawVectorSmoothPath(pdf, x, y, u, [
           ['M', 0, 0], ['L', 420, 0], ['L', 420, 34.2],
           ['Q', 320, 7.2, 210, 21.6], ['Q', 100, 36, 0, 48.6]
@@ -14408,7 +14411,7 @@
           ['M', 0, 39.6], ['Q', 110, 21.6, 220, 27], ['Q', 330, 32.4, 420, 12.6],
           ['L', 420, 21.6], ['Q', 330, 39.6, 215, 32.4], ['Q', 105, 27, 0, 50.4]
         ]);
-        pdf.setFillColor(29, 78, 216);
+        pdf.setFillColor(_accRgb[0], _accRgb[1], _accRgb[2]);
         drawVectorSmoothPath(pdf, x, y, u, [
           ['M', 0, 36], ['Q', 95, 16.2, 190, 23.4], ['Q', 95, 25.2, 0, 43.2]
         ]);
@@ -14440,7 +14443,7 @@
         };
 
         pdf.setFont('helvetica', 'bold');
-        pdf.setTextColor(11, 44, 117);
+        pdf.setTextColor(_priRgb[0], _priRgb[1], _priRgb[2]);
         pdf.setFontSize(fitTextSize('MAYURAKSHI', pt(31 * idNameMul)));
         pdf.text('MAYURAKSHI', titleCenterX, py(82), { align: 'center' });
 
@@ -14451,7 +14454,7 @@
         pdf.setFontSize(fitTextSize('SEC. SCHOOL', pt(18.5 * idNameMul)));
         pdf.text('SEC. SCHOOL', titleCenterX, py(131), { align: 'center' });
 
-        pdf.setTextColor(11, 44, 117);
+        pdf.setTextColor(_priRgb[0], _priRgb[1], _priRgb[2]);
         const malSize = fitTextSize('MALWARA (R)', pt(14 * idNameMul));
         pdf.setFontSize(malSize);
         pdf.text('MALWARA (R)', titleCenterX, py(153), { align: 'center' });
@@ -14466,7 +14469,7 @@
         }
 
         // 5. Sweeping Ribbon + STUDENT ID CARD Banner (100% Smooth Bezier Vector — exact SVG match)
-        pdf.setFillColor(11, 44, 117);
+        pdf.setFillColor(_priRgb[0], _priRgb[1], _priRgb[2]);
         drawVectorSmoothPath(pdf, x, y, u, [
           ['M', 0, 184], ['Q', 75, 164, 166, 174],
           ['L', 166, 184], ['Q', 75, 174, 0, 198]
@@ -14476,7 +14479,7 @@
           ['M', 0, 196], ['Q', 78, 176, 166, 180],
           ['L', 166, 186], ['Q', 78, 182, 0, 204]
         ]);
-        pdf.setFillColor(11, 44, 117);
+        pdf.setFillColor(_priRgb[0], _priRgb[1], _priRgb[2]);
         pdf.roundedRect(px(162), py(166), ps(232), ps(32), ps(5), ps(5), 'F');
         pdf.setFillColor(249, 115, 22);
         pdf.rect(px(162), py(166), ps(4.5), ps(32), 'F');
@@ -14524,7 +14527,7 @@
         pdf.setLineWidth(ps(1.4));
         pdf.line(px(36), py(419), px(132), py(419));
         pdf.setFont('helvetica', 'bold');
-        pdf.setTextColor(11, 44, 117);
+        pdf.setTextColor(_priRgb[0], _priRgb[1], _priRgb[2]);
         pdf.setFontSize(pt(11.5));
         pdf.text('PRINCIPAL', sigCenterX, py(433), { align: 'center' });
 
@@ -14532,9 +14535,9 @@
         const mobileVal = sanitizePdfLatin((st.mobile && st.mobile.trim()) ? st.mobile.trim() : '-');
         const addrVal = sanitizePdfLatin(((st.address && st.address.trim()) ? st.address.trim() : 'MALWARA (R), JALORE').toUpperCase());
         const rows = [
-          { lbl: 'STUDENT NAME', val: sanitizePdfLatin(String(st.name || '-').toUpperCase()), col: [29, 78, 216] },
+          { lbl: 'STUDENT NAME', val: sanitizePdfLatin(String(st.name || '-').toUpperCase()), col: _accRgb },
           { lbl: "FATHER'S NAME", val: sanitizePdfLatin(String(st.father || '-').toUpperCase()), col: [15, 23, 42] },
-          { lbl: 'CLASS', val: sanitizePdfLatin(String(state.config.className || '').toUpperCase()), col: [29, 78, 216] },
+          { lbl: 'CLASS', val: sanitizePdfLatin(String(state.config.className || '').toUpperCase()), col: _accRgb },
           { lbl: 'D.O.B.', val: sanitizePdfLatin(formatDobDisplay(st.dob) || '-'), col: [15, 23, 42] },
           { lbl: 'MOBILE NO.', val: mobileVal, col: [15, 23, 42] },
           { lbl: 'ADDRESS', val: addrVal, col: [15, 23, 42] }
@@ -14567,12 +14570,12 @@
           ['M', 0, 484], ['Q', 115, 494, 235, 468], ['Q', 340, 446, 420, 440],
           ['L', 420, 496], ['L', 0, 496]
         ]);
-        pdf.setFillColor(11, 44, 117);
+        pdf.setFillColor(_priRgb[0], _priRgb[1], _priRgb[2]);
         drawVectorSmoothPath(pdf, x, y, u, [
           ['M', 0, 476], ['Q', 105, 494, 225, 476], ['Q', 330, 458, 420, 450],
           ['L', 420, 496], ['L', 0, 496]
         ]);
-        pdf.setFillColor(29, 78, 216);
+        pdf.setFillColor(_accRgb[0], _accRgb[1], _accRgb[2]);
         drawVectorSmoothPath(pdf, x, y, u, [
           ['M', 0, 472], ['Q', 65, 488, 140, 486], ['Q', 65, 482, 0, 464]
         ]);
@@ -14616,13 +14619,13 @@
           pdf.roundedRect(qrBoxX, qrBoxY, qrBoxW, qrBoxH, ps(5), ps(5), 'FD');
           __MEA_QR.drawToPdf(pdf, idQr.text, qrBoxX + ps(4.5), qrBoxY + ps(3.5), ps(59), [15, 23, 42]);
           pdf.setFont('helvetica', 'bold');
-          pdf.setTextColor(11, 44, 117);
+          pdf.setTextColor(_priRgb[0], _priRgb[1], _priRgb[2]);
           pdf.setFontSize(pt(6.8));
           pdf.text('VERIFY', qrBoxX + qrBoxW / 2, qrBoxY + ps(67.5), { align: 'center' });
         }
 
         // 11. Bottom Motto Bar (100% Vector Text + Vector Stars)
-        pdf.setFillColor(11, 44, 117);
+        pdf.setFillColor(_priRgb[0], _priRgb[1], _priRgb[2]);
         pdf.rect(x, py(496), w, h - ps(496), 'F');
         pdf.setFont('helvetica', 'bold');
         pdf.setTextColor(255, 255, 255);
@@ -14700,19 +14703,40 @@
         return pdf;
       }
 
+      async function captureStudentIdCardOffscreen(st, sideKey, opts = {}) {
+        const idCfg = (state.config && state.config.idCardDesign) || {};
+        const styleId = idCfg.style || 'navy';
+        const cardHtml = sideKey === 'back'
+          ? buildSingleIdCardBackHtml(st, styleId)
+          : applyIdCardStyleTheme(buildSingleIdCardHtml(st), styleId);
+        const host = document.createElement('div');
+        host.style.cssText = 'position:fixed;left:-9999px;top:0;z-index:-1;';
+        host.innerHTML = cardHtml;
+        document.body.appendChild(host);
+        try { return await captureIdCardCanvas(host.firstElementChild, opts); } finally { host.remove(); }
+      }
+
       document.getElementById('btnIdCardPhoto').addEventListener('click', async () => {
-        const card = document.querySelector('#idCardsContainer .id-card-unit');
-        if (!card) { showToast('No ID card available.', 'error'); return; }
-        showToast('Generating HD ID Card Photo...', 'info');
-        const cv = await captureIdCardCanvas(card);
-        if (!cv) return;
         const st = state.students.find((x) => x.id === selectedIdCardStudentId) || state.students[0];
-        const a = document.createElement('a');
-        a.href = cv.toDataURL('image/png');
-        a.download = `ID_Card_${(st ? st.name : 'Student').replace(/[^\p{L}\p{M}\p{N}]+/gu, '_')}.png`;
-        document.body.appendChild(a); a.click(); a.remove();
-        cv.width = 0; cv.height = 0;
-        showToast('HD ID Card Photo (PNG) saved!');
+        if (!st) { showToast('No ID card available.', 'error'); return; }
+        const idCfg = (state.config && state.config.idCardDesign) || {};
+        const side = (idCfg.side === 'back' || idCfg.side === 'both') ? idCfg.side : 'front';
+        const safeName = (st.name || 'Student').replace(/[^\p{L}\p{M}\p{N}]+/gu, '_');
+        showToast(side === 'both' ? 'Generating Front & Back HD ID Card Photos...' : 'Generating HD ID Card Photo...', 'info');
+        const sidesToSave = side === 'both' ? ['front', 'back'] : [side];
+        let saved = 0;
+        for (const sk of sidesToSave) {
+          const cv = await captureStudentIdCardOffscreen(st, sk);
+          if (!cv) continue;
+          const a = document.createElement('a');
+          a.href = cv.toDataURL('image/png');
+          a.download = sidesToSave.length > 1 ? `ID_Card_${safeName}_${sk === 'back' ? 'Back' : 'Front'}.png` : `ID_Card_${safeName}.png`;
+          document.body.appendChild(a); a.click(); a.remove();
+          cv.width = 0; cv.height = 0;
+          saved++;
+          if (sidesToSave.length > 1) await new Promise((r) => setTimeout(r, 150));
+        }
+        if (saved) showToast(saved > 1 ? 'Front & Back HD ID Card Photos (PNG) saved!' : 'HD ID Card Photo (PNG) saved!');
       });
 
       document.getElementById('btnIdCardPdf').addEventListener('click', async () => {
@@ -14753,18 +14777,19 @@
       });
 
       document.getElementById('btnShareIdCardPngWa').addEventListener('click', async () => {
-        const card = document.querySelector('#idCardsContainer .id-card-unit');
-        if (!card) { showToast('No ID card available to share.', 'error'); return; }
+        const st = state.students.find((s) => s.id === selectedIdCardStudentId) || state.students[0];
+        if (!st) { showToast('No ID card available to share.', 'error'); return; }
+        const idCfg = (state.config && state.config.idCardDesign) || {};
+        const sideKey = idCfg.side === 'back' ? 'back' : 'front';
         showToast('Preparing Ultra-HD (6x) ID Card PNG...', 'info');
         let cv = null;
         try {
-          cv = await captureIdCardCanvas(card, { scale: 6 });
+          cv = await captureStudentIdCardOffscreen(st, sideKey, { scale: 6 });
         } catch (e) {}
         if (!cv || !cv.width || !cv.height) {
-          cv = await captureIdCardCanvas(card, { scale: 4 });
+          cv = await captureStudentIdCardOffscreen(st, sideKey, { scale: 4 });
         }
         if (!cv) return;
-        const st = state.students.find((s) => s.id === selectedIdCardStudentId);
         const safeName = st ? st.name.replace(/[^\p{L}\p{M}\p{N}]+/gu, '_') : 'Student';
         cv.toBlob(async (blob) => {
           cv.width = 0; cv.height = 0;
@@ -20163,7 +20188,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v114').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v115').trim();
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -22387,7 +22412,7 @@
       function buildSingleIdCardBackHtml(st, styleId = 'navy') {
         const pal = __MEA_ID_STYLES[styleId] || __MEA_ID_STYLES.navy;
         const sch = String((state.config && state.config.schoolName) || 'MAYURAKSHI ENGLISH ACADEMY').toUpperCase();
-        const addr = String((state.config && state.config.address) || 'MALWARA (R), JALORE, RAJASTHAN').toUpperCase();
+        const addr = String((state.config && (state.config.schoolAddress || state.config.address)) || 'MALWARA (R), JALORE, RAJASTHAN').toUpperCase();
         const ses = String((state.config && state.config.session) || '2026-27');
         const qrData = buildIdCardQrPayload(st);
         const qrSvg = isQrEnabledFor('id') ? __MEA_QR.toSvg(qrData.text, 108, '#0f172a', '#ffffff') : '';
@@ -22427,7 +22452,7 @@
       function drawVectorIdCardBack(pdf, st, x, y, w, h, styleId = 'navy') {
         const pal = __MEA_ID_STYLES[styleId] || __MEA_ID_STYLES.navy;
         const sch = sanitizePdfLatin(String((state.config && state.config.schoolName) || 'MAYURAKSHI ENGLISH ACADEMY').toUpperCase());
-        const addr = sanitizePdfLatin(String((state.config && state.config.address) || 'MALWARA (R), JALORE, RAJASTHAN').toUpperCase());
+        const addr = sanitizePdfLatin(String((state.config && (state.config.schoolAddress || state.config.address)) || 'MALWARA (R), JALORE, RAJASTHAN').toUpperCase());
         const ses = sanitizePdfLatin(String((state.config && state.config.session) || '2026-27'));
         pdf.setFillColor(255, 255, 255);
         pdf.rect(x, y, w, h, 'F');
@@ -22602,24 +22627,41 @@
         const files = [];
         const clsSafe = String(state.config.className || 'Class').replace(/[^a-z0-9]+/gi, '_');
         const toBytes = (dUrl) => { const b = atob(dUrl.split(',')[1]); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
+        const progCard = document.getElementById('pdfProgressCard');
+        const progLabel = document.getElementById('pdfProgressLabel');
+        const progPct = document.getElementById('pdfProgressPct');
+        const progBar = document.getElementById('pdfProgressBar');
         const renderOffscreen = async (cardHtml) => {
           const host = document.createElement('div');
           host.style.cssText = 'position:fixed;left:-9999px;top:0;z-index:-1;';
           host.innerHTML = cardHtml;
           document.body.appendChild(host);
-          try { return await captureIdCardCanvas(host.firstElementChild); } finally { host.remove(); }
+          try { return await captureIdCardCanvas(host.firstElementChild, { batch: true }); } finally { host.remove(); }
         };
-        for (let i = 0; i < targets.length; i++) {
-          const st = targets[i];
-          const base = `${clsSafe}_${String(st.roll || i + 1).replace(/[^a-z0-9]+/gi, '')}_${String(st.name || 'Student').replace(/[^a-z0-9]+/gi, '_')}`;
-          if (side === 'front' || side === 'both') {
-            const cv = await renderOffscreen(applyIdCardStyleTheme(buildSingleIdCardHtml(st), styleId));
-            if (cv) { files.push({ name: `${base}_Front.png`, data: toBytes(cv.toDataURL('image/png')) }); cv.width = 0; cv.height = 0; }
+        if (targets.length > 1 && progCard) progCard.classList.remove('hidden');
+        const wakeLock = targets.length > 1 ? await acquireScreenWakeLock() : null;
+        try {
+          for (let i = 0; i < targets.length; i++) {
+            const st = targets[i];
+            if (targets.length > 1) {
+              const pct = Math.round(((i + 1) / targets.length) * 100);
+              if (progLabel) progLabel.textContent = `Rendering HD ID Card PNG ${i + 1} / ${targets.length}...`;
+              if (progPct) progPct.textContent = `${pct}%`;
+              if (progBar) progBar.style.width = `${pct}%`;
+            }
+            const base = `${clsSafe}_${String(st.roll || i + 1).replace(/[^a-z0-9]+/gi, '')}_${String(st.name || 'Student').replace(/[^a-z0-9]+/gi, '_')}`;
+            if (side === 'front' || side === 'both') {
+              const cv = await renderOffscreen(applyIdCardStyleTheme(buildSingleIdCardHtml(st), styleId));
+              if (cv) { files.push({ name: `${base}_Front.png`, data: toBytes(cv.toDataURL('image/png')) }); cv.width = 0; cv.height = 0; }
+            }
+            if (side === 'back' || side === 'both') {
+              const cv = await renderOffscreen(buildSingleIdCardBackHtml(st, styleId));
+              if (cv) { files.push({ name: `${base}_Back.png`, data: toBytes(cv.toDataURL('image/png')) }); cv.width = 0; cv.height = 0; }
+            }
           }
-          if (side === 'back' || side === 'both') {
-            const cv = await renderOffscreen(buildSingleIdCardBackHtml(st, styleId));
-            if (cv) { files.push({ name: `${base}_Back.png`, data: toBytes(cv.toDataURL('image/png')) }); cv.width = 0; cv.height = 0; }
-          }
+        } finally {
+          if (wakeLock) { try { await wakeLock.release(); } catch (e) {} }
+          if (progCard) setTimeout(() => progCard.classList.add('hidden'), 400);
         }
         if (!files.length) { showToast('Could not render PNGs.', 'error'); return; }
         const blob = __MEA_ZIP.build(files);
@@ -23113,7 +23155,7 @@
             `).join('')}
           </div>
         `;
-        openRsSmartModal('✨ Smart Tools Hub (v114)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
+        openRsSmartModal('✨ Smart Tools Hub (v115)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
         const body = document.getElementById('rsSmartModalBody');
         if (body) {
           body.querySelectorAll('[data-rs-hub]').forEach((btn) => {
@@ -24042,7 +24084,7 @@
 
       // 10. Command Palette Commands (for Ctrl+K `>` mode)
       const RS_CMD_PALETTE = [
-        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v114 tools in one place', run: () => openRsSmartToolsHub() },
+        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v115 tools in one place', run: () => openRsSmartToolsHub() },
         { key: 'preflight', label: '>preflight — ID Card Print Preflight & Unprinted PDF', desc: 'Check missing photos/details & print unprinted cards', run: () => openIdCardPreflightModal() },
         { key: 'doctor', label: '>doctor — Smart Data Doctor', desc: 'Scan fake phones, bad DOBs & duplicates', run: () => openSmartDataDoctorModal('active') },
         { key: 'photo scan', label: '>photo scan — Photo Quality Scan', desc: 'Detect missing, dark, blurry or low-res photos', run: () => openPhotoQualityScanModal() },
