@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.15-v118" />
+  <meta name="app-version" content="2026.12.15-v119" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=105" />
@@ -540,7 +540,7 @@
 
       <!-- Action Buttons (Clean 2-row spacious wrap on mobile, single row on desktop — zero clipping/squishing) -->
       <div class="w-full sm:w-auto flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-end gap-1.5 sm:gap-1.5 sm:shrink-0 pt-0.5 sm:pt-0">
-        <button aria-label="Smart Tools Hub (v118)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
+        <button aria-label="Smart Tools Hub (v119)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
         <button aria-label="Smart Search across ALL classes & quick actions (Ctrl+K)" id="btnGlobalCmdSearch" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center justify-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
           <i data-lucide="search" class="w-4 h-4"></i>
           <span class="hidden xl:inline text-[11px] text-slate-400">Ctrl+K</span>
@@ -562,7 +562,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v118</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v119</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -13468,7 +13468,7 @@
         const idNameScalePct = Math.min(130, Math.max(75, Number(idCfg.schoolNameScale) || 112));
         const idNameMul = idNameScalePct / 100;
         const safeLogoX = Math.max(24, Math.min(156, 72 + idLogoOffX));
-        const safeLogoY = Math.max(20, Math.min(114, 67 + idLogoOffY));
+        const safeLogoY = Math.max(4, Math.min(98, 51 + idLogoOffY));
         const htmlTextLeft = Math.round(Math.max(134, safeLogoX + idLogoPx / 2 + 4));
         const htmlTextW = Math.max(228, 414 - htmlTextLeft);
         const autoFitMul = Math.min(idNameMul, htmlTextW / 228);
@@ -16829,7 +16829,8 @@
               const _locAdmPin = state.config.adminPin;
               const _locStfPin = state.config.staffPin;
               const { className: _ignoredRemCls, ..._safeRemoteCfg } = remoteCfgParsed;
-              state.config = { ...state.config, ..._safeRemoteCfg, className: _locClassName, updatedAt: remoteCfgTs, adminPin: _locAdmPin || remoteCfgParsed.adminPin || '', staffPin: _locStfPin || remoteCfgParsed.staffPin || '' };
+              const _mergedIdDes1 = (_safeRemoteCfg.idCardDesign && Object.keys(_safeRemoteCfg.idCardDesign).length) ? { ...(state.config.idCardDesign || {}), ..._safeRemoteCfg.idCardDesign } : state.config.idCardDesign;
+              state.config = { ...state.config, ..._safeRemoteCfg, idCardDesign: _mergedIdDes1, className: _locClassName, updatedAt: remoteCfgTs, adminPin: _locAdmPin || remoteCfgParsed.adminPin || '', staffPin: _locStfPin || remoteCfgParsed.staffPin || '' };
               break;
             } else if (!remoteCfgParsed || localCfgTs > remoteCfgTs) {
               const pushCfgTs = localCfgTs || nowTs;
@@ -17211,7 +17212,9 @@
               const _locAdmPin = state.config.adminPin;
               const _locStfPin = state.config.staffPin;
               const { className: _ignoredPulledCls, ..._safePulledCfg } = parsedCfg;
-              state.config = { ...state.config, ..._safePulledCfg, className: _locClassName, updatedAt: Math.max(localCfgTs, remoteCfgTs), adminPin: _locAdmPin || parsedCfg.adminPin || "", staffPin: _locStfPin || parsedCfg.staffPin || "" };
+              const _keepLocalIdDes = localCfgTs > remoteCfgTs && state.config.idCardDesign && Object.keys(state.config.idCardDesign).length;
+              const _mergedIdDes2 = _keepLocalIdDes ? state.config.idCardDesign : ((_safePulledCfg.idCardDesign && Object.keys(_safePulledCfg.idCardDesign).length) ? { ...(state.config.idCardDesign || {}), ..._safePulledCfg.idCardDesign } : state.config.idCardDesign);
+              state.config = { ...state.config, ..._safePulledCfg, idCardDesign: _mergedIdDes2, className: _locClassName, updatedAt: Math.max(localCfgTs, remoteCfgTs), adminPin: _locAdmPin || parsedCfg.adminPin || "", staffPin: _locStfPin || parsedCfg.staffPin || "" };
             }
             }
           }
@@ -20285,7 +20288,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v118').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v119').trim();
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -21521,6 +21524,7 @@
 
       function updateIdCardHeaderDesign(logoPx, nameScalePct, logoOffX, logoOffY) {
         state.config.idCardDesign = {
+          ...(state.config.idCardDesign || {}),
           logoSize: Math.min(138, Math.max(70, Number(logoPx) || 122)),
           logoOffsetX: Math.min(35, Math.max(-35, Number(logoOffX) || 0)),
           logoOffsetY: Math.min(35, Math.max(-35, Number(logoOffY) || 0)),
@@ -23252,7 +23256,7 @@
             `).join('')}
           </div>
         `;
-        openRsSmartModal('✨ Smart Tools Hub (v118)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
+        openRsSmartModal('✨ Smart Tools Hub (v119)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
         const body = document.getElementById('rsSmartModalBody');
         if (body) {
           body.querySelectorAll('[data-rs-hub]').forEach((btn) => {
@@ -24181,7 +24185,7 @@
 
       // 10. Command Palette Commands (for Ctrl+K `>` mode)
       const RS_CMD_PALETTE = [
-        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v118 tools in one place', run: () => openRsSmartToolsHub() },
+        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v119 tools in one place', run: () => openRsSmartToolsHub() },
         { key: 'preflight', label: '>preflight — ID Card Print Preflight & Unprinted PDF', desc: 'Check missing photos/details & print unprinted cards', run: () => openIdCardPreflightModal() },
         { key: 'doctor', label: '>doctor — Smart Data Doctor', desc: 'Scan fake phones, bad DOBs & duplicates', run: () => openSmartDataDoctorModal('active') },
         { key: 'photo scan', label: '>photo scan — Photo Quality Scan', desc: 'Detect missing, dark, blurry or low-res photos', run: () => openPhotoQualityScanModal() },
