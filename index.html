@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.15-v116" />
+  <meta name="app-version" content="2026.12.15-v117" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=105" />
@@ -540,7 +540,7 @@
 
       <!-- Action Buttons (Clean 2-row spacious wrap on mobile, single row on desktop — zero clipping/squishing) -->
       <div class="w-full sm:w-auto flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-end gap-1.5 sm:gap-1.5 sm:shrink-0 pt-0.5 sm:pt-0">
-        <button aria-label="Smart Tools Hub (v116)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
+        <button aria-label="Smart Tools Hub (v117)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
         <button aria-label="Smart Search across ALL classes & quick actions (Ctrl+K)" id="btnGlobalCmdSearch" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center justify-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
           <i data-lucide="search" class="w-4 h-4"></i>
           <span class="hidden xl:inline text-[11px] text-slate-400">Ctrl+K</span>
@@ -562,7 +562,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v116</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v117</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -6110,6 +6110,11 @@
       function buildSingleReportCardHtml(st) {
         const pat = getPattern();
         const dp = getDesignPrefs();
+        const _testMax = pat.hasTests ? ((pat.t1Max || 0) + (pat.t2Max || 0) + (pat.t3Max || 0)) : 0;
+        const _hyMax = (pat.hyOralMax || 0) + (pat.hyWrittenMax || 0);
+        const _totHyMax = _testMax + _hyMax;
+        const _yrMax = (pat.yrOralMax || 0) + (pat.yrWrittenMax || 0);
+        const _grandSubMax = pat.subjectMax || (_totHyMax + _yrMax) || 200;
         const pZoom = Number(st.photoZoom) || 1;
         const pPosX = (st.photoPosX !== undefined && st.photoPosX !== null && st.photoPosX !== '') ? Number(st.photoPosX) : 50;
         const pPosY = (st.photoPosY !== undefined && st.photoPosY !== null && st.photoPosY !== '') ? Number(st.photoPosY) : 15;
@@ -6126,7 +6131,7 @@
 
         return `
           <div class="page-break bg-white rounded-xl border border-slate-200 shadow-sm p-3 sm:p-5 max-w-6xl mx-auto overflow-x-auto">
-            <div class="sheet-outer-frame min-w-[1060px]" data-rc-theme="${escapeHtml(dp.theme)}" data-rc-border="${escapeHtml(dp.border)}" data-rc-density="${escapeHtml(dp.density)}"${scaleAttr}>
+            <div class="sheet-outer-frame min-w-[1060px]" data-rc-student-id="${escapeHtml(st.id)}" data-rc-theme="${escapeHtml(dp.theme)}" data-rc-border="${escapeHtml(dp.border)}" data-rc-density="${escapeHtml(dp.density)}"${scaleAttr}>
               <div class="sheet-border p-4 bg-white">
                 ${showWm ? `<div class="sheet-watermark"><img src="${SCHOOL_LOGO_SRC}" alt="" style="opacity:${Number(dp.watermarkOpacity)};" /></div>` : ''}
                 <div class="sheet-content">
@@ -6195,10 +6200,10 @@
                     <thead>
                       <tr style="background:#e2e8f0;font-weight:900;color:#000000;font-size:16.5px;">
                         <th style="border:1px solid #000000;border-bottom:none;padding:5px 8px 7px 8px;text-align:center;vertical-align:middle;width:14%;">SUBJECT</th>
-                        ${pat.hasTests ? `<th colspan="4" style="border:1px solid #000000;padding:5px 4px 8px 4px;text-align:center;vertical-align:middle;">TESTS (30)</th>` : ''}
-                        <th colspan="${pat.hyOralMax > 0 ? 3 : 1}" style="border:1px solid #000000;padding:5px 4px 8px 4px;text-align:center;vertical-align:middle;">HALF YEARLY (${pat.hyOralMax + pat.hyWrittenMax})</th>
+                        ${pat.hasTests ? `<th colspan="4" style="border:1px solid #000000;padding:5px 4px 8px 4px;text-align:center;vertical-align:middle;">TESTS (${_testMax})</th>` : ''}
+                        <th colspan="${pat.hyOralMax > 0 ? 3 : 1}" style="border:1px solid #000000;padding:5px 4px 8px 4px;text-align:center;vertical-align:middle;">HALF YEARLY (${_hyMax})</th>
                         <th style="border:1px solid #000000;border-bottom:none;padding:5px 4px 7px 4px;text-align:center;vertical-align:middle;background:#e0e7ff;width:9.5%;font-size:17px;">TOTAL AT HY</th>
-                        <th colspan="${pat.yrOralMax > 0 ? 3 : 1}" style="border:1px solid #000000;padding:5px 4px 8px 4px;text-align:center;vertical-align:middle;">YEARLY (100)</th>
+                        <th colspan="${pat.yrOralMax > 0 ? 3 : 1}" style="border:1px solid #000000;padding:5px 4px 8px 4px;text-align:center;vertical-align:middle;">YEARLY (${_yrMax})</th>
                         <th style="border:1px solid #000000;border-bottom:none;padding:5px 4px 7px 4px;text-align:center;vertical-align:middle;background:#cbd5e1;width:9.5%;font-size:17px;">GRAND TOTAL</th>
                         <th style="border:1px solid #000000;border-bottom:none;padding:5px 4px 7px 4px;text-align:center;vertical-align:middle;width:7%;">GRADE</th>
                       </tr>
@@ -6208,16 +6213,16 @@
                           <th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;">1st (${pat.t1Max})</th>
                           <th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;">2nd (${pat.t2Max})</th>
                           <th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;">3rd (${pat.t3Max})</th>
-                          <th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;font-weight:800;font-size:14px;">TOTAL (30)</th>
+                          <th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;font-weight:800;font-size:14px;">TOTAL (${_testMax})</th>
                         ` : ''}
                         ${pat.hyOralMax > 0 ? `<th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;">ORAL (${pat.hyOralMax})</th>` : ''}
                         <th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;">WRITTEN (${pat.hyWrittenMax})</th>
-                        ${pat.hyOralMax > 0 ? `<th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;font-weight:800;font-size:14px;">TOTAL (${pat.hyOralMax + pat.hyWrittenMax})</th>` : ''}
-                        <th style="border:1px solid #000000;border-top:none;padding:3px 4px 7px 4px;text-align:center;vertical-align:middle;background:#e0e7ff;font-weight:800;font-size:14px;">(100)</th>
+                        ${pat.hyOralMax > 0 ? `<th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;font-weight:800;font-size:14px;">TOTAL (${_hyMax})</th>` : ''}
+                        <th style="border:1px solid #000000;border-top:none;padding:3px 4px 7px 4px;text-align:center;vertical-align:middle;background:#e0e7ff;font-weight:800;font-size:14px;">(${_totHyMax})</th>
                         ${pat.yrOralMax > 0 ? `<th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;">ORAL (${pat.yrOralMax})</th>` : ''}
                         <th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;">WRITTEN (${pat.yrWrittenMax})</th>
-                        ${pat.yrOralMax > 0 ? `<th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;font-weight:800;font-size:14px;">TOTAL (100)</th>` : ''}
-                        <th style="border:1px solid #000000;border-top:none;padding:3px 4px 7px 4px;text-align:center;vertical-align:middle;background:#cbd5e1;font-weight:800;font-size:14px;">(200)</th>
+                        ${pat.yrOralMax > 0 ? `<th style="border:1px solid #000000;padding:4px 3px 7px 3px;text-align:center;vertical-align:middle;font-weight:800;font-size:14px;">TOTAL (${_yrMax})</th>` : ''}
+                        <th style="border:1px solid #000000;border-top:none;padding:3px 4px 7px 4px;text-align:center;vertical-align:middle;background:#cbd5e1;font-weight:800;font-size:14px;">(${_grandSubMax})</th>
                         <th style="border:1px solid #000000;border-top:none;padding:3px 4px 7px 4px;text-align:center;vertical-align:middle;background:#e2e8f0;font-weight:800;">(A–F)</th>
                       </tr>
                     </thead>
@@ -6299,7 +6304,7 @@
                       <td style="border:1px solid #000000;padding:6px 4px 9px 4px;text-align:center;vertical-align:middle;color:#3730a3;">${st.pct.toFixed(2)}%</td>
                       <td style="border:1px solid #000000;padding:6px 4px 9px 4px;text-align:center;vertical-align:middle;color:#000000;">${st.rank ?? '—'}</td>
                       <td style="border:1px solid #000000;padding:6px 4px 9px 4px;text-align:center;vertical-align:middle;color:#000000;">${st.division}</td>
-                      <td style="border:1px solid #000000;padding:6px 4px 9px 4px;text-align:center;vertical-align:middle;color:#047857;">${st.grade}</td>
+                      <td style="border:1px solid #000000;padding:6px 4px 9px 4px;text-align:center;vertical-align:middle;${st.status === 'Pass' ? 'color:#047857;' : 'color:#be123c;'}">${st.grade}</td>
                       <td style="border:1px solid #000000;padding:6px 4px 9px 4px;text-align:center;vertical-align:middle;color:#000000;">${escapeHtml(st.attendance || '—')}</td>
                     </tr>
                   </table>
@@ -9593,12 +9598,20 @@
       document.getElementById('btnAnalyticsPdf').addEventListener('click', () => {
         downloadElementsAsPdf([document.getElementById('analyticsCaptureArea')], 'landscape', `${getSafeFileBase('Analytics')}.pdf`);
       });
+      function getSelectedReportCardFrame() {
+        const sid = String(selectedReportStudentId || '');
+        if (sid) {
+          const safeSid = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(sid) : sid.replace(/"/g, '\"');
+          const exact = document.querySelector(`#reportCardsContainer .sheet-outer-frame[data-rc-student-id="${safeSid}"]`);
+          if (exact) return exact;
+        }
+        return document.querySelector('#reportCardsContainer .sheet-outer-frame');
+      }
+
       document.getElementById('btnReportPhoto').addEventListener('click', () => {
-        const cards = document.querySelectorAll('#reportCardsContainer .sheet-outer-frame');
-        if (!cards.length) { showToast('No report card available.', 'error'); return; }
-        const computed = computeAllResults();
-        const st = computed.find((s) => s.id === selectedReportStudentId) || computed[0];
-        downloadElementAsPhoto(cards[0], `${getActiveReportCardFileBase(1)}.png`);
+        const target = getSelectedReportCardFrame();
+        if (!target) { showToast('No report card available.', 'error'); return; }
+        downloadElementAsPhoto(target, `${getActiveReportCardFileBase(1)}.png`);
       });
       document.getElementById('btnReportPdf').addEventListener('click', async () => {
         const computed = computeAllResults();
@@ -9772,7 +9785,7 @@
       document.getElementById('btnShareNativePhoto').addEventListener('click', async () => {
         const mode = currentShareContext.mode;
         const target = mode === 'reportcard'
-          ? document.querySelector('#reportCardsContainer .sheet-outer-frame')
+          ? getSelectedReportCardFrame()
           : mode === 'analytics'
             ? document.getElementById('analyticsCaptureArea')
             : (document.querySelector('#broadsheetPreview .sheet-outer-frame') || document.getElementById('broadsheetPreview'));
@@ -13898,20 +13911,25 @@
         y += infoH + 2.2;
 
         // 3. Main Academic Marks Table
+        const _pdfTestMax = pat.hasTests ? ((pat.t1Max || 0) + (pat.t2Max || 0) + (pat.t3Max || 0)) : 0;
+        const _pdfHyMax = (pat.hyOralMax || 0) + (pat.hyWrittenMax || 0);
+        const _pdfTotHyMax = _pdfTestMax + _pdfHyMax;
+        const _pdfYrMax = (pat.yrOralMax || 0) + (pat.yrWrittenMax || 0);
+        const _pdfGrandMax = pat.subjectMax || (_pdfTotHyMax + _pdfYrMax) || 200;
         const headRow1 = [{ content: 'SUBJECT', rowSpan: 2, styles: { valign: 'middle', fillColor: [226, 232, 240] } }];
         const headRow2 = [];
         if (pat.hasTests) {
-          headRow1.push({ content: 'TESTS (30)', colSpan: 4, styles: { halign: 'center', fillColor: [226, 232, 240] } });
-          headRow2.push(`1ST (${pat.t1Max})`, `2ND (${pat.t2Max})`, `3RD (${pat.t3Max})`, 'TOTAL (30)');
+          headRow1.push({ content: `TESTS (${_pdfTestMax})`, colSpan: 4, styles: { halign: 'center', fillColor: [226, 232, 240] } });
+          headRow2.push(`1ST (${pat.t1Max})`, `2ND (${pat.t2Max})`, `3RD (${pat.t3Max})`, `TOTAL (${_pdfTestMax})`);
         }
-        headRow1.push({ content: `HALF YEARLY (${pat.hyOralMax + pat.hyWrittenMax})`, colSpan: pat.hyOralMax > 0 ? 3 : 1, styles: { halign: 'center', fillColor: [226, 232, 240] } });
-        if (pat.hyOralMax > 0) headRow2.push(`ORAL (${pat.hyOralMax})`, `WRITTEN (${pat.hyWrittenMax})`, `TOTAL (${pat.hyOralMax + pat.hyWrittenMax})`);
+        headRow1.push({ content: `HALF YEARLY (${_pdfHyMax})`, colSpan: pat.hyOralMax > 0 ? 3 : 1, styles: { halign: 'center', fillColor: [226, 232, 240] } });
+        if (pat.hyOralMax > 0) headRow2.push(`ORAL (${pat.hyOralMax})`, `WRITTEN (${pat.hyWrittenMax})`, `TOTAL (${_pdfHyMax})`);
         else headRow2.push(`WRITTEN (${pat.hyWrittenMax})`);
-        headRow1.push({ content: 'TOTAL AT HY\n(100)', rowSpan: 2, styles: { valign: 'middle', fillColor: [224, 231, 255] } });
-        headRow1.push({ content: 'YEARLY (100)', colSpan: pat.yrOralMax > 0 ? 3 : 1, styles: { halign: 'center', fillColor: [226, 232, 240] } });
-        if (pat.yrOralMax > 0) headRow2.push(`ORAL (${pat.yrOralMax})`, `WRITTEN (${pat.yrWrittenMax})`, 'TOTAL (100)');
+        headRow1.push({ content: `TOTAL AT HY\n(${_pdfTotHyMax})`, rowSpan: 2, styles: { valign: 'middle', fillColor: [224, 231, 255] } });
+        headRow1.push({ content: `YEARLY (${_pdfYrMax})`, colSpan: pat.yrOralMax > 0 ? 3 : 1, styles: { halign: 'center', fillColor: [226, 232, 240] } });
+        if (pat.yrOralMax > 0) headRow2.push(`ORAL (${pat.yrOralMax})`, `WRITTEN (${pat.yrWrittenMax})`, `TOTAL (${_pdfYrMax})`);
         else headRow2.push(`WRITTEN (${pat.yrWrittenMax})`);
-        headRow1.push({ content: 'GRAND TOTAL\n(200)', rowSpan: 2, styles: { valign: 'middle', fillColor: [203, 213, 225] } });
+        headRow1.push({ content: `GRAND TOTAL\n(${_pdfGrandMax})`, rowSpan: 2, styles: { valign: 'middle', fillColor: [203, 213, 225] } });
         headRow1.push({ content: 'GRADE\n(A-F)', rowSpan: 2, styles: { valign: 'middle', fillColor: [226, 232, 240] } });
 
         const marksBody = state.subjects.map((sub) => {
@@ -13979,7 +13997,7 @@
             { content: `${st.pct.toFixed(2)}%`, styles: { fontStyle: 'bold', textColor: [55, 48, 163] } },
             { content: sanitizePdfLatin(st.rank ?? '-'), styles: { fontStyle: 'bold' } },
             { content: sanitizePdfLatin(st.division || '-'), styles: { fontStyle: 'bold' } },
-            { content: sanitizePdfLatin(st.grade || '-'), styles: { fontStyle: 'bold', textColor: [4, 120, 87] } },
+            { content: sanitizePdfLatin(st.grade || '-'), styles: { fontStyle: 'bold', textColor: st.status === 'Pass' ? [4, 120, 87] : [190, 18, 60] } },
             { content: sanitizePdfLatin(st.attendance || '-'), styles: { fontStyle: 'bold' } }
           ]],
           theme: 'grid',
@@ -20261,7 +20279,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v116').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v117').trim();
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -23228,7 +23246,7 @@
             `).join('')}
           </div>
         `;
-        openRsSmartModal('✨ Smart Tools Hub (v116)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
+        openRsSmartModal('✨ Smart Tools Hub (v117)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
         const body = document.getElementById('rsSmartModalBody');
         if (body) {
           body.querySelectorAll('[data-rs-hub]').forEach((btn) => {
@@ -24157,7 +24175,7 @@
 
       // 10. Command Palette Commands (for Ctrl+K `>` mode)
       const RS_CMD_PALETTE = [
-        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v116 tools in one place', run: () => openRsSmartToolsHub() },
+        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v117 tools in one place', run: () => openRsSmartToolsHub() },
         { key: 'preflight', label: '>preflight — ID Card Print Preflight & Unprinted PDF', desc: 'Check missing photos/details & print unprinted cards', run: () => openIdCardPreflightModal() },
         { key: 'doctor', label: '>doctor — Smart Data Doctor', desc: 'Scan fake phones, bad DOBs & duplicates', run: () => openSmartDataDoctorModal('active') },
         { key: 'photo scan', label: '>photo scan — Photo Quality Scan', desc: 'Detect missing, dark, blurry or low-res photos', run: () => openPhotoQualityScanModal() },
