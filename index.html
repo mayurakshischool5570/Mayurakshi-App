@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.15-v112" />
+  <meta name="app-version" content="2026.12.15-v113" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=105" />
@@ -540,7 +540,7 @@
 
       <!-- Action Buttons (Clean 2-row spacious wrap on mobile, single row on desktop — zero clipping/squishing) -->
       <div class="w-full sm:w-auto flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-end gap-1.5 sm:gap-1.5 sm:shrink-0 pt-0.5 sm:pt-0">
-        <button aria-label="Smart Tools Hub (v112)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
+        <button aria-label="Smart Tools Hub (v113)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
         <button aria-label="Smart Search across ALL classes & quick actions (Ctrl+K)" id="btnGlobalCmdSearch" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center justify-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
           <i data-lucide="search" class="w-4 h-4"></i>
           <span class="hidden xl:inline text-[11px] text-slate-400">Ctrl+K</span>
@@ -562,7 +562,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v112</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v113</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -10222,18 +10222,32 @@
 
       // ==================== LAZY-LOAD HEAVY SCRIPTS (PDF.js & Tesseract.js) ====================
       const _lazyScriptPromises = {};
-      function loadExternalScriptOnce(url) {
+      const EXTERNAL_SCRIPT_SRI = Object.freeze({
+        'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js': 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F',
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js': 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e',
+        'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js': 'sha384-OUW9euuUyxyHcAhTqbhI+Iyb8LMssXt/cpz0yXhs9UWG2/R/uaWdakx/4cfww7Vb',
+        'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js': 'sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz',
+        'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js': 'sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H',
+        'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js': 'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk',
+        'https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.3/dist/jspdf.plugin.autotable.min.js': 'sha384-Zj5NAMJ45tB1L13yWiQlFjFjlyyeUBZTWQKktGXeW303njR3jSLmfN16iUgF8I8n',
+      });
+      function loadExternalScriptOnce(url, integrity) {
         if (_lazyScriptPromises[url]) return _lazyScriptPromises[url];
-        const inject = (useCors) => new Promise((resolve, reject) => {
+        const sri = integrity || EXTERNAL_SCRIPT_SRI[url] || '';
+        const inject = (useCors, useSri) => new Promise((resolve, reject) => {
           const s = document.createElement('script');
           s.src = url;
-          if (useCors) s.crossOrigin = 'anonymous';
+          if (useCors || useSri) s.crossOrigin = 'anonymous';
+          if (useSri && sri) s.integrity = sri;
           s.async = true;
           s.onload = () => resolve();
           s.onerror = () => { s.remove(); reject(new Error('Failed to load ' + url)); };
           document.head.appendChild(s);
         });
-        _lazyScriptPromises[url] = inject(true).catch(() => inject(false)).catch((err) => {
+        const attempt = sri
+          ? inject(true, true)
+          : inject(true, false).catch(() => inject(false, false));
+        _lazyScriptPromises[url] = attempt.catch((err) => {
           delete _lazyScriptPromises[url];
           throw err;
         });
@@ -20131,7 +20145,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v112').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v113').trim();
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -23081,7 +23095,7 @@
             `).join('')}
           </div>
         `;
-        openRsSmartModal('✨ Smart Tools Hub (v112)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
+        openRsSmartModal('✨ Smart Tools Hub (v113)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
         const body = document.getElementById('rsSmartModalBody');
         if (body) {
           body.querySelectorAll('[data-rs-hub]').forEach((btn) => {
@@ -24010,7 +24024,7 @@
 
       // 10. Command Palette Commands (for Ctrl+K `>` mode)
       const RS_CMD_PALETTE = [
-        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v112 tools in one place', run: () => openRsSmartToolsHub() },
+        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v113 tools in one place', run: () => openRsSmartToolsHub() },
         { key: 'preflight', label: '>preflight — ID Card Print Preflight & Unprinted PDF', desc: 'Check missing photos/details & print unprinted cards', run: () => openIdCardPreflightModal() },
         { key: 'doctor', label: '>doctor — Smart Data Doctor', desc: 'Scan fake phones, bad DOBs & duplicates', run: () => openSmartDataDoctorModal('active') },
         { key: 'photo scan', label: '>photo scan — Photo Quality Scan', desc: 'Detect missing, dark, blurry or low-res photos', run: () => openPhotoQualityScanModal() },
@@ -24108,7 +24122,7 @@
 
       // Refresh storage metrics on boot & when opening Settings
       setTimeout(rsRefreshStorageMetricsUI, 1500);
-      document.getElementById('btnOpenSettings')?.addEventListener('click', () => setTimeout(rsRefreshStorageMetricsUI, 60));
+      document.getElementById('btnSettings')?.addEventListener('click', () => setTimeout(rsRefreshStorageMetricsUI, 60));
 
       // Expose testable API for automated verification
       window.__RS_SMART__ = {
