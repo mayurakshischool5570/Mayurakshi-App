@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.15-v113" />
+  <meta name="app-version" content="2026.12.15-v114" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=105" />
@@ -540,7 +540,7 @@
 
       <!-- Action Buttons (Clean 2-row spacious wrap on mobile, single row on desktop — zero clipping/squishing) -->
       <div class="w-full sm:w-auto flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-end gap-1.5 sm:gap-1.5 sm:shrink-0 pt-0.5 sm:pt-0">
-        <button aria-label="Smart Tools Hub (v113)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
+        <button aria-label="Smart Tools Hub (v114)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
         <button aria-label="Smart Search across ALL classes & quick actions (Ctrl+K)" id="btnGlobalCmdSearch" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center justify-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
           <i data-lucide="search" class="w-4 h-4"></i>
           <span class="hidden xl:inline text-[11px] text-slate-400">Ctrl+K</span>
@@ -562,7 +562,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v113</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v114</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -8306,7 +8306,12 @@
             }),
             colL: (ci) => XLSX.utils.encode_col(ci)
           });
-          const safeTabName = clsKey.replace(/[\\/?*[\]:]/g, '_').slice(0, 31);
+          const baseTab = (clsKey.replace(/[\\/?*[\]:]/g, '_').trim() || 'Class').slice(0, 28);
+          let safeTabName = baseTab;
+          let tabSeq = 2;
+          while (safeTabName === 'School Summary & Toppers' || classSheets.some((x) => x.name.toLowerCase() === safeTabName.toLowerCase())) {
+            safeTabName = `${baseTab.slice(0, 27)}_${tabSeq++}`;
+          }
           classSheets.push({ name: safeTabName, ws });
         });
 
@@ -8363,7 +8368,7 @@
           ]);
         });
         const ws1 = XLSX.utils.aoa_to_sheet(sanitizeAoaForExcel(s1));
-        ws1['!cols'] = [{ wch: 10 }, { wch: 15 }, { wch: 11 }, { wch: 10 }, { wch: 24 }, { wch: 22 }, { wch: 22 }, { wch: 14 }, { wch: 14 }];
+        ws1['!cols'] = [{ wch: 10 }, { wch: 15 }, { wch: 11 }, { wch: 10 }, { wch: 24 }, { wch: 22 }, { wch: 22 }, { wch: 14 }, { wch: 14 }, { wch: 12 }];
         polishExcelSheet(ws1, { orientation: 'landscape' });
         XLSX.utils.book_append_sheet(wb, ws1, 'Students Details');
 
@@ -8463,13 +8468,15 @@
             });
             // Overall Result Summary (Total, Max, %, Grade, Division, Result, Rank, Attendance) on Marking Sheet!
             const grandRefs = state.subjects.map((sb) => `${colL(subMap[sb.id].grand)}${r}`).join('+');
+            const failCntExprS2 = state.subjects.map((sb) => `IF(${colL(subMap[sb.id].grade)}${r}="F",1,0)`).join('+') || '0';
             const pCell = `${colL(_pctC)}${r}`;
+            const resCellS2 = `${colL(_endBase + 5)}${r}`;
             row.push({ f: grandRefs || '0' });
             row.push(grandMax);
-            row.push({ f: `ROUND(${colL(_totC)}${r}/${colL(_maxC)}${r}*100,2)` });
+            row.push({ f: `IFERROR(ROUND(${colL(_totC)}${r}/${colL(_maxC)}${r}*100,2),0)` });
             row.push({ f: `IF(${pCell}>=${_gsS2.a / 2},"A",IF(${pCell}>=${_gsS2.b / 2},"B",IF(${pCell}>=${_gsS2.c / 2},"C",IF(${pCell}>=${_gsS2.d / 2},"D","F"))))` });
-            row.push({ f: `IF(${pCell}>=60,"FIRST",IF(${pCell}>=50,"SECOND",IF(${pCell}>=${_passPctS2},"THIRD","FAIL")))` });
-            row.push({ f: `IF(${pCell}>=${_passPctS2},"PASS","FAIL")` });
+            row.push({ f: `IF(${resCellS2}="FAIL","FAIL",IF(${resCellS2}="SUPP.","SUPP.",IF(${pCell}>=60,"FIRST",IF(${pCell}>=50,"SECOND","THIRD"))))` });
+            row.push({ f: `IF(OR((${failCntExprS2})>2,${pCell}<${_passPctS2}),"FAIL",IF((${failCntExprS2})>0,"SUPP.","PASS"))` });
             row.push({ f: `RANK(${colL(_totC)}${r},$${colL(_totC)}$${mkStart}:$${colL(_totC)}$${mkEnd})` });
             row.push({ f: `'Students Details'!I${sdR}` });
             return row;
@@ -8487,13 +8494,16 @@
         // ==================== SHEET 3: MASTER SHEET (FULL UNIT + HY + YEARLY + CO-SCHOLASTIC + SUMMARY) ====================
         const msHeader = ['SR NO.', 'NIC CODE', 'ROLL NO.', 'STUDENT NAME', "FATHER'S NAME", "MOTHER'S NAME", 'DOB'];
         const msGrandCols = [];
+        const msGradeCols = [];
+        const _hyMaxLbl = pat.hyTotalMax || ((pat.hyOralMax || 0) + (pat.hyWrittenMax || 0)) || 100;
+        const _yrMaxLbl = pat.yrTotalMax || ((pat.yrOralMax || 0) + (pat.yrWrittenMax || 0)) || 100;
         let msCol = 7;
         state.subjects.forEach((sub) => {
           if (pat.hasTests) { msHeader.push(`${sub.name} Tests (${pat.t1Max + pat.t2Max + pat.t3Max})`); msCol++; }
-          msHeader.push(`${sub.name} HY (${pat.hyTotalMax || 100})`); msCol++;
-          msHeader.push(`${sub.name} Yearly (${pat.yrTotalMax || 100})`); msCol++;
+          msHeader.push(`${sub.name} HY (${_hyMaxLbl})`); msCol++;
+          msHeader.push(`${sub.name} Yearly (${_yrMaxLbl})`); msCol++;
           msHeader.push(`${sub.name} Total (${pat.subjectMax || 200})`); msGrandCols.push(msCol); msCol++;
-          msHeader.push(`${sub.name} Grade`); msCol++;
+          msHeader.push(`${sub.name} Grade`); msGradeCols.push(msCol); msCol++;
         });
         coList.forEach((item) => {
           msHeader.push(`${item} Total`); msCol++;
@@ -8531,8 +8541,9 @@
           const mkR = mkStartRow + idx;
           state.subjects.forEach((sub) => {
             const info = subColMap[sub.id];
+            const hyColIdx = pat.hyOralMax > 0 ? info.hyTot : info.hyW;
             if (pat.hasTests) row.push({ f: `'Marking Sheet'!${colL(info.tTot)}${mkR}` });
-            row.push({ f: `'Marking Sheet'!${colL(info.totAtHy)}${mkR}` });
+            row.push({ f: `'Marking Sheet'!${colL(hyColIdx)}${mkR}` });
             row.push({ f: `'Marking Sheet'!${colL(info.yrTot)}${mkR}` });
             row.push({ f: `'Marking Sheet'!${colL(info.grand)}${mkR}` });
             row.push({ f: `'Marking Sheet'!${colL(info.grade)}${mkR}` });
@@ -8543,13 +8554,15 @@
             row.push({ f: `'Marking Sheet'!${colL(ci.grade)}${mkR}` });
           });
           const sumExpr = msGrandCols.map((c) => `${colL(c)}${r}`).join('+');
+          const failCntExprS3 = msGradeCols.map((c) => `IF(${colL(c)}${r}="F",1,0)`).join('+') || '0';
           row.push({ f: sumExpr || '0' });
           row.push(grandMax);
-          row.push({ f: `ROUND(${colL(totObtCol)}${r}/${colL(maxCol)}${r}*100,2)` });
+          row.push({ f: `IFERROR(ROUND(${colL(totObtCol)}${r}/${colL(maxCol)}${r}*100,2),0)` });
           const pRef = `${colL(pctCol)}${r}`;
+          const resRef = `${colL(resCol)}${r}`;
           row.push({ f: `IF(${pRef}>=${_gsPct.a / 2},"A",IF(${pRef}>=${_gsPct.b / 2},"B",IF(${pRef}>=${_gsPct.c / 2},"C",IF(${pRef}>=${_gsPct.d / 2},"D","F"))))` });
-          row.push({ f: `IF(${pRef}>=60,"FIRST",IF(${pRef}>=50,"SECOND",IF(${pRef}>=${_gsPassPct},"THIRD","FAIL")))` });
-          row.push({ f: `IF(${pRef}>=${_gsPassPct},"PASS","FAIL")` });
+          row.push({ f: `IF(${resRef}="FAIL","FAIL",IF(${resRef}="SUPP.","SUPP.",IF(${pRef}>=60,"FIRST",IF(${pRef}>=50,"SECOND","THIRD"))))` });
+          row.push({ f: `IF(OR((${failCntExprS3})>2,${pRef}<${_gsPassPct}),"FAIL",IF((${failCntExprS3})>0,"SUPP.","PASS"))` });
           row.push({ f: `RANK(${colL(totObtCol)}${r},$${colL(totObtCol)}$${dataStartRow}:$${colL(totObtCol)}$${dataEndRow})` });
           row.push({ f: `'Students Details'!I${r}` });
           s3.push(row);
@@ -9031,15 +9044,16 @@
         s6.push([]);
         s6.push([`SUBJECT-WISE PERFORMANCE SUMMARY (OUT OF ${getPattern().subjectMax || 200})`]);
         s6.push(['Subject', 'Max Marks', 'Highest', 'Lowest', 'Average', 'Average %', 'Passed', 'Failed', 'Pass Rate %']);
+        const _subMaxS6 = getPattern().subjectMax || 200;
         subStatsForSum.forEach((ss) => {
           s6.push([
-            ss.name, 200,
+            ss.name, _subMaxS6,
             ss.highest === '—' ? '' : ss.highest,
             ss.lowest === '—' ? '' : ss.lowest,
             Number(ss.avg), ss.avgPct, ss.passed, ss.failed, ss.passRate
           ]);
         });
-        const ws6 = XLSX.utils.aoa_to_sheet(s6);
+        const ws6 = XLSX.utils.aoa_to_sheet(sanitizeAoaForExcel(s6));
         ws6['!cols'] = [{ wch: 22 }, { wch: 12 }, { wch: 12 }, { wch: 24 }, { wch: 22 }, { wch: 14 }, { wch: 14 }, { wch: 10 }, { wch: 14 }];
         ws6['!pageSetup'] = { orientation: 'landscape', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
         polishExcelSheet(ws6, { orientation: 'landscape', autoFilter: false });
@@ -12971,7 +12985,7 @@
                 const v1 = String(r1[c] || '').replace(/\s+/g, ' ').trim().toUpperCase();
                 const v2 = String(r2[c] || '').replace(/\s+/g, ' ').trim().toUpperCase();
                 const v3 = String(r3[c] || '').replace(/\s+/g, ' ').trim().toUpperCase();
-                if (v1) curL1 = v1;
+                if (v1) { curL1 = v1; if (!v2) curL2 = ''; }
                 if (v2) curL2 = v2;
                 let tag = `${curL1} ${curL2} ${v3}`.trim();
                 if (curL2 === 'TEST') {
@@ -12992,7 +13006,11 @@
             } else {
               hdr = (aoa[3] || []).map((c) => String(c || '').trim().toUpperCase());
             }
-            const findH = (substr) => hdr.findIndex((h) => h.includes(substr.toUpperCase()));
+            const findH = (substr) => {
+              const target = substr.toUpperCase();
+              const exact = hdr.findIndex((h) => h === target);
+              return exact >= 0 ? exact : hdr.findIndex((h) => h.includes(target));
+            };
 
             for (let r = mkLoopStart; r < aoa.length; r++) {
               const row = aoa[r];
@@ -20145,7 +20163,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v113').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v114').trim();
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -23095,7 +23113,7 @@
             `).join('')}
           </div>
         `;
-        openRsSmartModal('✨ Smart Tools Hub (v113)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
+        openRsSmartModal('✨ Smart Tools Hub (v114)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
         const body = document.getElementById('rsSmartModalBody');
         if (body) {
           body.querySelectorAll('[data-rs-hub]').forEach((btn) => {
@@ -24024,7 +24042,7 @@
 
       // 10. Command Palette Commands (for Ctrl+K `>` mode)
       const RS_CMD_PALETTE = [
-        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v113 tools in one place', run: () => openRsSmartToolsHub() },
+        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v114 tools in one place', run: () => openRsSmartToolsHub() },
         { key: 'preflight', label: '>preflight — ID Card Print Preflight & Unprinted PDF', desc: 'Check missing photos/details & print unprinted cards', run: () => openIdCardPreflightModal() },
         { key: 'doctor', label: '>doctor — Smart Data Doctor', desc: 'Scan fake phones, bad DOBs & duplicates', run: () => openSmartDataDoctorModal('active') },
         { key: 'photo scan', label: '>photo scan — Photo Quality Scan', desc: 'Detect missing, dark, blurry or low-res photos', run: () => openPhotoQualityScanModal() },
