@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.15-v119" />
+  <meta name="app-version" content="2026.12.15-v120" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=105" />
@@ -1609,6 +1609,40 @@
               <strong>High-Capacity Storage (IndexedDB):</strong> <span id="storageUsageText">Active (Device IndexedDB storage)</span>
             </div>
             <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shrink-0">IndexedDB</span>
+          </div>
+
+          <!-- Firebase Cloud Storage (1 GB) & Monthly Bandwidth (10 GB) Meter (v120) -->
+          <div id="rsFbQuotaCard" class="mt-2 p-3 rounded-xl bg-gradient-to-br from-sky-50/80 to-indigo-50/60 border border-sky-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                <span>☁️ Firebase Free Quota Meter</span>
+                <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">1 GB Storage • 10 GB/mo</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="btnRsCheckFbStorage" type="button" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold shadow-sm transition">🔍 Check Live Cloud Size</button>
+                <a id="rsFbConsoleUsageLink" href="https://console.firebase.google.com/project/mayurakshi---school/database/mayurakshi---school-default-rtdb/usage" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg border border-sky-300 bg-white hover:bg-sky-50 text-sky-800 text-[11px] font-bold transition">Firebase Usage ↗</a>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-slate-700">Cloud Storage (Limit: 1 GB)</span>
+                <span id="rsFbStorageText" class="font-bold text-slate-700">Tap "Check Live Cloud Size"</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                <div id="rsFbStorageBar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <div id="rsFbStorageBreakdown" class="text-[10px] text-slate-500">On-demand check — opens Settings without wasting monthly bandwidth.</div>
+            </div>
+            <div class="space-y-1 pt-1 border-t border-sky-200/70">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-slate-700">Monthly Download — This Device (<span id="rsFbBwMonth">-</span>)</span>
+                <span id="rsFbBwText" class="font-bold text-slate-700">0.00 MB / 10,240 MB (0%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                <div id="rsFbBwBar" class="h-full rounded-full bg-sky-500 transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <div id="rsFbBwSub" class="text-[10px] text-slate-500">Auto-tracked locally on every sync • Resets 1st of every month.</div>
+            </div>
           </div>
           <div class="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <div id="rsPhotoStorageInfo" class="text-[11px] font-semibold text-slate-700">Photos &amp; Quota: Checking...</div>
@@ -16449,6 +16483,9 @@
           if (fresh) res = await fetch(fbAuthedUrl(url, fresh), options);
         }
         calibrateServerClockFromResponse(res);
+        if (typeof window.__rsTrackFbTraffic === 'function') {
+          try { window.__rsTrackFbTraffic(res, options); } catch (e) {}
+        }
         return res;
       }
 
@@ -20288,7 +20325,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v119').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v120').trim();
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -24284,6 +24321,160 @@
       // Refresh storage metrics on boot & when opening Settings
       setTimeout(rsRefreshStorageMetricsUI, 1500);
       document.getElementById('btnSettings')?.addEventListener('click', () => setTimeout(rsRefreshStorageMetricsUI, 60));
+
+      // ==================== FIREBASE CLOUD STORAGE (1 GB) & BANDWIDTH (10 GB/MO) METER (v120) ====================
+      const RS_FB_BW_KEY = 'mayurakshi_rs_fb_bw_v1';
+      const RS_FB_STOR_KEY = 'mayurakshi_rs_fb_storage_v1';
+
+      function rsGetCurrentYm() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      }
+
+      function rsLoadFbBw() {
+        const ym = rsGetCurrentYm();
+        try {
+          const raw = JSON.parse(localStorage.getItem(RS_FB_BW_KEY) || 'null');
+          if (raw && raw.ym === ym) return raw;
+        } catch (e) {}
+        return { ym, rxBytes: 0, txBytes: 0, reqCount: 0, lastAt: 0 };
+      }
+
+      function rsSaveFbBw(obj) {
+        try { localStorage.setItem(RS_FB_BW_KEY, JSON.stringify(obj)); } catch (e) {}
+      }
+
+      function rsAddFbBytes(rxDelta, txDelta) {
+        const cur = rsLoadFbBw();
+        if (rxDelta > 0) cur.rxBytes += rxDelta;
+        if (txDelta > 0) cur.txBytes += txDelta;
+        cur.reqCount += 1;
+        cur.lastAt = Date.now();
+        rsSaveFbBw(cur);
+        const modal = document.getElementById('settingsModal');
+        if (modal && !modal.classList.contains('hidden')) rsRenderFbQuotaMeter();
+      }
+
+      window.__rsTrackFbTraffic = function(res, opts) {
+        try {
+          let tx = 0;
+          if (opts && typeof opts.body === 'string') tx = new Blob([opts.body]).size;
+          const cl = res && res.headers ? Number(res.headers.get('content-length') || 0) : 0;
+          if (cl > 0) {
+            rsAddFbBytes(cl, tx);
+            return;
+          }
+          if (res && res.ok && typeof res.clone === 'function') {
+            res.clone().arrayBuffer().then((buf) => {
+              rsAddFbBytes(buf ? buf.byteLength : 0, tx);
+            }).catch(() => {
+              if (tx > 0) rsAddFbBytes(0, tx);
+            });
+          } else if (tx > 0) {
+            rsAddFbBytes(0, tx);
+          }
+        } catch (e) {}
+      };
+
+      function rsFormatMb(bytes) {
+        const mb = (Number(bytes) || 0) / (1024 * 1024);
+        return mb < 0.01 && bytes > 0 ? '<0.01 MB' : mb.toFixed(2) + ' MB';
+      }
+
+      function rsGetFbConsoleUsageUrl(fbUrl) {
+        try {
+          const m = String(fbUrl || '').match(/^https?:\/\/([^.]+?)\.([^/]+)/i);
+          if (m && m[1]) {
+            const dbName = m[1];
+            const proj = dbName.replace(/-default-rtdb$/i, '');
+            return `https://console.firebase.google.com/project/${encodeURIComponent(proj)}/database/${encodeURIComponent(dbName)}/usage`;
+          }
+        } catch (e) {}
+        return 'https://console.firebase.google.com/project/mayurakshi---school/database/mayurakshi---school-default-rtdb/usage';
+      }
+
+      function rsRenderFbQuotaMeter() {
+        const cfg = typeof getCloudConfig === 'function' ? getCloudConfig() : { url: '' };
+        const linkEl = document.getElementById('rsFbConsoleUsageLink');
+        if (linkEl && cfg.url) linkEl.href = rsGetFbConsoleUsageUrl(cfg.url);
+
+        // 1. Storage (cached)
+        const sTxt = document.getElementById('rsFbStorageText');
+        const sBar = document.getElementById('rsFbStorageBar');
+        const sBrk = document.getElementById('rsFbStorageBreakdown');
+        let cached = null;
+        try { cached = JSON.parse(localStorage.getItem(RS_FB_STOR_KEY) || 'null'); } catch (e) {}
+        if (cached && typeof cached.totalBytes === 'number') {
+          const mb = cached.totalBytes / (1024 * 1024);
+          const pct = Math.min(100, (mb / 1024) * 100);
+          const colorCls = pct >= 85 ? 'bg-rose-500' : (pct >= 75 ? 'bg-amber-500' : 'bg-emerald-500');
+          if (sTxt) sTxt.textContent = `${mb.toFixed(2)} MB / 1024 MB (${pct.toFixed(1)}%)`;
+          if (sBar) {
+            sBar.style.width = Math.max(pct > 0 ? 1.5 : 0, pct).toFixed(1) + '%';
+            sBar.className = `h-full rounded-full ${colorCls} transition-all duration-300`;
+          }
+          const when = cached.checkedAt ? new Date(cached.checkedAt).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+          const warn = pct >= 85 ? ' • ⚠️ High usage! Consider pruning old snapshots/photos.' : (pct >= 75 ? ' • ⚠️ Approaching 1 GB limit.' : '');
+          if (sBrk) sBrk.textContent = `Data: ${rsFormatMb(cached.dataBytes)} • Photos: ${rsFormatMb(cached.photosBytes)} • Snapshots: ${rsFormatMb(cached.snapBytes)} • Checked: ${when}${warn}`;
+        }
+
+        // 2. Monthly Bandwidth (passive)
+        const bw = rsLoadFbBw();
+        const mEl = document.getElementById('rsFbBwMonth');
+        const bTxt = document.getElementById('rsFbBwText');
+        const bBar = document.getElementById('rsFbBwBar');
+        const bSub = document.getElementById('rsFbBwSub');
+        const rxMb = bw.rxBytes / (1024 * 1024);
+        const txMb = bw.txBytes / (1024 * 1024);
+        const bwPct = Math.min(100, (rxMb / 10240) * 100);
+        const bwColor = bwPct >= 85 ? 'bg-rose-500' : (bwPct >= 75 ? 'bg-amber-500' : 'bg-sky-500');
+        if (mEl) mEl.textContent = bw.ym;
+        if (bTxt) bTxt.textContent = `${rxMb.toFixed(2)} MB / 10,240 MB (${bwPct.toFixed(2)}%)`;
+        if (bBar) {
+          bBar.style.width = Math.max(bwPct > 0 ? 1.5 : 0, bwPct).toFixed(1) + '%';
+          bBar.className = `h-full rounded-full ${bwColor} transition-all duration-300`;
+        }
+        if (bSub) bSub.textContent = `Uploaded: ${txMb.toFixed(2)} MB • Cloud Requests: ${bw.reqCount} this month • For total across all devices, tap Firebase Usage ↗`;
+      }
+
+      async function rsCheckLiveFirebaseStorage() {
+        const btn = document.getElementById('btnRsCheckFbStorage');
+        const sTxt = document.getElementById('rsFbStorageText');
+        const sBrk = document.getElementById('rsFbStorageBreakdown');
+        const cfg = typeof getCloudConfig === 'function' ? getCloudConfig() : null;
+        if (!cfg || !cfg.url || !cfg.key) {
+          showToast('Pehle Cloud Sync URL aur Sync Key connect karein.', 'error');
+          return;
+        }
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ Checking...'; }
+        if (sTxt) sTxt.textContent = 'Measuring live Cloud DB...';
+        try {
+          const res = await fbFetch(`${cfg.url}/mayurakshi_sync/${cfg.key}.json`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status} — Please Sign In to Cloud first`);
+          const rawText = await res.text();
+          const totalBytes = new Blob([rawText]).size;
+          let photosBytes = 0, snapBytes = 0, dataBytes = totalBytes;
+          try {
+            const parsed = JSON.parse(rawText || 'null') || {};
+            if (parsed.photos) photosBytes = new Blob([JSON.stringify(parsed.photos)]).size;
+            if (parsed.snapshots) snapBytes = new Blob([JSON.stringify(parsed.snapshots)]).size;
+            dataBytes = Math.max(0, totalBytes - photosBytes - snapBytes);
+          } catch (e) {}
+          const rec = { totalBytes, dataBytes, photosBytes, snapBytes, checkedAt: Date.now() };
+          try { localStorage.setItem(RS_FB_STOR_KEY, JSON.stringify(rec)); } catch (e) {}
+          rsRenderFbQuotaMeter();
+          showToast(`Cloud Storage: ${(totalBytes / (1024 * 1024)).toFixed(2)} MB / 1024 MB`);
+        } catch (err) {
+          if (sTxt) sTxt.textContent = 'Check failed';
+          if (sBrk) sBrk.textContent = String(err && err.message || err || 'Network / Auth error');
+          showToast('Cloud size check failed: ' + (err && err.message || 'Check Cloud Login'), 'error');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '🔍 Check Live Cloud Size'; }
+        }
+      }
+
+      document.getElementById('btnRsCheckFbStorage')?.addEventListener('click', rsCheckLiveFirebaseStorage);
+      document.getElementById('btnSettings')?.addEventListener('click', () => setTimeout(rsRenderFbQuotaMeter, 80));
 
       // Expose testable API for automated verification
       window.__RS_SMART__ = {
