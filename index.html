@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.15-v115" />
+  <meta name="app-version" content="2026.12.15-v116" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=105" />
@@ -540,7 +540,7 @@
 
       <!-- Action Buttons (Clean 2-row spacious wrap on mobile, single row on desktop — zero clipping/squishing) -->
       <div class="w-full sm:w-auto flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-end gap-1.5 sm:gap-1.5 sm:shrink-0 pt-0.5 sm:pt-0">
-        <button aria-label="Smart Tools Hub (v115)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
+        <button aria-label="Smart Tools Hub (v116)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
         <button aria-label="Smart Search across ALL classes & quick actions (Ctrl+K)" id="btnGlobalCmdSearch" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center justify-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
           <i data-lucide="search" class="w-4 h-4"></i>
           <span class="hidden xl:inline text-[11px] text-slate-400">Ctrl+K</span>
@@ -562,7 +562,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v115</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v116</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -5593,7 +5593,7 @@
             </tr>
           `;
           if (rows.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-400">No students found.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="9" class="py-10 text-center text-slate-400">No students found.</td></tr>';
           } else {
             tbody.innerHTML = rows.map((st) => `
               <tr class="hover:bg-slate-50/80 transition-colors">
@@ -6895,14 +6895,23 @@
           const item = el.dataset.coItem;
           const idx = Number(el.dataset.coIdx);
           const arr = ensureCoMarks(st, item);
-          let num = Number(el.value.trim());
-          if (isNaN(num) || num < 0) num = 0;
-          if (num > 20) {
-            showToast(`Invalid marks (${num}) — max 20 marks allowed per evaluation!`, 'error');
-            el.value = arr[idx] ?? '';
-            return;
+          const rawCo = el.value.trim();
+          if (rawCo === '') {
+            arr[idx] = '';
+          } else {
+            const num = Number(rawCo.replace(',', '.'));
+            if (isNaN(num) || num < 0) {
+              showToast('Enter a valid number (0–20) or leave blank.', 'error');
+              el.value = arr[idx] ?? '';
+              return;
+            }
+            if (num > 20) {
+              showToast(`Invalid marks (${num}) — max 20 marks allowed per evaluation!`, 'error');
+              el.value = arr[idx] ?? '';
+              return;
+            }
+            arr[idx] = String(r3(num));
           }
-          arr[idx] = String(num);
           if (typeof touchStudentCoMark === 'function') touchStudentCoMark(st, item, idx);
           else st.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
           saveState();
@@ -6917,10 +6926,11 @@
           const max = Number(el.dataset.termMax) || 100;
           const m = ensureSubjectMarks(st, subId);
           let val = el.value.trim();
-          if (val.toUpperCase() === 'AB' || val.toUpperCase() === 'A') {
+          const upVal = val.toUpperCase();
+          if (upVal === 'AB' || upVal === 'ABS' || upVal === 'ABSENT' || upVal === 'A') {
             val = 'AB';
           } else if (val !== '') {
-            let num = Number(val.replace(',', '.'));
+            const num = Number(val.replace(',', '.'));
             if (isNaN(num) || num < 0) {
               showToast('Enter a valid number or AB.', 'error');
               el.value = m[key] ?? '';
@@ -6931,7 +6941,7 @@
               el.value = m[key] ?? '';
               return;
             }
-            val = String(num);
+            val = String(r3(num));
           }
           m[key] = val;
           const _nowMk = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
@@ -6968,22 +6978,32 @@
         }
 
         // 2. Student details / inline field inputs
-        if (target.dataset.field && siblingRow) {
+        if (target.dataset.field) {
           e.preventDefault();
           const f = target.dataset.field;
-          const dest = siblingRow.querySelector(`input[data-field="${f}"]`);
-          if (dest && !dest.disabled) { dest.focus(); dest.select(); }
+          const targetId = siblingRow ? (siblingRow.querySelector(`input[data-field="${f}"]`)?.dataset.id || '') : '';
+          target.dispatchEvent(new Event('change', { bubbles: true }));
+          if (targetId) {
+            const safeId = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(targetId) : targetId.replace(/"/g, '\"');
+            const dest = marksTbody.querySelector(`input[data-field="${f}"][data-id="${safeId}"]`);
+            if (dest && !dest.disabled) { dest.focus(); dest.select(); }
+          }
           return;
         }
 
         // 3. Co-scholastic evaluation inputs
-        if (target.dataset.coStudent && siblingRow) {
+        if (target.dataset.coStudent) {
           e.preventDefault();
           const item = target.dataset.coItem;
           const idx = target.dataset.coIdx;
           const safeItem = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(item) : item.replace(/"/g, '\"');
-          const dest = siblingRow.querySelector(`input[data-co-item="${safeItem}"][data-co-idx="${idx}"]`);
-          if (dest && !dest.disabled) { dest.focus(); dest.select(); }
+          const targetId = siblingRow ? (siblingRow.querySelector('input[data-co-student]')?.dataset.coStudent || '') : '';
+          target.dispatchEvent(new Event('change', { bubbles: true }));
+          if (targetId) {
+            const safeId = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(targetId) : targetId.replace(/"/g, '\"');
+            const dest = marksTbody.querySelector(`input[data-co-student="${safeId}"][data-co-item="${safeItem}"][data-co-idx="${idx}"]`);
+            if (dest && !dest.disabled) { dest.focus(); dest.select(); }
+          }
         }
       });
 
@@ -19519,7 +19539,9 @@
         if (startColIdx < 0) return;
 
         if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Paste Marks');
+        const _pasteNow = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         let applied = 0;
+        let skipped = 0;
         for (let r = 0; r < pastedRows.length; r++) {
           const tr = trs[startRowIdx + r];
           if (!tr) break;
@@ -19527,13 +19549,64 @@
           for (let c = 0; c < pastedRows[r].length; c++) {
             const inp = inputs[startColIdx + c];
             if (!inp) break;
-            const val = String(pastedRows[r][c] || '').trim();
-            inp.value = val;
-            inp.dispatchEvent(new Event('change', { bubbles: true }));
-            applied++;
+            const rawVal = String(pastedRows[r][c] || '').trim();
+            if (inp.dataset.termStudent) {
+              const st = state.students.find((s) => s.id === inp.dataset.termStudent);
+              if (!st) continue;
+              const subId = inp.dataset.termSub;
+              const key = inp.dataset.termKey;
+              const max = Number(inp.dataset.termMax) || 100;
+              const m = ensureSubjectMarks(st, subId);
+              let cleanVal = '';
+              const up = rawVal.toUpperCase();
+              if (rawVal === '') {
+                cleanVal = '';
+              } else if (up === 'AB' || up === 'ABS' || up === 'ABSENT' || up === 'A') {
+                cleanVal = 'AB';
+              } else {
+                const num = Number(rawVal.replace(',', '.'));
+                if (isNaN(num) || num < 0 || num > max) { skipped++; continue; }
+                cleanVal = String(r3(num));
+              }
+              m[key] = cleanVal;
+              if (!m._fts || typeof m._fts !== 'object') m._fts = {};
+              m._fts[key] = _pasteNow;
+              m._ts = _pasteNow;
+              st.updatedAt = _pasteNow;
+              applied++;
+            } else if (inp.dataset.coStudent) {
+              const st = state.students.find((x) => x.id === inp.dataset.coStudent);
+              if (!st) continue;
+              const item = inp.dataset.coItem;
+              const idx = Number(inp.dataset.coIdx);
+              const arr = ensureCoMarks(st, item);
+              if (rawVal === '') {
+                arr[idx] = '';
+              } else {
+                const num = Number(rawVal.replace(',', '.'));
+                if (isNaN(num) || num < 0 || num > 20) { skipped++; continue; }
+                arr[idx] = String(r3(num));
+              }
+              if (typeof touchStudentCoMark === 'function') touchStudentCoMark(st, item, idx);
+              else st.updatedAt = _pasteNow;
+              applied++;
+            } else if (inp.dataset.field) {
+              const st = state.students.find((s) => s.id === inp.dataset.id);
+              if (!st) continue;
+              st[inp.dataset.field] = rawVal;
+              st.updatedAt = _pasteNow;
+              applied++;
+            }
           }
         }
-        if (applied > 0) showToast(`Pasted ${applied} mark value${applied === 1 ? '' : 's'} directly from Excel!`);
+        if (applied > 0) {
+          saveState();
+          renderAll();
+          const skipNote = skipped > 0 ? ` (${skipped} invalid/over-max skipped)` : '';
+          showToast(`Pasted ${applied} value${applied === 1 ? '' : 's'} directly from Excel!${skipNote}`);
+        } else if (skipped > 0) {
+          showToast(`Paste skipped: ${skipped} invalid or over-max value(s).`, 'error');
+        }
       });
 
       // Direct Excel / Master Excel Ctrl+V Bulk Paste into Students Details (auto-creates extra rows if needed!)
@@ -20188,7 +20261,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v115').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v116').trim();
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -23155,7 +23228,7 @@
             `).join('')}
           </div>
         `;
-        openRsSmartModal('✨ Smart Tools Hub (v115)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
+        openRsSmartModal('✨ Smart Tools Hub (v116)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
         const body = document.getElementById('rsSmartModalBody');
         if (body) {
           body.querySelectorAll('[data-rs-hub]').forEach((btn) => {
@@ -24084,7 +24157,7 @@
 
       // 10. Command Palette Commands (for Ctrl+K `>` mode)
       const RS_CMD_PALETTE = [
-        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v115 tools in one place', run: () => openRsSmartToolsHub() },
+        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v116 tools in one place', run: () => openRsSmartToolsHub() },
         { key: 'preflight', label: '>preflight — ID Card Print Preflight & Unprinted PDF', desc: 'Check missing photos/details & print unprinted cards', run: () => openIdCardPreflightModal() },
         { key: 'doctor', label: '>doctor — Smart Data Doctor', desc: 'Scan fake phones, bad DOBs & duplicates', run: () => openSmartDataDoctorModal('active') },
         { key: 'photo scan', label: '>photo scan — Photo Quality Scan', desc: 'Detect missing, dark, blurry or low-res photos', run: () => openPhotoQualityScanModal() },
