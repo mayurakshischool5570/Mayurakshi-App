@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.14-v111" />
+  <meta name="app-version" content="2026.12.15-v112" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=105" />
@@ -501,6 +501,7 @@
   <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
   <input id="bulkPhotosInput" type="file" accept="image/*" multiple class="hidden" />
   <input id="jsonRestoreInput" type="file" accept=".json,application/json" class="hidden" />
+  <input id="jsonVerifyInput" type="file" accept=".json,application/json" class="hidden" />
   <input id="masterExcelSyncInput" type="file" accept=".xlsx,.xls" class="hidden" />
   <input id="sigAssetUploadInput" type="file" accept="image/*" class="hidden" />
 
@@ -539,6 +540,7 @@
 
       <!-- Action Buttons (Clean 2-row spacious wrap on mobile, single row on desktop — zero clipping/squishing) -->
       <div class="w-full sm:w-auto flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-end gap-1.5 sm:gap-1.5 sm:shrink-0 pt-0.5 sm:pt-0">
+        <button aria-label="Smart Tools Hub (v112)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
         <button aria-label="Smart Search across ALL classes & quick actions (Ctrl+K)" id="btnGlobalCmdSearch" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center justify-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
           <i data-lucide="search" class="w-4 h-4"></i>
           <span class="hidden xl:inline text-[11px] text-slate-400">Ctrl+K</span>
@@ -560,7 +562,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v111</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v112</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -1199,6 +1201,7 @@
             <button id="btnUndoTab_idcard" data-undo-tab="idcard" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="idcard">Undo (0/7)</span>
             </button>
+          <button id="btnIdCardPreflight" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="ID Card Print Preflight, Missing Info & Unprinted-Only Vector PDF">📋 Preflight &amp; Unprinted</button>
           <button id="btnIdCardImportExcel" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Excel / CSV / PDF upload karke class-wise student count aur data preview dekhein">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Import / Preview Excel
           </button>
@@ -1607,6 +1610,14 @@
             </div>
             <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold shrink-0">IndexedDB</span>
           </div>
+          <div class="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div id="rsPhotoStorageInfo" class="text-[11px] font-semibold text-slate-700">Photos &amp; Quota: Checking...</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="btnProtectOfflineData" type="button" class="px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-bold transition">🔒 Protect Offline Data</button>
+              <button id="btnRunSelfTestDiag" type="button" class="px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-[11px] font-bold transition">🧪 9-Point Self-Test</button>
+              <button id="btnOpenFullRollover" type="button" class="px-2.5 py-1.5 rounded-lg border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-800 text-[11px] font-bold transition">🎓 Full-School Rollover</button>
+            </div>
+          </div>
 
           <div class="mt-3 pt-3 border-t border-slate-100 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1617,6 +1628,9 @@
                 </button>
                 <button id="btnRestoreJsonBackup" type="button" class="px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold flex items-center gap-1.5 transition">
                   <i data-lucide="folder-up" class="w-3.5 h-3.5"></i> Restore (.json)
+                </button>
+                <button id="btnVerifyJsonBackup" type="button" class="px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1.5 transition" title="Verify SHA-256 backup checksum without restoring">
+                  🛡️ Verify Backup
                 </button>
               </div>
             </div>
@@ -3442,7 +3456,7 @@
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[78vh] flex flex-col overflow-hidden">
       <div class="px-4 py-3 border-b border-slate-200 flex items-center gap-2.5 bg-slate-50">
         <i data-lucide="search" class="w-4 h-4 text-indigo-600 shrink-0"></i>
-        <input id="globalSearchInput" type="text" placeholder="Search any student (Name, Father, SR, Roll, Mobile) across ALL classes..." autocomplete="off"
+        <input id="globalSearchInput" type="text" placeholder="Search student (Name, Father, SR, Roll, Mobile) or type &gt; for quick commands..." autocomplete="off"
           class="flex-1 bg-transparent text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none" />
         <button aria-label="Close modal" data-close-modal="modalGlobalSearch" class="px-2 py-0.5 rounded border border-slate-300 text-[11px] font-bold text-slate-500 hover:bg-slate-200">ESC</button>
       </div>
@@ -3504,6 +3518,22 @@
           <i data-lucide="printer" class="w-4 h-4"></i> Print Admit Cards (4/A4)
         </button>
       </div>
+    </div>
+  </div>
+
+
+  <!-- v112 Smart Tools Reusable Modal -->
+  <div id="modalRsSmartTool" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="rsSmartModalTitle">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h3 id="rsSmartModalTitle" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">Smart Tool</h3>
+          <p id="rsSmartModalSub" class="text-[11px] text-slate-500 truncate"></p>
+        </div>
+        <button type="button" aria-label="Close modal" data-close-modal="modalRsSmartTool" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold shrink-0">✕ Close</button>
+      </div>
+      <div id="rsSmartModalBody" class="p-4 overflow-y-auto flex-1"></div>
+      <div id="rsSmartModalFooter" class="hidden px-4 py-2.5 border-t border-slate-200 bg-slate-50 flex flex-wrap justify-end gap-2 shrink-0"></div>
     </div>
   </div>
 
@@ -9897,7 +9927,8 @@
           return;
         }
         if (fmt === 'json') {
-          const blob = new Blob([JSON.stringify(buildLeanBackupObject())], { type: 'application/json' });
+          const signed = await rsBuildSignedBackupObject();
+          const blob = new Blob([JSON.stringify(signed)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
@@ -9906,7 +9937,7 @@
           a.click();
           a.remove();
           URL.revokeObjectURL(url);
-          showToast('JSON backup saved!');
+          showToast('🛡️ Signed JSON backup saved!');
           return;
         }
 
@@ -12720,6 +12751,11 @@
             const parsed = JSON.parse(String(reader.result || ''));
             if (!parsed || !parsed.config || (!Array.isArray(parsed.students) && !parsed.classStore)) {
               showToast('Invalid backup JSON file.', 'error');
+              return;
+            }
+            const verRes = await rsVerifyBackupObject(parsed);
+            if (!verRes.ok) {
+              showToast('🛡️ Backup Restore Blocked: ' + (verRes.reason || 'Checksum mismatch!'), 'error');
               return;
             }
             // v40: Guard missing/corrupted subjects array in hand-edited or partial JSON backups
@@ -15551,9 +15587,10 @@
       const BACKUP_TS_KEY = 'mayurakshi_last_backup_ts';
       const BACKUP_SNOOZE_KEY = 'mayurakshi_backup_snooze_until';
 
-      function triggerOneClickJsonBackup() {
+      async function triggerOneClickJsonBackup() {
         saveState();
-        const blob = new Blob([JSON.stringify(buildLeanBackupObject())], { type: 'application/json' });
+        const signed = await rsBuildSignedBackupObject();
+        const blob = new Blob([JSON.stringify(signed)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         const today = new Date().toISOString().slice(0, 10);
@@ -15565,7 +15602,7 @@
         URL.revokeObjectURL(url);
         try { localStorage.setItem(BACKUP_TS_KEY, String(Date.now())); } catch (e) {}
         refreshBackupReminderUI();
-        showToast('Full School Backup (.json) downloaded! Keep this file safe.');
+        showToast('🛡️ Signed Full School Backup (.json) downloaded! Keep this file safe.');
       }
 
       function refreshBackupReminderUI() {
@@ -20094,7 +20131,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.14-v111').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v112').trim();
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -20614,7 +20651,21 @@
       function renderGlobalSearchResults(query) {
         const box = document.getElementById('globalSearchResults');
         if (!box) return;
-        const q = String(query || '').trim().toLowerCase();
+        const rawTrim = String(query || '').trim();
+        if (rawTrim.startsWith('>')) {
+          const cmds = rsGetMatchingCommands(rawTrim);
+          box.innerHTML = cmds.length ? cmds.map((c, idx) => `
+            <button type="button" data-rscmd="${escapeHtml(c.key)}" class="w-full text-left px-3 py-2.5 rounded-xl border ${idx === 0 ? 'border-indigo-300 bg-indigo-50/70' : 'border-slate-200 bg-white hover:bg-slate-50'} transition flex items-center justify-between gap-2 mb-1.5">
+              <div>
+                <div class="text-xs font-bold text-slate-900">${escapeHtml(c.label)}</div>
+                <div class="text-[11px] text-slate-500">${escapeHtml(c.desc)}</div>
+              </div>
+              ${idx === 0 ? '<span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold shrink-0">Enter ↵</span>' : ''}
+            </button>
+          `).join('') : '<div class="p-4 text-center text-xs text-slate-500">No matching command. Try &gt;preflight, &gt;doctor, &gt;rollover, &gt;diagnostics</div>';
+          return;
+        }
+        const q = rawTrim.toLowerCase();
         // Read-only search: no saveState() here (it triggered an IndexedDB write + cloud push on every keystroke).
         // The active class is read live from state.students; other classes come from classStore.
         const matches = [];
@@ -22843,6 +22894,1243 @@
       document.getElementById('btnToggleDarkMode')?.addEventListener('click', () => {
         applyDarkModeV96(!document.body.classList.contains('dark-mode'));
       });
+
+
+      // ==================== v112 SMART TOOLS SUITE (ID CARD STUDIO PRO + PARENTS CONNECT) ====================
+      const RS_PRINTED_KEY = 'mayurakshi_rs_id_printed_v1';
+
+      function rsSafeClipboard(text) {
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            return navigator.clipboard.writeText(String(text || '')).then(() => true).catch(() => false);
+          }
+        } catch (_) {}
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = String(text || '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand && document.execCommand('copy');
+          ta.remove();
+          return Promise.resolve(!!ok);
+        } catch (_) {
+          return Promise.resolve(false);
+        }
+      }
+
+      // 1. SHA-256 / FNV-1a Integrity Checksum Guard for JSON Backups
+      function rsFnv1a32(str) {
+        let h = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 0x01000193);
+        }
+        return (h >>> 0).toString(16).padStart(8, '0');
+      }
+
+      async function rsComputeHash(str) {
+        try {
+          if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
+            const bytes = new TextEncoder().encode(str);
+            const buf = await crypto.subtle.digest('SHA-256', bytes);
+            const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+            return { algo: 'SHA-256', hash: hex };
+          }
+        } catch (_) {}
+        return { algo: 'FNV1A-32', hash: rsFnv1a32(str) };
+      }
+
+      function rsStripBackupMeta(obj) {
+        const clone = Object.assign({}, obj);
+        delete clone._backupMeta;
+        return clone;
+      }
+
+      function rsCountBackupStats(obj) {
+        const cs = (obj && obj.classStore && typeof obj.classStore === 'object') ? obj.classStore : {};
+        const clsKeys = Object.keys(cs);
+        let students = 0, photos = 0;
+        if (clsKeys.length) {
+          clsKeys.forEach((k) => {
+            const arr = (cs[k] && Array.isArray(cs[k].students)) ? cs[k].students : [];
+            students += arr.length;
+            arr.forEach((s) => { if (s && safePhotoSrc(s.photo)) photos++; });
+          });
+        } else if (Array.isArray(obj && obj.students)) {
+          students = obj.students.length;
+          obj.students.forEach((s) => { if (s && safePhotoSrc(s.photo)) photos++; });
+        }
+        return {
+          classes: clsKeys.length || (students ? 1 : 0),
+          students,
+          photos,
+          archivedSessions: Array.isArray(obj && obj.archivedSessions) ? obj.archivedSessions.length : 0
+        };
+      }
+
+      async function rsBuildSignedBackupObject() {
+        const base = buildLeanBackupObject();
+        const canonical = JSON.stringify(base);
+        const digest = await rsComputeHash(canonical);
+        const counts = rsCountBackupStats(base);
+        return Object.assign({}, base, {
+          _backupMeta: {
+            schemaVersion: 2,
+            appVersion: APP_VERSION,
+            createdAt: new Date().toISOString(),
+            counts,
+            integrity: digest
+          }
+        });
+      }
+
+      async function rsVerifyBackupObject(parsed) {
+        if (!parsed || typeof parsed !== 'object' || !parsed.config || (!Array.isArray(parsed.students) && !parsed.classStore)) {
+          return { ok: false, reason: 'Invalid backup structure (missing config or students/classStore).', legacy: false };
+        }
+        const meta = parsed._backupMeta;
+        const counts = rsCountBackupStats(parsed);
+        if (!meta || !meta.integrity || !meta.integrity.hash) {
+          return {
+            ok: true,
+            legacy: true,
+            algo: 'NONE (Legacy v111 or earlier)',
+            version: parsed.version || 'Legacy',
+            createdAt: '',
+            counts
+          };
+        }
+        const algo = String(meta.integrity.algo || 'SHA-256').toUpperCase();
+        const expected = String(meta.integrity.hash || '').toLowerCase();
+        const canonical = JSON.stringify(rsStripBackupMeta(parsed));
+        let actual = '';
+        if (algo === 'SHA-256') {
+          const d = await rsComputeHash(canonical);
+          actual = d.algo === 'SHA-256' ? d.hash.toLowerCase() : '';
+          if (!actual) {
+            return { ok: true, legacy: false, algo: 'SHA-256 (WebCrypto unavailable)', skippedCrypto: true, version: meta.appVersion || parsed.version || '', createdAt: meta.createdAt || '', counts };
+          }
+        } else {
+          actual = rsFnv1a32(canonical).toLowerCase();
+        }
+        const ok = (actual === expected);
+        return {
+          ok,
+          legacy: false,
+          algo,
+          expected,
+          actual,
+          version: meta.appVersion || parsed.version || '',
+          createdAt: meta.createdAt || '',
+          counts,
+          reason: ok ? 'Verified intact' : 'Checksum mismatch — file appears corrupted or tampered with.'
+        };
+      }
+
+      // Reusable Dynamic Modal Helper for v112 Smart Tools
+      function openRsSmartModal(title, subtitle, bodyHtml, footerHtml) {
+        const modal = document.getElementById('modalRsSmartTool');
+        if (!modal) return null;
+        const tEl = document.getElementById('rsSmartModalTitle');
+        const sEl = document.getElementById('rsSmartModalSub');
+        const bEl = document.getElementById('rsSmartModalBody');
+        const fEl = document.getElementById('rsSmartModalFooter');
+        if (tEl) tEl.textContent = title || 'Smart Tool';
+        if (sEl) sEl.textContent = subtitle || '';
+        if (bEl) bEl.innerHTML = bodyHtml || '';
+        if (fEl) {
+          fEl.innerHTML = footerHtml || '';
+          fEl.classList.toggle('hidden', !footerHtml);
+        }
+        openModal('modalRsSmartTool');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          try { window.lucide.createIcons(); } catch (_) {}
+        }
+        return modal;
+      }
+
+      // 2. Smart Tools Hub
+      function openRsSmartToolsHub() {
+        const clsName = (state.config && state.config.className) || 'SIXTH';
+        const cards = [
+          { id: 'preflight', icon: '🖨️', title: 'ID Card Preflight & Unprinted', desc: 'Photo/details check, printed tracking & Unprinted-Only Vector PDF.', color: 'border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/70 text-indigo-950' },
+          { id: 'doctor', icon: '🩺', title: 'Smart Data Doctor', desc: 'Fake phones, bad DOBs, duplicate SR/Roll/NIC, fuzzy typos (twins safe) + 1-tap fix.', color: 'border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/70 text-emerald-950' },
+          { id: 'photoscan', icon: '📷', title: 'Photo Quality Scan', desc: 'Missing, broken, dark, blurry, low-res photo audit + WhatsApp Retake List.', color: 'border-sky-200 bg-sky-50/70 hover:bg-sky-100/70 text-sky-950' },
+          { id: 'brighten', icon: '🪄', title: 'Batch Photo Auto-Brighten', desc: 'Dark class photos ko 1-tap mein clean brighten & contrast lift karein.', color: 'border-amber-200 bg-amber-50/70 hover:bg-amber-100/70 text-amber-950' },
+          { id: 'spelling', icon: '📝', title: 'Parent Spelling-Check Draft', desc: 'Print se pehle parents verification ke liye WhatsApp spelling list.', color: 'border-teal-200 bg-teal-50/70 hover:bg-teal-100/70 text-teal-950' },
+          { id: 'rollover', icon: '🎓', title: 'Full-School Session Rollover', desc: 'PP3 se 10th tak ek click mein promote + auto archive + photos safe.', color: 'border-purple-200 bg-purple-50/70 hover:bg-purple-100/70 text-purple-950' },
+          { id: 'diag', icon: '🧪', title: '9-Point Self-Test Diagnostics', desc: 'IDB, LocalStorage, Photos, SHA-256 Backup, Cloud & Quota live health check.', color: 'border-rose-200 bg-rose-50/70 hover:bg-rose-100/70 text-rose-950' },
+          { id: 'verify', icon: '🛡️', title: 'Verify Backup JSON', desc: 'Restore se pehle kisi bhi .json backup ka SHA-256 checksum & stats verify karein.', color: 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-900' }
+        ];
+        const html = `
+          <div class="mb-3 px-3 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 flex flex-wrap items-center justify-between gap-2">
+            <span>Active Class: <strong>${escapeHtml(clsName)}</strong> (${(state.students || []).length} students) • Session: <strong>${escapeHtml((state.config && state.config.session) || '')}</strong></span>
+            <span class="text-[11px] text-indigo-700 font-semibold">Tip: Ctrl+K mein <code>&gt;</code> type karke bhi commands chala sakte hain</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${cards.map((c) => `
+              <button type="button" data-rs-hub="${c.id}" class="text-left p-3 rounded-xl border ${c.color} transition flex items-start gap-3 shadow-xs">
+                <span class="text-xl leading-none shrink-0 mt-0.5">${c.icon}</span>
+                <span class="min-w-0">
+                  <span class="block font-bold text-sm leading-tight">${escapeHtml(c.title)}</span>
+                  <span class="block text-[11px] opacity-85 mt-1 leading-snug">${escapeHtml(c.desc)}</span>
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        openRsSmartModal('✨ Smart Tools Hub (v112)', 'ID Card Studio Pro & Parents Connect ke best tools — ab Result Sheet mein', html, '');
+        const body = document.getElementById('rsSmartModalBody');
+        if (body) {
+          body.querySelectorAll('[data-rs-hub]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const act = btn.getAttribute('data-rs-hub');
+              if (act === 'preflight') openIdCardPreflightModal();
+              else if (act === 'doctor') openSmartDataDoctorModal('active');
+              else if (act === 'photoscan') openPhotoQualityScanModal();
+              else if (act === 'brighten') openBatchAutoBrightenModal();
+              else if (act === 'spelling') openParentSpellingDraftModal();
+              else if (act === 'rollover') openFullSchoolRolloverModal();
+              else if (act === 'diag') openSelfTestDiagnosticsModal();
+              else if (act === 'verify') {
+                closeModal('modalRsSmartTool');
+                const inp = document.getElementById('jsonVerifyInput');
+                if (inp) { inp.value = ''; inp.click(); }
+              }
+            });
+          });
+        }
+      }
+
+      // 3. Print History & ID Card Preflight
+      function rsGetPrintedMap() {
+        try {
+          const raw = localStorage.getItem(RS_PRINTED_KEY);
+          const obj = raw ? JSON.parse(raw) : {};
+          return (obj && typeof obj === 'object') ? obj : {};
+        } catch (_) { return {}; }
+      }
+      function rsSavePrintedMap(map) {
+        try { localStorage.setItem(RS_PRINTED_KEY, JSON.stringify(map || {})); } catch (_) {}
+      }
+      function rsPrintedScopeKey() {
+        const sess = String((state.config && state.config.session) || 'default').trim();
+        const cls = String((state.config && state.config.className) || 'SIXTH').trim().toUpperCase();
+        return `${sess}::${cls}`;
+      }
+      function rsGetPrintedSet() {
+        const m = rsGetPrintedMap();
+        const arr = Array.isArray(m[rsPrintedScopeKey()]) ? m[rsPrintedScopeKey()] : [];
+        return new Set(arr.map(String));
+      }
+      function rsMarkStudentsPrinted(ids, addOnly) {
+        const m = rsGetPrintedMap();
+        const key = rsPrintedScopeKey();
+        const cur = addOnly ? new Set(Array.isArray(m[key]) ? m[key].map(String) : []) : new Set();
+        (ids || []).forEach((id) => { if (id) cur.add(String(id)); });
+        m[key] = Array.from(cur);
+        rsSavePrintedMap(m);
+      }
+
+      function rsAnalyzeIdCardPreflight(studentsList) {
+        const list = Array.isArray(studentsList) ? studentsList : (state.students || []);
+        const printedSet = rsGetPrintedSet();
+        const issues = [];
+        let readyCount = 0;
+        const unprinted = [];
+        list.forEach((st, idx) => {
+          if (!st) return;
+          const sid = String(st.id || `row_${idx}`);
+          const isPrinted = printedSet.has(sid);
+          if (!isPrinted) unprinted.push(st);
+          const flags = [];
+          if (!safePhotoSrc(st.photo)) flags.push('Missing Photo');
+          if (!String(st.name || '').trim()) flags.push('Missing Name');
+          if (!String(st.father || '').trim()) flags.push('Missing Father');
+          if (!String(st.dob || '').trim()) flags.push('Missing DOB');
+          const mob = String(st.mobile || '').replace(/\D/g, '');
+          if (mob.length < 10) flags.push('Invalid/Missing Mobile');
+          if (String(st.name || '').trim().length > 26) flags.push('Long Name (>26 chars)');
+          if (String(st.address || '').trim().length > 65) flags.push('Long Address (>65 chars)');
+          if (flags.length) {
+            issues.push({ st, sid, flags, isPrinted });
+          } else {
+            readyCount++;
+          }
+        });
+        return { total: list.length, readyCount, issueCount: issues.length, issues, printedCount: list.length - unprinted.length, unprinted };
+      }
+
+      function openIdCardPreflightModal() {
+        const clsName = (state.config && state.config.className) || 'SIXTH';
+        const res = rsAnalyzeIdCardPreflight(state.students || []);
+        const bodyHtml = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 text-center">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] text-slate-500 font-semibold">Total Cards</div><div class="text-lg font-extrabold text-slate-900">${res.total}</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[11px] text-emerald-700 font-semibold">Print Ready</div><div class="text-lg font-extrabold text-emerald-800">${res.readyCount}</div></div>
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><div class="text-[11px] text-amber-700 font-semibold">Needs Attention</div><div class="text-lg font-extrabold text-amber-800">${res.issueCount}</div></div>
+            <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200"><div class="text-[11px] text-indigo-700 font-semibold">Unprinted</div><div class="text-lg font-extrabold text-indigo-800">${res.unprinted.length} / ${res.total}</div></div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" id="rsBtnDlUnprintedPdf" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition ${res.unprinted.length ? '' : 'opacity-50'}">🖨️ Download Unprinted Only PDF (${res.unprinted.length})</button>
+            <button type="button" id="rsBtnMarkAllPrinted" class="px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition">✅ Mark All Printed</button>
+            <button type="button" id="rsBtnResetPrinted" class="px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition">🔄 Reset Printed</button>
+            <button type="button" id="rsBtnCopyPreflightWa" class="px-3 py-2 rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold transition">📋 Copy Missing-Info WhatsApp</button>
+          </div>
+          ${res.issues.length ? `
+            <div class="text-xs font-bold text-slate-700 mb-1.5">Preflight Warnings (${res.issues.length} students):</div>
+            <div class="space-y-1.5 max-h-[42vh] overflow-y-auto pr-1">
+              ${res.issues.map((item) => `
+                <div class="p-2.5 rounded-xl border border-amber-200 bg-amber-50/50 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div>
+                    <span class="font-bold text-slate-900">Roll ${escapeHtml(item.st.roll || '—')} • ${escapeHtml(item.st.name || 'Unnamed')}</span>
+                    <span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold ${item.isPrinted ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">${item.isPrinted ? 'Printed' : 'Unprinted'}</span>
+                    <div class="text-[11px] text-amber-800 mt-0.5">${item.flags.map((f) => escapeHtml(f)).join(' • ')}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold text-center">
+              🎉 Sabhi ${res.total} ID Cards print ke liye bilkul ready hain! Koi missing photo ya overflow issue nahi mila.
+            </div>
+          `}
+        `;
+        openRsSmartModal(`🖨️ ID Card Preflight & Unprinted — ${clsName}`, 'Print se pehle missing details, overflow risk & printed status check karein', bodyHtml, '');
+
+        document.getElementById('rsBtnDlUnprintedPdf')?.addEventListener('click', async () => {
+          if (!res.unprinted.length) { showToast('Saare students already Printed mark hain!', 'info'); return; }
+          try {
+            showToast(`Generating Unprinted ID Cards PDF (${res.unprinted.length})...`, 'info');
+            await ensureJsPdfLoaded(false);
+            const pdf = await buildVectorIdCardsPdf(res.unprinted);
+            const fname = `${getSafeFileBase('ID_Cards_Unprinted')}.pdf`;
+            pdf.save(fname);
+            rsMarkStudentsPrinted(res.unprinted.map((s) => s.id), true);
+            showToast(`Downloaded ${res.unprinted.length} Unprinted ID Cards & marked as Printed!`);
+            openIdCardPreflightModal();
+          } catch (err) {
+            showToast('PDF export error: ' + (err && err.message ? err.message : err), 'error');
+          }
+        });
+        document.getElementById('rsBtnMarkAllPrinted')?.addEventListener('click', () => {
+          rsMarkStudentsPrinted((state.students || []).map((s) => s && s.id), true);
+          showToast(`Class ${clsName} ke saare students Printed mark ho gaye.`);
+          openIdCardPreflightModal();
+        });
+        document.getElementById('rsBtnResetPrinted')?.addEventListener('click', () => {
+          rsMarkStudentsPrinted([], false);
+          showToast(`Class ${clsName} ka Printed status reset ho gaya.`);
+          openIdCardPreflightModal();
+        });
+        document.getElementById('rsBtnCopyPreflightWa')?.addEventListener('click', async () => {
+          const lines = [`*ID Card Missing Details — Class ${clsName}*`];
+          if (!res.issues.length) lines.push('All students are ready for printing!');
+          res.issues.forEach((it, i) => {
+            lines.push(`${i + 1}. Roll ${it.st.roll || '-'} ${it.st.name || 'Unnamed'} — ${it.flags.join(', ')}`);
+          });
+          const ok = await rsSafeClipboard(lines.join('\n'));
+          showToast(ok ? 'WhatsApp missing-info list copied!' : 'Copy failed.', ok ? 'success' : 'error');
+        });
+      }
+
+      // 4. Smart Data Doctor (All-Classes or Active Class, Twins-Safe)
+      function rsLevenshtein(a, b) {
+        const s = String(a || ''), t = String(b || '');
+        if (s === t) return 0;
+        if (!s.length) return t.length;
+        if (!t.length) return s.length;
+        const v0 = new Array(t.length + 1), v1 = new Array(t.length + 1);
+        for (let i = 0; i <= t.length; i++) v0[i] = i;
+        for (let i = 0; i < s.length; i++) {
+          v1[0] = i + 1;
+          for (let j = 0; j < t.length; j++) {
+            const cost = s[i] === t[j] ? 0 : 1;
+            v1[j + 1] = Math.min(v1[j] + 1, v0[j + 1] + 1, v0[j] + cost);
+          }
+          for (let j = 0; j <= t.length; j++) v0[j] = v1[j];
+        }
+        return v0[t.length];
+      }
+
+      function rsIsFakePhone(raw) {
+        const d = String(raw || '').replace(/\D/g, '');
+        if (!d) return false; // missing handled separately
+        const ten = d.length === 12 && d.startsWith('91') ? d.slice(2) : (d.length === 11 && d.startsWith('0') ? d.slice(1) : d);
+        if (ten.length !== 10) return true;
+        if (/^(\d)\1{9}$/.test(ten)) return true;
+        if (['1234567890', '0123456789', '9876543210', '1122334455', '9999999999', '0000000000'].includes(ten)) return true;
+        if (!/^[6-9]/.test(ten)) return true;
+        return false;
+      }
+
+      function rsParseDobDate(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return null;
+        let y, m, d;
+        let m1 = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+        if (m1) { y = +m1[1]; m = +m1[2]; d = +m1[3]; }
+        else {
+          let m2 = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+          if (m2) { d = +m2[1]; m = +m2[2]; y = +m2[3]; }
+          else return 'INVALID';
+        }
+        if (m < 1 || m > 12 || d < 1 || d > 31 || y < 1995) return 'INVALID';
+        const dt = new Date(y, m - 1, d);
+        if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return 'INVALID';
+        const now = new Date();
+        if (dt > now) return 'FUTURE';
+        const age = (now - dt) / (365.25 * 86400000);
+        if (age < 2 || age > 22) return 'IMPLAUSIBLE';
+        return dt;
+      }
+
+      function rsRunSmartDataDoctor(scope) {
+        const activeKey = String((state.config && state.config.className) || 'SIXTH').toUpperCase();
+        const targets = [];
+        if (scope === 'all') {
+          const keys = Object.keys(state.classStore || {});
+          if (!keys.includes(activeKey)) keys.push(activeKey);
+          keys.forEach((k) => {
+            const arr = (k === activeKey)
+              ? (Array.isArray(state.students) ? state.students : [])
+              : ((state.classStore[k] && Array.isArray(state.classStore[k].students)) ? state.classStore[k].students : []);
+            arr.forEach((st) => targets.push({ cls: k, st }));
+          });
+        } else {
+          (state.students || []).forEach((st) => targets.push({ cls: activeKey, st }));
+        }
+
+        const issues = [];
+        const srMap = new Map(), nicMap = new Map(), rollMapByCls = new Map();
+
+        targets.forEach(({ cls, st }) => {
+          if (!st) return;
+          const label = `${cls} • Roll ${st.roll || '-'} • ${st.name || 'Unnamed'}`;
+          if (!String(st.name || '').trim()) issues.push({ sev: 'high', type: 'Missing Name', cls, st, detail: label });
+          if (!String(st.father || '').trim()) issues.push({ sev: 'med', type: 'Missing Father', cls, st, detail: label });
+          if (!safePhotoSrc(st.photo)) issues.push({ sev: 'low', type: 'Missing Photo', cls, st, detail: label });
+
+          const mobRaw = String(st.mobile || '').trim();
+          if (!mobRaw) issues.push({ sev: 'med', type: 'Missing Mobile', cls, st, detail: label });
+          else if (rsIsFakePhone(mobRaw)) issues.push({ sev: 'high', type: 'Fake/Invalid Mobile', cls, st, detail: `${label} (${mobRaw})` });
+
+          const dobRaw = String(st.dob || '').trim();
+          if (!dobRaw) issues.push({ sev: 'med', type: 'Missing DOB', cls, st, detail: label });
+          else {
+            const parsedDob = rsParseDobDate(dobRaw);
+            if (typeof parsedDob === 'string') {
+              issues.push({ sev: 'high', type: `DOB ${parsedDob}`, cls, st, detail: `${label} (${dobRaw})` });
+            }
+          }
+
+          const sr = String(st.sr || '').trim().toUpperCase();
+          if (sr) {
+            if (srMap.has(sr)) issues.push({ sev: 'high', type: 'Duplicate SR', cls, st, detail: `${label} matches ${srMap.get(sr)} (SR: ${sr})` });
+            else srMap.set(sr, label);
+          }
+          const nic = String(st.nic || '').trim().toUpperCase();
+          if (nic) {
+            if (nicMap.has(nic)) issues.push({ sev: 'high', type: 'Duplicate NIC', cls, st, detail: `${label} matches ${nicMap.get(nic)} (NIC: ${nic})` });
+            else nicMap.set(nic, label);
+          }
+          const roll = String(st.roll || '').trim();
+          if (roll) {
+            const rk = `${cls}::${roll}`;
+            if (rollMapByCls.has(rk)) issues.push({ sev: 'high', type: 'Duplicate Roll', cls, st, detail: `${label} duplicates Roll ${roll}` });
+            else rollMapByCls.set(rk, label);
+          }
+        });
+
+        // Fuzzy typo duplicate detection (same class + same normalized father, Levenshtein 1..2, ignoring twins with same DOB)
+        const byCls = new Map();
+        targets.forEach((t) => {
+          if (!byCls.has(t.cls)) byCls.set(t.cls, []);
+          byCls.get(t.cls).push(t.st);
+        });
+        byCls.forEach((arr, cls) => {
+          for (let i = 0; i < arr.length; i++) {
+            const a = arr[i];
+            if (!a) continue;
+            const na = String(a.name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+            const fa = String(a.father || '').trim().toLowerCase().replace(/\s+/g, ' ');
+            if (!na || !fa) continue;
+            for (let j = i + 1; j < arr.length; j++) {
+              const b = arr[j];
+              if (!b) continue;
+              const nb = String(b.name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+              const fb = String(b.father || '').trim().toLowerCase().replace(/\s+/g, ' ');
+              if (!nb || fa !== fb) continue;
+              const dist = rsLevenshtein(na, nb);
+              if (dist === 0) {
+                issues.push({ sev: 'high', type: 'Exact Duplicate Student', cls, st: b, detail: `${cls} • "${a.name}" & "${b.name}" (Father: ${a.father})` });
+              } else if (dist <= 2) {
+                const da = String(a.dob || '').trim(), db = String(b.dob || '').trim();
+                // Twins share exact same DOB & father — do not falsely flag twins as typo duplicates
+                if (da && db && da === db) continue;
+                issues.push({ sev: 'med', type: 'Possible Typo Duplicate', cls, st: b, detail: `${cls} • "${a.name}" vs "${b.name}" (Father: ${a.father})` });
+              }
+            }
+          }
+        });
+
+        const total = targets.length || 1;
+        const penalty = issues.reduce((acc, it) => acc + (it.sev === 'high' ? 4 : it.sev === 'med' ? 2 : 0.6), 0);
+        const score = Math.max(0, Math.min(100, Math.round(100 - (penalty / total) * 18)));
+        const grade = score >= 95 ? 'A+' : score >= 88 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : score >= 45 ? 'D' : 'F';
+        return { scope, totalStudents: targets.length, issues, score, grade };
+      }
+
+      async function rsRunSafeAutoFix(scope) {
+        await saveAutoSafetySnapshot('Smart Data Doctor Safe Auto-Fix');
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Smart Data Doctor Auto-Fix');
+        const activeKey = String((state.config && state.config.className) || 'SIXTH').toUpperCase();
+        const classLists = [];
+        if (scope === 'all') {
+          const keys = Object.keys(state.classStore || {});
+          if (!keys.includes(activeKey)) keys.push(activeKey);
+          keys.forEach((k) => {
+            const arr = (k === activeKey) ? (state.students || []) : ((state.classStore[k] && state.classStore[k].students) || []);
+            classLists.push({ cls: k, arr });
+          });
+        } else {
+          classLists.push({ cls: activeKey, arr: state.students || [] });
+        }
+
+        let fixedCount = 0;
+        classLists.forEach(({ arr }) => {
+          const seenRolls = new Set();
+          let maxRoll = 0;
+          arr.forEach((s) => { const n = parseInt(s && s.roll, 10); if (!isNaN(n) && n > maxRoll) maxRoll = n; });
+          arr.forEach((st) => {
+            if (!st) return;
+            ['name', 'father', 'mother', 'address', 'sr', 'nic'].forEach((f) => {
+              if (typeof st[f] === 'string') {
+                const cleaned = st[f].replace(/\s+/g, ' ').trim();
+                if (cleaned !== st[f]) { st[f] = cleaned; fixedCount++; if (typeof touchStudentField === 'function') touchStudentField(st, f); }
+              }
+            });
+            if (typeof st.mobile === 'string' && st.mobile.trim()) {
+              const digits = st.mobile.replace(/\D/g, '');
+              const ten = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : (digits.length === 11 && digits.startsWith('0') ? digits.slice(1) : digits);
+              if (ten.length === 10 && /^[6-9]/.test(ten) && !rsIsFakePhone(ten) && ten !== st.mobile) {
+                st.mobile = ten;
+                fixedCount++;
+                if (typeof touchStudentField === 'function') touchStudentField(st, 'mobile');
+              }
+            }
+            const r = String(st.roll || '').trim();
+            if (!r || seenRolls.has(r)) {
+              maxRoll++;
+              st.roll = String(maxRoll);
+              seenRolls.add(st.roll);
+              fixedCount++;
+              if (typeof touchStudentField === 'function') touchStudentField(st, 'roll');
+            } else {
+              seenRolls.add(r);
+            }
+          });
+        });
+        saveState();
+        renderAll();
+        return fixedCount;
+      }
+
+      function openSmartDataDoctorModal(scope) {
+        const sc = scope === 'all' ? 'all' : 'active';
+        const rep = rsRunSmartDataDoctor(sc);
+        const scoreColor = rep.score >= 88 ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : rep.score >= 65 ? 'text-amber-700 bg-amber-50 border-amber-200' : 'text-rose-700 bg-rose-50 border-rose-200';
+        const bodyHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
+              <button type="button" id="rsDocScopeActive" class="px-2.5 py-1 rounded-md ${sc === 'active' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600'}">Active Class</button>
+              <button type="button" id="rsDocScopeAll" class="px-2.5 py-1 rounded-md ${sc === 'all' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600'}">All Classes</button>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl border ${scoreColor} text-xs font-extrabold">
+              Health Score: ${rep.score}/100 (Grade ${rep.grade}) • ${rep.totalStudents} Students
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" id="rsBtnDocAutoFix" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">⚡ 1-Tap Safe Auto-Fix</button>
+            <button type="button" id="rsBtnDocCopyWa" class="px-3 py-2 rounded-lg border border-teal-300 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold transition">📋 Copy WhatsApp Correction List</button>
+          </div>
+          ${rep.issues.length ? `
+            <div class="text-xs font-bold text-slate-700 mb-1.5">Detected Issues (${rep.issues.length}):</div>
+            <div class="space-y-1.5 max-h-[44vh] overflow-y-auto pr-1">
+              ${rep.issues.slice(0, 120).map((it) => `
+                <div class="p-2 rounded-lg border ${it.sev === 'high' ? 'border-rose-200 bg-rose-50/60' : it.sev === 'med' ? 'border-amber-200 bg-amber-50/60' : 'border-slate-200 bg-slate-50'} text-xs flex items-start justify-between gap-2">
+                  <div>
+                    <span class="font-bold ${it.sev === 'high' ? 'text-rose-800' : it.sev === 'med' ? 'text-amber-900' : 'text-slate-700'}">[${escapeHtml(it.type)}]</span>
+                    <span class="text-slate-800 ml-1">${escapeHtml(it.detail)}</span>
+                  </div>
+                </div>
+              `).join('')}
+              ${rep.issues.length > 120 ? `<div class="text-[11px] text-slate-500 text-center py-1">...and ${rep.issues.length - 120} more issues (use Copy WhatsApp List for full export)</div>` : ''}
+            </div>
+          ` : `
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold text-center">
+              🎉 Shabaash! Data bilkul clean hai — koi fake mobile, invalid DOB, ya duplicate nahi mila.
+            </div>
+          `}
+        `;
+        openRsSmartModal('🩺 Smart Data Doctor', 'Fake phones, bad DOBs, duplicate SR/Roll/NIC & twins-safe typo scan', bodyHtml, '');
+        document.getElementById('rsDocScopeActive')?.addEventListener('click', () => openSmartDataDoctorModal('active'));
+        document.getElementById('rsDocScopeAll')?.addEventListener('click', () => openSmartDataDoctorModal('all'));
+        document.getElementById('rsBtnDocAutoFix')?.addEventListener('click', async () => {
+          const n = await rsRunSafeAutoFix(sc);
+          showToast(n ? `Safe Auto-Fix complete: ${n} field(s) cleaned (Safety Snapshot saved).` : 'Koi safe auto-fixable formatting issue nahi tha.', n ? 'success' : 'info');
+          openSmartDataDoctorModal(sc);
+        });
+        document.getElementById('rsBtnDocCopyWa')?.addEventListener('click', async () => {
+          const lines = [`*Mayurakshi Data Correction List (${sc === 'all' ? 'All Classes' : (state.config.className || '')})*`, `Health Score: ${rep.score}/100 (Grade ${rep.grade})`];
+          rep.issues.forEach((it, i) => lines.push(`${i + 1}. [${it.type}] ${it.detail}`));
+          const ok = await rsSafeClipboard(lines.join('\n'));
+          showToast(ok ? 'Correction list copied for WhatsApp!' : 'Copy failed.', ok ? 'success' : 'error');
+        });
+      }
+
+      // 5. Photo Quality Scan + WhatsApp Retake List
+      function rsAnalyzePhotoDataUrl(dataUrl) {
+        return new Promise((resolve) => {
+          const src = safePhotoSrc(dataUrl);
+          if (!src) { resolve({ status: 'missing', reasons: ['Missing Photo'] }); return; }
+          if (typeof Image === 'undefined' || typeof document === 'undefined') {
+            resolve({ status: 'ok', width: 200, height: 200, luma: 140, lapVar: 50, reasons: [] });
+            return;
+          }
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const w = img.naturalWidth || img.width || 0;
+              const h = img.naturalHeight || img.height || 0;
+              const cw = Math.min(120, Math.max(16, w));
+              const ch = Math.min(120, Math.max(16, h));
+              const c = document.createElement('canvas');
+              c.width = cw; c.height = ch;
+              const ctx = c.getContext('2d');
+              ctx.drawImage(img, 0, 0, cw, ch);
+              const data = ctx.getImageData(0, 0, cw, ch).data;
+              const gray = new Float32Array(cw * ch);
+              let sumLuma = 0;
+              for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+                const l = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                gray[p] = l;
+                sumLuma += l;
+              }
+              const luma = sumLuma / (cw * ch);
+              let lapSum = 0, lapSq = 0, lapCnt = 0;
+              for (let y = 1; y < ch - 1; y++) {
+                for (let x = 1; x < cw - 1; x++) {
+                  const idx = y * cw + x;
+                  const lap = -4 * gray[idx] + gray[idx - 1] + gray[idx + 1] + gray[idx - cw] + gray[idx + cw];
+                  lapSum += lap;
+                  lapSq += lap * lap;
+                  lapCnt++;
+                }
+              }
+              const meanLap = lapCnt ? lapSum / lapCnt : 0;
+              const lapVar = lapCnt ? (lapSq / lapCnt) - meanLap * meanLap : 100;
+              const reasons = [];
+              if (w < 120 || h < 120) reasons.push(`Low-Res (${w}x${h})`);
+              if (luma < 75) reasons.push(`Too Dark (Luma ${Math.round(luma)})`);
+              else if (luma > 230) reasons.push(`Over-Exposed (Luma ${Math.round(luma)})`);
+              if (lapVar < 18) reasons.push(`Blurry (Sharpness ${Math.round(lapVar)})`);
+              resolve({ status: reasons.length ? 'issue' : 'ok', width: w, height: h, luma, lapVar, reasons });
+            } catch (_) {
+              resolve({ status: 'broken', reasons: ['Corrupt/Unreadable Photo'] });
+            }
+          };
+          img.onerror = () => resolve({ status: 'broken', reasons: ['Broken Image Data'] });
+          img.src = src;
+        });
+      }
+
+      async function openPhotoQualityScanModal() {
+        const clsName = (state.config && state.config.className) || 'SIXTH';
+        const list = state.students || [];
+        openRsSmartModal(`📷 Photo Quality Scan — ${clsName}`, 'Scanning photos for resolution, brightness & sharpness...', '<div class="p-6 text-center text-xs text-slate-600 font-semibold">⏳ Analyzing class photos...</div>', '');
+        const results = [];
+        for (let i = 0; i < list.length; i++) {
+          const st = list[i];
+          const r = await rsAnalyzePhotoDataUrl(st && st.photo);
+          results.push({ st, res: r });
+        }
+        const flagged = results.filter((x) => x.res.reasons.length > 0);
+        const goodCount = results.length - flagged.length;
+        const bodyHtml = `
+          <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] text-slate-500 font-semibold">Total</div><div class="text-lg font-extrabold">${results.length}</div></div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[11px] text-emerald-700 font-semibold">Print Quality OK</div><div class="text-lg font-extrabold text-emerald-800">${goodCount}</div></div>
+            <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200"><div class="text-[11px] text-rose-700 font-semibold">Retake / Fix</div><div class="text-lg font-extrabold text-rose-800">${flagged.length}</div></div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" id="rsBtnCopyRetakeWa" class="px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition">📋 Copy WhatsApp Retake List</button>
+            <button type="button" id="rsBtnJumpBrighten" class="px-3 py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition">🪄 Auto-Brighten Dark Photos</button>
+          </div>
+          ${flagged.length ? `
+            <div class="space-y-1.5 max-h-[44vh] overflow-y-auto pr-1">
+              ${flagged.map((x) => `
+                <div class="p-2.5 rounded-xl border border-rose-200 bg-rose-50/50 text-xs flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-slate-900">Roll ${escapeHtml(x.st.roll || '-')} • ${escapeHtml(x.st.name || 'Unnamed')} <span class="text-slate-500 font-normal">(F: ${escapeHtml(x.st.father || '-')})</span></div>
+                    <div class="text-[11px] text-rose-800 mt-0.5">${x.res.reasons.map((r) => escapeHtml(r)).join(' • ')}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold text-center">🎉 Sabhi ${results.length} photos sharp, bright aur print-ready hain!</div>`}
+        `;
+        openRsSmartModal(`📷 Photo Quality Scan — ${clsName}`, 'Missing, broken, dark, over-exposed & blurry photo audit', bodyHtml, '');
+        document.getElementById('rsBtnCopyRetakeWa')?.addEventListener('click', async () => {
+          const lines = [`*Photo Retake List — Class ${clsName}*`, `Kripya in students ki clear, bright passport photo bhejein:`];
+          if (!flagged.length) lines.push('All photos are clear!');
+          flagged.forEach((x, i) => lines.push(`${i + 1}. Roll ${x.st.roll || '-'} ${x.st.name || 'Unnamed'} (S/o ${x.st.father || '-'}) — ${x.res.reasons.join(', ')}`));
+          const ok = await rsSafeClipboard(lines.join('\n'));
+          showToast(ok ? 'WhatsApp Photo Retake List copied!' : 'Copy failed.', ok ? 'success' : 'error');
+        });
+        document.getElementById('rsBtnJumpBrighten')?.addEventListener('click', openBatchAutoBrightenModal);
+      }
+
+      // 6. Batch Photo Auto-Brighten
+      function rsBrightenDataUrl(dataUrl, luma) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const w = img.naturalWidth || img.width;
+              const h = img.naturalHeight || img.height;
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              const ctx = c.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const imgData = ctx.getImageData(0, 0, w, h);
+              const d = imgData.data;
+              const gain = Math.min(1.55, Math.max(1.18, 128 / Math.max(35, luma)));
+              const lift = Math.min(28, Math.max(10, Math.round((110 - luma) * 0.45)));
+              for (let i = 0; i < d.length; i += 4) {
+                d[i] = Math.min(255, Math.max(0, Math.round(d[i] * gain + lift)));
+                d[i + 1] = Math.min(255, Math.max(0, Math.round(d[i + 1] * gain + lift)));
+                d[i + 2] = Math.min(255, Math.max(0, Math.round(d[i + 2] * gain + lift)));
+              }
+              ctx.putImageData(imgData, 0, 0);
+              resolve(c.toDataURL('image/jpeg', 0.88));
+            } catch (_) { resolve(null); }
+          };
+          img.onerror = () => resolve(null);
+          img.src = dataUrl;
+        });
+      }
+
+      async function openBatchAutoBrightenModal() {
+        const clsName = (state.config && state.config.className) || 'SIXTH';
+        const list = state.students || [];
+        openRsSmartModal(`🪄 Batch Photo Auto-Brighten — ${clsName}`, 'Detecting dark photos (Luma < 96)...', '<div class="p-6 text-center text-xs text-slate-600 font-semibold">⏳ Scanning brightness...</div>', '');
+        const darkList = [];
+        for (let i = 0; i < list.length; i++) {
+          const st = list[i];
+          if (!safePhotoSrc(st && st.photo)) continue;
+          const r = await rsAnalyzePhotoDataUrl(st.photo);
+          if (r.status !== 'broken' && typeof r.luma === 'number' && r.luma < 96) {
+            darkList.push({ st, luma: r.luma });
+          }
+        }
+        const bodyHtml = darkList.length ? `
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 mb-3">
+            <strong>${darkList.length} dark photo(s)</strong> mili (Brightness &lt; 96). Auto-Brighten chalane se pehle Safety Snapshot aur Undo point automatically save hoga.
+          </div>
+          <button type="button" id="rsBtnRunBrightenNow" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition mb-3">🪄 Auto-Brighten ${darkList.length} Dark Photo(s) Now</button>
+          <div class="space-y-1.5 max-h-[38vh] overflow-y-auto pr-1">
+            ${darkList.map((x) => `
+              <div class="p-2 rounded-lg border border-slate-200 bg-slate-50 text-xs flex items-center justify-between">
+                <span class="font-bold text-slate-800">Roll ${escapeHtml(x.st.roll || '-')} • ${escapeHtml(x.st.name || 'Unnamed')}</span>
+                <span class="text-[11px] text-amber-700 font-semibold">Luma: ${Math.round(x.luma)}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold text-center">✨ Class ${escapeHtml(clsName)} mein koi dark photo nahi mili — sabhi photos already well-lit hain!</div>`;
+        openRsSmartModal(`🪄 Batch Photo Auto-Brighten — ${clsName}`, '1-tap exposure & contrast lift for dark student portraits', bodyHtml, '');
+        document.getElementById('rsBtnRunBrightenNow')?.addEventListener('click', async () => {
+          await saveAutoSafetySnapshot('Batch Photo Auto-Brighten');
+          if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Batch Photo Auto-Brighten');
+          let updated = 0;
+          for (let i = 0; i < darkList.length; i++) {
+            const out = await rsBrightenDataUrl(darkList[i].st.photo, darkList[i].luma);
+            if (out) {
+              darkList[i].st.photo = out;
+              if (typeof touchStudentField === 'function') touchStudentField(darkList[i].st, 'photo');
+              updated++;
+            }
+          }
+          saveState();
+          renderAll();
+          showToast(`🪄 ${updated} dark photo(s) brightened cleanly!`);
+          closeModal('modalRsSmartTool');
+        });
+      }
+
+      // 7. Parent Spelling-Check WhatsApp Draft
+      function rsBuildParentSpellingDraft(studentsList, clsName, schoolName, session) {
+        const list = Array.isArray(studentsList) ? studentsList : (state.students || []);
+        const cls = clsName || (state.config && state.config.className) || 'SIXTH';
+        const sch = schoolName || (state.config && state.config.schoolName) || 'Mayurakshi English Academy';
+        const sess = session || (state.config && state.config.session) || '';
+        const lines = [
+          `*${sch}*`,
+          `📝 *Report Card & ID Card Spelling Check — Class ${cls}*${sess ? ` (${sess})` : ''}`,
+          `Kripya apne bacche ka Name, Father's Name, Mother's Name, DOB aur Mobile dhyan se check karein. Koi bhi spelling galti ho to aaj hi reply karein:`,
+          ''
+        ];
+        list.forEach((st, idx) => {
+          if (!st) return;
+          const dob = formatDobDisplay ? formatDobDisplay(st.dob) : (st.dob || '-');
+          lines.push(`${idx + 1}. *Roll ${st.roll || '-'}* | *${st.name || '—'}* | F: ${st.father || '—'} | M: ${st.mother || '—'} | DOB: ${dob || '—'} | Mob: ${st.mobile || '—'}`);
+        });
+        lines.push('', 'Dhanyawad 🙏');
+        return lines.join('\n');
+      }
+
+      function openParentSpellingDraftModal() {
+        const clsName = (state.config && state.config.className) || 'SIXTH';
+        const draft = rsBuildParentSpellingDraft(state.students || []);
+        const bodyHtml = `
+          <div class="text-xs text-slate-600 mb-2">Report Card aur ID Card print hone se pehle Parents group mein bhejne ke liye ready draft:</div>
+          <textarea id="rsSpellingDraftTa" rows="12" class="w-full p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-400">${escapeHtml(draft)}</textarea>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <button type="button" id="rsBtnCopySpelling" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">📋 Copy WhatsApp Draft</button>
+            <button type="button" id="rsBtnOpenWaSpelling" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">💬 Open in WhatsApp</button>
+          </div>
+        `;
+        openRsSmartModal(`📝 Parent Spelling-Check Draft — ${clsName}`, 'Print se pehle parent verification ke liye 1-tap WhatsApp message', bodyHtml, '');
+        document.getElementById('rsBtnCopySpelling')?.addEventListener('click', async () => {
+          const txt = document.getElementById('rsSpellingDraftTa')?.value || draft;
+          const ok = await rsSafeClipboard(txt);
+          showToast(ok ? 'Parent Spelling-Check Draft copied!' : 'Copy failed.', ok ? 'success' : 'error');
+        });
+        document.getElementById('rsBtnOpenWaSpelling')?.addEventListener('click', () => {
+          const txt = document.getElementById('rsSpellingDraftTa')?.value || draft;
+          window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+        });
+      }
+
+      // 8. Full-School 1-Tap Session Rollover (PP3 -> 10th)
+      function rsComputeNextSession(sessStr) {
+        const s = String(sessStr || '2026-27').trim();
+        const m = s.match(/^(\d{4})([-–])(\d{2,4})$/);
+        if (!m) return s + ' (Next)';
+        const y1 = parseInt(m[1], 10) + 1;
+        const sep = m[2];
+        const y2Raw = parseInt(m[3], 10) + 1;
+        const y2 = m[3].length === 2 ? String(y2Raw).slice(-2).padStart(2, '0') : String(y2Raw);
+        return `${y1}${sep}${y2}`;
+      }
+
+      function rsExecuteFullSchoolRollover(options) {
+        const opts = options || {};
+        const oldSession = String((state.config && state.config.session) || '2026–27');
+        const nextSession = opts.nextSession || rsComputeNextSession(oldSession);
+        const renumberAZ = !!opts.renumberAZ;
+
+        // Sync active class into classStore first
+        saveState();
+        if (typeof autoUpsertSessionArchive === 'function') {
+          try { autoUpsertSessionArchive(oldSession); } catch (_) {}
+        }
+
+        const oldStore = state.classStore || {};
+        const nextStore = {};
+        let promotedTotal = 0;
+        let graduatedCount = 0;
+
+        CLASS_SEQUENCE.forEach((clsKey, idx) => {
+          const srcBucket = oldStore[clsKey];
+          const srcStudents = (srcBucket && Array.isArray(srcBucket.students)) ? srcBucket.students : [];
+          const nextCls = idx + 1 < CLASS_SEQUENCE.length ? CLASS_SEQUENCE[idx + 1] : null;
+          if (!nextCls) {
+            graduatedCount += srcStudents.length;
+            return;
+          }
+          const targetPid = (CLASS_TO_PATTERN && CLASS_TO_PATTERN[nextCls]) || 'cls_6_8';
+          const targetPattern = (PATTERNS && PATTERNS[targetPid]) || (PATTERNS && PATTERNS.cls_6_8) || { subjects: [] };
+          const targetSubs = JSON.parse(JSON.stringify(targetPattern.subjects || []));
+
+          let moved = srcStudents.map((st) => {
+            const copy = Object.assign({}, st);
+            copy.marks = {};
+            copy.coMarks = {};
+            copy.attendance = '';
+            copy.remark = '';
+            copy.remarks = '';
+            copy.updatedAt = Date.now();
+            return copy;
+          });
+          if (renumberAZ) {
+            moved.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'en', { sensitivity: 'base' }));
+            moved.forEach((s, i) => { s.roll = String(i + 1); });
+          }
+          promotedTotal += moved.length;
+          nextStore[nextCls] = {
+            patternId: targetPid,
+            subjects: targetSubs,
+            students: moved,
+            config: Object.assign({}, (oldStore[nextCls] && oldStore[nextCls].config) || {}, { className: nextCls, session: nextSession })
+          };
+        });
+
+        // Fresh empty PP3 for new admissions
+        const pp3Pid = (CLASS_TO_PATTERN && CLASS_TO_PATTERN['PP3']) || 'pp3_5';
+        const pp3Pat = (PATTERNS && PATTERNS[pp3Pid]) || { subjects: [] };
+        nextStore['PP3'] = {
+          patternId: pp3Pid,
+          subjects: JSON.parse(JSON.stringify(pp3Pat.subjects || [])),
+          students: [],
+          config: { className: 'PP3', session: nextSession }
+        };
+
+        state.classStore = nextStore;
+        state.config.session = nextSession;
+        const activeKey = String(state.config.className || 'SIXTH').toUpperCase();
+        const activeBucket = nextStore[activeKey] || nextStore['FIRST'] || nextStore['PP3'];
+        state.patternId = activeBucket.patternId;
+        state.subjects = activeBucket.subjects;
+        state.students = activeBucket.students;
+        saveState();
+        renderAll();
+        if (typeof logAuditAction === 'function') {
+          logAuditAction('Full-School Rollover', `${oldSession} -> ${nextSession} (${promotedTotal} promoted, ${graduatedCount} graduated)`);
+        }
+        return { oldSession, nextSession, promotedTotal, graduatedCount };
+      }
+
+      function openFullSchoolRolloverModal() {
+        saveState();
+        const oldSession = String((state.config && state.config.session) || '2026–27');
+        const nextSession = rsComputeNextSession(oldSession);
+        const rows = CLASS_SEQUENCE.map((clsKey, idx) => {
+          const arr = (state.classStore && state.classStore[clsKey] && Array.isArray(state.classStore[clsKey].students)) ? state.classStore[clsKey].students : [];
+          const target = idx + 1 < CLASS_SEQUENCE.length ? CLASS_SEQUENCE[idx + 1] : '🎓 Passed Out (Archived)';
+          return { clsKey, count: arr.length, target };
+        });
+        const totalStu = rows.reduce((a, r) => a + r.count, 0);
+        const bodyHtml = `
+          <div class="p-3 rounded-xl bg-purple-50 border border-purple-200 text-xs text-purple-950 mb-3">
+            <strong>Session:</strong> ${escapeHtml(oldSession)} → <strong>${escapeHtml(nextSession)}</strong> • Total Students: <strong>${totalStu}</strong><br/>
+            Rollover se pehle <strong>Past Session Archive</strong>, <strong>Safety Snapshot</strong> aur <strong>Signed JSON Backup</strong> automatically save hoga. Sabhi photos, SR, NIC aur parent details 100% safe rahenge; sirf marks &amp; attendance fresh reset honge.
+          </div>
+          <label class="flex items-center gap-2 text-xs font-semibold text-slate-800 mb-3 cursor-pointer">
+            <input id="rsRolloverRenumberAZ" type="checkbox" class="rounded border-slate-300" />
+            Promoted classes mein Roll Numbers A–Z alphabetically re-number karein
+          </label>
+          <div class="max-h-[34vh] overflow-y-auto border border-slate-200 rounded-xl mb-3">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 text-slate-700 font-bold sticky top-0">
+                <tr><th class="px-3 py-1.5">Current Class</th><th class="px-3 py-1.5">Students</th><th class="px-3 py-1.5">Moves To</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${rows.map((r) => `<tr><td class="px-3 py-1.5 font-bold">${escapeHtml(r.clsKey)}</td><td class="px-3 py-1.5">${r.count}</td><td class="px-3 py-1.5 text-indigo-700 font-semibold">${escapeHtml(r.target)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <button type="button" id="rsBtnExecFullRollover" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-sm transition">🎓 Archive ${escapeHtml(oldSession)} &amp; Rollover All Classes to ${escapeHtml(nextSession)}</button>
+        `;
+        openRsSmartModal('🎓 Full-School 1-Tap Session Rollover', 'PP3 se 10th tak poora school ek saath promote karein', bodyHtml, '');
+        document.getElementById('rsBtnExecFullRollover')?.addEventListener('click', async () => {
+          if (!requireAdminAccess('run Full-School Session Rollover')) return;
+          const renumberAZ = !!document.getElementById('rsRolloverRenumberAZ')?.checked;
+          await saveAutoSafetySnapshot(`Pre-Rollover ${oldSession}`);
+          await triggerOneClickJsonBackup();
+          const out = rsExecuteFullSchoolRollover({ nextSession, renumberAZ });
+          showToast(`🎓 Rollover Complete! ${out.promotedTotal} promoted, ${out.graduatedCount} graduated to ${out.nextSession}.`);
+          closeModal('modalRsSmartTool');
+        });
+      }
+
+      // 9. Storage Quota Monitor, Persistent Storage & 9-Point Self-Test Diagnostics
+      async function rsRefreshStorageMetricsUI() {
+        try {
+          const stats = rsCountBackupStats(state);
+          let photoBytes = 0;
+          const cs = state.classStore || {};
+          Object.keys(cs).forEach((k) => {
+            ((cs[k] && cs[k].students) || []).forEach((s) => {
+              if (s && typeof s.photo === 'string' && s.photo.startsWith('data:image/')) photoBytes += Math.round(s.photo.length * 0.75);
+            });
+          });
+          const photoMb = (photoBytes / (1024 * 1024)).toFixed(2);
+          let quotaStr = '';
+          if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+            const est = await navigator.storage.estimate();
+            if (est && est.quota) {
+              const pct = ((est.usage || 0) / est.quota) * 100;
+              quotaStr = ` • Device Quota: ${( (est.usage || 0) / (1024 * 1024) ).toFixed(1)} MB / ${(est.quota / (1024 * 1024)).toFixed(0)} MB (${pct.toFixed(1)}%)`;
+              if (pct >= 80 && !window.__rsQuotaWarned) {
+                window.__rsQuotaWarned = true;
+                showToast(`⚠️ Device storage ${pct.toFixed(0)}% full hai — kripya Backup Now (.json) download karein!`, 'error');
+              }
+            }
+          }
+          const infoEl = document.getElementById('rsPhotoStorageInfo');
+          if (infoEl) {
+            infoEl.textContent = `Photos: ${stats.photos} (~${photoMb} MB) • Students: ${stats.students}${quotaStr}`;
+          }
+        } catch (_) {}
+      }
+
+      async function openSelfTestDiagnosticsModal() {
+        openRsSmartModal('🧪 9-Point Self-Test Diagnostics', 'Running live system verification...', '<div class="p-6 text-center text-xs text-slate-600 font-semibold">⏳ Running 9 live checks...</div>', '');
+        const checks = [];
+        // 1. App & SW
+        let swStatus = 'Not registered';
+        try {
+          if (navigator.serviceWorker && navigator.serviceWorker.controller) swStatus = 'Active SW Controller';
+          else if ('serviceWorker' in navigator) swStatus = 'Supported (awaiting control)';
+        } catch (_) {}
+        checks.push({ name: '1. App & Service Worker', ok: true, detail: `${APP_VERSION} • ${swStatus}` });
+
+        // 2. IndexedDB ping
+        let idbOk = false, idbMsg = 'Unavailable';
+        try {
+          const db = await openResultDB();
+          if (db) {
+            await new Promise((res, rej) => {
+              const tx = db.transaction([IDB_STORE], 'readwrite');
+              tx.objectStore(IDB_STORE).put({ ts: Date.now() }, '__rs_selftest_ping');
+              tx.oncomplete = res; tx.onerror = rej;
+            });
+            const got = await new Promise((res) => {
+              const tx = db.transaction([IDB_STORE], 'readonly');
+              const r = tx.objectStore(IDB_STORE).get('__rs_selftest_ping');
+              r.onsuccess = () => res(r.result); r.onerror = () => res(null);
+            });
+            await new Promise((res) => {
+              const tx = db.transaction([IDB_STORE], 'readwrite');
+              tx.objectStore(IDB_STORE).delete('__rs_selftest_ping');
+              tx.oncomplete = res; tx.onerror = res;
+            });
+            idbOk = !!(got && got.ts);
+            idbMsg = idbOk ? 'Read/Write/Delete OK (MayurakshiResultDB)' : 'Readback failed';
+          }
+        } catch (err) { idbMsg = String(err && err.message || err); }
+        checks.push({ name: '2. IndexedDB Storage Ping', ok: idbOk, detail: idbMsg });
+
+        // 3. LocalStorage ping
+        let lsOk = false;
+        try {
+          localStorage.setItem('__rs_ls_ping', 'ok');
+          lsOk = localStorage.getItem('__rs_ls_ping') === 'ok';
+          localStorage.removeItem('__rs_ls_ping');
+        } catch (_) {}
+        checks.push({ name: '3. LocalStorage Ping', ok: lsOk, detail: lsOk ? 'Read/Write/Delete OK' : 'Blocked or full' });
+
+        // 4. Photo Store & Broken Photo Audit
+        const stats = rsCountBackupStats(state);
+        let brokenPhotos = 0;
+        Object.keys(state.classStore || {}).forEach((k) => {
+          ((state.classStore[k] && state.classStore[k].students) || []).forEach((s) => {
+            if (s && s.photo && !safePhotoSrc(s.photo)) brokenPhotos++;
+          });
+        });
+        checks.push({ name: '4. Photo Integrity Audit', ok: brokenPhotos === 0, detail: `${stats.photos} valid photos • ${brokenPhotos} broken` });
+
+        // 5. SHA-256 Backup Round-Trip + Tamper Block
+        let shaOk = false, shaDetail = '';
+        try {
+          const signed = await rsBuildSignedBackupObject();
+          const v1 = await rsVerifyBackupObject(signed);
+          const tampered = JSON.parse(JSON.stringify(signed));
+          tampered.config.schoolName = (tampered.config.schoolName || '') + '_TAMPERED';
+          const v2 = await rsVerifyBackupObject(tampered);
+          shaOk = !!(v1.ok && !v2.ok);
+          shaDetail = shaOk ? `${v1.algo} Sign + Verify + Tamper-Block PASS` : 'Verification mismatch';
+        } catch (err) { shaDetail = String(err && err.message || err); }
+        checks.push({ name: '5. Backup Integrity Guard', ok: shaOk, detail: shaDetail });
+
+        // 6. Cloud Auth / Sync
+        let cloudMsg = 'Local-Only (Not Configured)';
+        try {
+          const cfg = typeof getCloudConfig === 'function' ? getCloudConfig() : null;
+          const sess = typeof getFbAuthSession === 'function' ? getFbAuthSession() : null;
+          if (cfg && cfg.dbUrl) cloudMsg = sess && sess.idToken ? 'Firebase Sync Connected & Signed In' : 'Firebase Configured (Offline/Signed Out)';
+        } catch (_) {}
+        checks.push({ name: '6. Cloud Auth & Sync', ok: true, detail: cloudMsg });
+
+        // 7. Data Health Score
+        const docRep = rsRunSmartDataDoctor('all');
+        checks.push({ name: '7. School Data Health', ok: docRep.score >= 70, detail: `Score ${docRep.score}/100 (Grade ${docRep.grade}) • ${docRep.issues.length} issue(s)` });
+
+        // 8. Export Engines
+        const engines = [
+          window.jspdf ? 'jsPDF✓' : 'jsPDF(lazy)',
+          window.XLSX ? 'XLSX✓' : 'XLSX(lazy)',
+          window.Chart ? 'Chart.js✓' : 'Chart(lazy)',
+          window.lucide ? 'Lucide✓' : 'Lucide(lazy)'
+        ];
+        checks.push({ name: '8. Export & Chart Engines', ok: true, detail: engines.join(' • ') });
+
+        // 9. Storage Quota & Persistence
+        let qDetail = 'Estimate API unavailable';
+        let qOk = true;
+        try {
+          let pers = false;
+          if (navigator.storage && navigator.storage.persisted) pers = await navigator.storage.persisted();
+          if (navigator.storage && navigator.storage.estimate) {
+            const est = await navigator.storage.estimate();
+            const pct = est.quota ? ((est.usage || 0) / est.quota) * 100 : 0;
+            qOk = pct < 80;
+            qDetail = `${((est.usage || 0) / 1048576).toFixed(1)} MB / ${(est.quota / 1048576).toFixed(0)} MB (${pct.toFixed(1)}%) • Persistent: ${pers ? 'YES' : 'NO'}`;
+          }
+        } catch (_) {}
+        checks.push({ name: '9. Storage Quota & Persistence', ok: qOk, detail: qDetail });
+
+        const passCount = checks.filter((c) => c.ok).length;
+        const bodyHtml = `
+          <div class="p-2.5 rounded-xl ${passCount === 9 ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'} border text-xs font-bold mb-3 flex items-center justify-between">
+            <span>Result: ${passCount} / 9 Checks Passed</span>
+            <button type="button" id="rsBtnCopyDiagReport" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-800 text-[11px] font-bold hover:bg-slate-50">📋 Copy Report</button>
+          </div>
+          <div class="space-y-1.5">
+            ${checks.map((c) => `
+              <div class="p-2.5 rounded-xl border ${c.ok ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/50'} text-xs flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-bold text-slate-900">${c.ok ? '✅' : '⚠️'} ${escapeHtml(c.name)}</div>
+                  <div class="text-[11px] text-slate-700 mt-0.5">${escapeHtml(c.detail)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        openRsSmartModal('🧪 9-Point Self-Test Diagnostics', `Mayurakshi Result Sheet ${APP_VERSION} live health check`, bodyHtml, '');
+        document.getElementById('rsBtnCopyDiagReport')?.addEventListener('click', async () => {
+          const txt = [`Mayurakshi Result Sheet Diagnostics (${APP_VERSION}) — ${passCount}/9 PASS`, ...checks.map((c) => `${c.ok ? '[PASS]' : '[WARN]'} ${c.name}: ${c.detail}`)].join('\n');
+          const ok = await rsSafeClipboard(txt);
+          showToast(ok ? 'Diagnostics report copied!' : 'Copy failed.', ok ? 'success' : 'error');
+        });
+      }
+
+      // 10. Command Palette Commands (for Ctrl+K `>` mode)
+      const RS_CMD_PALETTE = [
+        { key: 'hub', label: '>hub — Open Smart Tools Hub', desc: 'All v112 tools in one place', run: () => openRsSmartToolsHub() },
+        { key: 'preflight', label: '>preflight — ID Card Print Preflight & Unprinted PDF', desc: 'Check missing photos/details & print unprinted cards', run: () => openIdCardPreflightModal() },
+        { key: 'doctor', label: '>doctor — Smart Data Doctor', desc: 'Scan fake phones, bad DOBs & duplicates', run: () => openSmartDataDoctorModal('active') },
+        { key: 'photo scan', label: '>photo scan — Photo Quality Scan', desc: 'Detect missing, dark, blurry or low-res photos', run: () => openPhotoQualityScanModal() },
+        { key: 'brighten', label: '>brighten — Batch Photo Auto-Brighten', desc: '1-tap brighten dark class photos', run: () => openBatchAutoBrightenModal() },
+        { key: 'spelling', label: '>spelling — Parent Spelling-Check Draft', desc: 'WhatsApp verification draft for parents', run: () => openParentSpellingDraftModal() },
+        { key: 'rollover', label: '>rollover — Full-School Session Rollover', desc: 'Promote PP3 to 10th + archive session', run: () => openFullSchoolRolloverModal() },
+        { key: 'diagnostics', label: '>diagnostics — 9-Point Self-Test Health Check', desc: 'Test IDB, Photos, SHA-256 Backup & Quota', run: () => openSelfTestDiagnosticsModal() },
+        { key: 'backup', label: '>backup — Download Signed JSON Backup', desc: 'Download SHA-256 verified full backup', run: () => triggerOneClickJsonBackup() },
+        { key: 'verify', label: '>verify — Verify Backup JSON File', desc: 'Check backup integrity without restoring', run: () => { const i = document.getElementById('jsonVerifyInput'); if (i) { i.value = ''; i.click(); } } },
+        { key: 'dark', label: '>dark — Toggle Dark / Light Mode', desc: 'Switch interface theme', run: () => applyDarkModeV96(!document.body.classList.contains('dark-mode')) },
+        { key: 'sync', label: '>sync — Open Cloud Sync Settings', desc: 'Open Setup & Firebase Sync panel', run: () => openModal('modalSettings') }
+      ];
+
+      function rsGetMatchingCommands(rawQuery) {
+        const q = String(rawQuery || '').trim().replace(/^>+/, '').trim().toLowerCase();
+        if (!q) return RS_CMD_PALETTE;
+        return RS_CMD_PALETTE.filter((c) => c.key.includes(q) || c.label.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q));
+      }
+
+      // Wire v112 UI buttons & inputs
+      document.getElementById('btnSmartToolsHub')?.addEventListener('click', openRsSmartToolsHub);
+      document.getElementById('btnIdCardPreflight')?.addEventListener('click', openIdCardPreflightModal);
+      document.getElementById('btnRunSelfTestDiag')?.addEventListener('click', () => { closeModal('modalSettings'); openSelfTestDiagnosticsModal(); });
+      document.getElementById('btnOpenFullRollover')?.addEventListener('click', () => { closeModal('modalSettings'); openFullSchoolRolloverModal(); });
+      document.getElementById('btnProtectOfflineData')?.addEventListener('click', async () => {
+        try {
+          if (navigator.storage && typeof navigator.storage.persist === 'function') {
+            const granted = await navigator.storage.persist();
+            showToast(granted ? '🔒 Persistent Offline Storage enabled! Browser ab data auto-clear nahi karega.' : 'Browser ne persistent storage permission abhi nahi di — app ko Home Screen pe install karein.', granted ? 'success' : 'info');
+            rsRefreshStorageMetricsUI();
+          } else {
+            showToast('Persistent Storage API is browser mein supported nahi hai.', 'info');
+          }
+        } catch (_) {
+          showToast('Persistent storage request fail hui.', 'error');
+        }
+      });
+
+      document.getElementById('btnVerifyJsonBackup')?.addEventListener('click', () => {
+        const inp = document.getElementById('jsonVerifyInput');
+        if (inp) { inp.value = ''; inp.click(); }
+      });
+
+      document.getElementById('jsonVerifyInput')?.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            const res = await rsVerifyBackupObject(parsed);
+            const html = `
+              <div class="p-3.5 rounded-xl border ${res.ok ? 'border-emerald-200 bg-emerald-50 text-emerald-950' : 'border-rose-200 bg-rose-50 text-rose-950'} text-xs space-y-1.5">
+                <div class="font-extrabold text-sm">${res.ok ? (res.legacy ? '⚠️ Valid Legacy Backup (Unsigned)' : '✅ Backup Verified Intact!') : '❌ CORRUPT / TAMPERED BACKUP!'}</div>
+                <div><strong>File:</strong> ${escapeHtml(file.name)}</div>
+                <div><strong>Algorithm:</strong> ${escapeHtml(res.algo || 'N/A')}</div>
+                ${res.version ? `<div><strong>App Version:</strong> ${escapeHtml(res.version)}</div>` : ''}
+                ${res.createdAt ? `<div><strong>Created:</strong> ${escapeHtml(res.createdAt)}</div>` : ''}
+                ${res.counts ? `<div><strong>Contents:</strong> ${res.counts.classes} Classes • ${res.counts.students} Students • ${res.counts.photos} Photos • ${res.counts.archivedSessions} Archived Sessions</div>` : ''}
+                ${res.reason ? `<div><strong>Status:</strong> ${escapeHtml(res.reason)}</div>` : ''}
+              </div>
+            `;
+            openRsSmartModal('🛡️ Backup Integrity Verification', 'Read-only check — live data ko koi change nahi kiya gaya', html, '');
+          } catch (_) {
+            showToast('Invalid JSON file — parse nahi ho paya.', 'error');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Global Search Enter-to-run command & click command
+      document.getElementById('globalSearchInput')?.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const val = String(e.target.value || '').trim();
+        if (!val.startsWith('>')) return;
+        const cmds = rsGetMatchingCommands(val);
+        if (cmds.length) {
+          e.preventDefault();
+          closeModal('modalGlobalSearch');
+          cmds[0].run();
+        }
+      });
+
+      document.getElementById('globalSearchResults')?.addEventListener('click', (e) => {
+        const cmdBtn = e.target.closest('[data-rscmd]');
+        if (!cmdBtn) return;
+        const key = cmdBtn.getAttribute('data-rscmd');
+        const found = RS_CMD_PALETTE.find((c) => c.key === key);
+        if (found) {
+          closeModal('modalGlobalSearch');
+          found.run();
+        }
+      });
+
+      // Refresh storage metrics on boot & when opening Settings
+      setTimeout(rsRefreshStorageMetricsUI, 1500);
+      document.getElementById('btnOpenSettings')?.addEventListener('click', () => setTimeout(rsRefreshStorageMetricsUI, 60));
+
+      // Expose testable API for automated verification
+      window.__RS_SMART__ = {
+        version: APP_VERSION,
+        rsBuildSignedBackupObject,
+        rsVerifyBackupObject,
+        rsAnalyzeIdCardPreflight,
+        rsRunSmartDataDoctor,
+        rsRunSafeAutoFix,
+        rsBuildParentSpellingDraft,
+        rsComputeNextSession,
+        rsExecuteFullSchoolRollover,
+        rsGetMatchingCommands,
+        openRsSmartToolsHub,
+        openIdCardPreflightModal,
+        openSmartDataDoctorModal,
+        openParentSpellingDraftModal,
+        openFullSchoolRolloverModal,
+        openSelfTestDiagnosticsModal,
+        switchTab,
+        renderAll
+      };
 
 })();
   </script>

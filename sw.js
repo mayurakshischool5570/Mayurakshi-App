@@ -1,13 +1,14 @@
-/* Mayurakshi Result Sheet & Report Card Maker - service worker (v111) */
+/* Mayurakshi Result Sheet & Report Card Maker - service worker (v112) */
 
 // Bump CACHE_NAME together with <meta name="app-version"> on every release.
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.14-v111';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.15-v112';
 // Long-lived cache for version-pinned CDN files that came back as verifiable (CORS) responses.
 // It is NOT deleted on release, so libraries are not re-downloaded after every update.
 const LIB_CACHE = 'mayurakshi-libs-v1';
 // Only caches with this prefix are cleaned up on activate (never touch other apps' caches
 // when several Mayurakshi apps live on the same origin).
 const CACHE_PREFIX = 'mayurakshi-pwa-';
+const MAX_LIB_ENTRIES = 160;
 
 const CORE_ASSETS = ['./', './index.html', './styles.css', './school-logo.jpg', './school-banner.jpg', './rc-header-bg.jpg', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
 
@@ -27,7 +28,6 @@ const CDN_HOSTS = [
   'fonts.gstatic.com'
 ];
 // If a host does not send CORS headers the response is opaque and cannot be checked.
-// Only this host is allowed to be cached that way (kept in the per-release cache, wiped every release).
 const OPAQUE_ALLOW_HOSTS = [];
 
 const BYPASS_HOSTS = [
@@ -45,6 +45,36 @@ const SHELL_PATH = new URL('./index.html', self.registration.scope).pathname;
 
 function warn(tag, err) {
   console.warn('[SW] ' + tag, err && err.message ? err.message : err);
+}
+
+// Re-wrap redirected responses (e.g. GitHub Pages directory redirects) so browsers never reject them.
+async function cleanResponse(res) {
+  if (!res || !res.redirected) return res;
+  try {
+    const body = await res.clone().arrayBuffer();
+    const headers = new Headers(res.headers);
+    return new Response(body, {
+      status: res.status,
+      statusText: res.statusText,
+      headers
+    });
+  } catch (err) {
+    warn('cleanResponse fallback:', err);
+    return res;
+  }
+}
+
+async function trimCache(cacheName, maxEntries) {
+  try {
+    const cache = await caches.open(cacheName);
+    const keys = await cache.keys();
+    if (keys.length > maxEntries) {
+      const excess = keys.length - maxEntries;
+      await Promise.all(keys.slice(0, excess).map((k) => cache.delete(k)));
+    }
+  } catch (err) {
+    warn('trimCache skipped:', err);
+  }
 }
 
 function fetchWithTimeout(req, ms) {
@@ -89,7 +119,9 @@ async function fetchCdn(url, fallbackReq) {
 async function storeCdn(url, res) {
   if (res.ok && res.type === 'cors') {
     const lib = await caches.open(LIB_CACHE);
-    await lib.put(url, res);
+    const cleaned = await cleanResponse(res);
+    await lib.put(url, cleaned);
+    await trimCache(LIB_CACHE, MAX_LIB_ENTRIES);
   } else if (res.type === 'opaque' && OPAQUE_ALLOW_HOSTS.includes(new URL(url).hostname)) {
     const cache = await caches.open(CACHE_NAME);
     await cache.put(url, res);
@@ -129,7 +161,8 @@ async function shellResponse(e) {
   const forceFresh = u.searchParams.has('refresh');
   if (forceFresh) {
     try {
-      const freshRes = await fetchWithTimeout(new Request('./index.html', { cache: 'reload' }), ASSET_TIMEOUT_MS);
+      const rawFresh = await fetchWithTimeout(new Request('./index.html', { cache: 'reload' }), ASSET_TIMEOUT_MS);
+      const freshRes = await cleanResponse(rawFresh);
       const ct = (freshRes.headers.get('content-type') || '').toLowerCase();
       if (freshRes.ok && freshRes.type !== 'opaque' && (!ct || ct.includes('text/html'))) {
         const copy = freshRes.clone();
@@ -142,11 +175,15 @@ async function shellResponse(e) {
   }
   const cached = await cachedShell(req);
 
-  // v89 Instant-Open Stale-While-Revalidate:
-  // If cached, return immediately (<20ms) and refresh './index.html' silently in the background.
-  // The page's live version check + SW controllerchange banner notifies the user on new releases.
-  const netTask = fetchWithTimeout(req, ASSET_TIMEOUT_MS).then(async (res) => {
-    if (res.type === 'opaqueredirect') return res;
+  // Instant-Open Stale-While-Revalidate + Navigation Preload:
+  const netTask = (async () => {
+    let rawRes = null;
+    try {
+      if (e.preloadResponse) rawRes = await e.preloadResponse;
+    } catch (_) {}
+    if (!rawRes) rawRes = await fetchWithTimeout(req, ASSET_TIMEOUT_MS);
+    if (rawRes.type === 'opaqueredirect') return rawRes;
+    const res = await cleanResponse(rawRes);
     const ct = (res.headers.get('content-type') || '').toLowerCase();
     if (res.ok && res.type !== 'opaque' && (!ct || ct.includes('text/html'))) {
       const copy = res.clone();
@@ -157,7 +194,7 @@ async function shellResponse(e) {
       return res;
     }
     return cached || res;
-  });
+  })();
 
   if (cached) {
     e.waitUntil(netTask.catch(() => {}));
@@ -171,11 +208,10 @@ async function shellResponse(e) {
 async function sameOriginAsset(e) {
   const req = e.request;
   const cache = await caches.open(CACHE_NAME);
-  const hit = (await cache.match(req)) || (await cache.match(req, { ignoreSearch: true })); // exact ?v=XX match first, then fallback
+  const hit = (await cache.match(req)) || (await cache.match(req, { ignoreSearch: true }));
 
-  // Stale-while-revalidate: serve cached asset immediately, refresh in the background so
-  // updated icons/manifest/assets stay fresh even before a CACHE_NAME bump.
-  const revalidate = fetchWithTimeout(req, ASSET_TIMEOUT_MS).then((res) => {
+  const revalidate = fetchWithTimeout(req, ASSET_TIMEOUT_MS).then(async (rawRes) => {
+    const res = await cleanResponse(rawRes);
     if (res.ok && res.type === 'basic') {
       const copy = res.clone();
       e.waitUntil(cache.put(req, copy).catch((err) => warn('Asset cache put failed:', err)));
@@ -197,7 +233,8 @@ async function precacheCore() {
   await Promise.allSettled(
     CORE_ASSETS.map(async (asset) => {
       try {
-        const res = await fetchWithTimeout(new Request(asset, { cache: 'reload' }), ASSET_TIMEOUT_MS);
+        const rawRes = await fetchWithTimeout(new Request(asset, { cache: 'reload' }), ASSET_TIMEOUT_MS);
+        const res = await cleanResponse(rawRes);
         if (res && res.ok && res.type !== 'opaque') await cache.put(asset, res);
       } catch (err) {
         warn('Precache skipped: ' + asset, err);
@@ -224,7 +261,6 @@ self.addEventListener('message', (e) => {
 });
 
 self.addEventListener('install', (e) => {
-  // The page shows an "update available" banner on controllerchange, it never force-reloads.
   self.skipWaiting();
   e.waitUntil(Promise.allSettled([precacheCore(), ...CDN_PRECACHE.map(precacheCdn)]));
 });
@@ -237,6 +273,11 @@ self.addEventListener('activate', (e) => {
           ks.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k))
         )
       )
+      .then(async () => {
+        if (self.registration && self.registration.navigationPreload) {
+          try { await self.registration.navigationPreload.enable(); } catch (_) {}
+        }
+      })
       .then(() => self.clients.claim())
   );
 });
@@ -244,6 +285,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  if (req.headers && req.headers.has('range')) return;
   const u = new URL(req.url);
   if (BYPASS_HOSTS.some((h) => u.hostname === h || u.hostname.endsWith('.' + h))) return;
 
@@ -253,7 +295,7 @@ self.addEventListener('fetch', (e) => {
       e.respondWith(shellResponse(e));
       return;
     }
-    if (req.mode === 'navigate') return; // any other page: normal network behaviour
+    if (req.mode === 'navigate') return;
     e.respondWith(sameOriginAsset(e));
     return;
   }
@@ -261,5 +303,4 @@ self.addEventListener('fetch', (e) => {
   if (CDN_HOSTS.includes(u.hostname)) {
     e.respondWith(cdnAsset(e));
   }
-  // every other cross-origin request (wa.me, translate API, ...) is left alone
 });
