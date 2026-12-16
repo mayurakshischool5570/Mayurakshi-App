@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.16-v120.3" />
+  <meta name="app-version" content="2026.12.16-v120.4" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=105" />
@@ -228,7 +228,7 @@
       border-color: #1e293b !important;
     }
     /* Mobile & Desktop Tab Bars in Dark Mode */
-    body.dark-mode header > div.xl\:hidden,
+    body.dark-mode header > div.md\:hidden,
     body.dark-mode header nav {
       background-color: #0f172a !important;
       border-color: #1e293b !important;
@@ -516,24 +516,24 @@
         </div>
       </div>
 
-      <!-- Desktop Navigation Tabs (xl+ inline; tablets/phones use clean 2nd-row tab bar — zero header clipping) -->
-      <nav role="tablist" aria-label="Main sections" class="hidden xl:flex items-center bg-slate-100 p-1 rounded-xl gap-0.5 2xl:gap-1">
-        <button type="button" role="tab" aria-selected="false" title="Students Details (Alt+1)" data-tab="students" class="tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all flex items-center gap-1.5">
+      <!-- Desktop Navigation Tabs (Students Details -> Marking Sheet -> Report Card -> Master -> Analytics) -->
+      <nav role="tablist" aria-label="Main sections" class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl gap-1">
+        <button type="button" role="tab" aria-selected="false" title="Students Details (Alt+1)" data-tab="students" class="tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5">
           <i data-lucide="users" class="w-4 h-4 shrink-0"></i> Students Details
         </button>
-        <button type="button" role="tab" aria-selected="false" title="Marking Sheet (Alt+2)" data-tab="marks" class="tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all flex items-center gap-1.5">
+        <button type="button" role="tab" aria-selected="false" title="Marking Sheet (Alt+2)" data-tab="marks" class="tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5">
           <i data-lucide="table-2" class="w-4 h-4 shrink-0"></i> Marking Sheet
         </button>
-        <button type="button" role="tab" aria-selected="false" title="Report Card (Alt+3)" data-tab="reportcard" class="tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all flex items-center gap-1.5">
+        <button type="button" role="tab" aria-selected="false" title="Report Card (Alt+3)" data-tab="reportcard" class="tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5">
           <i data-lucide="award" class="w-4 h-4 shrink-0"></i> Report Card
         </button>
-        <button type="button" role="tab" aria-selected="false" title="ID Card (Alt+4)" data-tab="idcard" class="tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all flex items-center gap-1.5">
+        <button type="button" role="tab" aria-selected="false" title="ID Card (Alt+4)" data-tab="idcard" class="tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5">
           <i data-lucide="id-card" class="w-4 h-4 shrink-0"></i> ID Card
         </button>
-        <button type="button" role="tab" aria-selected="false" title="Master Sheet (Alt+5)" data-tab="broadsheet" class="tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all flex items-center gap-1.5">
+        <button type="button" role="tab" aria-selected="false" title="Master Sheet (Alt+5)" data-tab="broadsheet" class="tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5">
           <i data-lucide="printer" class="w-4 h-4 shrink-0"></i> Master Sheet
         </button>
-        <button type="button" role="tab" aria-selected="false" title="Analytics (Alt+6)" data-tab="analytics" class="tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all flex items-center gap-1.5">
+        <button type="button" role="tab" aria-selected="false" title="Analytics (Alt+6)" data-tab="analytics" class="tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5">
           <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i> Analytics
         </button>
       </nav>
@@ -562,7 +562,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.3</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.4</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -591,25 +591,25 @@
       </div>
     </div>
 
-    <!-- Mobile & Tablet Navigation Tabs (Clean 6-column equal grid — zero 2-line wrapping on 360px phones) -->
-    <div role="tablist" aria-label="Main sections" class="xl:hidden border-t border-slate-100 px-1 sm:px-3 py-1 grid grid-cols-6 gap-0.5 sm:gap-1 bg-slate-50/70">
-      <button type="button" role="tab" aria-selected="false" data-tab="students" class="tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent">
-        <i data-lucide="users" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full leading-tight">Students</span>
+    <!-- Mobile Navigation Tabs -->
+    <div role="tablist" aria-label="Main sections" class="md:hidden border-t border-slate-100 px-1 py-1.5 flex items-center justify-around bg-slate-50/70">
+      <button type="button" role="tab" aria-selected="false" data-tab="students" class="tab-btn-mobile flex-1 min-w-0 py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center gap-0.5">
+        <i data-lucide="users" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full whitespace-nowrap">Students</span>
       </button>
-      <button type="button" role="tab" aria-selected="false" data-tab="marks" class="tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent">
-        <i data-lucide="table-2" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full leading-tight">Marking</span>
+      <button type="button" role="tab" aria-selected="false" data-tab="marks" class="tab-btn-mobile flex-1 min-w-0 py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center gap-0.5">
+        <i data-lucide="table-2" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full whitespace-nowrap">Marking</span>
       </button>
-      <button type="button" role="tab" aria-selected="false" data-tab="reportcard" class="tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent">
-        <i data-lucide="award" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full leading-tight">Report</span>
+      <button type="button" role="tab" aria-selected="false" data-tab="reportcard" class="tab-btn-mobile flex-1 min-w-0 py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center gap-0.5">
+        <i data-lucide="award" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full whitespace-nowrap">Report</span>
       </button>
-      <button type="button" role="tab" aria-selected="false" data-tab="idcard" class="tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent">
-        <i data-lucide="id-card" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full leading-tight">ID Card</span>
+      <button type="button" role="tab" aria-selected="false" data-tab="idcard" class="tab-btn-mobile flex-1 min-w-0 py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center gap-0.5">
+        <i data-lucide="id-card" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full whitespace-nowrap">ID Card</span>
       </button>
-      <button type="button" role="tab" aria-selected="false" data-tab="broadsheet" class="tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent">
-        <i data-lucide="printer" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full leading-tight">Master</span>
+      <button type="button" role="tab" aria-selected="false" data-tab="broadsheet" class="tab-btn-mobile flex-1 min-w-0 py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center gap-0.5">
+        <i data-lucide="printer" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full whitespace-nowrap">Master</span>
       </button>
-      <button type="button" role="tab" aria-selected="false" data-tab="analytics" class="tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent">
-        <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full leading-tight">Analytics</span>
+      <button type="button" role="tab" aria-selected="false" data-tab="analytics" class="tab-btn-mobile flex-1 min-w-0 py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center gap-0.5">
+        <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full whitespace-nowrap">Analytics</span>
       </button>
     </div>
   </header>
@@ -6798,8 +6798,8 @@
           if (isActive) btn.setAttribute('aria-current', 'page');
           else btn.removeAttribute('aria-current');
           btn.className = isActive
-            ? 'tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-semibold bg-white text-indigo-700 shadow-sm transition-all flex items-center gap-1.5'
-            : 'tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
+            ? 'tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-semibold bg-white text-indigo-700 shadow-sm transition-all flex items-center gap-1.5'
+            : 'tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
         });
 
         document.querySelectorAll('.tab-btn-mobile').forEach((btn) => {
@@ -6808,8 +6808,8 @@
           if (isActive) btn.setAttribute('aria-current', 'page');
           else btn.removeAttribute('aria-current');
           btn.className = isActive
-            ? 'tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-bold text-indigo-700 bg-indigo-50 border-b-2 border-indigo-600 flex flex-col items-center justify-center gap-0.5 transition-all'
-            : 'tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium text-slate-500 border-b-2 border-transparent flex flex-col items-center justify-center gap-0.5 transition-all';
+            ? 'tab-btn-mobile flex-1 min-w-0 py-1.5 rounded-lg text-[11px] font-semibold text-indigo-700 bg-indigo-50 flex flex-col items-center gap-0.5'
+            : 'tab-btn-mobile flex-1 min-w-0 py-1.5 rounded-lg text-[11px] font-medium text-slate-500 flex flex-col items-center gap-0.5';
         });
 
         renderAll();
@@ -20404,7 +20404,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.16-v120.3').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.16-v120.4').trim();
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
