@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.15-v120.1" />
+  <meta name="app-version" content="2026.12.16-v120.3" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=105" />
@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous"></noscript>
   <style>
-    @media screen { html, body { overflow-x: clip; max-width: 100%; } html[data-fontsize="lg"] { font-size: 18px; } }
+    @media screen { html, body { overflow-x: clip; max-width: 100%; overflow-anchor: none !important; scroll-behavior: auto !important; } html[data-fontsize="lg"] { font-size: 18px; } }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .hidden { display: none; }
     body {
@@ -228,7 +228,7 @@
       border-color: #1e293b !important;
     }
     /* Mobile & Desktop Tab Bars in Dark Mode */
-    body.dark-mode header > div.md\:hidden,
+    body.dark-mode header > div.xl\:hidden,
     body.dark-mode header nav {
       background-color: #0f172a !important;
       border-color: #1e293b !important;
@@ -516,25 +516,25 @@
         </div>
       </div>
 
-      <!-- Desktop Navigation Tabs (Students Details -> Marking Sheet -> Report Card -> Master -> Analytics) -->
-      <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl gap-1">
-        <button data-tab="students" class="tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5">
-          <i data-lucide="users" class="w-4 h-4"></i> Students Details
+      <!-- Desktop Navigation Tabs (xl+ inline; tablets/phones use clean 2nd-row tab bar — zero header clipping) -->
+      <nav role="tablist" aria-label="Main sections" class="hidden xl:flex items-center bg-slate-100 p-1 rounded-xl gap-0.5 2xl:gap-1">
+        <button type="button" role="tab" aria-selected="false" title="Students Details (Alt+1)" data-tab="students" class="tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="users" class="w-4 h-4 shrink-0"></i> Students Details
         </button>
-        <button data-tab="marks" class="tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5">
-          <i data-lucide="table-2" class="w-4 h-4"></i> Marking Sheet
+        <button type="button" role="tab" aria-selected="false" title="Marking Sheet (Alt+2)" data-tab="marks" class="tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="table-2" class="w-4 h-4 shrink-0"></i> Marking Sheet
         </button>
-        <button data-tab="reportcard" class="tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5">
-          <i data-lucide="award" class="w-4 h-4"></i> Report Card
+        <button type="button" role="tab" aria-selected="false" title="Report Card (Alt+3)" data-tab="reportcard" class="tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="award" class="w-4 h-4 shrink-0"></i> Report Card
         </button>
-        <button data-tab="idcard" class="tab-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all flex items-center gap-1.5">
-          <i data-lucide="id-card" class="w-4 h-4"></i> ID Card
+        <button type="button" role="tab" aria-selected="false" title="ID Card (Alt+4)" data-tab="idcard" class="tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="id-card" class="w-4 h-4 shrink-0"></i> ID Card
         </button>
-        <button data-tab="broadsheet" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
-          <i data-lucide="printer" class="w-4 h-4"></i> Master Sheet
+        <button type="button" role="tab" aria-selected="false" title="Master Sheet (Alt+5)" data-tab="broadsheet" class="tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="printer" class="w-4 h-4 shrink-0"></i> Master Sheet
         </button>
-        <button data-tab="analytics" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5">
-          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Analytics
+        <button type="button" role="tab" aria-selected="false" title="Analytics (Alt+6)" data-tab="analytics" class="tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i> Analytics
         </button>
       </nav>
 
@@ -562,7 +562,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.3</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -591,25 +591,25 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Tabs -->
-    <div class="md:hidden border-t border-slate-100 px-1 py-1.5 flex items-center justify-around bg-slate-50/70">
-      <button data-tab="students" class="tab-btn-mobile flex-1 py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center gap-0.5">
-        <i data-lucide="users" class="w-4 h-4"></i> Students
+    <!-- Mobile & Tablet Navigation Tabs (Clean 6-column equal grid — zero 2-line wrapping on 360px phones) -->
+    <div role="tablist" aria-label="Main sections" class="xl:hidden border-t border-slate-100 px-1 sm:px-3 py-1 grid grid-cols-6 gap-0.5 sm:gap-1 bg-slate-50/70">
+      <button type="button" role="tab" aria-selected="false" data-tab="students" class="tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent">
+        <i data-lucide="users" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full leading-tight">Students</span>
       </button>
-      <button data-tab="marks" class="tab-btn-mobile flex-1 py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center gap-0.5">
-        <i data-lucide="table-2" class="w-4 h-4"></i> Marking
+      <button type="button" role="tab" aria-selected="false" data-tab="marks" class="tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent">
+        <i data-lucide="table-2" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full leading-tight">Marking</span>
       </button>
-      <button data-tab="reportcard" class="tab-btn-mobile flex-1 py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center gap-0.5">
-        <i data-lucide="award" class="w-4 h-4"></i> Report
+      <button type="button" role="tab" aria-selected="false" data-tab="reportcard" class="tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent">
+        <i data-lucide="award" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full leading-tight">Report</span>
       </button>
-      <button data-tab="idcard" class="tab-btn-mobile flex-1 py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center gap-0.5">
-        <i data-lucide="id-card" class="w-4 h-4"></i> ID Card
+      <button type="button" role="tab" aria-selected="false" data-tab="idcard" class="tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent">
+        <i data-lucide="id-card" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full leading-tight">ID Card</span>
       </button>
-      <button data-tab="broadsheet" class="tab-btn-mobile flex-1 py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center gap-0.5">
-        <i data-lucide="printer" class="w-4 h-4"></i> Master
+      <button type="button" role="tab" aria-selected="false" data-tab="broadsheet" class="tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent">
+        <i data-lucide="printer" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full leading-tight">Master</span>
       </button>
-      <button data-tab="analytics" class="tab-btn-mobile flex-1 py-1.5 rounded-lg text-[11px] font-medium flex flex-col items-center gap-0.5">
-        <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Analytics
+      <button type="button" role="tab" aria-selected="false" data-tab="analytics" class="tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium flex flex-col items-center justify-center gap-0.5 border-b-2 border-transparent">
+        <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i><span class="truncate max-w-full leading-tight">Analytics</span>
       </button>
     </div>
   </header>
@@ -6776,29 +6776,62 @@
         if (typeof applyMarksLockUI === 'function') applyMarksLockUI();
       }
 
+      const VALID_TABS = ['students', 'marks', 'reportcard', 'idcard', 'broadsheet', 'analytics'];
+      const ACTIVE_TAB_SS_KEY = 'mayurakshi_rs_active_tab';
+      const _tabScrollPos = {};
+
       function switchTab(tabName) {
-        activeTab = tabName;
+        const nextTab = VALID_TABS.includes(tabName) ? tabName : 'marks';
+        const prevTab = activeTab;
+        if (prevTab && prevTab !== nextTab) {
+          _tabScrollPos[prevTab] = window.scrollY || 0;
+        }
+        activeTab = nextTab;
+        try { sessionStorage.setItem(ACTIVE_TAB_SS_KEY, nextTab); } catch (e) {}
         document.querySelectorAll('.tab-view').forEach((v) => v.classList.add('hidden'));
-        const target = document.getElementById(`view-${tabName}`);
+        const target = document.getElementById(`view-${nextTab}`);
         if (target) target.classList.remove('hidden');
 
         document.querySelectorAll('.tab-btn').forEach((btn) => {
-          const isActive = btn.dataset.tab === tabName;
+          const isActive = btn.dataset.tab === nextTab;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) btn.setAttribute('aria-current', 'page');
+          else btn.removeAttribute('aria-current');
           btn.className = isActive
-            ? 'tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-semibold bg-white text-indigo-700 shadow-sm transition-all flex items-center gap-1.5'
-            : 'tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
+            ? 'tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-semibold bg-white text-indigo-700 shadow-sm transition-all flex items-center gap-1.5'
+            : 'tab-btn whitespace-nowrap px-2 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
         });
 
         document.querySelectorAll('.tab-btn-mobile').forEach((btn) => {
-          const isActive = btn.dataset.tab === tabName;
+          const isActive = btn.dataset.tab === nextTab;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) btn.setAttribute('aria-current', 'page');
+          else btn.removeAttribute('aria-current');
           btn.className = isActive
-            ? 'tab-btn-mobile flex-1 py-1.5 rounded-lg text-xs font-semibold text-indigo-700 bg-indigo-50 flex flex-col items-center gap-0.5'
-            : 'tab-btn-mobile flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-500 flex flex-col items-center gap-0.5';
+            ? 'tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-bold text-indigo-700 bg-indigo-50 border-b-2 border-indigo-600 flex flex-col items-center justify-center gap-0.5 transition-all'
+            : 'tab-btn-mobile min-w-0 px-0.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-medium text-slate-500 border-b-2 border-transparent flex flex-col items-center justify-center gap-0.5 transition-all';
         });
 
         renderAll();
         if (typeof refreshAllTabUndoButtons === 'function') refreshAllTabUndoButtons();
+        if (prevTab && prevTab !== nextTab) {
+          const savedY = _tabScrollPos[nextTab] || 0;
+          requestAnimationFrame(() => {
+            try { window.scrollTo({ top: savedY, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, savedY); }
+          });
+        }
       }
+
+      document.addEventListener('keydown', (e) => {
+        if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const idx = Number(e.key) - 1;
+        if (idx >= 0 && idx < VALID_TABS.length) {
+          const openModalEl = document.querySelector('[role="dialog"]:not(.hidden)');
+          if (openModalEl) return;
+          e.preventDefault();
+          switchTab(VALID_TABS[idx]);
+        }
+      });
 
       // Photo Upload Handler (Resizes to clean passport thumbnail so localStorage stays fast!)
       const photoInput = document.getElementById('photoUploadInput');
@@ -16631,7 +16664,7 @@
             const lt = Number(lPfts[f]) || 0;
             const rt = Number(rPfts[f]) || 0;
             if (f === 'photo') {
-              // v48: Separated Cloud Photo Sync — if remote stripped photo but _photoRev matches local photo, keep local photo intact!
+              // v48/v120.2: Separated Cloud Photo Sync — keep _photoRev strictly in sync with winning photo side so newer cloud photos are never lost!
               const lRev = Number(ls._photoRev) || 0;
               const rRev = Number(rs._photoRev) || 0;
               if (!rs.photo && rRev > 0 && ls.photo && rRev === lRev) {
@@ -16640,6 +16673,26 @@
                 mergedPfts.photo = Math.max(lt, rt);
                 return;
               }
+              if (lt !== rt) {
+                if (rt > lt) {
+                  out.photo = rs.photo;
+                  out._photoRev = rRev;
+                } else {
+                  out.photo = ls.photo;
+                  out._photoRev = lRev;
+                }
+                mergedPfts.photo = Math.max(lt, rt);
+                return;
+              }
+              if (!hasVal(out.photo) && hasVal(secondary.photo)) {
+                out.photo = secondary.photo;
+                out._photoRev = Number(secondary._photoRev) || Math.max(lRev, rRev);
+              } else if (rRev > lRev && !hasVal(out.photo)) {
+                out._photoRev = rRev;
+              } else {
+                out._photoRev = Math.max(lRev, rRev);
+              }
+              return;
             }
             if (lt !== rt) {
               // v44: Per-field profile timestamp lets intentional clears (deleted photo/mobile/remark) win over stale remote values
@@ -16867,7 +16920,7 @@
               const _locStfPin = state.config.staffPin;
               const { className: _ignoredRemCls, ..._safeRemoteCfg } = remoteCfgParsed;
               const _mergedIdDes1 = (_safeRemoteCfg.idCardDesign && Object.keys(_safeRemoteCfg.idCardDesign).length) ? { ...(state.config.idCardDesign || {}), ..._safeRemoteCfg.idCardDesign } : state.config.idCardDesign;
-              state.config = { ...state.config, ..._safeRemoteCfg, idCardDesign: _mergedIdDes1, className: _locClassName, updatedAt: remoteCfgTs, adminPin: _locAdmPin || remoteCfgParsed.adminPin || '', staffPin: _locStfPin || remoteCfgParsed.staffPin || '' };
+              const _hasAdmH1 = Boolean(_safeRemoteCfg.adminPinHash || state.config.adminPinHash); const _hasStfH1 = Boolean(_safeRemoteCfg.staffPinHash || state.config.staffPinHash); state.config = { ...state.config, ..._safeRemoteCfg, idCardDesign: _mergedIdDes1, className: _locClassName, updatedAt: remoteCfgTs, adminPin: _hasAdmH1 ? '' : (_locAdmPin || remoteCfgParsed.adminPin || ''), staffPin: _hasStfH1 ? '' : (_locStfPin || remoteCfgParsed.staffPin || '') };
               break;
             } else if (!remoteCfgParsed || localCfgTs > remoteCfgTs) {
               const pushCfgTs = localCfgTs || nowTs;
@@ -17251,19 +17304,30 @@
               const { className: _ignoredPulledCls, ..._safePulledCfg } = parsedCfg;
               const _keepLocalIdDes = localCfgTs > remoteCfgTs && state.config.idCardDesign && Object.keys(state.config.idCardDesign).length;
               const _mergedIdDes2 = _keepLocalIdDes ? state.config.idCardDesign : ((_safePulledCfg.idCardDesign && Object.keys(_safePulledCfg.idCardDesign).length) ? { ...(state.config.idCardDesign || {}), ..._safePulledCfg.idCardDesign } : state.config.idCardDesign);
-              state.config = { ...state.config, ..._safePulledCfg, idCardDesign: _mergedIdDes2, className: _locClassName, updatedAt: Math.max(localCfgTs, remoteCfgTs), adminPin: _locAdmPin || parsedCfg.adminPin || "", staffPin: _locStfPin || parsedCfg.staffPin || "" };
+              const _hasAdmH2 = Boolean(_safePulledCfg.adminPinHash || state.config.adminPinHash); const _hasStfH2 = Boolean(_safePulledCfg.staffPinHash || state.config.staffPinHash); state.config = { ...state.config, ..._safePulledCfg, idCardDesign: _mergedIdDes2, className: _locClassName, updatedAt: Math.max(localCfgTs, remoteCfgTs), adminPin: _hasAdmH2 ? "" : (_locAdmPin || parsedCfg.adminPin || ""), staffPin: _hasStfH2 ? "" : (_locStfPin || parsedCfg.staffPin || "") };
             }
             }
           }
           if (remoteClasses && typeof remoteClasses === 'object') {
             if (!state.classStore) state.classStore = {};
             const curKeyBefore = (state.config.className || 'SIXTH').toUpperCase();
+            // v120.2: Flush latest live in-memory active class before merge so mid-pull local edits are never dropped
+            if (Array.isArray(state.students)) {
+              const _prevDel = (state.classStore[curKeyBefore] && state.classStore[curKeyBefore].deletedIds) ? state.classStore[curKeyBefore].deletedIds : {};
+              state.classStore[curKeyBefore] = {
+                ...(state.classStore[curKeyBefore] || {}),
+                patternId: state.patternId,
+                className: state.config.className || curKeyBefore,
+                subjects: state.subjects || [],
+                students: state.students,
+                deletedIds: _prevDel
+              };
+            }
             Object.values(remoteClasses).forEach((entry) => {
               if (!entry || !entry.rawKey) return;
               let clsObj = null; try { clsObj = typeof entry.json === 'string' ? JSON.parse(entry.json) : entry.data; } catch (e) { clsObj = null; }
               if (!clsObj) return;
               const remoteTs = entry.updatedAt || clsObj.updatedAt || meta.updatedAt || 0;
-              const localTs = (state.classStore[entry.rawKey] && state.classStore[entry.rawKey].updatedAt) || 0;
               clsObj.updatedAt = remoteTs;
               if (!state.classStore[entry.rawKey]) {
                 state.classStore[entry.rawKey] = clsObj;
@@ -17277,9 +17341,13 @@
               state.patternId = chosen.patternId || CLASS_TO_PATTERN[curKey] || state.patternId;
               state.subjects = chosen.subjects || state.subjects;
               state.students = chosen.students || state.students;
-              activeSubId = state.subjects[0] ? state.subjects[0].id : 'hin';
-              selectedReportStudentId = state.students[0] ? state.students[0].id : '';
-              selectedIdCardStudentId = state.students[0] ? state.students[0].id : '';
+              // v120.2: Preserve active subject & selected student across silent live syncs instead of jumping to first item
+              const _hasSub = state.subjects.some((s) => s && s.id === activeSubId);
+              if (!_hasSub) activeSubId = state.subjects[0] ? state.subjects[0].id : 'hin';
+              const _hasRep = state.students.some((s) => s && s.id === selectedReportStudentId);
+              if (!_hasRep) selectedReportStudentId = state.students[0] ? state.students[0].id : '';
+              const _hasIdc = state.students.some((s) => s && s.id === selectedIdCardStudentId);
+              if (!_hasIdc) selectedIdCardStudentId = state.students[0] ? state.students[0].id : '';
             }
           }
 
@@ -17433,7 +17501,13 @@
           es.addEventListener('patch', handleLiveMetaPayload);
           es.addEventListener('auth_revoked', () => {
             stopCloudLiveStream();
-            _cloudSseReconnectTimer = setTimeout(() => { startCloudLiveStream(); }, 3000);
+            _cloudSseReconnectTimer = setTimeout(async () => {
+              try {
+                const freshTok = await refreshFirebaseIdToken(true);
+                if (!freshTok && getFbAuthSession().refreshToken) return;
+              } catch (e) {}
+              startCloudLiveStream();
+            }, 2500);
           });
           es.addEventListener('cancel', () => { stopCloudLiveStream(); });
           es.onerror = () => {
@@ -17558,7 +17632,12 @@
           if (auto) startCloudLiveStream();
         } catch (e) {
           updateCloudSyncBadges('Sync Error', 'err');
-          showToast('Connection failed — verify Firebase URL and Test Mode Rules.', 'error');
+          const msg = String((e && e.message) || '');
+          if (msg.includes('401') || msg.includes('403')) {
+            showToast('Cloud Login required — pehle School Cloud Email & Password se Sign In karein.', 'error');
+          } else {
+            showToast('Connection failed — verify Firebase URL, Cloud Login, and Security Rules.', 'error');
+          }
         }
       });
 
@@ -20325,7 +20404,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.15-v120.1').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.16-v120.3').trim();
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -22308,7 +22387,12 @@
       const hLogo = document.getElementById('headerLogoImg'); if (hLogo) hLogo.src = SCHOOL_LOGO_SRC;
       const bLogo = document.getElementById('bannerLogoImg'); if (bLogo) bLogo.src = SCHOOL_LOGO_SRC;
       const dBanner = document.getElementById('dashboardBannerImg'); if (dBanner) dBanner.src = BANNER_IMG_SRC;
-      switchTab('marks');
+      let _initTab = 'marks';
+      try {
+        const _savedTab = sessionStorage.getItem(ACTIVE_TAB_SS_KEY);
+        if (_savedTab && VALID_TABS.includes(_savedTab)) _initTab = _savedTab;
+      } catch (e) {}
+      switchTab(_initTab);
       if (navigator.storage && navigator.storage.persist) {
         navigator.storage.persist().catch(() => {});
       }
@@ -23922,7 +24006,7 @@
         });
         document.getElementById('rsBtnOpenWaSpelling')?.addEventListener('click', () => {
           const txt = document.getElementById('rsSpellingDraftTa')?.value || draft;
-          window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+          window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
         });
       }
 
@@ -24351,7 +24435,7 @@
         cur.reqCount += 1;
         cur.lastAt = Date.now();
         rsSaveFbBw(cur);
-        const modal = document.getElementById('settingsModal');
+        const modal = document.getElementById('modalSettings');
         if (modal && !modal.classList.contains('hidden')) rsRenderFbQuotaMeter();
       }
 
