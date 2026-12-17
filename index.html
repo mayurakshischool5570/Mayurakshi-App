@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.17-v120.7" />
+  <meta name="app-version" content="2026.12.17-v120.8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.7" />
-  <link rel="icon" href="favicon.ico?v=120.7" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.7" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.7" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.7" />
+    <link rel="manifest" href="manifest.json?v=120.8" />
+  <link rel="icon" href="favicon.ico?v=120.8" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.8" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.8" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.8" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.7" />
+  <link rel="stylesheet" href="styles.css?v=120.8" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -570,7 +570,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.7</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.8</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -3587,9 +3587,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.7', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.7', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.7', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.8', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.8', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.8', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -20793,7 +20793,7 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.7').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.8').trim();
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
         const m = String(v || '').match(/(v\d+)$/i);
@@ -20903,10 +20903,16 @@
       (function initGlobalCrashShield() {
         let lastCrashToastAt = 0;
         let inFault = false;
-        const handleFault = (msg) => {
+        const isSilentBackgroundNoise = (text) => (
+          !text ||
+          /^Script error\.?$/i.test(text) ||
+          /ResizeObserver|AbortError|Non-Error promise rejection|NetworkError|Failed to fetch|Load failed|timeout|The operation was aborted/i.test(text)
+        );
+        const handleFault = (msg, loc) => {
           if (inFault) return;
-          const clean = String(msg || 'Unexpected error').slice(0, 140);
-          if (!clean || /^Script error\.?$/i.test(clean) || clean.includes('ResizeObserver')) return;
+          const raw = String(msg || 'Unexpected error').replace(/\s+/g, ' ').trim();
+          if (!raw || /^Script error\.?$/i.test(raw) || raw.includes('ResizeObserver')) return;
+          const clean = (loc ? `${raw} [${loc}]` : raw).slice(0, 140);
           inFault = true;
           try {
             if (state && Array.isArray(state.auditLog)) {
@@ -20916,24 +20922,26 @@
           } catch (_) {}
           try { console.warn('[CrashShield]', clean); } catch (_) {}
           const now = Date.now();
-          if (now - lastCrashToastAt > 5000) {
+          if (!isSilentBackgroundNoise(raw) && now - lastCrashToastAt > 5000) {
             lastCrashToastAt = now;
             try {
               if (typeof showToast === 'function' && document.getElementById('toastContainer')) {
-                showToast('Chhota runtime error catch hua (data safe hai). Zaroorat ho to page reload karein.', 'error');
+                const shortMsg = clean.slice(0, 105);
+                showToast(`Runtime error (data safe): ${shortMsg}`, 'error');
               }
             } catch (_) {}
           }
           inFault = false;
         };
         window.addEventListener('error', (ev) => {
-          if (ev && ev.message) handleFault(ev.message);
+          if (ev && ev.message) {
+            const loc = ev.lineno ? `L${ev.lineno}${ev.colno ? ':' + ev.colno : ''}` : '';
+            handleFault(ev.message, loc);
+          }
         });
         window.addEventListener('unhandledrejection', (ev) => {
           const reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : '';
-          if (reason && !reason.includes('AbortError')) {
-            handleFault(reason);
-          }
+          if (reason) handleFault(reason, 'Promise');
         });
       })();
 
