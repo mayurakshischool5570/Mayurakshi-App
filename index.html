@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.17-v120.9" />
+  <meta name="app-version" content="2026.12.17-v120.13" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.9" />
-  <link rel="icon" href="favicon.ico?v=120.9" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.9" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.9" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.9" />
+    <link rel="manifest" href="manifest.json?v=120.13" />
+  <link rel="icon" href="favicon.ico?v=120.13" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.13" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.13" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.13" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.9" />
+  <link rel="stylesheet" href="styles.css?v=120.13" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -405,7 +405,7 @@
     .sheet-outer-frame[data-rc-scale="95"] table th { font-size: 13px !important; }
     .sheet-outer-frame[data-rc-scale="105"] table td,
     .sheet-outer-frame[data-rc-scale="105"] table th { font-size: 15.5px !important; }
-    /* v120.6 Interactive 35x45mm Passport Photo Cropper */
+    /* v120.13 Interactive 35x45mm Passport Photo Cropper */
     #rsPassportCropModal{position:fixed;inset:0;z-index:10050;background:rgba(2,6,23,.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:10px}
     #rsPpStageBox{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
     #rsPpStageBox.rs-grabbing{cursor:grabbing}
@@ -507,6 +507,7 @@
 
   <!-- Hidden Reusable File Input for Student Photo Upload -->
   <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
+  <input id="photoCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
   <input id="bulkPhotosInput" type="file" accept="image/*" multiple class="hidden" />
   <input id="jsonRestoreInput" type="file" accept=".json,application/json" class="hidden" />
   <input id="jsonVerifyInput" type="file" accept=".json,application/json" class="hidden" />
@@ -570,7 +571,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.9</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.13</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -787,8 +788,8 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button aria-label="Add or update all students from Excel, PDF, or Photo files" id="btnSmartDetailsImport" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Add or update all students (Single Class or All Classes) from Excel, CSV, PDF, or Photos">
-              <i data-lucide="file-plus-2" class="w-4 h-4"></i> All Students Add (Excel/PDF/Photo)
+            <button aria-label="Add or update all students from Excel, PDF, Photo, or JSON files" id="btnSmartDetailsImport" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Add or update all students (Single Class or All Classes) from Excel, CSV, PDF, or Photos">
+              <i data-lucide="file-plus-2" class="w-4 h-4"></i> All Students Add (Excel/PDF/Photo/JSON)
             </button>
             <button aria-label="Select multiple photos named by Roll No. (e.g. 601.jpg, 602.jpg) to auto-match" id="btnBulkPhotos" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Select multiple photos named by Roll No. (e.g. 601.jpg, 602.jpg) to auto-match">
               <i data-lucide="images" class="w-4 h-4"></i> Bulk Photos
@@ -1967,18 +1968,18 @@
   <div id="modalImport" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900">Import Students (CSV or Excel .xlsx)</h3>
+        <h3 class="text-base font-bold text-slate-900">Import Students (CSV, Excel .xlsx, or JSON)</h3>
         <button aria-label="Close modal" data-close-modal="modalImport" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <div class="p-5 space-y-3 overflow-y-auto text-sm">
         <p class="text-slate-600 text-xs">
-          Upload an <strong>.xlsx</strong> or <strong>.csv</strong> file, or paste CSV rows below. Columns:
+          Upload an <strong>.xlsx</strong>, <strong>.csv</strong>, or <strong>.json</strong> file, or paste CSV rows below. Columns:
           <span id="csvExpectedCols" class="font-mono text-indigo-700 font-semibold"></span>
         </p>
         <div>
-          <input id="csvFileInput" type="file" accept=".csv,.xlsx,.xls,text/csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
+          <input id="csvFileInput" type="file" accept=".csv,.xlsx,.xls,.json,text/csv,application/json" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
         </div>
         <div id="csvImportPreviewBox" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 space-y-2 text-xs"></div>
         <textarea id="csvPasteArea" rows="6" class="w-full p-3 font-mono text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500" placeholder="501, 601, Aarav Sharma, Ramesh Sharma, Sunita Devi, 12/05/2014&#10;502, 602, Kavya Choudhary, Suresh Choudhary, Kamla Devi, 18/08/2014"></textarea>
@@ -2213,8 +2214,8 @@
             <i data-lucide="sparkles" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 class="text-base font-bold text-slate-900">All Students Add / Auto-Fill (Excel / PDF / Photo)</h3>
-            <p class="text-[11px] text-slate-500">Excel (.xlsx/.xls/.csv), multi-page PDF, ya Register Photos upload karein — Single Class ya All Classes ke sabhi students ek saath add/update ho jayenge</p>
+            <h3 class="text-base font-bold text-slate-900">All Students Add / Auto-Fill (Excel / JSON / PDF / Photo)</h3>
+            <p class="text-[11px] text-slate-500">Excel (.xlsx/.xls/.csv), JSON (.json), multi-page PDF, ya Register Photos upload karein — Single Class ya All Classes ke sabhi students ek saath add/update ho jayenge</p>
           </div>
         </div>
         <button aria-label="Close modal" data-close-modal="modalSmartDetails" class="p-1 rounded-lg hover:bg-slate-200/60 text-slate-500">
@@ -2248,18 +2249,22 @@
         <div class="border-2 border-dashed border-amber-300 bg-amber-50/30 rounded-xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="text-center sm:text-left">
-              <div class="font-semibold text-slate-800 text-sm">Upload Excel (.xlsx / .xls / .csv), PDF, ya Register Photo (JPG / PNG)</div>
-              <div class="text-xs text-slate-500 mt-0.5">Ek ya kai files ek saath select karein — multi-sheet Excel, multi-page PDF, aur kai Register Photos sab support hain!</div>
+              <div class="font-semibold text-slate-800 text-sm">Upload Excel (.xlsx / .xls / .csv), JSON (.json), PDF, ya Register Photo (JPG / PNG)</div>
+              <div class="text-xs text-slate-500 mt-0.5">Ek ya kai files ek saath select karein — multi-sheet Excel, JSON student/backup files, multi-page PDF, aur Register Photos sab support hain!</div>
             </div>
             <label class="cursor-pointer shrink-0 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
               <i data-lucide="upload-cloud" class="w-4 h-4"></i> All Files
-              <input id="smartDetailsFileInput" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,image/*,application/pdf,text/csv" class="hidden" />
+              <input id="smartDetailsFileInput" type="file" multiple accept=".xlsx,.xls,.csv,.json,.pdf,image/*,application/json,application/pdf,text/csv" class="hidden" />
             </label>
           </div>
           <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 border-t border-amber-200/70">
             <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
               <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Excel / CSV
               <input id="smartQuickExcelInput" type="file" multiple accept=".xlsx,.xls,.csv,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden" />
+            </label>
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="file-json" class="w-3.5 h-3.5"></i> JSON File(s)
+              <input id="smartQuickJsonInput" type="file" multiple accept=".json,application/json" class="hidden" />
             </label>
             <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
               <i data-lucide="file-text" class="w-3.5 h-3.5"></i> PDF File(s)
@@ -3587,9 +3592,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.9', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.9', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.9', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.13', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.13', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.13', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4079,6 +4084,11 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.13').trim();
+      const undoStack = []; // Flattened mirror for photo GC protection
+      let _lastSeenMetaRev = 0;
+      const _pendingCloudPushClasses = new Set();
+      let _pendingCloudPushAll = false;
 
       function loadState() {
         try {
@@ -5655,7 +5665,7 @@
               </tr>
             `).join('');
           }
-          tfoot.innerHTML = '<tr><td colspan="8" class="py-2 px-3 text-xs text-slate-500">Edit SR No., Father\'s Name, Mother\'s Name, DOB &amp; Attendance here — changes update the Report Card immediately!</td></tr>';
+          tfoot.innerHTML = '<tr><td colspan="9" class="py-2 px-3 text-xs text-slate-500">Edit SR No., Father\'s Name, Mother\'s Name, DOB &amp; Attendance here — changes update the Report Card immediately!</td></tr>';
         } else if (activeSubId === '__coscholastic__') {
           const coList = pat.coScholastic || [];
           thead.innerHTML = `
@@ -6725,9 +6735,15 @@
               <input type="checkbox" data-sd-check="${escapeHtml(st.id)}" ${_sdChecked ? 'checked' : ''} aria-label="Select student" class="w-4 h-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 cursor-pointer" />
             </td>
             <td class="py-1.5 px-2 text-center">
-              <button aria-label="Upload student photo" type="button" data-sd-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Upload student photo">
-                ${renderPhotoAvatar(st, 'w-9 h-9')}
-              </button>
+              <div class="inline-flex flex-col items-center gap-1">
+                <button aria-label="Upload student photo" type="button" data-sd-photo="${escapeHtml(st.id)}" class="inline-flex items-center justify-center rounded-full hover:ring-2 hover:ring-indigo-400 transition" title="Camera ya Gallery se photo add karein">
+                  ${renderPhotoAvatar(st, 'w-9 h-9')}
+                </button>
+                <div class="inline-flex items-center gap-1">
+                  <button type="button" data-sd-photo-cam="${escapeHtml(st.id)}" aria-label="Take student photo with camera" title="Direct Camera" class="px-1.5 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[10px] font-bold leading-none transition">📷</button>
+                  <button type="button" data-sd-photo-gal="${escapeHtml(st.id)}" aria-label="Choose student photo from gallery" title="Direct Gallery" class="px-1.5 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold leading-none transition">🖼️</button>
+                </div>
+              </div>
             </td>
             <td class="py-1.5 px-1.5 text-center">
               <input type="text" data-sd-field="sr" data-sd-id="${escapeHtml(st.id)}" value="${escapeHtml(st.sr || '')}" placeholder="SR" class="w-16 text-center px-1.5 py-1.5 text-xs font-medium border ${_dupSr ? 'border-rose-500 bg-rose-50' : 'border-slate-200 bg-white'} rounded-md focus:border-indigo-500 focus:outline-none" />
@@ -6841,12 +6857,87 @@
         }
       });
 
-      // Photo Upload Handler (Resizes to clean passport thumbnail so localStorage stays fast!)
+      // Photo Upload Handler (Direct Camera + Gallery + 35x45mm Passport Cropper)
       const photoInput = document.getElementById('photoUploadInput');
-      function triggerPhotoUpload(studentId) {
+      const photoCameraInput = document.getElementById('photoCameraInput');
+      function __rsOpenPhotoSourceChooser(studentId) {
+        const st = (state.students || []).find((s) => s.id === studentId);
+        let modal = document.getElementById('rsPhotoSourceModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'rsPhotoSourceModal';
+          modal.className = 'no-print fixed inset-0 z-[75] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.innerHTML = `
+            <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xs overflow-hidden">
+              <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-indigo-50/60">
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-900">Student Photo Add Karein</div>
+                  <div id="rsPhotoSrcStuName" class="text-[11px] font-semibold text-indigo-700 truncate"></div>
+                </div>
+                <button type="button" id="rsPhotoSrcClose" aria-label="Close" class="p-1 rounded-lg hover:bg-slate-200/70 text-slate-500 text-base font-bold leading-none">✕</button>
+              </div>
+              <div class="p-4 space-y-2.5">
+                <button type="button" id="rsPhotoSrcCameraBtn" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition">
+                  <span>📷</span><span>Camera se Photo Khinchein</span>
+                </button>
+                <button type="button" id="rsPhotoSrcGalleryBtn" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition">
+                  <span>🖼️</span><span>Gallery se Photo Chunein</span>
+                </button>
+                <button type="button" id="rsPhotoSrcRemoveBtn" class="hidden w-full py-2 px-4 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  <span>🗑️</span><span>Current Photo Hatayein</span>
+                </button>
+              </div>
+            </div>`;
+          document.body.appendChild(modal);
+          const closeSrcModal = () => modal.classList.add('hidden');
+          modal.addEventListener('click', (ev) => { if (ev.target === modal) closeSrcModal(); });
+          modal.querySelector('#rsPhotoSrcClose').addEventListener('click', closeSrcModal);
+          modal.querySelector('#rsPhotoSrcCameraBtn').addEventListener('click', () => {
+            const sid = modal.dataset.studentId;
+            closeSrcModal();
+            if (sid) triggerPhotoUpload(sid, 'camera');
+          });
+          modal.querySelector('#rsPhotoSrcGalleryBtn').addEventListener('click', () => {
+            const sid = modal.dataset.studentId;
+            closeSrcModal();
+            if (sid) triggerPhotoUpload(sid, 'gallery');
+          });
+          modal.querySelector('#rsPhotoSrcRemoveBtn').addEventListener('click', () => {
+            const sid = modal.dataset.studentId;
+            closeSrcModal();
+            const target = (state.students || []).find((s) => s.id === sid);
+            if (!target || !target.photo) return;
+            target.photo = '';
+            touchStudentField(target, 'photo');
+            saveState();
+            renderAll();
+            showToast(`Photo removed for ${target.name || 'student'}.`, 'info');
+          });
+        }
+        modal.dataset.studentId = studentId;
+        const nameEl = modal.querySelector('#rsPhotoSrcStuName');
+        if (nameEl) nameEl.textContent = st ? `${st.name || 'Student'}${st.roll ? ' • Roll ' + st.roll : ''}` : '';
+        const remBtn = modal.querySelector('#rsPhotoSrcRemoveBtn');
+        if (remBtn) remBtn.classList.toggle('hidden', !(st && st.photo));
+        modal.classList.remove('hidden');
+      }
+
+      function triggerPhotoUpload(studentId, mode) {
+        if (!studentId) return;
         pendingPhotoStudentId = studentId;
-        photoInput.value = '';
-        photoInput.click();
+        if (mode === 'camera' && photoCameraInput) {
+          photoCameraInput.value = '';
+          photoCameraInput.click();
+          return;
+        }
+        if (mode === 'gallery') {
+          photoInput.value = '';
+          photoInput.click();
+          return;
+        }
+        __rsOpenPhotoSourceChooser(studentId);
       }
 
       function __rsClampPassport(sw, sh, boxW, boxH, zoom, ox, oy) {
@@ -7152,7 +7243,7 @@
         });
       }
 
-      photoInput.addEventListener('change', async (e) => {
+      async function __rsHandleSinglePhotoChange(e) {
         const file = e.target.files && e.target.files[0];
         if (!file || !pendingPhotoStudentId) return;
         const st = state.students.find((s) => s.id === pendingPhotoStudentId);
@@ -7213,7 +7304,9 @@
           img.src = String(reader.result);
         };
         reader.readAsDataURL(file);
-      });
+      }
+      photoInput.addEventListener('change', __rsHandleSinglePhotoChange);
+      if (photoCameraInput) photoCameraInput.addEventListener('change', __rsHandleSinglePhotoChange);
 
       // Tabs & Pattern Switcher
       document.querySelectorAll('.tab-btn, .tab-btn-mobile').forEach((btn) => {
@@ -7796,6 +7889,35 @@
             showToast(`Loaded "${wb.SheetNames[0]}" (${sheetsMeta.length} sheet${sheetsMeta.length > 1 ? 's' : ''}). Preview ready!`);
           };
           reader.readAsArrayBuffer(file);
+        } else if (file.name.match(/\.json$/i) || file.type === 'application/json') {
+          lastCsvWorkbookMeta = null;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || ''));
+              const rows = (typeof parseJsonStudentsForSmartDetails === 'function')
+                ? parseJsonStudentsForSmartDetails(parsed, '')
+                : [];
+              if (!rows.length) {
+                showToast('Is JSON file me koi student record nahi mila.', 'error');
+                return;
+              }
+              const csvEscape = (v) => {
+                const s = String(v || '').replace(/"/g, '""');
+                return /[",\n]/.test(s) ? '"' + s + '"' : s;
+              };
+              const lines = ['SR No,Roll No,Student Name,Father Name,Mother Name,DOB'];
+              rows.forEach((r) => {
+                lines.push([r.sr, r.roll, r.name, r.father, r.mother, r.dob].map(csvEscape).join(','));
+              });
+              document.getElementById('csvPasteArea').value = lines.join('\n');
+              updateCsvImportPreview();
+              showToast(`JSON loaded (${rows.length} student${rows.length === 1 ? '' : 's'}). Preview ready!`);
+            } catch (_) {
+              showToast('Invalid JSON file — parse nahi ho paya.', 'error');
+            }
+          };
+          reader.readAsText(file);
         } else {
           lastCsvWorkbookMeta = null;
           const reader = new FileReader();
@@ -11107,6 +11229,10 @@
       sdTbody.addEventListener('click', (e) => {
         const profBtn = e.target.closest('[data-sd-profile]');
         if (profBtn) { openStudentProfile360(profBtn.dataset.sdProfile); return; }
+        const pCamBtn = e.target.closest('[data-sd-photo-cam]');
+        if (pCamBtn) { triggerPhotoUpload(pCamBtn.dataset.sdPhotoCam, 'camera'); return; }
+        const pGalBtn = e.target.closest('[data-sd-photo-gal]');
+        if (pGalBtn) { triggerPhotoUpload(pGalBtn.dataset.sdPhotoGal, 'gallery'); return; }
         const pBtn = e.target.closest('[data-sd-photo]');
         if (pBtn) { triggerPhotoUpload(pBtn.dataset.sdPhoto); return; }
 
@@ -12405,7 +12531,150 @@
         return { students, colBounds };
       }
 
+      function parseJsonStudentsForSmartDetails(parsed, fallbackClass) {
+        const out = [];
+        const defCls = normalizeSmartClassKey(fallbackClass || '') || '';
+
+        const pickField = (obj, aliases) => {
+          if (!obj || typeof obj !== 'object') return '';
+          for (let i = 0; i < aliases.length; i++) {
+            const k = aliases[i];
+            if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') {
+              return String(obj[k]).trim();
+            }
+          }
+          const normMap = {};
+          Object.keys(obj).forEach((k) => {
+            normMap[k.toLowerCase().replace(/[^a-z0-9]/g, '')] = obj[k];
+          });
+          for (let i = 0; i < aliases.length; i++) {
+            const nk = aliases[i].toLowerCase().replace(/[^a-z0-9]/g, '');
+            const v = normMap[nk];
+            if (v !== undefined && v !== null && String(v).trim() !== '') {
+              return String(v).trim();
+            }
+          }
+          return '';
+        };
+
+        const toRow = (item, clsHint) => {
+          if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
+          const name = pickField(item, ['name', 'studentName', 'student_name', 'fullName', 'full_name', 'student', 'pupilName', 'candidateName']);
+          const sr = pickField(item, ['sr', 'srNo', 'sr_no', 'scholarNo', 'scholar_no', 'admissionNo', 'admission_no', 'regNo', 'reg_no']);
+          const nic = pickField(item, ['nic', 'nicCode', 'nic_code', 'nicId', 'nic_id', 'pen', 'apaar', 'studentId', 'student_id', 'sdId']);
+          if (!name && !sr && !nic) return null;
+          const roll = pickField(item, ['roll', 'rollNo', 'roll_no', 'rno']);
+          const father = pickField(item, ['father', 'fatherName', 'father_name', 'fathersName', 'fathers_name', 'fname', 'guardian', 'parentName']);
+          const mother = pickField(item, ['mother', 'motherName', 'mother_name', 'mothersName', 'mothers_name', 'mname']);
+          const rawDob = pickField(item, ['dob', 'dateOfBirth', 'date_of_birth', 'birthDate', 'birth_date']);
+          const dob = rawDob ? normalizeSmartDob(rawDob) : '';
+          const rawMob = pickField(item, ['mobile', 'phone', 'mobileNo', 'mobile_no', 'phoneNo', 'phone_no', 'contact', 'whatsapp', 'parentMobile']);
+          const mobDigits = rawMob.replace(/\D/g, '');
+          const mobile = mobDigits.length >= 10 ? mobDigits.slice(-10) : rawMob;
+          const attendance = pickField(item, ['attendance', 'present', 'presentDays', 'att']);
+          const address = pickField(item, ['address', 'addr', 'village', 'city', 'residence', 'location']);
+          const rawCls = pickField(item, ['targetClass', 'class', 'className', 'class_name', 'cls', 'std', 'standard', 'grade', 'kaksha']);
+          const targetClass = normalizeSmartClassKey(rawCls) || normalizeSmartClassKey(clsHint || '') || defCls;
+          const rawPhoto = pickField(item, ['photo', 'photoData', 'image', 'avatar', 'img']);
+          const photo = safePhotoSrc(rawPhoto);
+          const remark = pickField(item, ['remark', 'remarks']);
+          const row = {
+            targetClass,
+            sr,
+            nic,
+            roll,
+            name,
+            father,
+            mother,
+            dob,
+            mobile,
+            attendance,
+            address,
+            ocrConfidence: 100
+          };
+          if (photo) row.photo = photo;
+          if (remark) row.remark = remark;
+          if (item.marks && typeof item.marks === 'object' && !Array.isArray(item.marks)) {
+            row.marks = JSON.parse(JSON.stringify(item.marks));
+          }
+          if (item.coMarks && typeof item.coMarks === 'object' && !Array.isArray(item.coMarks)) {
+            row.coMarks = JSON.parse(JSON.stringify(item.coMarks));
+          }
+          return row;
+        };
+
+        const pushList = (arr, clsHint) => {
+          if (!Array.isArray(arr)) return;
+          arr.forEach((it) => {
+            const r = toRow(it, clsHint);
+            if (r) out.push(r);
+          });
+        };
+
+        if (Array.isArray(parsed)) {
+          pushList(parsed, defCls);
+          return out;
+        }
+        if (!parsed || typeof parsed !== 'object') return out;
+
+        // Format 1: App Backup / Multi-class store ({ classStore: { SIXTH: { students: [...] } } } or { classes: ... })
+        const storeObj = (parsed.classStore && typeof parsed.classStore === 'object' && !Array.isArray(parsed.classStore))
+          ? parsed.classStore
+          : ((parsed.classes && typeof parsed.classes === 'object' && !Array.isArray(parsed.classes)) ? parsed.classes : null);
+        if (storeObj) {
+          Object.entries(storeObj).forEach(([ck, cVal]) => {
+            if (!cVal) return;
+            const hint = normalizeSmartClassKey(ck) || (cVal.className ? normalizeSmartClassKey(cVal.className) : '') || defCls;
+            if (Array.isArray(cVal)) pushList(cVal, hint);
+            else if (Array.isArray(cVal.students)) pushList(cVal.students, hint);
+          });
+          if (out.length > 0) return out;
+        }
+
+        // Format 2: Wrapped array ({ students / data / records / list / rows / items: [...] })
+        const topClsHint = normalizeSmartClassKey(parsed.className || parsed.class || (parsed.config && parsed.config.className) || '') || defCls;
+        const wrapKeys = ['students', 'data', 'records', 'list', 'rows', 'items'];
+        for (let i = 0; i < wrapKeys.length; i++) {
+          if (Array.isArray(parsed[wrapKeys[i]])) {
+            pushList(parsed[wrapKeys[i]], topClsHint);
+            if (out.length > 0) return out;
+          }
+        }
+
+        // Format 3: Class-keyed dictionary ({ "PP3": [...], "SIXTH": [...] })
+        let dictMatched = false;
+        Object.entries(parsed).forEach(([k, v]) => {
+          if (Array.isArray(v)) {
+            const clsK = normalizeSmartClassKey(k);
+            if (clsK) {
+              dictMatched = true;
+              pushList(v, clsK);
+            }
+          }
+        });
+        if (dictMatched && out.length > 0) return out;
+
+        // Format 4: Single student object
+        const single = toRow(parsed, topClsHint);
+        if (single) out.push(single);
+        return out;
+      }
+
       function parseTextToStudentDetails(rawText) {
+        const trimmedRaw = String(rawText || '').trim();
+        if (trimmedRaw.startsWith('{') || trimmedRaw.startsWith('[')) {
+          try {
+            const parsedJson = JSON.parse(trimmedRaw);
+            const jsonRows = parseJsonStudentsForSmartDetails(parsedJson, '');
+            if (jsonRows.length > 0) {
+              smartDetailsRows = jsonRows;
+              smartSkippedLines = [];
+              autoSwitchTargetClassIfMultiClass(smartDetailsRows);
+              renderSmartDetailsPreview();
+              return;
+            }
+          } catch (_) {}
+        }
         const rawLines = String(rawText || '').split(/\r?\n/).map((l) => l.trim());
         const nonEmpty = rawLines.filter((l) => l.length > 1);
 
@@ -12785,10 +13054,26 @@
             const curFile = files[fi];
             const curLower = (curFile.name || '').toLowerCase();
             const isExcel = isExcelFile(curFile);
+            const isJson = curFile.type === 'application/json' || curLower.endsWith('.json');
             const isPdf = curFile.type === 'application/pdf' || curLower.endsWith('.pdf');
             const filePrefix = files.length > 1 ? `File ${fi + 1}/${files.length}: ` : '';
 
-            if (isExcel) {
+            if (isJson) {
+              setSmartProgress(true, `${filePrefix}Reading JSON file...`, 20 + (fi / files.length) * 70);
+              try {
+                const jsonTxt = await curFile.text();
+                const parsedJson = JSON.parse(jsonTxt);
+                const fileClsFallback = normalizeSmartClassKey(curFile.name.replace(/\.[^.]+$/, ''));
+                const jsonRows = parseJsonStudentsForSmartDetails(parsedJson, fileClsFallback);
+                if (jsonRows.length > 0) {
+                  gridParsedStudents.push(...jsonRows);
+                } else {
+                  showToast(`${curFile.name}: Is JSON file me valid student records nahi mile.`, 'error');
+                }
+              } catch (_) {
+                showToast(`${curFile.name}: Invalid JSON file — skip kiya gaya.`, 'error');
+              }
+            } else if (isExcel) {
               setSmartProgress(true, `${filePrefix}Reading Excel / CSV...`, 15 + (fi / files.length) * 75);
               const buf = await curFile.arrayBuffer();
               const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
@@ -12942,7 +13227,7 @@
         }
       }
 
-      ['smartDetailsFileInput', 'smartQuickExcelInput', 'smartQuickPdfInput', 'smartQuickPhotoInput'].forEach((inpId) => {
+      ['smartDetailsFileInput', 'smartQuickExcelInput', 'smartQuickJsonInput', 'smartQuickPdfInput', 'smartQuickPhotoInput'].forEach((inpId) => {
         const el = document.getElementById(inpId);
         if (!el) return;
         el.addEventListener('change', async (e) => {
@@ -13014,7 +13299,11 @@
             if (state.students.length) recordDeletedStudentIds(clsKey, state.students);
             state.students = clsRows.map((r, idx) => {
               const marks = {};
-              state.subjects.forEach((sub) => { marks[sub.id] = makeTermMarks('', '', '', '', '', '', ''); });
+              state.subjects.forEach((sub) => {
+                marks[sub.id] = (r.marks && r.marks[sub.id])
+                  ? JSON.parse(JSON.stringify(r.marks[sub.id]))
+                  : makeTermMarks('', '', '', '', '', '', '');
+              });
               addedCount++;
               return {
                 id: 'sd_' + baseTs + '_' + clsKey.replace(/[^A-Z0-9]/g, '') + '_' + idx,
@@ -13028,9 +13317,9 @@
                 mobile: r.mobile || '',
                 address: r.address || '',
                 attendance: r.attendance || '',
-                remark: '',
-                photo: '',
-                coMarks: {},
+                remark: r.remark || '',
+                photo: safePhotoSrc(r.photo || ''),
+                coMarks: (r.coMarks && typeof r.coMarks === 'object') ? JSON.parse(JSON.stringify(r.coMarks)) : {},
                 marks
               };
             });
@@ -13076,11 +13365,17 @@
                 if (r.mobile) _touch('mobile', r.mobile);
                 if (r.address) _touch('address', r.address);
                 if (r.attendance) _touch('attendance', r.attendance);
+                if (r.remark) _touch('remark', r.remark);
+                if (r.photo && safePhotoSrc(r.photo)) _touch('photo', safePhotoSrc(r.photo));
                 existing.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
                 updatedCount++;
               } else {
                 const marks = {};
-                state.subjects.forEach((sub) => { marks[sub.id] = makeTermMarks('', '', '', '', '', '', ''); });
+                state.subjects.forEach((sub) => {
+                  marks[sub.id] = (r.marks && r.marks[sub.id])
+                    ? JSON.parse(JSON.stringify(r.marks[sub.id]))
+                    : makeTermMarks('', '', '', '', '', '', '');
+                });
                 const assignedRoll = cleanRoll || String(nextFreeRoll++);
                 state.students.push({
                   id: 'sd_' + baseTs + '_' + clsKey.replace(/[^A-Z0-9]/g, '') + '_' + idx,
@@ -13094,9 +13389,9 @@
                   mobile: r.mobile || '',
                   address: r.address || '',
                   attendance: r.attendance || '',
-                  remark: '',
-                  photo: '',
-                  coMarks: {},
+                  remark: r.remark || '',
+                  photo: safePhotoSrc(r.photo || ''),
+                  coMarks: (r.coMarks && typeof r.coMarks === 'object') ? JSON.parse(JSON.stringify(r.coMarks)) : {},
                   marks
                 });
                 addedCount++;
@@ -17783,7 +18078,6 @@
         }
       }
 
-      let _lastSeenMetaRev = 0;
       async function checkCloudForUpdatesSilent() {
         const cfg = getCloudConfig();
         if (!cfg.connected || !cfg.auto || cloudSyncBusy) return;
@@ -17940,8 +18234,6 @@
         }
       });
 
-      const _pendingCloudPushClasses = new Set();
-      let _pendingCloudPushAll = false;
       function scheduleCloudAutoPush(clsKey) {
         const cfg = getCloudConfig();
         if (!cfg.connected || !cfg.auto) return;
@@ -20800,10 +21092,9 @@
       });
 
       // PWA Auto-Update Checker (Detects newer index.html on GitHub Pages & prompts instant refresh)
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.9').trim();
       let _detectedUpdateVer = '';
       function shortVerTag(v) {
-        const m = String(v || '').match(/(v\d+)$/i);
+        const m = String(v || '').match(/(v\d+(?:\.\d+)*)$/i);
         return m ? m[1] : String(v || 'Latest');
       }
       function showPwaUpdateBanner(newVer) {
@@ -20822,7 +21113,7 @@
           hdrLbl.classList.remove('hidden');
           hdrLbl.textContent = `Update (${shortVerTag(_detectedUpdateVer)})`;
         }
-        if (window.lucide) lucide.createIcons();
+        rsRefreshIcons();
       }
 
       const btnPwaReload = document.getElementById('btnPwaReloadNow');
@@ -21129,8 +21420,6 @@
       const MAX_TAB_UNDO = 7;
       const UNDO_TABS = ['students', 'marks', 'reportcard', 'idcard', 'broadsheet', 'analytics'];
       const tabUndoStacks = { students: [], marks: [], reportcard: [], idcard: [], broadsheet: [], analytics: [] };
-      const undoStack = []; // Flattened mirror for photo GC protection
-
       function rebuildFlatUndoMirror() {
         undoStack.length = 0;
         UNDO_TABS.forEach((t) => {
@@ -21424,6 +21713,8 @@
         } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
           if (undoStack.length) { e.preventDefault(); performQuickUndo(); }
         } else if (e.key === 'Escape' && !document.getElementById('rsPassportCropModal')) {
+          const psm = document.getElementById('rsPhotoSourceModal');
+          if (psm && !psm.classList.contains('hidden')) { psm.classList.add('hidden'); return; }
           closeModal('modalGlobalSearch');
         }
       });
