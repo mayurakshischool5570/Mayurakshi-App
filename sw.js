@@ -1,34 +1,40 @@
-/* Mayurakshi Result Sheet & Report Card Maker - service worker (v120.1) */
+/* Mayurakshi Result Sheet & Report Card Maker - service worker (v120.6) */
 
-// Bump CACHE_NAME together with <meta name="app-version"> on every release.
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.16-v120.4';
-// Long-lived cache for version-pinned CDN files that came back as verifiable (CORS) responses.
-// It is NOT deleted on release, so libraries are not re-downloaded after every update.
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.17-v120.7';
 const LIB_CACHE = 'mayurakshi-libs-v1';
-// Only caches with this prefix are cleaned up on activate (never touch other apps' caches
-// when several Mayurakshi apps live on the same origin).
 const CACHE_PREFIX = 'mayurakshi-pwa-';
 const MAX_LIB_ENTRIES = 160;
 
-const CORE_ASSETS = ['./', './index.html', './styles.css', './school-logo.jpg', './school-banner.jpg', './rc-header-bg.jpg', './manifest.json', './icon-192.png', './icon-512.png', './favicon.ico'];
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './styles.css',
+  './school-logo.jpg',
+  './school-banner.jpg',
+  './rc-header-bg.jpg',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './favicon.ico'
+];
 
-// Exact URLs used in the <head> of index.html. Precached on install so the first offline start is styled.
 const CDN_PRECACHE = [
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
   'https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'
 ];
 
-// Cross-origin hosts we cache at runtime (lazy libraries: Excel, PDF, OCR, fonts).
-const CDN_HOSTS = [
+const CDN_HOSTS = new Set([
   'cdn.jsdelivr.net',
   'unpkg.com',
   'cdnjs.cloudflare.com',
   'fonts.googleapis.com',
-  'fonts.gstatic.com'
-];
-// If a host does not send CORS headers the response is opaque and cannot be checked.
-const OPAQUE_ALLOW_HOSTS = [];
+  'fonts.gstatic.com',
+  'tessdata.projectnaptha.com'
+]);
+
+const SWR_CDN_HOSTS = new Set(['fonts.googleapis.com']);
+const OPAQUE_ALLOW_HOSTS = new Set();
 
 const BYPASS_HOSTS = [
   'firebasedatabase.app',
@@ -37,8 +43,8 @@ const BYPASS_HOSTS = [
   'securetoken.googleapis.com'
 ];
 
-const ASSET_TIMEOUT_MS = 8000;   // same-origin assets and precache
-const CDN_TIMEOUT_MS = 10000;    // CDN libraries
+const ASSET_TIMEOUT_MS = 8000;
+const CDN_TIMEOUT_MS = 10000;
 
 const ROOT_PATH = new URL('./', self.registration.scope).pathname;
 const SHELL_PATH = new URL('./index.html', self.registration.scope).pathname;
@@ -47,7 +53,6 @@ function warn(tag, err) {
   console.warn('[SW] ' + tag, err && err.message ? err.message : err);
 }
 
-// Re-wrap redirected responses (e.g. GitHub Pages directory redirects) so browsers never reject them.
 async function cleanResponse(res) {
   if (!res || !res.redirected) return res;
   try {
@@ -69,8 +74,8 @@ async function trimCache(cacheName, maxEntries) {
     const cache = await caches.open(cacheName);
     const keys = await cache.keys();
     if (keys.length > maxEntries) {
-      const excess = keys.length - maxEntries;
-      await Promise.all(keys.slice(0, excess).map((k) => cache.delete(k)));
+      const excess = keys.slice(0, keys.length - maxEntries);
+      await Promise.all(excess.map((k) => cache.delete(k)));
     }
   } catch (err) {
     warn('trimCache skipped:', err);
@@ -89,13 +94,10 @@ function isShell(u) {
   return u.pathname === ROOT_PATH || u.pathname === SHELL_PATH;
 }
 
-// The page's own update check (./index.html?_ver=..., cache: 'no-store') reads only the first bytes
-// and cancels. Let it go straight to the network so the worker does not download the whole file.
 function isVersionCheck(req, u) {
   return req.mode !== 'navigate' && (req.cache === 'no-store' || u.searchParams.has('_ver'));
 }
 
-// Freshest copy first: navigations refresh './index.html', so look there before './'.
 async function cachedShell(req) {
   return (
     (await caches.match('./index.html', { ignoreSearch: true })) ||
@@ -104,9 +106,6 @@ async function cachedShell(req) {
   );
 }
 
-// ---------- CDN helpers ----------
-
-// Try a verifiable CORS request first; fall back to the original (possibly opaque) request.
 async function fetchCdn(url, fallbackReq) {
   try {
     return await fetchWithTimeout(new Request(url, { mode: 'cors', credentials: 'omit' }), CDN_TIMEOUT_MS);
@@ -115,36 +114,40 @@ async function fetchCdn(url, fallbackReq) {
   }
 }
 
-// `res` must already be a clone that nobody else is reading.
 async function storeCdn(url, res) {
   if (res.ok && res.type === 'cors') {
     const lib = await caches.open(LIB_CACHE);
     const cleaned = await cleanResponse(res);
     await lib.put(url, cleaned);
     await trimCache(LIB_CACHE, MAX_LIB_ENTRIES);
-  } else if (res.type === 'opaque' && OPAQUE_ALLOW_HOSTS.includes(new URL(url).hostname)) {
+  } else if (res.type === 'opaque' && OPAQUE_ALLOW_HOSTS.has(new URL(url).hostname)) {
     const cache = await caches.open(CACHE_NAME);
     await cache.put(url, res);
   }
-  // anything else (404/500, opaque from other hosts) is never cached
 }
 
-async function cdnAsset(e) {
+async function cdnAsset(e, hostname) {
   const req = e.request;
-  // Exact URL match (no ignoreSearch: Google Fonts css2?family=... must not collide).
   const hit = await caches.match(req, { ignoreVary: true });
-  if (hit) return hit;
-  try {
-    const res = await fetchCdn(req.url, req);
-    e.waitUntil(storeCdn(req.url, res.clone()).catch((err) => warn('CDN cache put failed:', err)));
-    return res;
-  } catch (err) {
-    warn('CDN fetch failed offline:', err);
-    return new Response('Offline CDN', { status: 503, statusText: 'Service Unavailable' });
-  }
-}
+  const isSwr = SWR_CDN_HOSTS.has(hostname);
 
-// ---------- app shell and same-origin assets ----------
+  const netTask = fetchCdn(req.url, req)
+    .then((res) => {
+      e.waitUntil(storeCdn(req.url, res.clone()).catch((err) => warn('CDN cache put failed:', err)));
+      return res;
+    })
+    .catch((err) => {
+      warn('CDN fetch failed offline:', err);
+      return null;
+    });
+
+  if (hit) {
+    if (isSwr) e.waitUntil(netTask);
+    return hit;
+  }
+  const res = await netTask;
+  return res || new Response('Offline CDN', { status: 503, statusText: 'Service Unavailable' });
+}
 
 function offlineFallbackResponse() {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline - Mayurakshi Result Maker</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;padding:24px;text-align:center}.card{max-width:360px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.08)}h1{font-size:20px;margin:0 0 8px}p{font-size:14px;color:#475569;margin:0 0 18px;line-height:1.5}button{background:#1e3a8a;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer}</style></head><body><div class="card"><h1>Offline Mode</h1><p>Internet connect karke app ko ek baar open karein, uske baad ye offline bhi chalega.</p><button onclick="location.reload()">Dobara Try Karein</button></div></body></html>`;
@@ -158,8 +161,7 @@ function offlineFallbackResponse() {
 async function shellResponse(e) {
   const req = e.request;
   const u = new URL(req.url);
-  const forceFresh = u.searchParams.has('refresh');
-  if (forceFresh) {
+  if (u.searchParams.has('refresh')) {
     try {
       const rawFresh = await fetchWithTimeout(new Request('./index.html', { cache: 'reload' }), ASSET_TIMEOUT_MS);
       const freshRes = await cleanResponse(rawFresh);
@@ -175,7 +177,6 @@ async function shellResponse(e) {
   }
   const cached = await cachedShell(req);
 
-  // Instant-Open Stale-While-Revalidate + Navigation Preload:
   const netTask = (async () => {
     let rawRes = null;
     try {
@@ -187,10 +188,7 @@ async function shellResponse(e) {
     const ct = (res.headers.get('content-type') || '').toLowerCase();
     if (res.ok && res.type !== 'opaque' && (!ct || ct.includes('text/html'))) {
       const copy = res.clone();
-      const putPromise = caches.open(CACHE_NAME)
-        .then((c) => c.put('./index.html', copy))
-        .catch((err) => warn('Cache put failed:', err));
-      e.waitUntil(putPromise);
+      e.waitUntil(caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch((err) => warn('Cache put failed:', err)));
       return res;
     }
     return cached || res;
@@ -200,8 +198,6 @@ async function shellResponse(e) {
     e.waitUntil(netTask.catch(() => {}));
     return cached;
   }
-
-  // First visit / cleared cache: wait for network, or show friendly offline page.
   return netTask.catch(() => offlineFallbackResponse());
 }
 
@@ -225,8 +221,6 @@ async function sameOriginAsset(e) {
   }
   return revalidate.catch(() => new Response('Offline', { status: 503, statusText: 'Service Unavailable' }));
 }
-
-// ---------- lifecycle ----------
 
 async function precacheCore() {
   const cache = await caches.open(CACHE_NAME);
@@ -255,9 +249,7 @@ async function precacheCdn(url) {
 }
 
 self.addEventListener('message', (e) => {
-  if (e && e.data && e.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
+  if (e && e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('install', (e) => {
@@ -266,18 +258,17 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys()
-      .then((ks) =>
+    Promise.all([
+      caches.keys().then((ks) =>
         Promise.all(
-          ks.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k))
+          ks.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME && k !== LIB_CACHE).map((k) => caches.delete(k))
         )
-      )
-      .then(async () => {
-        if (self.registration && self.registration.navigationPreload) {
-          try { await self.registration.navigationPreload.enable(); } catch (_) {}
-        }
-      })
-      .then(() => self.clients.claim())
+      ),
+      (self.registration && self.registration.navigationPreload
+        ? self.registration.navigationPreload.enable().catch(() => {})
+        : Promise.resolve()),
+      trimCache(LIB_CACHE, MAX_LIB_ENTRIES)
+    ]).then(() => self.clients.claim())
   );
 });
 
@@ -299,7 +290,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  if (CDN_HOSTS.includes(u.hostname)) {
-    e.respondWith(cdnAsset(e));
+  if (CDN_HOSTS.has(u.hostname)) {
+    e.respondWith(cdnAsset(e, u.hostname));
   }
 });
