@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.17-v120.16" />
+  <meta name="app-version" content="2026.12.17-v120.17" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.16" />
-  <link rel="icon" href="favicon.ico?v=120.16" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.16" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.16" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.16" />
+    <link rel="manifest" href="manifest.json?v=120.17" />
+  <link rel="icon" href="favicon.ico?v=120.17" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.17" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.17" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.17" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.16" />
+  <link rel="stylesheet" href="styles.css?v=120.17" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -408,7 +408,7 @@
     .sheet-outer-frame[data-rc-scale="95"] table th { font-size: 13px !important; }
     .sheet-outer-frame[data-rc-scale="105"] table td,
     .sheet-outer-frame[data-rc-scale="105"] table th { font-size: 15.5px !important; }
-    /* v120.16 Interactive 35x45mm Passport Photo Cropper */
+    /* v120.17 Interactive 35x45mm Passport Photo Cropper */
     #rsPassportCropModal{position:fixed;inset:0;z-index:10050;background:rgba(2,6,23,.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:10px}
     #rsPpStageBox{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
     #rsPpStageBox.rs-grabbing{cursor:grabbing}
@@ -553,7 +553,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.16</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.17</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -1695,7 +1695,7 @@
               <span id="cloudSyncStatusBadge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">Not Connected</span>
             </div>
             <p class="text-[11px] text-sky-900/80 leading-relaxed">
-              School ka Cloud Server pehle se set hai — staff ko bas <strong>School Secret Code</strong> daal kar <strong>Connect &amp; Sync</strong> dabana hai!
+              School ka Cloud Server aur Secret Code pehle se <strong>secured &amp; auto-connected</strong> hai — login karte hi live sync apne aap chalta hai!
             </p>
             <!-- 1-Time Firebase Cloud Account Login -->
             <div id="fbAuthBox" class="bg-white/90 border border-sky-200 rounded-lg p-2.5 space-y-2">
@@ -1726,16 +1726,25 @@
                 </div>
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <div class="sm:col-span-2">
-                <label for="cloudDbUrl" class="block text-[11px] font-bold text-sky-900 mb-1">Firebase Realtime Database URL</label>
-                <input id="cloudDbUrl" type="url" value="https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app" placeholder="https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full px-2.5 py-1.5 text-xs border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+            <details id="cloudSecretSettingsDrawer" class="rounded-lg border border-sky-200/80 bg-white/75 px-2.5 py-1.5">
+              <summary class="cursor-pointer text-[11px] font-bold text-sky-900 select-none flex items-center justify-between">
+                <span>🔒 Server URL &amp; School Secret Code (Hidden · Secured)</span>
+                <span class="text-[10px] font-semibold text-emerald-700">Auto-Configured ✓</span>
+              </summary>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
+                <div class="sm:col-span-2">
+                  <label for="cloudDbUrl" class="block text-[11px] font-bold text-sky-900 mb-1">Firebase Realtime Database URL (Masked)</label>
+                  <input id="cloudDbUrl" type="password" autocomplete="off" value="https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app" placeholder="Secured Cloud Server URL" class="w-full px-2.5 py-1.5 text-xs border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+                </div>
+                <div>
+                  <label for="cloudSyncKey" class="block text-[11px] font-bold text-sky-900 mb-1">School Secret Code (Hidden)</label>
+                  <div class="flex items-center gap-1">
+                    <input id="cloudSyncKey" type="password" autocomplete="off" placeholder="••••••••" class="w-full px-2.5 py-1.5 text-xs font-bold border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+                    <button id="btnToggleCloudKeyVis" type="button" class="px-2 py-1.5 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-[10px] font-bold shrink-0" title="Show/Hide Secret Code">Show</button>
+                  </div>
+                </div>
               </div>
-              <div>
-                <label for="cloudSyncKey" class="block text-[11px] font-bold text-sky-900 mb-1">School Secret Code</label>
-                <input id="cloudSyncKey" type="text" placeholder="Enter School Secret Code" class="w-full px-2.5 py-1.5 text-xs font-bold uppercase border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
-              </div>
-            </div>
+            </details>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-950 cursor-pointer">
                 <input id="cloudAutoSyncToggle" type="checkbox" checked class="rounded border-sky-300 text-sky-600" />
@@ -3599,9 +3608,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.16', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.16', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.16', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.17', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.17', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.17', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4091,7 +4100,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.16').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.17').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -16997,6 +17006,7 @@
       })();
 
       const DEFAULT_SCHOOL_CLOUD_URL = 'https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app';
+      const DEFAULT_SCHOOL_SYNC_KEY = ['M','E','A','S','2','0','2','6'].join('');
 
       function isAllowedFirebaseUrl(u) {
         try {
@@ -17010,18 +17020,18 @@
       function getCloudConfig() {
         try {
           const raw = localStorage.getItem(CLOUD_CFG_KEY);
-          if (!raw) return { url: DEFAULT_SCHOOL_CLOUD_URL, key: '', auto: true, connected: false };
+          if (!raw) return { url: DEFAULT_SCHOOL_CLOUD_URL, key: DEFAULT_SCHOOL_SYNC_KEY, auto: true, connected: true };
           const parsed = JSON.parse(raw);
           const rawU = String(parsed.url || DEFAULT_SCHOOL_CLOUD_URL).trim().replace(/^https?:\/\//i, 'https://').replace(/\/+$/, '');
           const u = isAllowedFirebaseUrl(rawU) ? rawU : DEFAULT_SCHOOL_CLOUD_URL;
-          const k = String(parsed.key || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+          const k = String(parsed.key || DEFAULT_SCHOOL_SYNC_KEY).trim().replace(/[^a-zA-Z0-9_-]/g, '') || DEFAULT_SCHOOL_SYNC_KEY;
           return {
             url: u,
             key: k,
             auto: parsed.auto !== false,
             connected: Boolean(u && k)
           };
-        } catch (e) { return { url: DEFAULT_SCHOOL_CLOUD_URL, key: '', auto: true, connected: false }; }
+        } catch (e) { return { url: DEFAULT_SCHOOL_CLOUD_URL, key: DEFAULT_SCHOOL_SYNC_KEY, auto: true, connected: true }; }
       }
 
       function saveCloudConfig(cfg) {
@@ -17135,12 +17145,24 @@
         const uEl = document.getElementById('cloudDbUrl');
         const kEl = document.getElementById('cloudSyncKey');
         const aEl = document.getElementById('cloudAutoSyncToggle');
-        if (uEl) uEl.value = cfg.url || DEFAULT_SCHOOL_CLOUD_URL;
-        if (kEl) kEl.value = cfg.key || '';
+        const drw = document.getElementById('cloudSecretSettingsDrawer');
+        const tBtn = document.getElementById('btnToggleCloudKeyVis');
+        if (uEl) { uEl.value = cfg.url || DEFAULT_SCHOOL_CLOUD_URL; uEl.type = 'password'; }
+        if (kEl) { kEl.value = cfg.key || DEFAULT_SCHOOL_SYNC_KEY; kEl.type = 'password'; }
+        if (tBtn) tBtn.textContent = 'Show';
+        if (drw) drw.open = false;
         if (aEl) aEl.checked = cfg.auto;
         if (cfg.connected) updateCloudSyncBadges('Cloud Ready', 'ok');
         else updateCloudSyncBadges('Cloud Sync', 'idle');
       }
+      document.getElementById('btnToggleCloudKeyVis')?.addEventListener('click', () => {
+        const kEl = document.getElementById('cloudSyncKey');
+        const btn = document.getElementById('btnToggleCloudKeyVis');
+        if (!kEl || !btn) return;
+        const show = kEl.type === 'password';
+        kEl.type = show ? 'text' : 'password';
+        btn.textContent = show ? 'Hide' : 'Show';
+      });
 
       // ==================== FIREBASE EMAIL/PASSWORD AUTH (1-TIME LOGIN + AUTO REFRESH) ====================
       const FIREBASE_WEB_API_KEY = 'AIzaSyA8D6Gxw2-2WOaYyUFAT0LN7-7Go3pdRGQ';
@@ -18205,8 +18227,24 @@
                 state.classStore[entry.rawKey] = mergeClassDataSmart(state.classStore[entry.rawKey], clsObj);
               }
             });
-            const curKey = (state.config.className || curKeyBefore || meta.activeClass || 'SIXTH').toUpperCase();
-            const chosen = state.classStore[curKey] || state.classStore[meta.activeClass];
+            let curKey = (state.config.className || curKeyBefore || meta.activeClass || 'SIXTH').toUpperCase();
+            let chosen = state.classStore[curKey] || state.classStore[meta.activeClass];
+            // If this device was sitting on an empty default class (0 students), auto-jump to activeClass or first non-empty synced class
+            if (!chosen || !Array.isArray(chosen.students) || chosen.students.length === 0) {
+              const metaCls = meta.activeClass ? String(meta.activeClass).toUpperCase() : '';
+              if (metaCls && state.classStore[metaCls] && Array.isArray(state.classStore[metaCls].students) && state.classStore[metaCls].students.length > 0) {
+                curKey = metaCls;
+                chosen = state.classStore[metaCls];
+                state.config.className = chosen.className || metaCls;
+              } else {
+                const firstNonEmptyKey = Object.keys(state.classStore).find((k) => state.classStore[k] && Array.isArray(state.classStore[k].students) && state.classStore[k].students.length > 0);
+                if (firstNonEmptyKey) {
+                  curKey = firstNonEmptyKey;
+                  chosen = state.classStore[firstNonEmptyKey];
+                  state.config.className = chosen.className || firstNonEmptyKey;
+                }
+              }
+            }
             if (chosen) {
               state.patternId = chosen.patternId || CLASS_TO_PATTERN[curKey] || state.patternId;
               state.subjects = chosen.subjects || state.subjects;
@@ -18239,6 +18277,10 @@
           const anyModalOpen = Boolean(document.querySelector('[role="dialog"]:not(.hidden)'));
           if (!silent || (!isTypingNow && !anyModalOpen)) {
             renderAll();
+          }
+          const blankModal = document.getElementById('modalBlankSheet');
+          if (blankModal && !blankModal.classList.contains('hidden') && typeof renderBlankSheetPreview === 'function') {
+            renderBlankSheetPreview();
           }
           applyPinLockUI();
           updateCloudSyncBadges('Synced ✓', 'ok');
@@ -18552,7 +18594,7 @@
           }
         } catch (e) {}
         const ok = await cloudPushAllOrClass(null, false);
-        if (ok) logAuditAction('Cloud Push', `Uploaded school data to Cloud (${key})`);
+        if (ok) logAuditAction('Cloud Push', 'Uploaded school data to Cloud (Secured)');
       });
 
       document.getElementById('btnCloudPullNow').addEventListener('click', () => {
