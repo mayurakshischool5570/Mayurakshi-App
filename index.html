@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.17-v120.14" />
+  <meta name="app-version" content="2026.12.17-v120.15" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.14" />
-  <link rel="icon" href="favicon.ico?v=120.14" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.14" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.14" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.14" />
+    <link rel="manifest" href="manifest.json?v=120.15" />
+  <link rel="icon" href="favicon.ico?v=120.15" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.15" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.15" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.15" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.14" />
+  <link rel="stylesheet" href="styles.css?v=120.15" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -408,7 +408,7 @@
     .sheet-outer-frame[data-rc-scale="95"] table th { font-size: 13px !important; }
     .sheet-outer-frame[data-rc-scale="105"] table td,
     .sheet-outer-frame[data-rc-scale="105"] table th { font-size: 15.5px !important; }
-    /* v120.14 Interactive 35x45mm Passport Photo Cropper */
+    /* v120.15 Interactive 35x45mm Passport Photo Cropper */
     #rsPassportCropModal{position:fixed;inset:0;z-index:10050;background:rgba(2,6,23,.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:10px}
     #rsPpStageBox{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
     #rsPpStageBox.rs-grabbing{cursor:grabbing}
@@ -553,7 +553,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.14</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.15</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -2540,7 +2540,7 @@
           <label for="blankSheetMode" class="block font-bold text-slate-600 mb-1">Sheet Mode</label>
           <select id="blankSheetMode" class="w-full px-2.5 py-1.5 font-bold border border-emerald-300 rounded-lg bg-emerald-50/70 text-emerald-900 focus:outline-none">
             <option value="blank">Blank (Handwritten Entry)</option>
-            <option value="filled">Filled (Verify Marks)</option>
+            <option value="filled">Filled (Verify Marks / Details)</option>
           </select>
         </div>
         <div>
@@ -2569,6 +2569,7 @@
             <option value="all_separate">All Subjects Separate (Each Subject)</option>
             <option value="all_main_complete">All Main Subjects Full (3 Tests + HY + Yearly + Grand Total)</option>
             <option value="coscholastic_only">Co-Scholastic Subjects Separate (I–V, Total, Grade)</option>
+            <option value="students_details">Students Details Sheet (SR, Roll, Name, Father, Mother, DOB, Mobile, Address)</option>
           </select>
         </div>
         <div id="blankSubjectWrap" class="hidden">
@@ -3598,9 +3599,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.14', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.14', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.14', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.15', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.15', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.15', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4090,7 +4091,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.14').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.15').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -14919,9 +14920,9 @@
           if (i > 0) pdf.addPage();
           const uEl = units[i];
           const tables = Array.from(uEl.querySelectorAll('table'));
-          const mainTable = tables.length >= 2 ? tables[1] : tables[0];
+          const mainTable = tables.find((t) => t.querySelector('thead')) || (tables.length >= 2 ? tables[1] : tables[0]);
           const headings = Array.from(uEl.querySelectorAll('div')).map((d) => d.textContent.trim()).filter(Boolean);
-          const subTitle = headings.find((t) => /MARKS|SHEET|EVALUATION|VERIFICATION/i.test(t)) || 'MARKS ENTRY SHEET';
+          const subTitle = headings.find((t) => /STUDENTS DETAILS|MARKS|SHEET|EVALUATION|VERIFICATION/i.test(t)) || 'MARKS ENTRY SHEET';
           const metaLine = headings.find((t) => /CLASS|SESSION|MAX/i.test(t) && t !== subTitle) || `CLASS ${document.getElementById('blankClassSelect')?.value || state.config.className} | SESSION ${state.config.session}`;
 
           pdf.setDrawColor(0, 0, 0); pdf.setLineWidth(0.4);
@@ -15663,7 +15664,7 @@
         const manual = document.getElementById('blankOrientSelect')?.value || 'auto';
         if (manual === 'landscape' || manual === 'portrait') return manual;
         const n = Number(rowsPerSheet) || 25;
-        if (fmtType === 'all_combined' || fmtType === 'all_main_complete' || fmtType === 'coscholastic_only') return 'landscape';
+        if (fmtType === 'all_combined' || fmtType === 'all_main_complete' || fmtType === 'coscholastic_only' || fmtType === 'students_details') return 'landscape';
         return n >= 30 ? 'portrait' : 'landscape';
       }
 
@@ -16202,6 +16203,96 @@
         }).join('');
       }
 
+      function buildBlankStudentsDetailsSheetHtml(clsName, studentsList, padToFull, rowsPerSheet, isFilled) {
+        const pages = getBlankRowPages(studentsList, padToFull, rowsPerSheet);
+        const d = getBlankSheetDensity(rowsPerSheet, 'students_details');
+        const totalPages = pages.length;
+        const sheetHeading = isFilled
+          ? 'STUDENTS DETAILS VERIFICATION SHEET'
+          : 'HANDWRITTEN STUDENTS DETAILS ENTRY SHEET';
+
+        return pages.map((rows, pIdx) => {
+          const pageBadge = totalPages > 1 ? ` — SHEET ${pIdx + 1} OF ${totalPages}` : '';
+          return `
+            <div class="blank-export-unit" data-orient="${d.orient}" style="background:#ffffff;border:2.5px solid #000000;padding:3px;min-width:${d.minW};margin:0 auto;">
+              <div style="border:1.5px solid #000000;padding:8px 14px;background:#ffffff;">
+                <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;margin-bottom:5px;">
+                  <tr>
+                    <td style="width:72px;border-right:1.5px solid #000000;text-align:center;vertical-align:middle;padding:3px;">
+                      <img src="${SCHOOL_LOGO_SRC}" alt="Logo" style="width:${d.logo};height:${d.logo};object-fit:contain;display:block;margin:0 auto;" />
+                    </td>
+                    <td style="text-align:center;vertical-align:middle;padding:${d.headPad};">
+                      <div style="font-size:19px;font-weight:900;color:#000000;text-transform:uppercase;line-height:1.15;">${escapeHtml(state.config.schoolName)}</div>
+                      <div style="font-size:11.5px;font-weight:700;color:#1e293b;text-transform:uppercase;margin-top:1px;">${escapeHtml(state.config.schoolAddress).toUpperCase()}</div>
+                      <div style="font-size:12.5px;font-weight:900;color:${isFilled ? '#065f46' : '#000000'};margin-top:2px;text-transform:uppercase;letter-spacing:0.3px;">
+                        ${sheetHeading} — SESSION ${escapeHtml(state.config.session)}${pageBadge}
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+
+                <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;margin-bottom:5px;font-size:12px;font-weight:700;">
+                  <tr style="background:#f1f5f9;">
+                    <td style="border:1px solid #000000;padding:3.5px 8px;width:22%;">CLASS: <strong>${escapeHtml(clsName)}</strong>${totalPages > 1 ? ` (P.${pIdx + 1}/${totalPages})` : ''}</td>
+                    <td style="border:1px solid #000000;padding:3.5px 8px;width:22%;">TOTAL STUDENTS: <strong>${studentsList.length || '____'}</strong></td>
+                    <td style="border:1px solid #000000;padding:3.5px 8px;width:34%;">CLASS TEACHER: ______________________</td>
+                    <td style="border:1px solid #000000;padding:3.5px 8px;width:22%;">DATE: ____/____/202__</td>
+                  </tr>
+                </table>
+
+                <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;font-size:${d.font};">
+                  <thead>
+                    <tr style="background:#e2e8f0;font-weight:800;color:#000000;">
+                      <th style="border:1px solid #000000;padding:5px 2px;text-align:center;width:3.5%;vertical-align:middle;">S.No</th>
+                      <th style="border:1px solid #000000;padding:5px 2px;text-align:center;width:6%;vertical-align:middle;">SR NO.</th>
+                      <th style="border:1px solid #000000;padding:5px 2px;text-align:center;width:6%;vertical-align:middle;">ROLL</th>
+                      <th style="border:1px solid #000000;padding:5px 6px;text-align:left;width:17%;vertical-align:middle;">STUDENT NAME</th>
+                      <th style="border:1px solid #000000;padding:5px 6px;text-align:left;width:16%;vertical-align:middle;">FATHER'S NAME</th>
+                      <th style="border:1px solid #000000;padding:5px 6px;text-align:left;width:14%;vertical-align:middle;">MOTHER'S NAME</th>
+                      <th style="border:1px solid #000000;padding:5px 3px;text-align:center;width:9%;vertical-align:middle;">D.O.B.</th>
+                      <th style="border:1px solid #000000;padding:5px 3px;text-align:center;width:11%;vertical-align:middle;">MOBILE NO.</th>
+                      <th style="border:1px solid #000000;padding:5px 6px;text-align:left;width:17.5%;vertical-align:middle;">ADDRESS / NIC ID</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${rows.map((r) => {
+                      const st = r.stObj;
+                      const fatherVal = (isFilled && st) ? (st.father || '') : '';
+                      const motherVal = (isFilled && st) ? (st.mother || '') : '';
+                      const dobVal = (isFilled && st) ? (st.dob || '') : '';
+                      const mobVal = (isFilled && st) ? (st.mobile || st.phone || '') : '';
+                      const addrParts = (isFilled && st) ? [st.address || '', st.nic ? `NIC: ${st.nic}` : ''].filter(Boolean) : [];
+                      const addrVal = addrParts.join(' · ');
+                      return `
+                        <tr>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;font-weight:700;line-height:1.1;">${r.sno}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;line-height:1.1;">${escapeHtml(r.sr)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;font-weight:800;line-height:1.1;">${escapeHtml(r.roll)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${escapeHtml(r.name)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${escapeHtml(fatherVal)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${escapeHtml(motherVal)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;white-space:nowrap;line-height:1.1;">${escapeHtml(dobVal)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};text-align:center;white-space:nowrap;line-height:1.1;">${escapeHtml(mobVal)}</td>
+                          <td style="border:1px solid #000000;height:${d.rowH};padding:${d.pad};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;">${escapeHtml(addrVal)}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+
+                <table style="width:100%;border-collapse:collapse;margin-top:${d.sigTop};font-size:11.5px;font-weight:800;color:#000000;">
+                  <tr>
+                    <td style="width:33%;text-align:center;padding:0 18px;"><div style="border-top:1.5px solid #000000;padding-top:3px;">Class Teacher Signature</div></td>
+                    <td style="width:34%;text-align:center;padding:0 18px;"><div style="border-top:1.5px solid #000000;padding-top:3px;">Office / Clerk Signature</div></td>
+                    <td style="width:33%;text-align:center;padding:0 18px;"><div style="border-top:1.5px solid #000000;padding-top:3px;">Principal / Headmaster Signature</div></td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
             function getBlankClassData(clsKey) {
         const up = String(clsKey || 'SIXTH').toUpperCase();
         const pid = CLASS_TO_PATTERN[up] || 'cls_6_8';
@@ -16234,24 +16325,32 @@
         const preview = document.getElementById('blankSheetPreview');
 
         const examWrap = document.getElementById('blankExamWrap');
-        if (examWrap) examWrap.classList.toggle('hidden', fmtType === 'all_main_complete' || fmtType === 'coscholastic_only');
+        if (examWrap) examWrap.classList.toggle('hidden', fmtType === 'all_main_complete' || fmtType === 'coscholastic_only' || fmtType === 'students_details');
 
+        let sheetHtml = '';
         if (fmtType === 'all_combined') {
-          preview.innerHTML = buildBlankAllSubjectsSheetHtml(data.clsName, data.pid, data.subjects, data.students, examTitle, padToFull, rowsPerSheet, isFilled);
+          sheetHtml = buildBlankAllSubjectsSheetHtml(data.clsName, data.pid, data.subjects, data.students, examTitle, padToFull, rowsPerSheet, isFilled);
         } else if (fmtType === 'single_subject') {
           const chosen = data.subjects.find((sb) => sb.id === subSel.value) || data.subjects[0];
-          preview.innerHTML = buildBlankSingleSubjectSheetHtml(data.clsName, data.pid, chosen ? chosen.id : 'hin', chosen ? chosen.name : 'Subject', data.students, examTitle, padToFull, rowsPerSheet, isFilled);
+          sheetHtml = buildBlankSingleSubjectSheetHtml(data.clsName, data.pid, chosen ? chosen.id : 'hin', chosen ? chosen.name : 'Subject', data.students, examTitle, padToFull, rowsPerSheet, isFilled);
         } else if (fmtType === 'all_main_complete') {
-          preview.innerHTML = buildBlankAllMainCompleteSheetHtml(data.clsName, data.pid, data.subjects, data.students, padToFull, rowsPerSheet, isFilled);
+          sheetHtml = buildBlankAllMainCompleteSheetHtml(data.clsName, data.pid, data.subjects, data.students, padToFull, rowsPerSheet, isFilled);
         } else if (fmtType === 'coscholastic_only') {
-          preview.innerHTML = buildBlankCoScholasticSheetHtml(data.clsName, data.pid, data.students, padToFull, rowsPerSheet, isFilled);
+          sheetHtml = buildBlankCoScholasticSheetHtml(data.clsName, data.pid, data.students, padToFull, rowsPerSheet, isFilled);
+        } else if (fmtType === 'students_details') {
+          sheetHtml = buildBlankStudentsDetailsSheetHtml(data.clsName, data.students, padToFull, rowsPerSheet, isFilled);
         } else {
-          preview.innerHTML = data.subjects.map((sb) => buildBlankSingleSubjectSheetHtml(data.clsName, data.pid, sb.id, sb.name, data.students, examTitle, padToFull, rowsPerSheet, isFilled)).join('');
+          sheetHtml = data.subjects.map((sb) => buildBlankSingleSubjectSheetHtml(data.clsName, data.pid, sb.id, sb.name, data.students, examTitle, padToFull, rowsPerSheet, isFilled)).join('');
         }
+        const emptyHintHtml = data.students.length === 0
+          ? `<div class="no-print max-w-4xl mx-auto mb-3 px-3.5 py-2 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold flex items-center gap-2"><span>ℹ️</span><span>Class <strong>${escapeHtml(data.clsName)}</strong> mein abhi <strong>0 students</strong> hain — SR, Roll aur Naam auto-fill hone ke liye pehle <strong>Students Details</strong> tab mein students add karein ya <strong>Cloud Sync</strong> karein (ya upar se koi aur class chunein).</span></div>`
+          : '';
+        preview.innerHTML = emptyHintHtml + sheetHtml;
+
         const totalUnits = preview.querySelectorAll('.blank-export-unit').length;
         const badge = document.getElementById('blankSheetSummaryBadge');
         const orientLabel = getBlankSheetOrientation(rowsPerSheet, fmtType) === 'portrait' ? 'A4 Portrait' : 'A4 Landscape';
-        if (badge) badge.textContent = `${isFilled ? 'Filled Verify' : 'Blank'} · ${totalUnits} Sheet${totalUnits > 1 ? 's' : ''} · ${rowsPerSheet}/Sheet (${orientLabel})`;
+        if (badge) badge.textContent = `${isFilled ? 'Filled Verify' : 'Blank'} · ${data.students.length} Students · ${totalUnits} Sheet${totalUnits > 1 ? 's' : ''} · ${rowsPerSheet}/Sheet (${orientLabel})`;
       }
 
       // Full-Screen A4 Preview State & Handlers
