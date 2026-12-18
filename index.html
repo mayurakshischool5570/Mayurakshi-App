@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.17-v120.15" />
+  <meta name="app-version" content="2026.12.17-v120.16" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.15" />
-  <link rel="icon" href="favicon.ico?v=120.15" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.15" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.15" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.15" />
+    <link rel="manifest" href="manifest.json?v=120.16" />
+  <link rel="icon" href="favicon.ico?v=120.16" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.16" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.16" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.16" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.15" />
+  <link rel="stylesheet" href="styles.css?v=120.16" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -408,7 +408,7 @@
     .sheet-outer-frame[data-rc-scale="95"] table th { font-size: 13px !important; }
     .sheet-outer-frame[data-rc-scale="105"] table td,
     .sheet-outer-frame[data-rc-scale="105"] table th { font-size: 15.5px !important; }
-    /* v120.15 Interactive 35x45mm Passport Photo Cropper */
+    /* v120.16 Interactive 35x45mm Passport Photo Cropper */
     #rsPassportCropModal{position:fixed;inset:0;z-index:10050;background:rgba(2,6,23,.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:10px}
     #rsPpStageBox{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
     #rsPpStageBox.rs-grabbing{cursor:grabbing}
@@ -553,7 +553,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.15</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.16</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -3599,9 +3599,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.15', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.15', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.15', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.16', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.16', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.16', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4091,7 +4091,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.15').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.16').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -17060,6 +17060,76 @@
         }
       }
 
+      let _autoDiscoverCloudBusy = false;
+      async function autoDiscoverAndConnectCloudSync(silent) {
+        if (_autoDiscoverCloudBusy) return false;
+        const cur = getCloudConfig();
+        if (cur.connected) return true;
+        if (!navigator.onLine) return false;
+        const sess = getFbAuthSession();
+        if (!sess || (!sess.refreshToken && !sess.idToken)) return false;
+        const url = cur.url || DEFAULT_SCHOOL_CLOUD_URL;
+        if (!isAllowedFirebaseUrl(url)) return false;
+        _autoDiscoverCloudBusy = true;
+        try {
+          let discoveredKey = '';
+          // 1) Try user's saved cloudSync pointer (if rules allow)
+          if (sess.uid) {
+            try {
+              const pRes = await fbFetch(`${url}/mayurakshi_user_prefs/${encodeURIComponent(sess.uid)}/cloudSync.json`);
+              if (pRes && pRes.ok) {
+                const pData = await pRes.json();
+                const pk = String((pData && pData.key) || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+                if (pk.length >= 4) discoveredKey = pk;
+              }
+            } catch (e) {}
+          }
+          // 2) Shallow list /mayurakshi_sync keys (tiny metadata-only query)
+          if (!discoveredKey) {
+            try {
+              const sRes = await fbFetch(`${url}/mayurakshi_sync.json?shallow=true`);
+              if (sRes && sRes.ok) {
+                const keysObj = await sRes.json();
+                if (keysObj && typeof keysObj === 'object') {
+                  const validKeys = Object.keys(keysObj)
+                    .map((k) => String(k || '').trim().replace(/[^a-zA-Z0-9_-]/g, ''))
+                    .filter((k) => k.length >= 4);
+                  if (validKeys.length === 1) {
+                    discoveredKey = validKeys[0];
+                  } else if (validKeys.length > 1) {
+                    // Pick the most recently updated key
+                    let bestKey = validKeys[0];
+                    let bestTs = -1;
+                    for (const vk of validKeys.slice(0, 6)) {
+                      try {
+                        const mRes = await fbFetch(`${url}/mayurakshi_sync/${vk}/meta.json`);
+                        if (mRes && mRes.ok) {
+                          const m = await mRes.json();
+                          const ts = Number((m && m.updatedAt) || 0);
+                          if (ts > bestTs) { bestTs = ts; bestKey = vk; }
+                        }
+                      } catch (e) {}
+                    }
+                    discoveredKey = bestKey;
+                  }
+                }
+              }
+            } catch (e) {}
+          }
+          if (!discoveredKey) return false;
+          saveCloudConfig({ url, key: discoveredKey, auto: true });
+          populateCloudSetupInputs();
+          await cloudPullFromCloud(Boolean(silent));
+          if (typeof startCloudLiveStream === 'function') startCloudLiveStream();
+          if (!silent) showToast('⚡ Cloud Sync auto-connected! Ab live sync chalta rahega.', 'info');
+          return true;
+        } catch (e) {
+          return false;
+        } finally {
+          _autoDiscoverCloudBusy = false;
+        }
+      }
+
       function populateCloudSetupInputs() {
         const cfg = getCloudConfig();
         const uEl = document.getElementById('cloudDbUrl');
@@ -17335,6 +17405,8 @@
           if (cfg.connected) {
             await cloudPullFromCloud(true);
             if (cfg.auto && typeof startCloudLiveStream === 'function') startCloudLiveStream();
+          } else {
+            await autoDiscoverAndConnectCloudSync(false);
           }
         } catch (err) {
           showToast(formatFbAuthError(err), 'error');
@@ -17375,6 +17447,8 @@
           if (cfg.connected) {
             await cloudPullFromCloud(true);
             if (cfg.auto && typeof startCloudLiveStream === 'function') startCloudLiveStream();
+          } else {
+            await autoDiscoverAndConnectCloudSync(false);
           }
         } catch (err) {
           showErr(formatFbAuthError(err));
@@ -18335,7 +18409,24 @@
           if (cfg.connected && cfg.auto && navigator.onLine) {
             checkCloudForUpdatesSilent();
             startCloudLiveStream();
+          } else if (!cfg.connected && navigator.onLine) {
+            autoDiscoverAndConnectCloudSync(true);
           }
+        }
+      });
+
+      let _lastFocusCloudCheckTs = 0;
+      window.addEventListener('focus', () => {
+        const now = Date.now();
+        if (now - _lastFocusCloudCheckTs < 5000) return;
+        _lastFocusCloudCheckTs = now;
+        if (!navigator.onLine) return;
+        const cfg = getCloudConfig();
+        if (cfg.connected && cfg.auto) {
+          checkCloudForUpdatesSilent();
+          if (!_cloudSseSource || _cloudSseSource.readyState === 2) startCloudLiveStream();
+        } else if (!cfg.connected) {
+          autoDiscoverAndConnectCloudSync(true);
         }
       });
 
@@ -18412,6 +18503,16 @@
           return;
         }
         saveCloudConfig({ url, key, auto });
+        try {
+          const _s = getFbAuthSession();
+          if (_s && _s.uid) {
+            fbFetch(`${url}/mayurakshi_user_prefs/${encodeURIComponent(_s.uid)}/cloudSync.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ key, url, updatedAt: Date.now() })
+            }).catch(() => {});
+          }
+        } catch (e) {}
         showToast('Connecting to Cloud Sync...', 'info');
         try {
           const res = await fbFetch(`${url}/mayurakshi_sync/${key}/meta.json`);
@@ -23416,8 +23517,20 @@
         refreshFbAuthUI();
         applyPinLockUI();
         migrateLegacyPins();
-        if (getFbAuthSession().refreshToken && getCloudConfig().connected && getCloudConfig().auto) {
-          setTimeout(() => { checkCloudForUpdatesSilent(); startCloudLiveStream(); }, 1200);
+        const _bootSess = getFbAuthSession();
+        if (_bootSess && (_bootSess.refreshToken || _bootSess.idToken)) {
+          const _bootCfg = getCloudConfig();
+          if (_bootCfg.connected && _bootCfg.auto) {
+            setTimeout(async () => {
+              const hasLocalStudents = (state.students && state.students.length > 0) ||
+                Object.values(state.classStore || {}).some((c) => c && Array.isArray(c.students) && c.students.length > 0);
+              if (!hasLocalStudents) await cloudPullFromCloud(true);
+              else await checkCloudForUpdatesSilent();
+              startCloudLiveStream();
+            }, 350);
+          } else if (!_bootCfg.connected) {
+            setTimeout(() => { autoDiscoverAndConnectCloudSync(true); }, 350);
+          }
         }
       });
     
