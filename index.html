@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.17-v120.18" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="app-version" content="2026.12.25-v120.22" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.18" />
-  <link rel="icon" href="favicon.ico?v=120.18" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.18" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.18" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.18" />
+    <link rel="manifest" href="manifest.json?v=120.21" />
+  <link rel="icon" href="favicon.ico?v=120.21" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.21" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.21" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.21" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.18" />
+  <link rel="stylesheet" href="styles.css?v=120.21" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -409,7 +409,7 @@
     .sheet-outer-frame[data-rc-scale="95"] table th { font-size: 13px !important; }
     .sheet-outer-frame[data-rc-scale="105"] table td,
     .sheet-outer-frame[data-rc-scale="105"] table th { font-size: 15.5px !important; }
-    /* v120.18 Interactive 35x45mm Passport Photo Cropper */
+    /* v120.21 Interactive 35x45mm Passport Photo Cropper */
     #rsPassportCropModal{position:fixed;inset:0;z-index:10050;background:rgba(2,6,23,.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:10px}
     #rsPpStageBox{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
     #rsPpStageBox.rs-grabbing{cursor:grabbing}
@@ -532,6 +532,7 @@
 
       <!-- Action Buttons (Clean 2-row spacious wrap on mobile, single row on desktop — zero clipping/squishing) -->
       <div class="w-full sm:w-auto flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-end gap-1.5 sm:gap-1.5 sm:shrink-0 pt-0.5 sm:pt-0">
+        <button aria-label="AI Studio (Gemini Vision, Remarks & PTM Assistant)" id="btnOpenAiStudioTop" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-1 shadow-sm transition" title="AI Studio: Vision Marks Scanner, Register OCR, AI Remarks & PTM Assistant"><span>🤖</span><span class="hidden sm:inline">AI Studio</span></button>
         <button aria-label="Smart Tools Hub (v120)" id="btnSmartToolsHub" type="button" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Smart Tools Hub: Preflight, Data Doctor, Photo Scan, Rollover & Diagnostics"><span>✨</span><span class="hidden sm:inline">Smart Tools</span></button>
         <button aria-label="Smart Search across ALL classes & quick actions (Ctrl+K)" id="btnGlobalCmdSearch" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-semibold flex items-center justify-center gap-1 transition" title="Smart Search across ALL classes & quick actions (Ctrl+K)">
           <i data-lucide="search" class="w-4 h-4"></i>
@@ -554,7 +555,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.18</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.22</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -1146,6 +1147,7 @@
             </select>
             <button id="btnRcAutoRemarkOne" type="button" title="Generate smart personalized remark from this student's marks (offline)" class="px-2 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold whitespace-nowrap transition shrink-0">✨ Auto</button>
             <button id="btnRcAutoRemarkClass" type="button" title="Auto-fill smart personalized remarks for all students in this class" class="px-2 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold whitespace-nowrap transition shrink-0">✨ All</button>
+            <button id="btnRcAiRemarkOpen" type="button" title="Open Gemini AI Remarks Studio (English / Hindi / Bilingual)" class="px-2 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-bold whitespace-nowrap transition shrink-0">🤖 AI</button>
           </div>
         </div>
         <div>
@@ -1213,6 +1215,14 @@
             <option value="barcode">Code: Barcode Only</option>
             <option value="off">Code: OFF (Hide Both)</option>
           </select>
+          <select id="idCardSizeSelect" title="ID Card Print Size Preset" class="px-2.5 py-1.5 text-xs sm:text-sm border border-emerald-300 rounded-lg bg-emerald-50 text-emerald-900 font-bold focus:outline-none">
+            <option value="large">Size: Large 70×88mm (6/A4)</option>
+            <option value="cr80">Size: PVC CR80 54×85.6mm (9/A4)</option>
+          </select>
+          <div class="inline-flex rounded-lg border border-slate-300 overflow-hidden bg-white shadow-xs" role="group" aria-label="ID Card Mode">
+            <button id="btnIdModeStudents" type="button" class="px-2.5 py-1.5 text-xs font-bold bg-indigo-600 text-white transition">🎓 Students</button>
+            <button id="btnIdModeStaff" type="button" class="px-2.5 py-1.5 text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 transition">👔 Staff</button>
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -1220,6 +1230,8 @@
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="idcard">Undo (0/7)</span>
             </button>
           <button id="btnIdCardPreflight" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="ID Card Print Preflight, Missing Info & Unprinted-Only Vector PDF">📋 Preflight &amp; Unprinted</button>
+          <button id="btnIdSelectedReprint" type="button" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Pick specific students to reprint in Vector PDF">☑️ Selected Reprint</button>
+          <button id="btnIdQuickPrincipalSign" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Upload Principal Digital Signature (auto-prints on all ID Cards)">✍️ Principal Sign</button>
           <button id="btnIdCardImportExcel" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Excel / CSV / PDF upload karke class-wise student count aur data preview dekhein">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Import / Preview Excel
           </button>
@@ -1268,6 +1280,32 @@
           <label class="block text-[11px] font-bold text-sky-900 mb-1">Address</label>
           <input id="idEdAddress" type="text" placeholder="e.g. Malwara (R), Jalore" class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-sky-200 rounded-lg focus:outline-none focus:border-indigo-500" />
         </div>
+        <div class="sm:col-span-2 lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 border-t border-sky-200/70">
+          <div>
+            <label class="block text-[11px] font-bold text-sky-900 mb-1">Blood Group <span class="font-normal text-slate-500">(Optional)</span></label>
+            <select id="idEdBloodGroup" class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-sky-200 rounded-lg focus:outline-none focus:border-indigo-500 font-semibold">
+              <option value="">-- Hide --</option>
+              <option value="A+">A+</option><option value="A-">A-</option>
+              <option value="B+">B+</option><option value="B-">B-</option>
+              <option value="O+">O+</option><option value="O-">O-</option>
+              <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-sky-900 mb-1">House Color Strip <span class="font-normal text-slate-500">(Optional)</span></label>
+            <select id="idEdHouse" class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-sky-200 rounded-lg focus:outline-none focus:border-indigo-500 font-semibold">
+              <option value="">-- None --</option>
+              <option value="Red">🔴 Red House</option>
+              <option value="Blue">🔵 Blue House</option>
+              <option value="Green">🟢 Green House</option>
+              <option value="Yellow">🟡 Yellow House</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-sky-900 mb-1">Bus / Van Route <span class="font-normal text-slate-500">(Optional)</span></label>
+            <input id="idEdBusRoute" type="text" placeholder="e.g. Van 2 - Malwara" class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-sky-200 rounded-lg focus:outline-none focus:border-indigo-500" />
+          </div>
+        </div>
         <div class="sm:col-span-2 lg:col-span-5 space-y-2">
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 bg-white border border-sky-200 rounded-lg px-2.5 sm:px-3 py-1.5">
             <span class="text-[11px] font-bold text-sky-900">Student Photo:</span>
@@ -1281,6 +1319,65 @@
               <button id="btnIdResetPhotoPos" type="button" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-600 whitespace-nowrap">Reset</button>
             </div>
             <div class="w-full text-[10px] text-sky-700 font-medium">💡 Tip: Niche ID Card ke photo par <b>1 finger se drag</b> (Up/Down/Left/Right) aur <b>2 finger se pinch-zoom</b> karke direct adjust kar sakte hain.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Staff / Teacher ID Card Manager (Hidden in Student Mode) -->
+      <div id="staffIdCardPanel" class="hidden no-print bg-rose-50/70 rounded-xl border border-rose-200 p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-rose-950">👔 Staff / Teacher ID Cards (Executive Crimson Vector PDF)</div>
+            <div class="text-[11px] text-rose-800">Staff details Cloud Sync mein automatically save hoti hain. Size Mode (Large / PVC CR80) yahan bhi apply hota hai.</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnAddStaffId" type="button" class="px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold shadow-xs">+ Add Staff</button>
+            <button id="btnDownloadStaffPdfSingle" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs">📄 Selected Staff PDF</button>
+            <button id="btnDownloadStaffPdfAll" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs">📚 All Staff PDF</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-end">
+          <div class="lg:col-span-2">
+            <label class="block text-[11px] font-bold text-rose-900 mb-1">Select Staff Member</label>
+            <div class="flex gap-1.5">
+              <select id="staffIdSelect" class="flex-1 min-w-0 px-2.5 py-1.5 text-xs bg-white border border-rose-200 rounded-lg font-bold text-slate-800"></select>
+              <button id="btnDeleteStaffId" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-rose-100 border border-rose-300 text-rose-700 text-xs font-bold" title="Delete Selected Staff">🗑️</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-rose-900 mb-1">Staff Photo</label>
+            <input id="staffPhotoFileInput" type="file" accept="image/*" class="hidden" />
+            <button id="btnStaffUploadPhoto" type="button" class="w-full px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">📷 Upload Photo</button>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-rose-900 mb-1">Full Name</label>
+            <input id="staffEdName" type="text" placeholder="e.g. RAJESH SHARMA" class="w-full px-2.5 py-1.5 text-xs bg-white border border-rose-200 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-rose-900 mb-1">Designation / Subject</label>
+            <input id="staffEdDesig" type="text" placeholder="e.g. SENIOR TEACHER" class="w-full px-2.5 py-1.5 text-xs bg-white border border-rose-200 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-rose-900 mb-1">Emp ID</label>
+            <input id="staffEdEmpId" type="text" placeholder="e.g. MEA-T01" class="w-full px-2.5 py-1.5 text-xs font-mono bg-white border border-rose-200 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-rose-900 mb-1">Mobile No.</label>
+            <input id="staffEdMobile" type="text" placeholder="e.g. 98290 12345" class="w-full px-2.5 py-1.5 text-xs font-mono bg-white border border-rose-200 rounded-lg" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-rose-900 mb-1">Blood Group</label>
+            <select id="staffEdBlood" class="w-full px-2.5 py-1.5 text-xs bg-white border border-rose-200 rounded-lg font-semibold">
+              <option value="">-- Hide --</option>
+              <option value="A+">A+</option><option value="A-">A-</option>
+              <option value="B+">B+</option><option value="B-">B-</option>
+              <option value="O+">O+</option><option value="O-">O-</option>
+              <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div class="lg:col-span-4">
+            <label class="block text-[11px] font-bold text-rose-900 mb-1">Address</label>
+            <input id="staffEdAddress" type="text" placeholder="e.g. Malwara (R), Jalore" class="w-full px-2.5 py-1.5 text-xs bg-white border border-rose-200 rounded-lg" />
           </div>
         </div>
       </div>
@@ -3589,6 +3686,243 @@
 
 
   <!-- v112 Smart Tools Reusable Modal -->
+  <!-- AI STUDIO MODAL (v120.21 — Gemini Vision Marks Scanner, Register OCR, AI Remarks & PTM Assistant) -->
+  <div id="modalRsAiStudio" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="rsAiStudioTitle">
+    <div class="bg-white rounded-2xl shadow-2xl border border-violet-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 bg-gradient-to-r from-violet-700 via-indigo-700 to-sky-700 text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 id="rsAiStudioTitle" class="text-sm sm:text-base font-extrabold flex items-center gap-2 truncate">
+            <span>🤖</span><span>Mayurakshi AI Studio</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold">Gemini 2.5 Flash</span>
+          </h3>
+          <p id="rsAiStudioSub" class="text-[11px] text-violet-100 truncate">Vision Marks Scanner • Register → Students • AI Remarks • PTM Assistant</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnAiToggleConfig" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition" title="Configure Cloudflare AI Worker URL">⚙️ AI Setup</button>
+          <button type="button" aria-label="Close AI Studio" data-close-modal="modalRsAiStudio" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">✕</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Cloudflare AI Worker URL Setup Bar -->
+      <div id="rsAiConfigBar" class="hidden px-4 py-2.5 bg-violet-50 border-b border-violet-200 text-xs space-y-2 shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span class="font-bold text-violet-950">Cloudflare AI Worker URL (1-Time Setup · Cloud Synced)</span>
+          <span id="rsAiStatusPill" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">Not Tested</span>
+        </div>
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
+          <input id="rsAiWorkerUrlInput" type="url" placeholder="https://mayurakshi-result-ai.<your-subdomain>.workers.dev" class="flex-1 min-w-0 px-2.5 py-1.5 text-xs border border-violet-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-violet-600" />
+          <button id="btnAiSaveWorkerUrl" type="button" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold whitespace-nowrap">Save &amp; Test AI</button>
+        </div>
+        <p class="text-[10.5px] text-violet-800">Uses your existing Firebase login token (RS256 verified) + ₹0 Gemini Free Tier. Setting it once syncs to Laptop &amp; all devices via Cloud Sync.</p>
+      </div>
+
+      <!-- 4 AI Mode Tabs -->
+      <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <button type="button" data-ai-tab="marks" class="rs-ai-tab px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-violet-600 text-white shadow-xs transition">📸 Vision Marks Scan</button>
+        <button type="button" data-ai-tab="students" class="rs-ai-tab px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">📋 Register → Students</button>
+        <button type="button" data-ai-tab="remarks" class="rs-ai-tab px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">✍️ AI Report Remarks</button>
+        <button type="button" data-ai-tab="ptm" class="rs-ai-tab px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">📊 PTM &amp; Parent WA</button>
+        <button type="button" data-ai-tab="anomaly" class="rs-ai-tab px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">🔍 Anomaly Check</button>
+      </div>
+
+      <!-- Scrollable Tab Content -->
+      <div class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 bg-white">
+        <!-- TAB 1: VISION MARKS SCANNER (Single + Multi-Subject Grid + Offline Tesseract Auto-Fallback) -->
+        <div id="rsAiPanelMarks" class="rs-ai-panel space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex rounded-lg border border-violet-300 overflow-hidden bg-white shadow-xs text-xs">
+              <button id="btnAiScanModeSingle" type="button" class="px-3 py-1.5 font-bold bg-violet-600 text-white transition">📸 Single Subject</button>
+              <button id="btnAiScanModeMulti" type="button" class="px-3 py-1.5 font-bold bg-white text-slate-700 hover:bg-violet-50 transition">📋 Multi-Subject Grid (Full Page)</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-bold">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">🟢 High Match</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">🟡 Check / Unclear</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-900">🔴 Over Max</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div id="aiMarksSubjectWrap">
+              <label class="block font-bold text-slate-700 mb-1">1. Subject</label>
+              <select id="aiMarksSubjectSel" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-semibold"></select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">2. Exam Column</label>
+              <select id="aiMarksExamSel" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-semibold">
+                <option value="t1">1st Unit Test</option>
+                <option value="t2">2nd Unit Test</option>
+                <option value="t3">3rd Unit Test</option>
+                <option value="hyO">Half Yearly (Oral)</option>
+                <option value="hyW" selected>Half Yearly (Written)</option>
+                <option value="yrO">Annual / Yearly (Oral)</option>
+                <option value="yrW">Annual / Yearly (Written)</option>
+              </select>
+            </div>
+            <div class="flex items-end gap-1.5">
+              <input id="aiMarksCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              <input id="aiMarksGalInput" type="file" accept="image/*" class="hidden" />
+              <button id="btnAiMarksCam" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold">📷 Camera</button>
+              <button id="btnAiMarksGal" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold">🖼️ Gallery</button>
+            </div>
+          </div>
+          <div id="aiMarksStatus" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+            Handwritten marks register ki clear photo click ya upload karein — Gemini Vision Roll No. → Marks read karega (internet offline hone par local Tesseract auto-fallback chalega).
+          </div>
+          <!-- Single-Subject Verification Preview -->
+          <div id="aiMarksPreviewWrap" class="hidden space-y-2">
+            <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-64">
+              <table class="w-full text-xs">
+                <thead class="bg-slate-100 text-slate-700 sticky top-0">
+                  <tr>
+                    <th class="px-2 py-1.5 text-left">Scanned Row</th>
+                    <th class="px-2 py-1.5 text-left">Matched Student</th>
+                    <th class="px-2 py-1.5 text-center w-28">Marks</th>
+                  </tr>
+                </thead>
+                <tbody id="aiMarksPreviewBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="aiMarksSummaryLegend" class="text-[11px] font-bold text-slate-600"></span>
+              <button id="btnAiMarksApply" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">✓ Apply Matched Marks to Sheet</button>
+            </div>
+          </div>
+          <!-- Multi-Subject Grid Verification Preview -->
+          <div id="aiMultiMarksWrap" class="hidden space-y-2">
+            <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-72">
+              <table class="w-full text-xs">
+                <thead id="aiMultiMarksHead" class="bg-slate-100 text-slate-700 sticky top-0"></thead>
+                <tbody id="aiMultiMarksBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="aiMultiMarksLegend" class="text-[11px] font-bold text-slate-600"></span>
+              <button id="btnAiMultiMarksApply" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">✓ Apply All Subjects to Marking Sheet</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: VISION REGISTER -> STUDENTS -->
+        <div id="rsAiPanelStudents" class="rs-ai-panel hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-slate-700">Handwritten Admission / Class Register ki photo scan karke seedha Students Details mein add karein:</span>
+            <div class="flex items-center gap-1.5">
+              <input id="aiStuCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              <input id="aiStuGalInput" type="file" accept="image/*" class="hidden" />
+              <button id="btnAiStuCam" type="button" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold">📷 Camera Scan</button>
+              <button id="btnAiStuGal" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold">🖼️ Upload Photo</button>
+            </div>
+          </div>
+          <div id="aiStuStatus" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+            Hindi ya English handwritten register dono support hain — names clean UPPERCASE English mein convert ho kar preview mein dikhenge.
+          </div>
+          <div id="aiStuPreviewWrap" class="hidden space-y-2">
+            <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-64">
+              <table class="w-full text-xs">
+                <thead class="bg-slate-100 text-slate-700 sticky top-0">
+                  <tr>
+                    <th class="px-2 py-1.5 text-left">SR</th>
+                    <th class="px-2 py-1.5 text-left">Roll</th>
+                    <th class="px-2 py-1.5 text-left">Student Name</th>
+                    <th class="px-2 py-1.5 text-left">Father</th>
+                    <th class="px-2 py-1.5 text-left">DOB</th>
+                    <th class="px-2 py-1.5 text-left">Mobile</th>
+                  </tr>
+                </thead>
+                <tbody id="aiStuPreviewBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+            <div class="flex justify-end">
+              <button id="btnAiStuApply" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">✓ Add Scanned Students to Class</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: AI REPORT CARD REMARKS -->
+        <div id="rsAiPanelRemarks" class="rs-ai-panel hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Remark Style / Tone</label>
+              <select id="aiRemarksToneSel" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-semibold">
+                <option value="encouraging">Encouraging &amp; Warm (English)</option>
+                <option value="formal">Formal Principal Tone (English)</option>
+                <option value="bilingual">Bilingual (English + Hindi)</option>
+                <option value="improvement">Action / Improvement Focus</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Target Scope</label>
+              <select id="aiRemarksScopeSel" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white font-semibold">
+                <option value="class_blank">All Blank Remarks in Class</option>
+                <option value="class_all">All Students in Class (Fresh)</option>
+                <option value="single">Selected Report Card Student Only</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button id="btnAiGenerateRemarks" type="button" class="w-full px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold shadow-sm">🤖 Generate AI Remarks</button>
+            </div>
+          </div>
+          <div id="aiRemarksStatus" class="text-xs text-slate-600 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2">
+            🔒 Privacy-Safe: AI ko sirf anonymized marks &amp; percentage bheje jaate hain — student ka naam ya mobile kabhi nahi bheja jata.
+          </div>
+          <div id="aiRemarksPreviewWrap" class="hidden space-y-2">
+            <div id="aiRemarksPreviewList" class="space-y-1.5 max-h-64 overflow-y-auto pr-1 text-xs"></div>
+            <div class="flex justify-end">
+              <button id="btnAiApplyRemarks" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">✓ Apply AI Remarks to Report Cards</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: AI PTM REPORT & SCHOOL ASSISTANT -->
+        <div id="rsAiPanelPtm" class="rs-ai-panel hidden space-y-3">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button id="btnAiGenPtmReport" type="button" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-bold shadow-sm">📊 Generate Full Class PTM Report</button>
+            <button type="button" data-ai-quick="Is class ke liye Result Day ka polite Hindi + English WhatsApp message parents ke liye likh do." class="rs-ai-quick px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 font-semibold border border-slate-200">Result Day Notice</button>
+            <button type="button" data-ai-quick="Is class ke weak subjects aur Supp/Fail students ke liye 15-day practical improvement plan banao." class="rs-ai-quick px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 font-semibold border border-slate-200">15-Day Weak Plan</button>
+            <button type="button" data-ai-quick="Class toppers ko motivate karne ke liye chhota assembly appreciation speech likho." class="rs-ai-quick px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 font-semibold border border-slate-200">Topper Speech</button>
+          </div>
+          <div class="flex gap-1.5">
+            <input id="aiAssistantInput" type="text" placeholder="Kuch bhi poochhein (e.g., Maths average kaise improve karein, PTM script likho...)" class="flex-1 min-w-0 px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-violet-600" />
+            <button id="btnAiAssistantAsk" type="button" class="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shrink-0">Ask AI</button>
+          </div>
+          <!-- Polite Parent Result WhatsApp Generator (Zero PII sent to AI) -->
+          <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-2">
+            <div class="text-xs font-extrabold text-emerald-950">💬 Polite Parent Result WhatsApp Message <span class="font-normal text-emerald-800">(Zero PII — naam phone par local judega)</span></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="aiWaStudentSel" class="flex-1 min-w-[160px] px-2.5 py-1.5 text-xs bg-white border border-emerald-300 rounded-lg font-bold text-slate-800"></select>
+              <select id="aiWaLangSel" class="px-2.5 py-1.5 text-xs bg-white border border-emerald-300 rounded-lg font-bold text-slate-800">
+                <option value="Hinglish">Hinglish</option>
+                <option value="Hindi">Hindi</option>
+                <option value="English">English</option>
+              </select>
+              <button id="btnAiGenParentWa" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs whitespace-nowrap">✨ Draft Parent WA</button>
+            </div>
+          </div>
+
+          <div id="aiPtmOutputWrap" class="hidden space-y-2">
+            <textarea id="aiPtmOutputText" rows="10" class="w-full p-3 text-xs leading-relaxed border border-violet-200 rounded-xl bg-slate-50 text-slate-800 focus:outline-none"></textarea>
+            <div class="flex flex-wrap justify-end gap-2">
+              <button id="btnAiCopyOutput" type="button" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold">📋 Copy Text</button>
+              <button id="btnAiShareWa" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">💬 Share on WhatsApp</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: AI TYPING-MISTAKE & ANOMALY CATCHER (Print se Pehle Check) -->
+        <div id="rsAiPanelAnomaly" class="rs-ai-panel hidden space-y-3">
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold">🔍 Print se Pehle Marks Typing-Mistake &amp; Outlier Catcher</div>
+              <div class="text-[11px] text-amber-800">Poori class ke anonymous marks matrix ko AI scan karke accidental typos (e.g. 88→8) aur sudden drops highlight karega.</div>
+            </div>
+            <button id="btnAiRunAnomaly" type="button" class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm whitespace-nowrap">🔍 Scan Class Marks</button>
+          </div>
+          <div id="aiAnomalyStatus" class="text-xs font-semibold text-slate-600"></div>
+          <div id="aiAnomalyList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="modalRsSmartTool" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="rsSmartModalTitle">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-3 shrink-0">
@@ -3611,9 +3945,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.18', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.18', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.18', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.21', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.21', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.21', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4103,7 +4437,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.18').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.22').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -4859,6 +5193,15 @@
         merged.yrTotalMax = merged.yrOralMax + merged.yrWrittenMax;
         merged.subjectMax = (merged.hyTotalMax + merged.yrTotalMax) || 200;
         return merged;
+      }
+
+      function getSubjectMaxTotal() {
+        const p = getPattern();
+        return (p && Number(p.subjectMax)) || 200;
+      }
+
+      function sanitizeFilePart(str) {
+        return String(str || '').trim().replace(/[^a-z0-9_-]+/gi, '_').replace(/^_+|_+$/g, '') || 'File';
       }
 
       function showToast(msg, type = 'success') {
@@ -14253,9 +14596,15 @@
         const showIdQr = isQrEnabledFor('id');
         const idQr = showIdQr ? buildIdCardQrPayload(st) : null;
         const idQrSvg = idQr ? __MEA_QR.toSvg(idQr.text, 58, '#0f172a', '#ffffff') : '';
+        const bloodVal = String(st.bloodGroup || '').trim().toUpperCase();
+        const houseVal = String(st.house || '').trim();
+        const busVal = String(st.busRoute || '').trim().toUpperCase();
+        const houseColorMap = { Red: '#dc2626', Blue: '#2563eb', Green: '#16a34a', Yellow: '#eab308' };
+        const houseHex = houseColorMap[houseVal] || '';
 
         return `
           <div class="id-card-unit" style="width:420px;min-width:420px;background:#ffffff;border-radius:20px;overflow:hidden;border:1.5px solid #cbd5e1;box-shadow:0 8px 24px rgba(15,23,42,0.12);position:relative;font-family:'Inter',sans-serif;margin:0 auto;">
+            ${houseHex ? `<div style="position:absolute;left:0;top:0;bottom:0;width:7px;background:${houseHex};z-index:8;"></div>` : ''}
             <!-- Top Decorative Navy & Orange Wave Header with Lanyard Slot -->
             <div style="position:relative;height:54px;background:#ffffff;overflow:hidden;">
               <svg viewBox="0 0 420 60" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;display:block;">
@@ -14343,6 +14692,24 @@
                       <td style="padding:4px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
                       <td style="padding:4px 0;font-weight:700;color:#0f172a;text-transform:uppercase;vertical-align:top;">${escapeHtml(addrVal)}</td>
                     </tr>
+                    ${bloodVal ? `
+                    <tr>
+                      <td style="padding:3px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">BLOOD GRP</td>
+                      <td style="padding:3px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
+                      <td style="padding:3px 0;font-weight:900;color:#dc2626;vertical-align:top;">${escapeHtml(bloodVal)}</td>
+                    </tr>` : ''}
+                    ${houseVal ? `
+                    <tr>
+                      <td style="padding:3px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">HOUSE</td>
+                      <td style="padding:3px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
+                      <td style="padding:3px 0;font-weight:900;color:${houseHex || '#0f172a'};text-transform:uppercase;vertical-align:top;">${escapeHtml(houseVal.toUpperCase())} HOUSE</td>
+                    </tr>` : ''}
+                    ${busVal ? `
+                    <tr>
+                      <td style="padding:3px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">BUS / VAN</td>
+                      <td style="padding:3px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
+                      <td style="padding:3px 0;font-weight:800;color:#0f172a;text-transform:uppercase;vertical-align:top;">${escapeHtml(busVal)}</td>
+                    </tr>` : ''}
                   </table>
                 </td>
               </tr>
@@ -14392,6 +14759,10 @@
       }
 
       function renderIdCardsTab(computed) {
+        if (typeof _idCardMode !== 'undefined' && _idCardMode === 'staff' && typeof renderStaffIdView === 'function') {
+          renderStaffIdView();
+          return;
+        }
         const sel = document.getElementById('idCardStudentSelect');
         const container = document.getElementById('idCardsContainer');
         const editor = document.getElementById('idCardMetaEditor');
@@ -14430,8 +14801,10 @@
 
         const _idSide = (idCfgUi.side === 'back' || idCfgUi.side === 'both') ? idCfgUi.side : 'front';
         const _idStyle = idCfgUi.style || 'navy';
+        const _idSize = (idCfgUi.size === 'cr80') ? 'cr80' : 'large';
         const elSideSel = document.getElementById('idCardSideSelect'); if (elSideSel) elSideSel.value = _idSide;
         const elStyleSel = document.getElementById('idCardStyleSelect'); if (elStyleSel) elStyleSel.value = _idStyle;
+        const elSizeSel = document.getElementById('idCardSizeSelect'); if (elSizeSel) elSizeSel.value = _idSize;
         if (typeof syncScannerControlUIs === 'function') syncScannerControlUIs();
         const _renderCardPair = (st) => renderIdCardPairWithDesign(st, _idSide, _idStyle);
 
@@ -14448,6 +14821,9 @@
           document.getElementById('idEdDob').value = active.dob || '';
           document.getElementById('idEdMobile').value = active.mobile || '';
           document.getElementById('idEdAddress').value = active.address || '';
+          const elBg = document.getElementById('idEdBloodGroup'); if (elBg) elBg.value = active.bloodGroup || '';
+          const elHs = document.getElementById('idEdHouse'); if (elHs) elHs.value = active.house || '';
+          const elBr = document.getElementById('idEdBusRoute'); if (elBr) elBr.value = active.busRoute || '';
           const iZoom = document.getElementById('idPhotoZoom'); if (iZoom) iZoom.value = String(Number(active.photoZoom) || 1);
           const iPos = document.getElementById('idPhotoPosY'); if (iPos) iPos.value = String((active.photoPosY !== undefined && active.photoPosY !== null && active.photoPosY !== '') ? Number(active.photoPosY) : 15);
           container.innerHTML = `<div class="py-3 flex justify-center overflow-x-auto">${_renderCardPair(active)}</div>`;
@@ -14481,9 +14857,15 @@
         ['idEdFather', 'father'],
         ['idEdDob', 'dob'],
         ['idEdMobile', 'mobile'],
-        ['idEdAddress', 'address']
+        ['idEdAddress', 'address'],
+        ['idEdBloodGroup', 'bloodGroup'],
+        ['idEdHouse', 'house'],
+        ['idEdBusRoute', 'busRoute']
       ].forEach(([elId, field]) => {
-        document.getElementById(elId).addEventListener('input', (e) => {
+        const elNode = document.getElementById(elId);
+        if (!elNode) return;
+        const evName = elNode.tagName === 'SELECT' ? 'change' : 'input';
+        elNode.addEventListener(evName, (e) => {
           const st = state.students.find((x) => x.id === selectedIdCardStudentId);
           if (!st) return;
           if (UPPER_STUDENT_FIELDS.includes(field)) {
@@ -15197,9 +15579,11 @@
       }
 
       async function drawVectorIdCard(pdf, st, x, y, w, h) {
-        const u = w / 420; // 1 virtual CSS px = u mm (w=70mm => u=0.1667mm, h=528*u=88mm)
+        const u = w / 420; // 1 virtual CSS px = u mm (w=70mm => u=0.1667mm; CR80 w=54mm => u=0.1286mm)
+        const extraH = Math.max(0, h - 528 * u); // 0mm on 70x88; +17.7mm breathing room on 54x85.6 PVC CR80
         const px = (v) => x + v * u;
         const py = (v) => y + v * u;
+        const pyB = (v) => y + extraH + v * u;
         const ps = (v) => v * u;
         const pt = (cssPx) => cssPx * u * 2.83465;
 
@@ -15350,6 +15734,15 @@
         // 8. Right Column — All 6 Fields in 100% Vector ALL CAPS
         const mobileVal = sanitizePdfLatin((st.mobile && st.mobile.trim()) ? st.mobile.trim() : '-');
         const addrVal = sanitizePdfLatin(((st.address && st.address.trim()) ? st.address.trim() : 'MALWARA (R), JALORE').toUpperCase());
+        const bloodVal = sanitizePdfLatin(String(st.bloodGroup || '').trim().toUpperCase());
+        const houseVal = sanitizePdfLatin(String(st.house || '').trim());
+        const busVal = sanitizePdfLatin(String(st.busRoute || '').trim().toUpperCase());
+        const houseRgbMap = { Red: [220, 38, 38], Blue: [37, 99, 235], Green: [22, 163, 74], Yellow: [234, 179, 8] };
+        const houseRgb = houseRgbMap[houseVal] || null;
+        if (houseRgb) {
+          pdf.setFillColor(houseRgb[0], houseRgb[1], houseRgb[2]);
+          pdf.rect(x, y, ps(7), h, 'F');
+        }
         const rows = [
           { lbl: 'STUDENT NAME', val: sanitizePdfLatin(String(st.name || '-').toUpperCase()), col: _accRgb },
           { lbl: "FATHER'S NAME", val: sanitizePdfLatin(String(st.father || '-').toUpperCase()), col: [15, 23, 42] },
@@ -15358,41 +15751,48 @@
           { lbl: 'MOBILE NO.', val: mobileVal, col: [15, 23, 42] },
           { lbl: 'ADDRESS', val: addrVal, col: [15, 23, 42] }
         ];
+        if (bloodVal) rows.push({ lbl: 'BLOOD GRP', val: bloodVal, col: [220, 38, 38] });
+        if (houseVal) rows.push({ lbl: 'HOUSE', val: houseVal.toUpperCase() + ' HOUSE', col: houseRgb || [15, 23, 42] });
+        if (busVal) rows.push({ lbl: 'BUS / VAN', val: busVal, col: [15, 23, 42] });
+        const compactExtra = rows.length > 6;
         const lblX = px(164);
         const colonX = px(262);
         const valX = px(271);
         const valMaxW = ps(136);
-        let curY = 228;
+        let curY = compactExtra ? 220 : 228;
+        const lineStep = compactExtra ? 12.8 : 15;
+        const rowGap = compactExtra ? 7.2 : 12;
         rows.forEach((r) => {
           pdf.setFont('helvetica', 'bold');
           pdf.setTextColor(51, 65, 85);
-          pdf.setFontSize(pt(11.2));
+          pdf.setFontSize(pt(compactExtra ? 10.0 : 11.2));
           pdf.text(r.lbl, lblX, py(curY));
           pdf.text(':', colonX, py(curY));
 
           pdf.setTextColor(r.col[0], r.col[1], r.col[2]);
-          pdf.setFontSize(pt(12.2));
+          pdf.setFontSize(pt(compactExtra ? 10.8 : 12.2));
           const wrapped = pdf.splitTextToSize(r.val, valMaxW);
-          const linesToShow = wrapped.slice(0, r.lbl === 'ADDRESS' ? 3 : 2);
+          const linesToShow = wrapped.slice(0, r.lbl === 'ADDRESS' ? (compactExtra ? 2 : 3) : 2);
           linesToShow.forEach((ln, li) => {
-            pdf.text(ln, valX, py(curY + li * 15));
+            pdf.text(ln, valX, py(curY + li * lineStep));
           });
-          curY += Math.max(1, linesToShow.length) * 15 + 12;
+          curY += Math.max(1, linesToShow.length) * lineStep + rowGap;
         });
 
-        // 9. Bottom Decorative Wave (100% Smooth Bezier Vector — exact SVG match)
+        // 9. Bottom Decorative Wave (100% Smooth Bezier Vector — anchored cleanly to bottom edge on both Large & CR80)
+        const yBot = y + extraH;
         pdf.setFillColor(249, 115, 22);
-        drawVectorSmoothPath(pdf, x, y, u, [
+        drawVectorSmoothPath(pdf, x, yBot, u, [
           ['M', 0, 484], ['Q', 115, 494, 235, 468], ['Q', 340, 446, 420, 440],
           ['L', 420, 496], ['L', 0, 496]
         ]);
         pdf.setFillColor(_priRgb[0], _priRgb[1], _priRgb[2]);
-        drawVectorSmoothPath(pdf, x, y, u, [
+        drawVectorSmoothPath(pdf, x, yBot, u, [
           ['M', 0, 476], ['Q', 105, 494, 225, 476], ['Q', 330, 458, 420, 450],
           ['L', 420, 496], ['L', 0, 496]
         ]);
         pdf.setFillColor(_accRgb[0], _accRgb[1], _accRgb[2]);
-        drawVectorSmoothPath(pdf, x, y, u, [
+        drawVectorSmoothPath(pdf, x, yBot, u, [
           ['M', 0, 472], ['Q', 65, 488, 140, 486], ['Q', 65, 482, 0, 464]
         ]);
 
@@ -15402,7 +15802,7 @@
         if (showIdBarcode) {
           const bcLeftU = showIdQr ? 186 : 214;
           const bcWidthU = showIdQr ? 142 : 188;
-          const bcX = px(bcLeftU), bcY = py(450), bcW = ps(bcWidthU), bcH = ps(38);
+          const bcX = px(bcLeftU), bcY = pyB(450), bcW = ps(bcWidthU), bcH = ps(38);
           pdf.setFillColor(255, 255, 255);
           pdf.setDrawColor(203, 213, 225);
           pdf.setLineWidth(ps(1));
@@ -15428,7 +15828,7 @@
         }
         if (showIdQr) {
           const idQr = buildIdCardQrPayload(st);
-          const qrBoxX = px(334), qrBoxY = py(421), qrBoxW = ps(68), qrBoxH = ps(70);
+          const qrBoxX = px(334), qrBoxY = pyB(421), qrBoxW = ps(68), qrBoxH = ps(70);
           pdf.setFillColor(255, 255, 255);
           pdf.setDrawColor(203, 213, 225);
           pdf.setLineWidth(ps(1.1));
@@ -15442,14 +15842,14 @@
 
         // 11. Bottom Motto Bar (100% Vector Text + Vector Stars)
         pdf.setFillColor(_priRgb[0], _priRgb[1], _priRgb[2]);
-        pdf.rect(x, py(496), w, h - ps(496), 'F');
+        pdf.rect(x, pyB(496), w, (y + h) - pyB(496), 'F');
         pdf.setFont('helvetica', 'bold');
         pdf.setTextColor(255, 255, 255);
         pdf.setFontSize(pt(13.5));
-        pdf.text('LEARN   |   GROW   |   SUCCEED', px(210), py(516.5), { align: 'center' });
+        pdf.text('LEARN   |   GROW   |   SUCCEED', px(210), pyB(516.5), { align: 'center' });
         pdf.setFillColor(249, 115, 22);
-        drawVectorStar(pdf, px(66), py(511.5), ps(6.5), ps(2.8));
-        drawVectorStar(pdf, px(354), py(511.5), ps(6.5), ps(2.8));
+        drawVectorStar(pdf, px(66), pyB(511.5), ps(6.5), ps(2.8));
+        drawVectorStar(pdf, px(354), pyB(511.5), ps(6.5), ps(2.8));
 
         // 12. Crisp Outer Card Border
         pdf.setDrawColor(148, 163, 184);
@@ -15472,22 +15872,27 @@
           pdf.line(x - m, y + h, x - 0.5, y + h); pdf.line(x, y + h + 0.5, x, y + h + m);
           pdf.line(x + w + 0.5, y + h, x + w + m, y + h); pdf.line(x + w, y + h + 0.5, x + w, y + h + m);
         };
+        const isCr80 = idCfg.size === 'cr80';
+        const cardW = isCr80 ? 54 : 70;
+        const cardH = isCr80 ? 85.6 : 88;
         if (studentsList.length === 1) {
-          const cardW = 70, cardH = (528 / 420) * cardW;
+          const sCardH = isCr80 ? 85.6 : (528 / 420) * cardW;
           if (side === 'front' || side === 'both') {
-            await drawVectorIdCard(pdf, studentsList[0], (210 - cardW) / 2, 24, cardW, cardH);
-            drawCrop((210 - cardW) / 2, 24, cardW, cardH);
+            await drawVectorIdCard(pdf, studentsList[0], (210 - cardW) / 2, 24, cardW, sCardH);
+            drawCrop((210 - cardW) / 2, 24, cardW, sCardH);
           }
           if (side === 'back' || side === 'both') {
             if (side === 'both') pdf.addPage();
-            drawVectorIdCardBack(pdf, studentsList[0], (210 - cardW) / 2, 24, cardW, cardH, styleId);
-            drawCrop((210 - cardW) / 2, 24, cardW, cardH);
+            drawVectorIdCardBack(pdf, studentsList[0], (210 - cardW) / 2, 24, cardW, sCardH, styleId);
+            drawCrop((210 - cardW) / 2, 24, cardW, sCardH);
           }
           return pdf;
         }
-        const cols = 2, rowsPerPage = 3, perPage = 6;
-        const cardW = 70, cardH = 88;
-        const gapX = 18, gapY = 8;
+        const cols = isCr80 ? 3 : 2;
+        const rowsPerPage = 3;
+        const perPage = cols * rowsPerPage;
+        const gapX = isCr80 ? 10 : 18;
+        const gapY = isCr80 ? 6 : 8;
         const marginX = (210 - (cols * cardW + (cols - 1) * gapX)) / 2;
         const marginY = (297 - (rowsPerPage * cardH + (rowsPerPage - 1) * gapY)) / 2;
         let firstPage = true;
@@ -21990,6 +22395,8 @@
         } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
           if (undoStack.length) { e.preventDefault(); performQuickUndo(); }
         } else if (e.key === 'Escape' && !document.getElementById('rsPassportCropModal')) {
+          const aim = document.getElementById('modalRsAiStudio');
+          if (aim && !aim.classList.contains('hidden')) { closeModal('modalRsAiStudio'); return; }
           const psm = document.getElementById('rsPhotoSourceModal');
           if (psm && !psm.classList.contains('hidden')) { psm.classList.add('hidden'); return; }
           closeModal('modalGlobalSearch');
@@ -24436,6 +24843,7 @@
       function openRsSmartToolsHub() {
         const clsName = (state.config && state.config.className) || 'SIXTH';
         const cards = [
+          { id: 'aistudio', icon: '🤖', title: 'AI Studio (Gemini 2.5 Flash)', desc: 'Vision Marks Scanner, Register → Students OCR, AI Report Remarks & PTM Assistant.', color: 'border-violet-300 bg-violet-50 hover:bg-violet-100 text-violet-950' },
           { id: 'preflight', icon: '🖨️', title: 'ID Card Preflight & Unprinted', desc: 'Photo/details check, printed tracking & Unprinted-Only Vector PDF.', color: 'border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100/70 text-indigo-950' },
           { id: 'doctor', icon: '🩺', title: 'Smart Data Doctor', desc: 'Fake phones, bad DOBs, duplicate SR/Roll/NIC, fuzzy typos (twins safe) + 1-tap fix.', color: 'border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/70 text-emerald-950' },
           { id: 'photoscan', icon: '📷', title: 'Photo Quality Scan', desc: 'Missing, broken, dark, blurry, low-res photo audit + WhatsApp Retake List.', color: 'border-sky-200 bg-sky-50/70 hover:bg-sky-100/70 text-sky-950' },
@@ -24468,7 +24876,8 @@
           body.querySelectorAll('[data-rs-hub]').forEach((btn) => {
             btn.addEventListener('click', () => {
               const act = btn.getAttribute('data-rs-hub');
-              if (act === 'preflight') openIdCardPreflightModal();
+              if (act === 'aistudio') { closeModal('modalRsSmartTool'); openRsAiStudio('marks'); }
+              else if (act === 'preflight') openIdCardPreflightModal();
               else if (act === 'doctor') openSmartDataDoctorModal('active');
               else if (act === 'photoscan') openPhotoQualityScanModal();
               else if (act === 'brighten') openBatchAutoBrightenModal();
@@ -25413,6 +25822,1177 @@
 
       // Wire v112 UI buttons & inputs
       document.getElementById('btnSmartToolsHub')?.addEventListener('click', openRsSmartToolsHub);
+      // ==================== v120.21 MAYURAKSHI AI STUDIO (GEMINI 2.5 FLASH VIA CLOUDFLARE WORKER) ====================
+      const RS_AI_WORKER_KEY = 'mayurakshi_rs_ai_worker_url_v1';
+      let _aiScannedMarks = [];
+      let _aiScannedStudents = [];
+      let _aiPendingRemarks = [];
+
+      function getRsAiWorkerUrl() {
+        const fromCfg = (state && state.config && state.config.aiWorkerUrl) ? String(state.config.aiWorkerUrl).trim() : '';
+        const fromLs = (() => { try { return String(localStorage.getItem(RS_AI_WORKER_KEY) || '').trim(); } catch (_) { return ''; } })();
+        const raw = fromCfg || fromLs;
+        if (!raw) return '';
+        try {
+          const u = new URL(raw);
+          if (u.protocol !== 'https:' || !u.hostname.endsWith('.workers.dev')) return '';
+          return u.origin + u.pathname.replace(/\/+$/, '');
+        } catch (_) { return ''; }
+      }
+
+      function saveRsAiWorkerUrl(url) {
+        const clean = String(url || '').trim().replace(/\/+$/, '');
+        try { localStorage.setItem(RS_AI_WORKER_KEY, clean); } catch (_) {}
+        if (state && state.config) {
+          state.config.aiWorkerUrl = clean;
+          state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+          saveState();
+        }
+      }
+
+      async function callRsAiWorker(action, payload) {
+        const workerUrl = getRsAiWorkerUrl();
+        if (!workerUrl) {
+          const cfgBar = document.getElementById('rsAiConfigBar');
+          if (cfgBar) cfgBar.classList.remove('hidden');
+          throw new Error('Pehle ⚙️ AI Setup mein apna Cloudflare AI Worker URL paste karke Save karein.');
+        }
+        const token = await getValidFirebaseIdToken();
+        if (!token) throw new Error('Cloud Login zaroori hai — pehle School Email/Password se Sign In karein.');
+        const res = await fetchWithTimeout(workerUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify(Object.assign({ action }, payload || {}))
+        }, 30000);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.error) {
+          throw new Error(data.error || `AI Worker HTTP ${res.status}`);
+        }
+        return data;
+      }
+
+      function compressImageFileForAi(file, maxSide = 1600, quality = 0.84) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Image read failed'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Invalid image file'));
+            img.onload = () => {
+              let w = img.naturalWidth || img.width;
+              let h = img.naturalHeight || img.height;
+              if (Math.max(w, h) > maxSide) {
+                const sc = maxSide / Math.max(w, h);
+                w = Math.round(w * sc);
+                h = Math.round(h * sc);
+              }
+              const cv = document.createElement('canvas');
+              cv.width = w; cv.height = h;
+              const ctx = cv.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = cv.toDataURL('image/jpeg', quality);
+              resolve({ mimeType: 'image/jpeg', imageBase64: dataUrl.split(',')[1] || '' });
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function buildAnonymizedClassStatsForAi() {
+        const computed = computeAllResults();
+        const pat = getPattern();
+        const subMax = Number(pat.subjectMax) || 200;
+        const passCnt = computed.filter((s) => s.status === 'Pass').length;
+        const suppCnt = computed.filter((s) => s.status === 'Supp.').length;
+        const failCnt = computed.filter((s) => s.status === 'Fail').length;
+        const avgPct = computed.length ? Number((computed.reduce((a, b) => a + (Number(b.pct) || 0), 0) / computed.length).toFixed(1)) : 0;
+        const topPct = computed.length ? Number(Math.max(...computed.map((s) => Number(s.pct) || 0)).toFixed(1)) : 0;
+        const subjectSummary = (state.subjects || []).map((sb) => {
+          const scores = computed.map((s) => (s.subResults && s.subResults[sb.id]) ? Number(s.subResults[sb.id].grandTotal) || 0 : 0);
+          const fails = computed.filter((s) => s.subResults && s.subResults[sb.id] && s.subResults[sb.id].isFail).length;
+          const avg = scores.length ? Number(((scores.reduce((a, b) => a + b, 0) / scores.length / subMax) * 100).toFixed(1)) : 0;
+          return { subject: sb.name, avgPct: avg, failCount: fails };
+        });
+        return {
+          className: (state.config && state.config.className) || 'SIXTH',
+          session: (state.config && state.config.session) || '',
+          totalStudents: computed.length,
+          passed: passCnt,
+          supplementary: suppCnt,
+          failed: failCnt,
+          passRatePct: computed.length ? Number(((passCnt / computed.length) * 100).toFixed(1)) : 0,
+          classAvgPct: avgPct,
+          highestPct: topPct,
+          subjects: subjectSummary
+        };
+      }
+
+      function switchRsAiTab(tabId) {
+        document.querySelectorAll('.rs-ai-tab').forEach((b) => {
+          const active = b.getAttribute('data-ai-tab') === tabId;
+          b.className = active
+            ? 'rs-ai-tab px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-violet-600 text-white shadow-xs transition'
+            : 'rs-ai-tab px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition';
+        });
+        const map = { marks: 'rsAiPanelMarks', students: 'rsAiPanelStudents', remarks: 'rsAiPanelRemarks', ptm: 'rsAiPanelPtm', anomaly: 'rsAiPanelAnomaly' };
+        document.querySelectorAll('.rs-ai-panel').forEach((p) => p.classList.add('hidden'));
+        const target = document.getElementById(map[tabId] || 'rsAiPanelMarks');
+        if (target) target.classList.remove('hidden');
+      }
+
+      function openRsAiStudio(initialTab) {
+        const subSel = document.getElementById('aiMarksSubjectSel');
+        if (subSel) {
+          subSel.innerHTML = (state.subjects || []).map((sb) => `<option value="${escapeHtml(sb.id)}">${escapeHtml(sb.name)}</option>`).join('');
+        }
+        const waStuSel = document.getElementById('aiWaStudentSel');
+        if (waStuSel) {
+          waStuSel.innerHTML = (state.students || []).map((st) => `<option value="${escapeHtml(st.id)}">${escapeHtml(st.roll || '-')} · ${escapeHtml(st.name)}</option>`).join('');
+        }
+        const urlInp = document.getElementById('rsAiWorkerUrlInput');
+        const curUrl = getRsAiWorkerUrl();
+        if (urlInp) urlInp.value = curUrl;
+        const cfgBar = document.getElementById('rsAiConfigBar');
+        if (cfgBar) cfgBar.classList.toggle('hidden', Boolean(curUrl));
+        const pill = document.getElementById('rsAiStatusPill');
+        if (pill) {
+          pill.textContent = curUrl ? 'Configured ✓' : 'Setup Needed';
+          pill.className = curUrl
+            ? 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold'
+            : 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold';
+        }
+        switchRsAiTab(initialTab || 'marks');
+        openModal('modalRsAiStudio');
+      }
+
+      document.getElementById('btnOpenAiStudioTop')?.addEventListener('click', () => openRsAiStudio('marks'));
+      document.getElementById('btnRcAiRemarkOpen')?.addEventListener('click', () => openRsAiStudio('remarks'));
+      document.getElementById('btnAiToggleConfig')?.addEventListener('click', () => {
+        document.getElementById('rsAiConfigBar')?.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.rs-ai-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchRsAiTab(btn.getAttribute('data-ai-tab')));
+      });
+
+      document.getElementById('btnAiSaveWorkerUrl')?.addEventListener('click', async () => {
+        const inp = document.getElementById('rsAiWorkerUrlInput');
+        const pill = document.getElementById('rsAiStatusPill');
+        const raw = (inp?.value || '').trim();
+        try {
+          const u = new URL(raw);
+          if (u.protocol !== 'https:' || !u.hostname.endsWith('.workers.dev')) {
+            showToast('Sirf valid https://...workers.dev URL hi allowed hai.', 'error');
+            return;
+          }
+        } catch (_) {
+          showToast('Valid Cloudflare Worker URL daalein.', 'error');
+          return;
+        }
+        saveRsAiWorkerUrl(raw);
+        if (pill) { pill.textContent = 'Testing...'; pill.className = 'px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-bold'; }
+        try {
+          const res = await callRsAiWorker('ping', {});
+          if (pill) { pill.textContent = `Connected (${res.model || 'Gemini'}) ✓`; pill.className = 'px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold'; }
+          showToast('🤖 AI Studio connected! Ab sabhi AI features ready hain.');
+        } catch (err) {
+          if (pill) { pill.textContent = 'Error'; pill.className = 'px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold'; }
+          showToast(err.message || 'AI test failed', 'error');
+        }
+      });
+
+      // --- TAB 1: VISION MARKS SCANNER ---
+      function matchScannedRowToStudent(row) {
+        const roll = String(row.roll || '').trim().toLowerCase();
+        const sr = String(row.sr || '').trim().toLowerCase();
+        const nm = String(row.name || '').trim().toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ');
+        if (roll) {
+          const m = state.students.find((s) => String(s.roll || '').trim().toLowerCase() === roll);
+          if (m) return m;
+        }
+        if (sr) {
+          const m = state.students.find((s) => String(s.sr || '').trim().toLowerCase() === sr);
+          if (m) return m;
+        }
+        if (nm && nm.length >= 3) {
+          const exact = state.students.find((s) => String(s.name || '').trim().toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ') === nm);
+          if (exact) return exact;
+          const partial = state.students.find((s) => String(s.name || '').trim().toLowerCase().includes(nm) || nm.includes(String(s.name || '').trim().toLowerCase()));
+          if (partial) return partial;
+        }
+        return null;
+      }
+
+      let _aiMarksScanMode = 'single'; // 'single' | 'multi'
+      let _aiMultiScanned = { subjects: [], rows: [], maxM: 100 };
+
+      function setAiMarksScanMode(mode) {
+        _aiMarksScanMode = mode === 'multi' ? 'multi' : 'single';
+        const isMulti = _aiMarksScanMode === 'multi';
+        const bS = document.getElementById('btnAiScanModeSingle');
+        const bM = document.getElementById('btnAiScanModeMulti');
+        if (bS) bS.className = isMulti ? 'px-3 py-1.5 font-bold bg-white text-slate-700 hover:bg-violet-50 transition' : 'px-3 py-1.5 font-bold bg-violet-600 text-white transition';
+        if (bM) bM.className = isMulti ? 'px-3 py-1.5 font-bold bg-violet-600 text-white transition' : 'px-3 py-1.5 font-bold bg-white text-slate-700 hover:bg-violet-50 transition';
+        document.getElementById('aiMarksSubjectWrap')?.classList.toggle('opacity-45', isMulti);
+        document.getElementById('aiMarksSubjectWrap')?.classList.toggle('pointer-events-none', isMulti);
+        document.getElementById('aiMarksPreviewWrap')?.classList.add('hidden');
+        document.getElementById('aiMultiMarksWrap')?.classList.add('hidden');
+        const stEl = document.getElementById('aiMarksStatus');
+        if (stEl) {
+          stEl.textContent = isMulti
+            ? '📋 Full Multi-Subject Register Page ki ek photo upload karein — AI sabhi subject columns ek saath padhkar grid mein bhar dega (Zero PII).'
+            : 'Handwritten marks register ki clear photo click ya upload karein — Gemini Vision Roll No. → Marks read karega (internet offline hone par local Tesseract auto-fallback chalega).';
+        }
+      }
+      document.getElementById('btnAiScanModeSingle')?.addEventListener('click', () => setAiMarksScanMode('single'));
+      document.getElementById('btnAiScanModeMulti')?.addEventListener('click', () => setAiMarksScanMode('multi'));
+
+      function classifyScannedMark(scoreStr, maxM, confidence, matched) {
+        const s = String(scoreStr || '').trim().toUpperCase();
+        if (!s) return { level: 'yellow', tag: 'Empty' };
+        if (s === 'AB' || s === 'A') {
+          if (!matched) return { level: 'yellow', tag: 'Unmatched' };
+          return confidence === 'low' ? { level: 'yellow', tag: '⚠️ Check' } : { level: 'green', tag: '✓ OK' };
+        }
+        const n = Number(s);
+        if (!Number.isFinite(n) || n < 0 || n > maxM) {
+          return { level: 'red', tag: `🔴 >${maxM}` };
+        }
+        if (!matched) return { level: 'yellow', tag: 'Unmatched' };
+        if (confidence === 'low') return { level: 'yellow', tag: '⚠️ Check' };
+        return { level: 'green', tag: '✓ OK' };
+      }
+
+      async function runOfflineTesseractMarksFallback(file, maxM) {
+        if (typeof runOcrOnSource !== 'function') throw new Error('Local Tesseract OCR available nahi hai.');
+        const text = await runOcrOnSource(file, 'Offline OCR:');
+        const lines = String(text || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const rows = [];
+        lines.forEach((ln) => {
+          const toks = ln.replace(/[|:;,]+/g, ' ').split(/\s+/).filter(Boolean);
+          if (toks.length < 2) return;
+          const first = toks[0].replace(/[^0-9A-Za-z]/g, '');
+          const lastRaw = toks[toks.length - 1];
+          const lastNorm = (typeof normalizeOcrMarkToken === 'function') ? normalizeOcrMarkToken(lastRaw, true) : lastRaw;
+          if (/^\d{1,5}$/.test(first) && (/^\d{1,3}(\.\d+)?$/.test(lastNorm) || /^AB?$/i.test(lastNorm))) {
+            rows.push({ roll: first, score: /^A$/i.test(lastNorm) ? 'AB' : lastNorm.toUpperCase(), confidence: 'low' });
+          }
+        });
+        return rows;
+      }
+
+      function renderSingleAiMarksTable(maxM, sourceTag) {
+        const tbody = document.getElementById('aiMarksPreviewBody');
+        const legend = document.getElementById('aiMarksSummaryLegend');
+        if (!tbody) return;
+        const stuOpts = ['<option value="">-- Skip / Unmatched --</option>'].concat(
+          state.students.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.roll || '-')} · ${escapeHtml(s.name)}</option>`)
+        ).join('');
+        let gCnt = 0, yCnt = 0, rCnt = 0;
+        tbody.innerHTML = _aiScannedMarks.map((item, idx) => {
+          const cls = classifyScannedMark(item.score, maxM, item.confidence, Boolean(item.studentId));
+          if (cls.level === 'green') gCnt++; else if (cls.level === 'red') rCnt++; else yCnt++;
+          const rowBg = cls.level === 'red' ? 'bg-rose-50' : (cls.level === 'yellow' ? 'bg-amber-50/90' : 'bg-emerald-50/50');
+          const badgeCls = cls.level === 'red' ? 'bg-rose-200 text-rose-950' : (cls.level === 'yellow' ? 'bg-amber-200 text-amber-950' : 'bg-emerald-200 text-emerald-950');
+          const inpCls = cls.level === 'red' ? 'border-rose-400 bg-rose-100/80 text-rose-950' : (cls.level === 'yellow' ? 'border-amber-400 bg-amber-100/70' : 'border-emerald-300 bg-white');
+          return `
+            <tr data-aim-row="${idx}" class="${rowBg}">
+              <td class="px-2 py-1.5 text-slate-700 font-medium">${escapeHtml([item.raw.roll ? `R:${item.raw.roll}` : '', item.raw.sr ? `SR:${item.raw.sr}` : '', item.raw.name || ''].filter(Boolean).join(' · ') || `Row ${idx + 1}`)} <span data-aim-badge="${idx}" class="ml-1 px-1.5 py-0.5 rounded ${badgeCls} text-[9px] font-extrabold">${escapeHtml(cls.tag)}</span></td>
+              <td class="px-2 py-1.5"><select data-aim-stu="${idx}" class="w-full px-1.5 py-1 border border-slate-200 rounded bg-white text-[11px] font-semibold">${stuOpts}</select></td>
+              <td class="px-2 py-1.5 text-center"><input data-aim-sc="${idx}" type="text" value="${escapeHtml(item.score)}" class="w-20 px-1.5 py-1 text-center font-bold border ${inpCls} rounded" /></td>
+            </tr>
+          `;
+        }).join('');
+        _aiScannedMarks.forEach((item, idx) => {
+          const sel = tbody.querySelector(`[data-aim-stu="${idx}"]`);
+          if (sel && item.studentId) sel.value = item.studentId;
+          const recheck = () => {
+            const curStu = tbody.querySelector(`[data-aim-stu="${idx}"]`)?.value || '';
+            const curSc = tbody.querySelector(`[data-aim-sc="${idx}"]`)?.value || '';
+            item.studentId = curStu;
+            item.score = curSc.trim();
+            item.confidence = 'high';
+            const c = classifyScannedMark(item.score, maxM, 'high', Boolean(curStu));
+            const tr = tbody.querySelector(`[data-aim-row="${idx}"]`);
+            const bdg = tbody.querySelector(`[data-aim-badge="${idx}"]`);
+            const inp = tbody.querySelector(`[data-aim-sc="${idx}"]`);
+            if (tr) tr.className = c.level === 'red' ? 'bg-rose-50' : (c.level === 'yellow' ? 'bg-amber-50/90' : 'bg-emerald-50/50');
+            if (bdg) {
+              bdg.textContent = c.tag;
+              bdg.className = `ml-1 px-1.5 py-0.5 rounded text-[9px] font-extrabold ${c.level === 'red' ? 'bg-rose-200 text-rose-950' : (c.level === 'yellow' ? 'bg-amber-200 text-amber-950' : 'bg-emerald-200 text-emerald-950')}`;
+            }
+            if (inp) inp.className = `w-20 px-1.5 py-1 text-center font-bold border rounded ${c.level === 'red' ? 'border-rose-400 bg-rose-100/80 text-rose-950' : (c.level === 'yellow' ? 'border-amber-400 bg-amber-100/70' : 'border-emerald-300 bg-white')}`;
+          };
+          sel?.addEventListener('change', recheck);
+          tbody.querySelector(`[data-aim-sc="${idx}"]`)?.addEventListener('input', recheck);
+        });
+        if (legend) legend.textContent = `${sourceTag} · 🟢 ${gCnt} OK · 🟡 ${yCnt} Check · 🔴 ${rCnt} Over Max (Max ${maxM})`;
+      }
+
+      async function handleAiMarksImageFile(file) {
+        if (!file) return;
+        const stEl = document.getElementById('aiMarksStatus');
+        const wrap = document.getElementById('aiMarksPreviewWrap');
+        const mWrap = document.getElementById('aiMultiMarksWrap');
+        const subId = document.getElementById('aiMarksSubjectSel')?.value || '';
+        const examKey = document.getElementById('aiMarksExamSel')?.value || 'hyW';
+        const subObj = (state.subjects || []).find((s) => s.id === subId);
+        const examLbl = document.getElementById('aiMarksExamSel')?.selectedOptions?.[0]?.textContent || examKey;
+        const pat = getPattern();
+        const maxM = examKey.startsWith('t') ? (pat.t1Max || 10) : (examKey === 'hyO' ? (pat.hyOralMax || 30) : (examKey === 'yrO' ? (pat.yrOralMax || 30) : (examKey === 'hyW' ? (pat.hyWrittenMax || 70) : (pat.yrWrittenMax || 70))));
+        if (wrap) wrap.classList.add('hidden');
+        if (mWrap) mWrap.classList.add('hidden');
+
+        // --- MULTI-SUBJECT FULL REGISTER PAGE MODE ---
+        if (_aiMarksScanMode === 'multi') {
+          if (stEl) stEl.textContent = '🤖 Gemini Vision poore Multi-Subject register page ko scan kar raha hai...';
+          try {
+            const imgPayload = await compressImageFileForAi(file);
+            const subs = (state.subjects || []).map((sb) => ({ id: sb.id, name: sb.name, maxMarks: maxM }));
+            const data = await callRsAiWorker('vision_multi_marks_scan', { ...imgPayload, examLabel: examLbl, subjects: subs });
+            const rows = Array.isArray(data.rows) ? data.rows : [];
+            if (!rows.length) {
+              if (stEl) stEl.textContent = 'Koi multi-subject marks row detect nahi hui — clear roshni mein photo try karein.';
+              return;
+            }
+            _aiMultiScanned = {
+              subjects: subs,
+              maxM,
+              rows: rows.map((r) => {
+                const st = matchScannedRowToStudent(r);
+                const cellMap = {};
+                const rawScores = (r && typeof r.scores === 'object' && r.scores) || {};
+                subs.forEach((sb) => {
+                  const matchedKey = Object.keys(rawScores).find((k) => k.trim().toLowerCase() === sb.name.trim().toLowerCase());
+                  const cell = matchedKey ? rawScores[matchedKey] : null;
+                  const val = cell && typeof cell === 'object' ? String(cell.v || '').trim() : String(cell || '').trim();
+                  const conf = cell && typeof cell === 'object' && String(cell.c || '').toLowerCase() === 'low' ? 'low' : 'high';
+                  cellMap[sb.id] = { v: val, c: conf };
+                });
+                return { raw: r, studentId: st ? st.id : '', cells: cellMap };
+              })
+            };
+            const headEl = document.getElementById('aiMultiMarksHead');
+            const bodyEl = document.getElementById('aiMultiMarksBody');
+            const legEl = document.getElementById('aiMultiMarksLegend');
+            const stuOpts = ['<option value="">-- Skip --</option>'].concat(
+              state.students.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.roll || '-')} · ${escapeHtml(s.name)}</option>`)
+            ).join('');
+            if (headEl) {
+              headEl.innerHTML = `<tr><th class="px-2 py-1.5 text-left">Roll</th><th class="px-2 py-1.5 text-left min-w-[130px]">Student</th>${subs.map((sb) => `<th class="px-1.5 py-1.5 text-center whitespace-nowrap">${escapeHtml(sb.name)}</th>`).join('')}</tr>`;
+            }
+            let gCnt = 0, yCnt = 0, rCnt = 0;
+            if (bodyEl) {
+              bodyEl.innerHTML = _aiMultiScanned.rows.map((row, rIdx) => `
+                <tr>
+                  <td class="px-2 py-1.5 font-mono font-bold text-slate-600">${escapeHtml(row.raw.roll || row.raw.sr || `#${rIdx + 1}`)}</td>
+                  <td class="px-2 py-1.5"><select data-amm-stu="${rIdx}" class="w-full px-1.5 py-1 border border-slate-200 rounded bg-white text-[11px] font-semibold">${stuOpts}</select></td>
+                  ${subs.map((sb) => {
+                    const cell = row.cells[sb.id] || { v: '', c: 'high' };
+                    let clsStyle = 'border-slate-200 bg-white';
+                    if (cell.v) {
+                      const cl = classifyScannedMark(cell.v, maxM, cell.c, Boolean(row.studentId));
+                      if (cl.level === 'green') { gCnt++; clsStyle = 'border-emerald-300 bg-emerald-50 text-emerald-950'; }
+                      else if (cl.level === 'red') { rCnt++; clsStyle = 'border-rose-400 bg-rose-100 text-rose-950'; }
+                      else { yCnt++; clsStyle = 'border-amber-400 bg-amber-100 text-amber-950'; }
+                    }
+                    return `<td class="px-1 py-1 text-center"><input data-amm-cell="${rIdx}:${escapeHtml(sb.id)}" type="text" value="${escapeHtml(cell.v)}" class="w-14 px-1 py-1 text-center font-bold border rounded ${clsStyle}" /></td>`;
+                  }).join('')}
+                </tr>
+              `).join('');
+              _aiMultiScanned.rows.forEach((row, rIdx) => {
+                const sel = bodyEl.querySelector(`[data-amm-stu="${rIdx}"]`);
+                if (sel && row.studentId) sel.value = row.studentId;
+              });
+            }
+            if (stEl) stEl.textContent = `✓ Multi-Subject Scan complete: ${rows.length} students × ${subs.length} subjects! Verify karke 1-click Apply dabaein.`;
+            if (legEl) legEl.textContent = `Gemini Vision Multi-Grid · 🟢 ${gCnt} OK · 🟡 ${yCnt} Check · 🔴 ${rCnt} Over Max (Max ${maxM})`;
+            if (mWrap) mWrap.classList.remove('hidden');
+          } catch (err) {
+            if (stEl) stEl.textContent = `⚠️ ${err.message || 'Multi-subject vision scan failed'}`;
+            showToast(err.message || 'Multi-subject scan failed', 'error');
+          }
+          return;
+        }
+
+        // --- SINGLE-SUBJECT MODE (Gemini Vision + Offline Tesseract Auto-Fallback) ---
+        const isOfflineOrNoUrl = !navigator.onLine || !getRsAiWorkerUrl();
+        if (stEl) stEl.textContent = isOfflineOrNoUrl
+          ? '📶 Offline / Local Mode — Tesseract OCR se marks scan ho rahe hain...'
+          : '🤖 Gemini Vision handwritten marks register scan kar raha hai...';
+        try {
+          let rows = [];
+          let sourceTag = '🤖 Gemini Vision';
+          if (isOfflineOrNoUrl) {
+            rows = await runOfflineTesseractMarksFallback(file, maxM);
+            sourceTag = '📶 Offline Tesseract OCR';
+          } else {
+            try {
+              const imgPayload = await compressImageFileForAi(file);
+              const data = await callRsAiWorker('vision_marks_scan', {
+                ...imgPayload,
+                subjectName: subObj ? subObj.name : 'Subject',
+                examLabel: examLbl,
+                maxMarks: maxM
+              });
+              rows = Array.isArray(data.rows) ? data.rows : [];
+            } catch (aiErr) {
+              if (stEl) stEl.textContent = '⚠️ AI network error — local Offline Tesseract OCR auto-fallback chal raha hai...';
+              rows = await runOfflineTesseractMarksFallback(file, maxM);
+              sourceTag = '📶 Offline Tesseract Fallback';
+            }
+          }
+          if (!rows.length) {
+            if (stEl) stEl.textContent = 'Koi marks row detect nahi hui — clear roshni mein photo dubara try karein.';
+            return;
+          }
+          _aiScannedMarks = rows.map((r) => {
+            const st = matchScannedRowToStudent(r);
+            const conf = String(r.confidence || 'high').toLowerCase() === 'low' ? 'low' : 'high';
+            return { raw: r, studentId: st ? st.id : '', score: String(r.score || '').trim(), confidence: conf };
+          });
+          const matchedCnt = _aiScannedMarks.filter((x) => x.studentId).length;
+          if (stEl) stEl.textContent = `✓ ${rows.length} rows scan hui (${matchedCnt} auto-matched). Green/Yellow/Red check karke Apply dabaein.`;
+          renderSingleAiMarksTable(maxM, sourceTag);
+          if (wrap) wrap.classList.remove('hidden');
+        } catch (err) {
+          if (stEl) stEl.textContent = `⚠️ ${err.message || 'Vision scan failed'}`;
+          showToast(err.message || 'Vision scan failed', 'error');
+        }
+      }
+
+      document.getElementById('btnAiMultiMarksApply')?.addEventListener('click', () => {
+        const examKey = document.getElementById('aiMarksExamSel')?.value || 'hyW';
+        const bodyEl = document.getElementById('aiMultiMarksBody');
+        if (!bodyEl || !_aiMultiScanned.rows.length) return;
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('AI Multi-Subject Marks Apply', { tab: 'marks' });
+        let cellsApplied = 0;
+        _aiMultiScanned.rows.forEach((row, rIdx) => {
+          const sid = bodyEl.querySelector(`[data-amm-stu="${rIdx}"]`)?.value || '';
+          if (!sid) return;
+          const st = state.students.find((s) => s.id === sid);
+          if (!st) return;
+          _aiMultiScanned.subjects.forEach((sb) => {
+            const val = (bodyEl.querySelector(`[data-amm-cell="${rIdx}:${sb.id}"]`)?.value || '').trim();
+            if (!val) return;
+            const m = ensureSubjectMarks(st, sb.id);
+            m[examKey] = val.toUpperCase() === 'AB' ? 'AB' : val;
+            touchStudentField(st, `marks.${sb.id}.${examKey}`);
+            cellsApplied++;
+          });
+        });
+        if (cellsApplied > 0) {
+          saveState();
+          renderAll();
+          showToast(`🤖 Multi-Subject Grid: ${cellsApplied} marks cells Marking Sheet mein fill ho gaye!`);
+          closeModal('modalRsAiStudio');
+        } else {
+          showToast('Koi matched marks cell apply nahi hua.', 'info');
+        }
+      });
+
+      document.getElementById('btnAiMarksCam')?.addEventListener('click', () => { const i = document.getElementById('aiMarksCamInput'); if (i) { i.value = ''; i.click(); } });
+      document.getElementById('btnAiMarksGal')?.addEventListener('click', () => { const i = document.getElementById('aiMarksGalInput'); if (i) { i.value = ''; i.click(); } });
+      document.getElementById('aiMarksCamInput')?.addEventListener('change', (e) => handleAiMarksImageFile(e.target.files?.[0]));
+      document.getElementById('aiMarksGalInput')?.addEventListener('change', (e) => handleAiMarksImageFile(e.target.files?.[0]));
+
+      document.getElementById('btnAiMarksApply')?.addEventListener('click', () => {
+        const subId = document.getElementById('aiMarksSubjectSel')?.value || '';
+        const examKey = document.getElementById('aiMarksExamSel')?.value || 'hyW';
+        const tbody = document.getElementById('aiMarksPreviewBody');
+        if (!subId || !tbody) return;
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('AI Vision Marks Apply', { tab: 'marks' });
+        let applied = 0;
+        _aiScannedMarks.forEach((item, idx) => {
+          const sid = tbody.querySelector(`[data-aim-stu="${idx}"]`)?.value || '';
+          const sc = (tbody.querySelector(`[data-aim-sc="${idx}"]`)?.value || '').trim();
+          if (!sid || !sc) return;
+          const st = state.students.find((s) => s.id === sid);
+          if (!st) return;
+          const m = ensureSubjectMarks(st, subId);
+          m[examKey] = sc.toUpperCase() === 'AB' ? 'AB' : sc;
+          touchStudentField(st, `marks.${subId}.${examKey}`);
+          applied++;
+        });
+        if (applied > 0) {
+          saveState();
+          renderAll();
+          showToast(`🤖 ${applied} students ke marks sheet mein fill ho gaye!`);
+          closeModal('modalRsAiStudio');
+        } else {
+          showToast('Koi matched student marks apply nahi hua.', 'info');
+        }
+      });
+
+      // --- TAB 2: VISION REGISTER -> STUDENTS ---
+      async function handleAiStudentsImageFile(file) {
+        if (!file) return;
+        const stEl = document.getElementById('aiStuStatus');
+        const wrap = document.getElementById('aiStuPreviewWrap');
+        const tbody = document.getElementById('aiStuPreviewBody');
+        if (stEl) stEl.textContent = '🤖 Gemini Vision student register scan kar raha hai...';
+        if (wrap) wrap.classList.add('hidden');
+        try {
+          const imgPayload = await compressImageFileForAi(file);
+          const data = await callRsAiWorker('vision_students_scan', imgPayload);
+          const list = Array.isArray(data.students) ? data.students : [];
+          if (!list.length) {
+            if (stEl) stEl.textContent = 'Koi student entry detect nahi hui — photo clear roshni mein try karein.';
+            return;
+          }
+          _aiScannedStudents = list;
+          if (stEl) stEl.textContent = `✓ ${list.length} students scan ho gaye! Preview check karke Add dabaein.`;
+          if (tbody) {
+            tbody.innerHTML = list.map((s) => `
+              <tr>
+                <td class="px-2 py-1.5">${escapeHtml(s.sr || '')}</td>
+                <td class="px-2 py-1.5 font-bold">${escapeHtml(s.roll || '')}</td>
+                <td class="px-2 py-1.5 font-bold uppercase">${escapeHtml(s.name || '')}</td>
+                <td class="px-2 py-1.5 uppercase">${escapeHtml(s.father || '')}</td>
+                <td class="px-2 py-1.5">${escapeHtml(s.dob || '')}</td>
+                <td class="px-2 py-1.5">${escapeHtml(s.mobile || '')}</td>
+              </tr>
+            `).join('');
+          }
+          if (wrap) wrap.classList.remove('hidden');
+        } catch (err) {
+          if (stEl) stEl.textContent = `⚠️ ${err.message || 'Register scan failed'}`;
+          showToast(err.message || 'Register scan failed', 'error');
+        }
+      }
+
+      document.getElementById('btnAiStuCam')?.addEventListener('click', () => { const i = document.getElementById('aiStuCamInput'); if (i) { i.value = ''; i.click(); } });
+      document.getElementById('btnAiStuGal')?.addEventListener('click', () => { const i = document.getElementById('aiStuGalInput'); if (i) { i.value = ''; i.click(); } });
+      document.getElementById('aiStuCamInput')?.addEventListener('change', (e) => handleAiStudentsImageFile(e.target.files?.[0]));
+      document.getElementById('aiStuGalInput')?.addEventListener('change', (e) => handleAiStudentsImageFile(e.target.files?.[0]));
+
+      document.getElementById('btnAiStuApply')?.addEventListener('click', () => {
+        if (!_aiScannedStudents.length) return;
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('AI Register Students Import', { tab: 'students' });
+        let added = 0;
+        _aiScannedStudents.forEach((r) => {
+          const nm = String(r.name || '').trim().toUpperCase();
+          if (!nm) return;
+          const dup = state.students.some((s) =>
+            (r.sr && String(s.sr || '').trim().toLowerCase() === String(r.sr).trim().toLowerCase()) ||
+            (String(s.name || '').trim().toUpperCase() === nm && String(s.father || '').trim().toUpperCase() === String(r.father || '').trim().toUpperCase())
+          );
+          if (dup) return;
+          const stObj = {
+            id: (typeof uid === 'function') ? uid() : ('st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+            sr: String(r.sr || '').trim(),
+            roll: String(r.roll || '').trim(),
+            name: nm,
+            father: String(r.father || '').trim().toUpperCase(),
+            mother: String(r.mother || '').trim().toUpperCase(),
+            dob: String(r.dob || '').trim(),
+            mobile: String(r.mobile || '').trim(),
+            address: String(r.address || '').trim(),
+            marks: {},
+            coMarks: {}
+          };
+          state.students.push(stObj);
+          added++;
+        });
+        if (added > 0) {
+          normalizeAllStudentsUpper();
+          saveState();
+          renderAll();
+          showToast(`🤖 ${added} naye students Students Details mein add ho gaye!`);
+          closeModal('modalRsAiStudio');
+        } else {
+          showToast('Saare scanned students pehle se class mein maujood hain.', 'info');
+        }
+      });
+
+      // --- TAB 3: AI REPORT CARD REMARKS (PRIVACY-SAFE) ---
+      document.getElementById('btnAiGenerateRemarks')?.addEventListener('click', async () => {
+        const tone = document.getElementById('aiRemarksToneSel')?.value || 'encouraging';
+        const scope = document.getElementById('aiRemarksScopeSel')?.value || 'class_blank';
+        const stEl = document.getElementById('aiRemarksStatus');
+        const wrap = document.getElementById('aiRemarksPreviewWrap');
+        const listEl = document.getElementById('aiRemarksPreviewList');
+        const computed = computeAllResults();
+        const byId = new Map(computed.map((r) => [r.id, r]));
+        let targets = [];
+        if (scope === 'single') {
+          const st = state.students.find((s) => s.id === selectedReportStudentId);
+          if (st) targets = [st];
+        } else if (scope === 'class_blank') {
+          targets = state.students.filter((s) => !String(s.remarks || s.remark || '').trim());
+        } else {
+          targets = [...state.students];
+        }
+        if (!targets.length) {
+          showToast('Remark generate karne ke liye koi target student nahi mila.', 'info');
+          return;
+        }
+        const pat = getPattern();
+        const subMax = Number(pat.subjectMax) || 200;
+        const anonItems = targets.slice(0, 80).map((st, idx) => {
+          const c = byId.get(st.id);
+          const scores = (state.subjects || []).map((sb) => {
+            const sr = c && c.subResults && c.subResults[sb.id];
+            return { s: sb.name, p: sr && subMax > 0 ? Math.round(((Number(sr.grandTotal) || 0) / subMax) * 100) : 0, f: Boolean(sr && sr.isFail) };
+          });
+          scores.sort((a, b) => b.p - a.p);
+          const attDays = Number(st.attendance || 0);
+          const totalDays = Number((state.config && state.config.totalWorkingDays) || 0);
+          const attLabel = (attDays > 0 && totalDays > 0) ? `${Math.min(100, Math.round((attDays / totalDays) * 100))}%` : (st.attendance ? `${st.attendance} days` : '');
+          return {
+            idx,
+            pct: c ? Number(c.pct || 0).toFixed(1) : '0',
+            grade: c ? (c.grade || '') : '',
+            status: c ? c.status : 'Pass',
+            attendance: attLabel,
+            strong: scores.slice(0, 2).map((x) => x.s),
+            weak: scores.filter((x) => x.f || x.p < 50).slice(0, 2).map((x) => x.s)
+          };
+        });
+        if (stEl) stEl.textContent = `🤖 Gemini ${anonItems.length} students ke liye unique personalized remarks likh raha hai...`;
+        if (wrap) wrap.classList.add('hidden');
+        try {
+          const data = await callRsAiWorker('smart_remarks_batch', { tone, items: anonItems });
+          const remMap = new Map((data.remarks || []).map((r) => [Number(r.idx), String(r.remark || '').trim()]));
+          _aiPendingRemarks = targets.slice(0, 80).map((st, idx) => ({
+            id: st.id,
+            name: st.name,
+            roll: st.roll,
+            remark: remMap.get(idx) || ''
+          })).filter((x) => x.remark);
+          if (!_aiPendingRemarks.length) {
+            if (stEl) stEl.textContent = 'AI remarks empty aaye — dubara try karein.';
+            return;
+          }
+          if (stEl) stEl.textContent = `✓ ${_aiPendingRemarks.length} personalized AI remarks ready! Apply dabaa kar save karein.`;
+          if (listEl) {
+            listEl.innerHTML = _aiPendingRemarks.map((item) => `
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="font-bold text-indigo-900">${escapeHtml(item.roll || '-')} · ${escapeHtml(item.name)}</div>
+                <div class="text-slate-700 mt-0.5">${escapeHtml(item.remark)}</div>
+              </div>
+            `).join('');
+          }
+          if (wrap) wrap.classList.remove('hidden');
+        } catch (err) {
+          if (stEl) stEl.textContent = `⚠️ ${err.message || 'AI remarks failed'}`;
+          showToast(err.message || 'AI remarks failed', 'error');
+        }
+      });
+
+      document.getElementById('btnAiApplyRemarks')?.addEventListener('click', () => {
+        if (!_aiPendingRemarks.length) return;
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('AI Report Remarks Apply', { tab: 'reportcard' });
+        let applied = 0;
+        _aiPendingRemarks.forEach((item) => {
+          const st = state.students.find((s) => s.id === item.id);
+          if (!st) return;
+          st.remarks = item.remark;
+          st.remark = item.remark;
+          touchStudentField(st, 'remarks');
+          touchStudentField(st, 'remark');
+          applied++;
+        });
+        if (applied > 0) {
+          const active = state.students.find((s) => s.id === selectedReportStudentId);
+          const inp = document.getElementById('rcRemarks');
+          if (active && inp) inp.value = active.remarks || '';
+          saveState();
+          renderReportCards(computeAllResults());
+          showToast(`🤖 ${applied} Report Card AI remarks saved!`);
+          closeModal('modalRsAiStudio');
+        }
+      });
+
+      // --- TAB 4: AI PTM REPORT & ASSISTANT ---
+      async function runAiPtmOrChat(mode, questionText) {
+        const outWrap = document.getElementById('aiPtmOutputWrap');
+        const outTxt = document.getElementById('aiPtmOutputText');
+        if (outWrap) outWrap.classList.remove('hidden');
+        if (outTxt) outTxt.value = '🤖 Gemini AI soch raha hai...';
+        try {
+          const stats = buildAnonymizedClassStatsForAi();
+          const data = mode === 'ptm'
+            ? await callRsAiWorker('class_ptm_report', { schoolName: (state.config && state.config.schoolName) || '', stats })
+            : await callRsAiWorker('ai_assistant_chat', { question: questionText, stats });
+          if (outTxt) outTxt.value = data.text || '';
+        } catch (err) {
+          if (outTxt) outTxt.value = `⚠️ ${err.message || 'AI request failed'}`;
+          showToast(err.message || 'AI request failed', 'error');
+        }
+      }
+
+      document.getElementById('btnAiGenPtmReport')?.addEventListener('click', () => runAiPtmOrChat('ptm', ''));
+      document.getElementById('btnAiAssistantAsk')?.addEventListener('click', () => {
+        const q = (document.getElementById('aiAssistantInput')?.value || '').trim();
+        if (!q) { showToast('Pehle apna sawaal likhein.', 'info'); return; }
+        runAiPtmOrChat('chat', q);
+      });
+      document.getElementById('aiAssistantInput')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btnAiAssistantAsk')?.click(); }
+      });
+      document.querySelectorAll('.rs-ai-quick').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-ai-quick') || '';
+          const inp = document.getElementById('aiAssistantInput');
+          if (inp) inp.value = q;
+          runAiPtmOrChat('chat', q);
+        });
+      });
+      document.getElementById('btnAiCopyOutput')?.addEventListener('click', async () => {
+        const txt = document.getElementById('aiPtmOutputText')?.value || '';
+        if (!txt) return;
+        try { await navigator.clipboard.writeText(txt); showToast('Copied to clipboard!'); } catch (_) { showToast('Copy failed — select text manually.', 'info'); }
+      });
+      document.getElementById('btnAiShareWa')?.addEventListener('click', () => {
+        const txt = document.getElementById('aiPtmOutputText')?.value || '';
+        if (!txt) return;
+        const waBtn = document.getElementById('btnAiShareWa');
+        const phone = (waBtn && waBtn.dataset.waPhone) ? waBtn.dataset.waPhone : '';
+        const base = phone ? `https://wa.me/${phone}?text=` : 'https://wa.me/?text=';
+        window.open(`${base}${encodeURIComponent(txt)}`, '_blank', 'noopener');
+      });
+
+      // Clear parent phone target when running generic PTM / AI Chat
+      ['btnAiGenPtmReport', 'btnAiAssistantAsk'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('click', () => {
+          const waBtn = document.getElementById('btnAiShareWa');
+          if (waBtn) delete waBtn.dataset.waPhone;
+        });
+      });
+
+      // --- POLITE PARENT RESULT WHATSAPP GENERATOR (ZERO PII TO AI) ---
+      document.getElementById('btnAiGenParentWa')?.addEventListener('click', async () => {
+        const sid = document.getElementById('aiWaStudentSel')?.value || '';
+        const lang = document.getElementById('aiWaLangSel')?.value || 'Hinglish';
+        const st = (state.students || []).find((x) => x.id === sid);
+        if (!st) { showToast('Pehle koi student select karein.', 'info'); return; }
+        const computed = computeAllResults();
+        const c = computed.find((x) => x.id === st.id);
+        const subMax = getSubjectMaxTotal();
+        const scores = (state.subjects || []).map((sb) => {
+          const sr = c && c.subResults && c.subResults[sb.id];
+          return { s: sb.name, p: sr && subMax > 0 ? Math.round(((Number(sr.grandTotal) || 0) / subMax) * 100) : 0, f: Boolean(sr && sr.isFail) };
+        }).sort((a, b) => b.p - a.p);
+        const attDays = Number(st.attendance || 0);
+        const totalDays = Number((state.config && state.config.totalWorkingDays) || 0);
+        const attLabel = (attDays > 0 && totalDays > 0) ? `${Math.min(100, Math.round((attDays / totalDays) * 100))}%` : (st.attendance ? `${st.attendance} days` : '');
+        const outWrap = document.getElementById('aiPtmOutputWrap');
+        const outTxt = document.getElementById('aiPtmOutputText');
+        if (outWrap) outWrap.classList.remove('hidden');
+        if (outTxt) outTxt.value = '🤖 Polite Parent WhatsApp message ban raha hai...';
+        try {
+          const data = await callRsAiWorker('parent_wa_message', {
+            lang,
+            schoolName: (state.config && state.config.schoolName) || 'Mayurakshi English Academy',
+            className: (state.config && state.config.className) || '',
+            pct: c ? Number(c.pct || 0).toFixed(1) : '0',
+            grade: c ? (c.grade || '') : '',
+            status: c ? c.status : 'Pass',
+            attendance: attLabel,
+            strong: scores.slice(0, 2).map((x) => x.s),
+            weak: scores.filter((x) => x.f || x.p < 50).slice(0, 2).map((x) => x.s)
+          });
+          const rawMsg = String(data.text || '');
+          const finalMsg = rawMsg.replace(/\[STUDENT_NAME\]/gi, st.name || 'Student');
+          if (outTxt) outTxt.value = finalMsg;
+          const waBtn = document.getElementById('btnAiShareWa');
+          if (waBtn) {
+            const digits = String(st.mobile || '').replace(/\D/g, '');
+            waBtn.dataset.waPhone = digits.length === 10 ? `91${digits}` : (digits.length >= 11 ? digits : '');
+          }
+          showToast(`💬 ${st.name} ke liye Parent WhatsApp draft ready!`);
+        } catch (err) {
+          if (outTxt) outTxt.value = `⚠️ ${err.message || 'Parent WA draft failed'}`;
+          showToast(err.message || 'Parent WA draft failed', 'error');
+        }
+      });
+
+      // --- TAB 5: AI ANOMALY & TYPING-MISTAKE CATCHER (ZERO PII) ---
+      document.getElementById('btnAiRunAnomaly')?.addEventListener('click', async () => {
+        const stEl = document.getElementById('aiAnomalyStatus');
+        const listEl = document.getElementById('aiAnomalyList');
+        const computed = computeAllResults();
+        if (!computed.length) { showToast('Is class mein koi student nahi hai.', 'info'); return; }
+        if (stEl) stEl.textContent = '🤖 Gemini poori class ke marks matrix mein typing mistakes & sudden drops scan kar raha hai...';
+        if (listEl) listEl.innerHTML = '';
+        const anonRows = computed.slice(0, 100).map((c) => {
+          const st = state.students.find((x) => x.id === c.id) || {};
+          const subMap = {};
+          (state.subjects || []).forEach((sb) => {
+            const m = (st.marks && st.marks[sb.id]) || {};
+            const sr = c.subResults && c.subResults[sb.id];
+            subMap[sb.name] = {
+              t1: m.t1 || '', t2: m.t2 || '', t3: m.t3 || '',
+              hy: `${m.hyO || ''}+${m.hyW || ''}`,
+              yr: `${m.yrO || ''}+${m.yrW || ''}`,
+              tot: sr ? Number(sr.grandTotal || 0) : 0
+            };
+          });
+          return { roll: String(st.roll || c.roll || ''), pct: Number(c.pct || 0).toFixed(1), status: c.status, marks: subMap };
+        });
+        try {
+          const data = await callRsAiWorker('anomaly_check', {
+            className: (state.config && state.config.className) || '',
+            maxPerSubject: getSubjectMaxTotal(),
+            rows: anonRows
+          });
+          const findings = Array.isArray(data.findings) ? data.findings : [];
+          if (!findings.length) {
+            if (stEl) stEl.textContent = '✅ Badhiya! Poori class mein koi suspicious typing mistake ya outlier drop nahi mila.';
+            return;
+          }
+          if (stEl) stEl.textContent = `⚠️ ${findings.length} potential typing mistake / outlier detect hue — print karne se pehle ek baar verify kar lein:`;
+          if (listEl) {
+            listEl.innerHTML = findings.map((f) => {
+              const stu = state.students.find((x) => String(x.roll || '').trim() === String(f.roll || '').trim());
+              const isHigh = String(f.severity || '').toLowerCase() === 'high';
+              return `
+                <div class="p-2.5 rounded-xl border ${isHigh ? 'bg-rose-50 border-rose-300' : 'bg-amber-50 border-amber-300'} flex items-start justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <div class="font-extrabold ${isHigh ? 'text-rose-900' : 'text-amber-900'}">${isHigh ? '🔴 HIGH' : '🟡 CHECK'} · Roll ${escapeHtml(f.roll || '-')}${stu ? ` (${escapeHtml(stu.name)})` : ''} · ${escapeHtml(f.subject || 'Overall')}</div>
+                    <div class="text-slate-700 mt-0.5">${escapeHtml(f.issue || '')}</div>
+                  </div>
+                  <button type="button" class="rs-anom-goto px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-bold text-slate-800 shrink-0">Open Marks</button>
+                </div>
+              `;
+            }).join('');
+            listEl.querySelectorAll('.rs-anom-goto').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                closeModal('modalRsAiStudio');
+                if (typeof switchTab === 'function') switchTab('marks');
+              });
+            });
+          }
+        } catch (err) {
+          if (stEl) stEl.textContent = `⚠️ ${err.message || 'Anomaly check failed'}`;
+          showToast(err.message || 'Anomaly check failed', 'error');
+        }
+      });
+
+      // --- v120.21 ID CARD PRO UPGRADES (SIZE CR80, PRINCIPAL SIGN, SELECTED REPRINT, STAFF ID CARDS) ---
+      document.getElementById('idCardSizeSelect')?.addEventListener('change', (e) => {
+        if (!state.config.idCardDesign) state.config.idCardDesign = {};
+        state.config.idCardDesign.size = e.target.value === 'cr80' ? 'cr80' : 'large';
+        saveState();
+        showToast(e.target.value === 'cr80' ? '🪪 PVC CR80 Mode (54×85.6mm · 9 Cards/A4) active!' : '🪪 Large ID Mode (70×88mm · 6 Cards/A4) active!');
+      });
+
+      document.getElementById('btnIdQuickPrincipalSign')?.addEventListener('click', () => {
+        const sigBtn = document.querySelector('[data-upload-sig="sigPrincipal"]');
+        if (sigBtn) {
+          sigBtn.click();
+        } else {
+          openModal('modalSettings');
+          showToast('Settings mein Principal Signature upload karein.', 'info');
+        }
+      });
+
+      // Selected-Only Reprint Modal
+      document.getElementById('btnIdSelectedReprint')?.addEventListener('click', () => {
+        const computed = computeAllResults();
+        if (!computed.length) { showToast('Is class mein koi student nahi hai.', 'info'); return; }
+        const titleEl = document.getElementById('rsSmartModalTitle');
+        const subEl = document.getElementById('rsSmartModalSub');
+        const bodyEl = document.getElementById('rsSmartModalBody');
+        const footEl = document.getElementById('rsSmartModalFooter');
+        if (!bodyEl || !footEl) return;
+        if (titleEl) titleEl.textContent = '☑️ Selected-Only ID Card Reprint';
+        if (subEl) subEl.textContent = `Class ${state.config.className || ''} · Sirf tick kiye hue bachchon ka Vector PDF banega`;
+        bodyEl.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnSelRepAll" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">Select All</button>
+              <button id="btnSelRepNone" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">Clear All</button>
+              <button id="btnSelRepPhoto" type="button" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-xs font-bold text-sky-900">Only With Photo</button>
+              <span id="selRepCount" class="ml-auto text-xs font-extrabold text-teal-800">0 selected</span>
+            </div>
+            <div class="max-h-72 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-white">
+              ${computed.map((st) => `
+                <label class="flex items-center gap-2.5 px-3 py-2 hover:bg-slate-50 cursor-pointer text-xs">
+                  <input type="checkbox" class="rs-sel-rep-chk w-4 h-4 accent-teal-600" value="${escapeHtml(st.id)}" data-has-photo="${st.photo ? '1' : '0'}" />
+                  <span class="font-mono font-bold text-slate-500 w-10">${escapeHtml(st.roll || '-')}</span>
+                  <span class="font-bold text-slate-800 flex-1">${escapeHtml(st.name)}</span>
+                  <span class="text-[10px] ${st.photo ? 'text-emerald-700 font-bold' : 'text-amber-600'}">${st.photo ? '📷 Photo ✓' : 'No Photo'}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        footEl.innerHTML = `
+          <button type="button" data-close-modal="modalRsSmartTool" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-bold">Cancel</button>
+          <button id="btnSelRepDownload" type="button" class="px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm">📄 Download Selected Vector PDF</button>
+        `;
+        const updateCnt = () => {
+          const n = bodyEl.querySelectorAll('.rs-sel-rep-chk:checked').length;
+          const lbl = document.getElementById('selRepCount');
+          if (lbl) lbl.textContent = `${n} selected`;
+        };
+        bodyEl.querySelectorAll('.rs-sel-rep-chk').forEach((c) => c.addEventListener('change', updateCnt));
+        document.getElementById('btnSelRepAll')?.addEventListener('click', () => { bodyEl.querySelectorAll('.rs-sel-rep-chk').forEach((c) => { c.checked = true; }); updateCnt(); });
+        document.getElementById('btnSelRepNone')?.addEventListener('click', () => { bodyEl.querySelectorAll('.rs-sel-rep-chk').forEach((c) => { c.checked = false; }); updateCnt(); });
+        document.getElementById('btnSelRepPhoto')?.addEventListener('click', () => { bodyEl.querySelectorAll('.rs-sel-rep-chk').forEach((c) => { c.checked = c.dataset.hasPhoto === '1'; }); updateCnt(); });
+        document.getElementById('btnSelRepDownload')?.addEventListener('click', async () => {
+          const ids = new Set(Array.from(bodyEl.querySelectorAll('.rs-sel-rep-chk:checked')).map((c) => c.value));
+          const list = computed.filter((st) => ids.has(st.id));
+          if (!list.length) { showToast('Kam se kam 1 student tick karein.', 'info'); return; }
+          try {
+            const pdf = await buildVectorIdCardsPdf(list);
+            const szTag = ((state.config.idCardDesign || {}).size === 'cr80') ? 'CR80' : 'Large';
+            pdf.save(`ID_Cards_Selected_${list.length}_${szTag}_${sanitizeFilePart(state.config.className || 'Class')}.pdf`);
+            closeModal('modalRsSmartTool');
+            showToast(`📄 ${list.length} selected students ka Vector ID PDF download ho gaya!`);
+          } catch (err) {
+            showToast('Selected PDF generation failed: ' + (err.message || err), 'error');
+          }
+        });
+        openModal('modalRsSmartTool');
+      });
+
+      // --- STAFF / TEACHER ID CARD ENGINE ---
+      let _idCardMode = 'students';
+      let _selectedStaffId = '';
+
+      function ensureStaffIdList() {
+        if (!state.config) state.config = {};
+        if (!Array.isArray(state.config.staffIdList)) state.config.staffIdList = [];
+        return state.config.staffIdList;
+      }
+
+      function buildStaffIdCardHtml(sf) {
+        const photoHtml = sf.photo
+          ? `<img src="${safePhotoSrc(sf.photo)}" alt="${escapeHtml(sf.name)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;" />`
+          : `<div style="width:100%;height:100%;background:#fff1f2;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:800;color:#be123c;line-height:1.3;">STAFF<br/>PHOTO</div>`;
+        const mobileVal = (sf.mobile && sf.mobile.trim()) ? sf.mobile.trim() : '—';
+        const addrVal = ((sf.address && sf.address.trim()) ? sf.address.trim() : 'MALWARA (R), JALORE').toUpperCase();
+        const bloodVal = String(sf.bloodGroup || '').trim().toUpperCase();
+        return `
+          <div class="id-card-unit" style="width:420px;min-width:420px;background:#ffffff;border-radius:20px;overflow:hidden;border:1.5px solid #fda4af;box-shadow:0 8px 24px rgba(136,19,55,0.14);position:relative;font-family:'Inter',sans-serif;margin:0 auto;">
+            <div style="position:relative;height:54px;background:#ffffff;overflow:hidden;">
+              <svg viewBox="0 0 420 60" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;display:block;">
+                <path d="M0,0 L420,0 L420,38 Q320,8 210,24 Q100,40 0,54 Z" fill="#881337"/>
+                <path d="M0,44 Q110,24 220,30 Q330,36 420,14 L420,24 Q330,44 215,36 Q105,30 0,56 Z" fill="#d97706"/>
+                <path d="M0,40 Q95,18 190,26 Q95,28 0,48 Z" fill="#be123c"/>
+              </svg>
+              <div style="position:relative;z-index:2;width:72px;height:14px;border-radius:999px;background:#f1f5f9;border:1.5px solid #cbd5e1;margin:10px auto 0 auto;"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:6px 18px 4px 18px;">
+              <img src="${SCHOOL_LOGO_SRC}" alt="School Logo" style="width:86px;height:86px;object-fit:contain;flex-shrink:0;" />
+              <div style="text-align:center;flex:1;">
+                <div style="font-size:24px;font-weight:900;color:#881337;line-height:1.05;">MAYURAKSHI</div>
+                <div style="font-size:15.5px;font-weight:900;color:#881337;line-height:1.15;">ENGLISH ACADEMY</div>
+                <div style="font-size:14px;font-weight:900;color:#d97706;line-height:1.15;">SEC. SCHOOL · MALWARA (R)</div>
+              </div>
+            </div>
+            <div style="text-align:center;margin:6px 0 12px 0;">
+              <span style="display:inline-block;background:#881337;color:#ffffff;font-size:15px;font-weight:900;letter-spacing:1.2px;padding:7px 26px;border-radius:6px;border-left:4px solid #d97706;border-right:4px solid #d97706;">STAFF / TEACHER ID CARD</span>
+            </div>
+            <table style="width:100%;border-collapse:collapse;padding:0 16px;">
+              <tr>
+                <td style="width:154px;vertical-align:top;padding:0 8px 0 18px;text-align:center;">
+                  <div style="width:128px;height:154px;border:3px solid #881337;border-radius:10px;overflow:hidden;background:#ffffff;margin:0 auto;">${photoHtml}</div>
+                  <div style="margin-top:12px;text-align:center;min-height:44px;position:relative;">
+                    ${state.config.schoolStamp ? `<img src="${safePhotoSrc(state.config.schoolStamp)}" style="position:absolute;left:4px;top:-4px;width:40px;height:40px;object-fit:contain;opacity:0.75;mix-blend-mode:multiply;" />` : ''}
+                    ${state.config.sigPrincipal ? `<img src="${safePhotoSrc(state.config.sigPrincipal)}" style="max-height:34px;max-width:105px;object-fit:contain;display:block;margin:0 auto;mix-blend-mode:multiply;" />` : `<div style="height:26px;"></div>`}
+                    <div style="border-top:1.5px solid #334155;width:96px;margin:2px auto 0 auto;padding-top:2px;font-size:10.5px;font-weight:900;color:#881337;">PRINCIPAL</div>
+                  </div>
+                </td>
+                <td style="vertical-align:top;padding:2px 14px 0 4px;">
+                  <table style="width:100%;border-collapse:collapse;font-size:12px;line-height:1.38;">
+                    <tr><td style="padding:4px 0;font-weight:700;color:#475569;width:88px;font-size:11px;">NAME</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:900;color:#881337;text-transform:uppercase;">${escapeHtml(String(sf.name || '—').toUpperCase())}</td></tr>
+                    <tr><td style="padding:4px 0;font-weight:700;color:#475569;font-size:11px;">POST</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:800;color:#be123c;text-transform:uppercase;">${escapeHtml(String(sf.designation || 'TEACHER').toUpperCase())}</td></tr>
+                    <tr><td style="padding:4px 0;font-weight:700;color:#475569;font-size:11px;">EMP ID</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:800;color:#0f172a;text-transform:uppercase;">${escapeHtml(String(sf.empId || '—').toUpperCase())}</td></tr>
+                    <tr><td style="padding:4px 0;font-weight:700;color:#475569;font-size:11px;">MOBILE</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:800;color:#0f172a;">${escapeHtml(mobileVal)}</td></tr>
+                    ${bloodVal ? `<tr><td style="padding:4px 0;font-weight:700;color:#475569;font-size:11px;">BLOOD GRP</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:900;color:#dc2626;">${escapeHtml(bloodVal)}</td></tr>` : ''}
+                    <tr><td style="padding:4px 0;font-weight:700;color:#475569;font-size:11px;">ADDRESS</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:700;color:#0f172a;text-transform:uppercase;">${escapeHtml(addrVal)}</td></tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+            <div style="margin-top:14px;background:#881337;color:#ffffff;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:1px;padding:9px 12px;border-top:4px solid #d97706;">★  FACULTY &amp; STAFF · MAYURAKSHI  ★</div>
+          </div>
+        `;
+      }
+
+      async function drawVectorStaffIdCard(pdf, sf, x, y, w, h) {
+        const u = w / 420, extraH = Math.max(0, h - 528 * u);
+        const px = (v) => x + v * u, py = (v) => y + v * u, pyB = (v) => y + extraH + v * u, ps = (v) => v * u, pt = (cssPx) => cssPx * u * 2.83465;
+        pdf.setFillColor(255, 255, 255); pdf.rect(x, y, w, h, 'F');
+        // Header wave
+        pdf.setFillColor(136, 19, 55);
+        drawVectorSmoothPath(pdf, x, y, u, [['M', 0, 0], ['L', 420, 0], ['L', 420, 34], ['Q', 320, 8, 210, 22], ['Q', 100, 36, 0, 48]]);
+        pdf.setFillColor(217, 119, 6);
+        drawVectorSmoothPath(pdf, x, y, u, [['M', 0, 40], ['Q', 110, 22, 220, 27], ['Q', 330, 32, 420, 13], ['L', 420, 22], ['Q', 330, 40, 215, 32], ['Q', 105, 27, 0, 50]]);
+        pdf.setFillColor(241, 245, 249); pdf.setDrawColor(203, 213, 225); pdf.setLineWidth(ps(1.4));
+        pdf.roundedRect(px(174), py(9), ps(72), ps(12.5), ps(6.25), ps(6.25), 'FD');
+        try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', px(24), py(58), ps(86), ps(86), 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(136, 19, 55); pdf.setFontSize(pt(24)); pdf.text('MAYURAKSHI', px(262), py(86), { align: 'center' });
+        pdf.setFontSize(pt(16)); pdf.text('ENGLISH ACADEMY', px(262), py(109), { align: 'center' });
+        pdf.setTextColor(217, 119, 6); pdf.setFontSize(pt(13.5)); pdf.text('SEC. SCHOOL · MALWARA (R)', px(262), py(130), { align: 'center' });
+        // Banner
+        pdf.setFillColor(136, 19, 55); pdf.roundedRect(px(74), py(154), ps(272), ps(32), ps(5), ps(5), 'F');
+        pdf.setFillColor(217, 119, 6); pdf.rect(px(74), py(154), ps(5), ps(32), 'F'); pdf.rect(px(341), py(154), ps(5), ps(32), 'F');
+        pdf.setTextColor(255, 255, 255); pdf.setFontSize(pt(14.5)); pdf.text('STAFF / TEACHER ID CARD', px(210), py(175), { align: 'center' });
+        // Photo
+        const phX = px(20), phY = py(206), phW = ps(128), phH = ps(154);
+        pdf.setFillColor(255, 241, 242); pdf.setDrawColor(136, 19, 55); pdf.setLineWidth(ps(2.6));
+        pdf.roundedRect(phX, phY, phW, phH, ps(8), ps(8), 'FD');
+        if (sf.photo) {
+          try {
+            const fitted = await cropPhotoForVectorCard(sf.photo, 1, 18, 50);
+            if (fitted) pdf.addImage(fitted, 'JPEG', phX + ps(2.5), phY + ps(2.5), phW - ps(5), phH - ps(5), undefined, 'FAST');
+          } catch (e) {}
+        }
+        // Principal Sign
+        if (state.config && state.config.schoolStamp) { try { pdf.addImage(safePhotoSrc(state.config.schoolStamp), getImgFormatForPdf(state.config.schoolStamp), px(20), py(380), ps(40), ps(40), 'MEA_STAMP', 'NONE'); } catch (e) {} }
+        if (state.config && state.config.sigPrincipal) { try { pdf.addImage(safePhotoSrc(state.config.sigPrincipal), getImgFormatForPdf(state.config.sigPrincipal), px(34), py(384), ps(100), ps(32), 'MEA_SIG_P', 'NONE'); } catch (e) {} }
+        pdf.setDrawColor(51, 65, 85); pdf.setLineWidth(ps(1.4)); pdf.line(px(36), py(419), px(132), py(419));
+        pdf.setTextColor(136, 19, 55); pdf.setFontSize(pt(11)); pdf.text('PRINCIPAL', px(84), py(433), { align: 'center' });
+        // Fields
+        const sRows = [
+          { lbl: 'NAME', val: sanitizePdfLatin(String(sf.name || '-').toUpperCase()), col: [136, 19, 55] },
+          { lbl: 'POST', val: sanitizePdfLatin(String(sf.designation || 'TEACHER').toUpperCase()), col: [190, 18, 60] },
+          { lbl: 'EMP ID', val: sanitizePdfLatin(String(sf.empId || '-').toUpperCase()), col: [15, 23, 42] },
+          { lbl: 'MOBILE', val: sanitizePdfLatin(String(sf.mobile || '-')), col: [15, 23, 42] }
+        ];
+        if (sf.bloodGroup) sRows.push({ lbl: 'BLOOD GRP', val: sanitizePdfLatin(String(sf.bloodGroup).toUpperCase()), col: [220, 38, 38] });
+        sRows.push({ lbl: 'ADDRESS', val: sanitizePdfLatin(String(sf.address || 'MALWARA (R), JALORE').toUpperCase()), col: [15, 23, 42] });
+        let cy = 224;
+        sRows.forEach((r) => {
+          pdf.setFont('helvetica', 'bold'); pdf.setTextColor(71, 85, 105); pdf.setFontSize(pt(11));
+          pdf.text(r.lbl, px(164), py(cy)); pdf.text(':', px(244), py(cy));
+          pdf.setTextColor(r.col[0], r.col[1], r.col[2]); pdf.setFontSize(pt(12));
+          const lines = pdf.splitTextToSize(r.val, ps(148)).slice(0, r.lbl === 'ADDRESS' ? 3 : 2);
+          lines.forEach((ln, li) => pdf.text(ln, px(253), py(cy + li * 15)));
+          cy += Math.max(1, lines.length) * 15 + 13;
+        });
+        // Footer bar
+        pdf.setFillColor(217, 119, 6); pdf.rect(x, pyB(486), w, ps(5), 'F');
+        pdf.setFillColor(136, 19, 55); pdf.rect(x, pyB(491), w, (y + h) - pyB(491), 'F');
+        pdf.setTextColor(255, 255, 255); pdf.setFontSize(pt(12.5)); pdf.text('FACULTY & STAFF  |  MAYURAKSHI', px(210), pyB(514), { align: 'center' });
+        pdf.setDrawColor(136, 19, 55); pdf.setLineWidth(ps(1.6)); pdf.rect(x, y, w, h, 'S');
+      }
+
+      async function buildVectorStaffIdCardsPdf(staffArr) {
+        await ensureBrandAssetsLoaded();
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+        const idCfg = (state.config && state.config.idCardDesign) || {};
+        const isCr80 = idCfg.size === 'cr80';
+        const cardW = isCr80 ? 54 : 70, cardH = isCr80 ? 85.6 : 88;
+        const cols = isCr80 ? 3 : 2, rowsPerPage = 3, perPage = cols * rowsPerPage;
+        const gapX = isCr80 ? 10 : 18, gapY = isCr80 ? 6 : 8;
+        const marginX = (210 - (cols * cardW + (cols - 1) * gapX)) / 2;
+        const marginY = (297 - (rowsPerPage * cardH + (rowsPerPage - 1) * gapY)) / 2;
+        for (let i = 0; i < staffArr.length; i++) {
+          if (i > 0 && i % perPage === 0) pdf.addPage();
+          const idx = i % perPage, col = idx % cols, row = Math.floor(idx / cols);
+          const cx = staffArr.length === 1 ? (210 - cardW) / 2 : marginX + col * (cardW + gapX);
+          const cy = staffArr.length === 1 ? 24 : marginY + row * (cardH + gapY);
+          await drawVectorStaffIdCard(pdf, staffArr[i], cx, cy, cardW, cardH);
+        }
+        return pdf;
+      }
+
+      function renderStaffIdView() {
+        const list = ensureStaffIdList();
+        const sel = document.getElementById('staffIdSelect');
+        const container = document.getElementById('idCardsContainer');
+        if (!list.length) {
+          list.push({ id: 'sf_' + Date.now(), name: 'STAFF NAME', designation: 'SENIOR TEACHER', empId: 'MEA-T01', mobile: '', bloodGroup: '', address: 'MALWARA (R), JALORE', photo: '' });
+          saveState();
+        }
+        if (!list.some((x) => x.id === _selectedStaffId)) _selectedStaffId = list[0].id;
+        if (sel) sel.innerHTML = list.map((x) => `<option value="${escapeHtml(x.id)}" ${x.id === _selectedStaffId ? 'selected' : ''}>${escapeHtml(x.name || 'Unnamed')} (${escapeHtml(x.designation || 'Staff')})</option>`).join('');
+        const active = list.find((x) => x.id === _selectedStaffId) || list[0];
+        const setV = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+        setV('staffEdName', active.name); setV('staffEdDesig', active.designation); setV('staffEdEmpId', active.empId);
+        setV('staffEdMobile', active.mobile); setV('staffEdBlood', active.bloodGroup); setV('staffEdAddress', active.address);
+        if (container) container.innerHTML = `<div class="py-3 flex justify-center overflow-x-auto">${buildStaffIdCardHtml(active)}</div>`;
+      }
+
+      function setIdCardMode(mode) {
+        _idCardMode = mode === 'staff' ? 'staff' : 'students';
+        const isStaff = _idCardMode === 'staff';
+        const bStu = document.getElementById('btnIdModeStudents');
+        const bStf = document.getElementById('btnIdModeStaff');
+        if (bStu) bStu.className = isStaff ? 'px-2.5 py-1.5 text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 transition' : 'px-2.5 py-1.5 text-xs font-bold bg-indigo-600 text-white transition';
+        if (bStf) bStf.className = isStaff ? 'px-2.5 py-1.5 text-xs font-bold bg-rose-700 text-white transition' : 'px-2.5 py-1.5 text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 transition';
+        document.getElementById('staffIdCardPanel')?.classList.toggle('hidden', !isStaff);
+        document.getElementById('idCardMetaEditor')?.classList.toggle('hidden', isStaff || showAllIdCards);
+        if (isStaff) renderStaffIdView(); else renderIdCardsTab(computeAllResults());
+      }
+
+      document.getElementById('btnIdModeStudents')?.addEventListener('click', () => setIdCardMode('students'));
+      document.getElementById('btnIdModeStaff')?.addEventListener('click', () => setIdCardMode('staff'));
+      document.getElementById('staffIdSelect')?.addEventListener('change', (e) => { _selectedStaffId = e.target.value; renderStaffIdView(); });
+      document.getElementById('btnAddStaffId')?.addEventListener('click', () => {
+        const list = ensureStaffIdList();
+        const item = { id: 'sf_' + Date.now(), name: 'NEW TEACHER', designation: 'TEACHER', empId: `MEA-T${String(list.length + 1).padStart(2, '0')}`, mobile: '', bloodGroup: '', address: 'MALWARA (R), JALORE', photo: '' };
+        list.push(item);
+        _selectedStaffId = item.id;
+        saveState();
+        renderStaffIdView();
+        showToast('👔 Naya Staff ID Card add ho gaya!');
+      });
+      document.getElementById('btnDeleteStaffId')?.addEventListener('click', () => {
+        const list = ensureStaffIdList();
+        if (list.length <= 1) { showToast('Kam se kam 1 staff entry rehni chahiye.', 'info'); return; }
+        const idx = list.findIndex((x) => x.id === _selectedStaffId);
+        if (idx >= 0) { list.splice(idx, 1); _selectedStaffId = list[0].id; saveState(); renderStaffIdView(); showToast('Staff entry delete ho gayi.'); }
+      });
+      [['staffEdName', 'name'], ['staffEdDesig', 'designation'], ['staffEdEmpId', 'empId'], ['staffEdMobile', 'mobile'], ['staffEdBlood', 'bloodGroup'], ['staffEdAddress', 'address']].forEach(([elId, fld]) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', (e) => {
+          const active = ensureStaffIdList().find((x) => x.id === _selectedStaffId);
+          if (!active) return;
+          active[fld] = e.target.value;
+          saveState();
+          const container = document.getElementById('idCardsContainer');
+          if (container && _idCardMode === 'staff') container.innerHTML = `<div class="py-3 flex justify-center overflow-x-auto">${buildStaffIdCardHtml(active)}</div>`;
+        });
+      });
+      document.getElementById('btnStaffUploadPhoto')?.addEventListener('click', () => {
+        const inp = document.getElementById('staffPhotoFileInput');
+        if (inp) { inp.value = ''; inp.click(); }
+      });
+      document.getElementById('staffPhotoFileInput')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const scale = Math.min(1, 500 / Math.max(img.width, img.height));
+            c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            const active = ensureStaffIdList().find((x) => x.id === _selectedStaffId);
+            if (active) { active.photo = c.toDataURL('image/jpeg', 0.85); saveState(); renderStaffIdView(); showToast('📷 Staff photo saved!'); }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById('btnDownloadStaffPdfSingle')?.addEventListener('click', async () => {
+        const active = ensureStaffIdList().find((x) => x.id === _selectedStaffId);
+        if (!active) return;
+        const pdf = await buildVectorStaffIdCardsPdf([active]);
+        pdf.save(`Staff_ID_${sanitizeFilePart(active.name || 'Staff')}.pdf`);
+        showToast('📄 Staff Vector ID PDF download ho gaya!');
+      });
+      document.getElementById('btnDownloadStaffPdfAll')?.addEventListener('click', async () => {
+        const list = ensureStaffIdList();
+        if (!list.length) return;
+        const pdf = await buildVectorStaffIdCardsPdf(list);
+        pdf.save(`All_Staff_ID_Cards_${list.length}.pdf`);
+        showToast(`📚 Sabhi ${list.length} Staff ID Cards ka Vector PDF ready!`);
+      });
+
       document.getElementById('btnIdCardPreflight')?.addEventListener('click', openIdCardPreflightModal);
       document.getElementById('btnRunSelfTestDiag')?.addEventListener('click', () => { closeModal('modalSettings'); openSelfTestDiagnosticsModal(); });
       document.getElementById('btnOpenFullRollover')?.addEventListener('click', () => { closeModal('modalSettings'); openFullSchoolRolloverModal(); });
