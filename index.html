@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.25-v120.30" />
+  <meta name="app-version" content="2026.12.25-v120.31" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.30" />
-  <link rel="icon" href="favicon.ico?v=120.30" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.30" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.30" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.30" />
+    <link rel="manifest" href="manifest.json?v=120.31" />
+  <link rel="icon" href="favicon.ico?v=120.31" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.31" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.31" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.31" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.30" />
+  <link rel="stylesheet" href="styles.css?v=120.31" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -610,7 +610,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.30</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.31</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -1798,6 +1798,16 @@
               <div id="aiMarksSubjectWrap">
                 <label for="aiMarksSubjectSel" class="block">1. Subject <span id="aiMarksSubjectCount" class="text-indigo-600 font-extrabold"></span></label>
                 <select id="aiMarksSubjectSel" class="w-full font-semibold"></select>
+              </div>
+              <div id="aiMultiSubjectChipsWrap" class="hidden sm:col-span-3 rounded-xl border border-indigo-200 bg-indigo-50/70 p-2.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-indigo-950">1. Multi-Subject Columns to Scan <span id="aiMultiSubSelectedCount" class="text-indigo-600"></span></span>
+                  <div class="flex items-center gap-1.5">
+                    <button id="btnAiMultiSubAll" type="button" class="px-2 py-0.5 rounded bg-white border border-indigo-300 text-indigo-800 text-[11px] font-bold hover:bg-indigo-100">All</button>
+                    <button id="btnAiMultiSubClear" type="button" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-700 text-[11px] font-bold hover:bg-slate-100">Clear</button>
+                  </div>
+                </div>
+                <div id="aiMultiSubjectChips" class="flex flex-wrap gap-1.5"></div>
               </div>
               <div>
                 <label for="aiMarksExamSel" class="block">2. Exam Column (Class Pattern)</label>
@@ -4109,9 +4119,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.30', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.30', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.30', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.31', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.31', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.31', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4601,7 +4611,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.30').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.31').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -26332,6 +26342,7 @@
           if (prevSub && allValidVals.includes(prevSub)) subSel.value = prevSub;
         }
         syncAiExamColumnsForSubject();
+        renderAiMultiSubjectChips();
         const waStuSel = document.getElementById('aiWaStudentSel');
         if (waStuSel) {
           const prevStu = waStuSel.value;
@@ -26522,6 +26533,40 @@
       var _aiMarksScanMode = 'single'; // 'single' | 'multi'
       var _aiMultiScanned = { subjects: [], rows: [], maxM: 100 };
 
+      function renderAiMultiSubjectChips() {
+        const box = document.getElementById('aiMultiSubjectChips');
+        const cnt = document.getElementById('aiMultiSubSelectedCount');
+        if (!box) return;
+        const subs = state.subjects || [];
+        const prevChecked = new Set(Array.from(box.querySelectorAll('input[type="checkbox"]:checked')).map((c) => c.value));
+        const hadExisting = box.querySelectorAll('input[type="checkbox"]').length > 0;
+        box.innerHTML = subs.map((sb) => {
+          const checked = !hadExisting || prevChecked.has(sb.id);
+          return `<label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border ${checked ? 'border-indigo-400 bg-white text-indigo-900' : 'border-slate-200 bg-slate-100 text-slate-500'} cursor-pointer !mb-0 text-xs font-bold shadow-xs">
+            <input type="checkbox" class="rs-ai-multi-sub-chk rounded text-indigo-600" value="${escapeHtml(sb.id)}" ${checked ? 'checked' : ''} />
+            <span>${escapeHtml(sb.name)}</span>
+          </label>`;
+        }).join('');
+        const updateCnt = () => {
+          const allChks = Array.from(box.querySelectorAll('.rs-ai-multi-sub-chk'));
+          const selCnt = allChks.filter((c) => c.checked).length;
+          if (cnt) cnt.textContent = `(${selCnt}/${allChks.length} selected)`;
+          allChks.forEach((c) => {
+            const lbl = c.closest('label');
+            if (!lbl) return;
+            lbl.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border ${c.checked ? 'border-indigo-400 bg-white text-indigo-900' : 'border-slate-200 bg-slate-100 text-slate-500'} cursor-pointer !mb-0 text-xs font-bold shadow-xs`;
+          });
+        };
+        box.querySelectorAll('.rs-ai-multi-sub-chk').forEach((c) => c.addEventListener('change', updateCnt));
+        updateCnt();
+      }
+      document.getElementById('btnAiMultiSubAll')?.addEventListener('click', () => {
+        document.querySelectorAll('.rs-ai-multi-sub-chk').forEach((c) => { c.checked = true; c.dispatchEvent(new Event('change')); });
+      });
+      document.getElementById('btnAiMultiSubClear')?.addEventListener('click', () => {
+        document.querySelectorAll('.rs-ai-multi-sub-chk').forEach((c) => { c.checked = false; c.dispatchEvent(new Event('change')); });
+      });
+
       function setAiMarksScanMode(mode) {
         _aiMarksScanMode = mode === 'multi' ? 'multi' : 'single';
         const isMulti = _aiMarksScanMode === 'multi';
@@ -26529,15 +26574,16 @@
         const bM = document.getElementById('btnAiScanModeMulti');
         if (bS) bS.className = isMulti ? 'px-3 py-1.5 font-bold bg-white text-slate-700 hover:bg-violet-50 transition' : 'px-3 py-1.5 font-bold bg-violet-600 text-white transition';
         if (bM) bM.className = isMulti ? 'px-3 py-1.5 font-bold bg-violet-600 text-white transition' : 'px-3 py-1.5 font-bold bg-white text-slate-700 hover:bg-violet-50 transition';
-        document.getElementById('aiMarksSubjectWrap')?.classList.toggle('opacity-45', isMulti);
-        document.getElementById('aiMarksSubjectWrap')?.classList.toggle('pointer-events-none', isMulti);
+        document.getElementById('aiMarksSubjectWrap')?.classList.toggle('hidden', isMulti);
+        document.getElementById('aiMultiSubjectChipsWrap')?.classList.toggle('hidden', !isMulti);
+        if (isMulti) renderAiMultiSubjectChips();
         document.getElementById('aiMarksPreviewWrap')?.classList.add('hidden');
         document.getElementById('aiMultiMarksWrap')?.classList.add('hidden');
         if (typeof syncAiExamColumnsForSubject === 'function') syncAiExamColumnsForSubject();
         const stEl = document.getElementById('aiMarksStatus');
         if (stEl) {
           stEl.textContent = isMulti
-            ? '📋 Full Multi-Subject Register Page ki ek photo upload karein — AI sabhi subject columns ek saath padhkar grid mein bhar dega (Zero PII).'
+            ? '📋 Upar jo subjects tick hain, un sabhi columns ko AI ek hi register photo se scan karke grid mein bhar dega (Zero PII).'
             : 'Handwritten marks register ki clear photo click ya upload karein — Gemini Vision Roll No. → Marks read karega (internet offline hone par local Tesseract auto-fallback chalega).';
         }
       }
@@ -26647,7 +26693,13 @@
           if (stEl) stEl.textContent = '🤖 Gemini Vision poore Multi-Subject register page ko scan kar raha hai...';
           try {
             const imgPayload = await compressImageFileForAi(file);
-            const subs = (state.subjects || []).map((sb) => ({ id: sb.id, name: sb.name, maxMarks: maxM }));
+            const checkedIds = new Set(Array.from(document.querySelectorAll('.rs-ai-multi-sub-chk:checked')).map((c) => c.value));
+            const chosenSubs = (state.subjects || []).filter((sb) => !checkedIds.size || checkedIds.has(sb.id));
+            if (document.querySelectorAll('.rs-ai-multi-sub-chk').length > 0 && checkedIds.size === 0) {
+              if (stEl) stEl.textContent = '⚠️ Kam se kam 1 subject tick karein (ya All button dabaein).';
+              return;
+            }
+            const subs = chosenSubs.map((sb) => ({ id: sb.id, name: sb.name, maxMarks: maxM }));
             const data = await callRsAiWorker('vision_multi_marks_scan', { ...imgPayload, examLabel: examLbl, subjects: subs });
             const rows = Array.isArray(data.rows) ? data.rows : [];
             if (!rows.length) {
