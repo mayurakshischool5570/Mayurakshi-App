@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
-  <meta name="app-version" content="2026.12.17-v120.17" />
+  <meta name="google" content="notranslate" />
+  <meta name="app-version" content="2026.12.17-v120.18" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.17" />
-  <link rel="icon" href="favicon.ico?v=120.17" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.17" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.17" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.17" />
+    <link rel="manifest" href="manifest.json?v=120.18" />
+  <link rel="icon" href="favicon.ico?v=120.18" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.18" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.18" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.18" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.17" />
+  <link rel="stylesheet" href="styles.css?v=120.18" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -408,7 +409,7 @@
     .sheet-outer-frame[data-rc-scale="95"] table th { font-size: 13px !important; }
     .sheet-outer-frame[data-rc-scale="105"] table td,
     .sheet-outer-frame[data-rc-scale="105"] table th { font-size: 15.5px !important; }
-    /* v120.17 Interactive 35x45mm Passport Photo Cropper */
+    /* v120.18 Interactive 35x45mm Passport Photo Cropper */
     #rsPassportCropModal{position:fixed;inset:0;z-index:10050;background:rgba(2,6,23,.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:10px}
     #rsPpStageBox{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
     #rsPpStageBox.rs-grabbing{cursor:grabbing}
@@ -418,7 +419,7 @@
     @media (min-width:640px){#rsPpPreviewBox{flex-direction:column}#rsPpPreviewMeta{text-align:center}}
   </style>
 </head>
-<body class="min-h-screen flex flex-col dashboard-bg">
+<body class="min-h-screen flex flex-col dashboard-bg notranslate" translate="no">
 
   <!-- MANDATORY FIREBASE CLOUD STARTUP LOGIN GATE (Blocks unauthenticated devices; offline-safe after 1st login) -->
   <div id="fbStartupLoginOverlay" class="no-print fixed inset-0 z-[1000] bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="startupAuthTitle">
@@ -553,7 +554,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.17</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.18</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -1135,7 +1136,7 @@
           <label class="block text-[11px] font-semibold text-indigo-900 mb-1">Teacher Remarks (Optional)</label>
           <div class="flex gap-1.5">
             <input id="rcRemarks" type="text" placeholder="e.g. Excellent performance! Keep it up." class="flex-1 min-w-0 px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-indigo-200 rounded-lg focus:outline-none focus:border-indigo-500" />
-            <select id="rcRemarksPreset" aria-label="Remarks preset" class="w-28 px-1.5 py-1.5 text-[11px] font-semibold bg-white border border-indigo-200 rounded-lg text-indigo-800">
+            <select id="rcRemarksPreset" aria-label="Remarks preset" class="w-24 px-1.5 py-1.5 text-[11px] font-semibold bg-white border border-indigo-200 rounded-lg text-indigo-800">
               <option value="">Presets...</option>
               <option value="Excellent performance! Keep it up.">Excellent</option>
               <option value="Very good progress. Keep working hard.">Very Good</option>
@@ -1143,6 +1144,8 @@
               <option value="Needs regular practice and attention.">Needs Focus</option>
               <option value="Promoted to next class. Best wishes!">Promoted</option>
             </select>
+            <button id="btnRcAutoRemarkOne" type="button" title="Generate smart personalized remark from this student's marks (offline)" class="px-2 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold whitespace-nowrap transition shrink-0">✨ Auto</button>
+            <button id="btnRcAutoRemarkClass" type="button" title="Auto-fill smart personalized remarks for all students in this class" class="px-2 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold whitespace-nowrap transition shrink-0">✨ All</button>
           </div>
         </div>
         <div>
@@ -3608,9 +3611,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.17', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.17', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.17', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.18', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.18', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.18', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4100,7 +4103,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.17').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.17-v120.18').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -17284,12 +17287,35 @@
         applyStartupAuthGate(reasonMsg);
       }
 
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        const ms = Number(timeoutMs) > 0 ? Number(timeoutMs) : 25000;
+        if (typeof AbortController === 'undefined') return fetch(url, options);
+        const ctrl = new AbortController();
+        const opts = Object.assign({}, options || {});
+        const callerSig = opts.signal;
+        if (callerSig) {
+          if (callerSig.aborted) { ctrl.abort(); }
+          else { callerSig.addEventListener('abort', () => ctrl.abort(), { once: true }); }
+        }
+        opts.signal = ctrl.signal;
+        let timedOut = false;
+        const timer = setTimeout(() => { timedOut = true; try { ctrl.abort(); } catch (e) {} }, ms);
+        try {
+          return await fetch(url, opts);
+        } catch (err) {
+          if (timedOut) throw new Error('Network timeout — weak internet connection. Please retry.');
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       async function firebaseSignInEmailPassword(email, password) {
-        const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(FIREBASE_WEB_API_KEY)}`, {
+        const res = await fetchWithTimeout(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(FIREBASE_WEB_API_KEY)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: String(email || '').trim(), password: String(password || ''), returnSecureToken: true })
-        });
+        }, 20000);
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.idToken) {
           const code = (data && data.error && data.error.message) ? data.error.message : 'LOGIN_FAILED';
@@ -17316,11 +17342,11 @@
         if (_fbRefreshInFlight) return _fbRefreshInFlight;
         _fbRefreshInFlight = (async () => {
           try {
-            const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(FIREBASE_WEB_API_KEY)}`, {
+            const res = await fetchWithTimeout(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(FIREBASE_WEB_API_KEY)}`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
               body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(sess.refreshToken)}`
-            });
+            }, 20000);
             const data = await res.json().catch(() => ({}));
             if (!res.ok || !data.id_token) {
               if (res.status === 400 || res.status === 401) {
@@ -17397,11 +17423,14 @@
       }
       async function fbFetch(url, options) {
         if (!isAllowedFirebaseUrl(url)) throw new Error('Blocked non-Firebase Cloud URL');
+        const method = String((options && options.method) || 'GET').toUpperCase();
+        const defaultTimeout = (method === 'PUT' || method === 'PATCH' || method === 'POST' || method === 'DELETE') ? 75000 : 25000;
+        const timeoutMs = (options && Number(options.timeoutMs) > 0) ? Number(options.timeoutMs) : defaultTimeout;
         const token = await getValidFirebaseIdToken();
-        let res = await fetch(fbAuthedUrl(url, token), options);
+        let res = await fetchWithTimeout(fbAuthedUrl(url, token), options, timeoutMs);
         if (res.status === 401 && getFbAuthSession().refreshToken) {
           const fresh = await refreshFirebaseIdToken(true);
-          if (fresh) res = await fetch(fbAuthedUrl(url, fresh), options);
+          if (fresh) res = await fetchWithTimeout(fbAuthedUrl(url, fresh), options, timeoutMs);
         }
         calibrateServerClockFromResponse(res);
         if (typeof window.__rsTrackFbTraffic === 'function') {
@@ -22172,6 +22201,107 @@
         e.target.value = '';
         saveState();
         renderReportCards(computeAllResults());
+      });
+
+      function buildSmartOfflineRemark(compRow) {
+        if (!compRow) return '';
+        const pat = getPattern();
+        const subMax = Number(pat.subjectMax) || 200;
+        const subScores = (state.subjects || []).map((sb) => {
+          const sr = compRow.subResults && compRow.subResults[sb.id];
+          const sc = sr ? Number(sr.grandTotal) || 0 : 0;
+          return { name: sb.name, pct: subMax > 0 ? (sc / subMax) * 100 : 0, isFail: Boolean(sr && sr.isFail), sc };
+        });
+        const sortedDesc = [...subScores].sort((a, b) => b.pct - a.pct);
+        const sortedAsc = [...subScores].sort((a, b) => a.pct - b.pct);
+        const topSub = sortedDesc[0] ? sortedDesc[0].name : '';
+        const top2 = sortedDesc[1] && sortedDesc[1].pct >= 80 ? `${sortedDesc[0].name} & ${sortedDesc[1].name}` : topSub;
+        const weakSubs = sortedAsc.filter((x) => x.isFail || x.pct < 50).slice(0, 2).map((x) => x.name);
+        const weakTxt = weakSubs.length ? weakSubs.join(' & ') : (sortedAsc[0] && sortedAsc[0].name !== topSub ? sortedAsc[0].name : '');
+        const pctNum = Number(compRow.pct) || 0;
+        const pctStr = pctNum.toFixed(1) + '%';
+
+        if (compRow.status === 'Fail' || compRow.status === 'Supp.') {
+          return weakTxt
+            ? `Needs extra attention & parent-teacher support, especially in ${weakTxt}. Regular daily practice will bring steady improvement.`
+            : 'Needs extra attention & regular daily practice. Close parent-teacher support is recommended.';
+        }
+        if (pctNum >= 90) {
+          return top2
+            ? `Outstanding performance (${pctStr})! Exceptional command in ${top2}. Keep shining!`
+            : `Outstanding performance (${pctStr})! Keep up this brilliant standard!`;
+        }
+        if (pctNum >= 75) {
+          return (topSub && weakTxt && weakTxt !== topSub)
+            ? `Very good progress (${pctStr}), strong in ${topSub}. A little more focus on ${weakTxt} will help reach the top.`
+            : `Very good progress (${pctStr})! Consistent effort and bright potential.`;
+        }
+        if (pctNum >= 60) {
+          return (topSub && weakTxt && weakTxt !== topSub)
+            ? `Good effort (${pctStr}), doing well in ${topSub}. Regular revision in ${weakTxt} is recommended.`
+            : `Good effort (${pctStr})! Regular daily practice will boost performance further.`;
+        }
+        return weakTxt
+          ? `Satisfactory progress (${pctStr}). Needs consistent daily revision, especially in ${weakTxt}.`
+          : `Satisfactory progress (${pctStr}). Regular study habits will help achieve higher grades.`;
+      }
+
+      document.getElementById('btnRcAutoRemarkOne')?.addEventListener('click', () => {
+        const computed = computeAllResults();
+        const compRow = computed.find((s) => s.id === selectedReportStudentId);
+        const st = state.students.find((s) => s.id === selectedReportStudentId);
+        if (!st || !compRow) { showToast('Pehle koi student select karein.', 'error'); return; }
+        const rem = buildSmartOfflineRemark(compRow);
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Auto Remark', { tab: 'reportcard' });
+        st.remarks = rem;
+        st.remark = rem;
+        touchStudentField(st, 'remarks');
+        touchStudentField(st, 'remark');
+        const inp = document.getElementById('rcRemarks');
+        if (inp) inp.value = rem;
+        saveState();
+        renderReportCards(computeAllResults());
+        showToast('Smart remark generated!');
+      });
+
+      document.getElementById('btnRcAutoRemarkClass')?.addEventListener('click', () => {
+        if (!state.students.length) { showToast('Is class mein koi student nahi hai.', 'error'); return; }
+        const existingCount = state.students.filter((s) => String(s.remarks || s.remark || '').trim()).length;
+        let overwrite = false;
+        if (existingCount > 0 && existingCount < state.students.length) {
+          overwrite = confirm(`Class mein ${existingCount} students ke remarks pehle se likhe hain.
+
+• OK = Sabhi ${state.students.length} students ke remarks naye smart remarks se replace karein
+• Cancel = Sirf khali (${state.students.length - existingCount}) students mein auto-fill karein`);
+        } else if (existingCount === state.students.length) {
+          if (!confirm(`Sabhi ${state.students.length} students ke remarks pehle se bhare hain. Kya sabko naye smart remarks se update karna hai?`)) return;
+          overwrite = true;
+        }
+        const computed = computeAllResults();
+        const byId = new Map(computed.map((r) => [r.id, r]));
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Auto Remarks (Class)', { tab: 'reportcard' });
+        let updated = 0;
+        state.students.forEach((st) => {
+          const cur = String(st.remarks || st.remark || '').trim();
+          if (cur && !overwrite) return;
+          const rem = buildSmartOfflineRemark(byId.get(st.id));
+          if (!rem) return;
+          st.remarks = rem;
+          st.remark = rem;
+          touchStudentField(st, 'remarks');
+          touchStudentField(st, 'remark');
+          updated++;
+        });
+        if (updated > 0) {
+          const active = state.students.find((s) => s.id === selectedReportStudentId);
+          const inp = document.getElementById('rcRemarks');
+          if (active && inp) inp.value = active.remarks || '';
+          saveState();
+          renderReportCards(computeAllResults());
+          showToast(`✨ ${updated} students ke smart remarks fill ho gaye!`);
+        } else {
+          showToast('Koi blank remark update nahi hua.', 'info');
+        }
       });
 
       document.getElementById('rcResultDate')?.addEventListener('input', (e) => {
