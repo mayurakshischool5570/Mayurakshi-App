@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.25-v120.26" />
+  <meta name="app-version" content="2026.12.25-v120.27" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.26" />
-  <link rel="icon" href="favicon.ico?v=120.26" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.26" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.26" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.26" />
+    <link rel="manifest" href="manifest.json?v=120.27" />
+  <link rel="icon" href="favicon.ico?v=120.27" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.27" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.27" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.27" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.26" />
+  <link rel="stylesheet" href="styles.css?v=120.27" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -604,7 +604,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.26</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.27</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -851,6 +851,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
+            <button id="btnStudentsAiScan" type="button" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="Handwritten ya printed Admission Register ki photo scan karke students auto-add karein">
+              <span>🤖</span> AI Scan Register
+            </button>
             <button aria-label="Add or update all students from Excel, PDF, Photo, or JSON files" id="btnSmartDetailsImport" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Add or update all students (Single Class or All Classes) from Excel, CSV, PDF, or Photos">
               <i data-lucide="file-plus-2" class="w-4 h-4"></i> All Students Add (Excel/PDF/Photo/JSON)
             </button>
@@ -994,6 +997,12 @@
             <button id="btnUndoTab_marks" data-undo-tab="marks" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="marks">Undo (0/7)</span>
             </button>
+            <button id="btnMarksAiScan" type="button" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="Handwritten marks register ki photo se Single ya All-Subjects marks auto-fill karein">
+              <span>🤖</span> AI Scan Marks
+            </button>
+            <button id="btnMarksAiAnomaly" type="button" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="Print se pehle AI se typing mistakes aur outlier marks pakdein">
+              <span>🔍</span> AI Check Typos
+            </button>
             <button aria-label="Scan Photo or PDF to auto-add students and marks" id="btnQuickAdd" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition shadow-sm" title="Scan Photo or PDF to auto-add students and marks">
               <i data-lucide="scan-text" class="w-4 h-4"></i> Quick Add (Photo/PDF)
             </button>
@@ -1131,6 +1140,12 @@
             <button id="btnUndoTab_reportcard" data-undo-tab="reportcard" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="reportcard">Undo (0/7)</span>
             </button>
+          <button id="btnReportAiRemarks" type="button" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="1-click mein poori class ya selected student ke personalized AI Report Card Remarks likhein">
+            <span>✍️</span> AI Remarks
+          </button>
+          <button id="btnReportAiParentWa" type="button" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="Selected student ke parents ke liye polite Hinglish/Hindi/English WhatsApp result message banayein">
+            <span>💬</span> AI Parent WA
+          </button>
           <button id="btnOpenCertFromRc" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="medal" class="w-4 h-4"></i> Certificates / Poster
           </button>
@@ -1519,6 +1534,9 @@
             <button id="btnUndoTab_broadsheet" data-undo-tab="broadsheet" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="broadsheet">Undo (0/7)</span>
             </button>
+          <button id="btnBroadsheetAiReadiness" type="button" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="Master Sheet print karne se pehle missing marks, blank remarks aur readiness check karein">
+            <span>🤖</span> AI Readiness Check
+          </button>
           <button id="btnBroadsheetPdf" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="file-text" class="w-4 h-4"></i> Download PDF
           </button>
@@ -1583,6 +1601,9 @@
             <button id="btnUndoTab_analytics" data-undo-tab="analytics" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="analytics">Undo (0/7)</span>
             </button>
+          <button id="btnAnalyticsAiPtm" type="button" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="1-click mein class ka Principal & PTM Insight Report aur improvement plan banayein">
+            <span>🤖</span> AI PTM Report
+          </button>
           <button id="btnOpenSchoolOverview" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="View all classes (PP3 to 10th) strength, Pass %, Avg % &amp; Marks Completion in one place">
             <i data-lucide="layout-grid" class="w-4 h-4"></i> All Classes Overview
           </button>
@@ -1696,6 +1717,7 @@
             <p id="rsAiStudioSub">Vision Marks Scanner • Register → Students • AI Remarks • All Reports &amp; Marks • PTM Assistant</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnAiBackToPrevTab" type="button" class="rs-ai-hdr-btn hidden" title="Wapas pichhle tab par jayein">← Back</button>
             <span id="rsAiStatusPill" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10.5px] font-bold">Configured ✓</span>
             <button id="btnAiToggleConfig" type="button" class="rs-ai-hdr-btn" title="Configure Cloudflare AI Worker URL">⚙️ AI Setup</button>
           </div>
@@ -4059,9 +4081,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.26', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.26', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.26', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.27', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.27', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.27', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4551,7 +4573,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.26').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.27').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -26238,11 +26260,46 @@
         renderAiAllReportsTable(computedArg);
       }
 
-      function openRsAiStudio(initialTab) {
+      let _aiReturnTab = '';
+      const _AI_TAB_LABELS = { students: 'Students', marks: 'Marking Sheet', reportcard: 'Report Card', idcard: 'ID Card', broadsheet: 'Master Sheet', analytics: 'Analytics' };
+
+      function openRsAiStudio(initialTab, opts) {
+        if (activeTab && activeTab !== 'aistudio') _aiReturnTab = activeTab;
         switchTab('aistudio');
         refreshRsAiStudioView();
         switchRsAiTab(initialTab || 'marks');
+        const backBtn = document.getElementById('btnAiBackToPrevTab');
+        if (backBtn) {
+          if (_aiReturnTab && _AI_TAB_LABELS[_aiReturnTab]) {
+            backBtn.textContent = `← Back to ${_AI_TAB_LABELS[_aiReturnTab]}`;
+            backBtn.classList.remove('hidden');
+          } else {
+            backBtn.classList.add('hidden');
+          }
+        }
+        if (opts && opts.subjectId) {
+          const subSel = document.getElementById('aiMarksSubjectSel');
+          if (subSel && Array.from(subSel.options).some((o) => o.value === opts.subjectId)) subSel.value = opts.subjectId;
+        }
+        if (opts && opts.studentId) {
+          const waSel = document.getElementById('aiWaStudentSel');
+          if (waSel && Array.from(waSel.options).some((o) => o.value === opts.studentId)) waSel.value = opts.studentId;
+        }
+        if (opts && opts.autoClickId) {
+          setTimeout(() => { document.getElementById(opts.autoClickId)?.click(); }, 80);
+        }
       }
+
+      document.getElementById('btnAiBackToPrevTab')?.addEventListener('click', () => {
+        if (_aiReturnTab && VALID_TABS.includes(_aiReturnTab)) switchTab(_aiReturnTab);
+      });
+      document.getElementById('btnStudentsAiScan')?.addEventListener('click', () => openRsAiStudio('students'));
+      document.getElementById('btnMarksAiScan')?.addEventListener('click', () => openRsAiStudio('marks', { subjectId: typeof activeSubId !== 'undefined' ? activeSubId : '' }));
+      document.getElementById('btnMarksAiAnomaly')?.addEventListener('click', () => openRsAiStudio('anomaly', { autoClickId: 'btnAiRunAnomaly' }));
+      document.getElementById('btnReportAiRemarks')?.addEventListener('click', () => openRsAiStudio('remarks'));
+      document.getElementById('btnReportAiParentWa')?.addEventListener('click', () => openRsAiStudio('ptm', { studentId: typeof selectedReportStudentId !== 'undefined' ? selectedReportStudentId : '' }));
+      document.getElementById('btnBroadsheetAiReadiness')?.addEventListener('click', () => openRsAiStudio('allreports'));
+      document.getElementById('btnAnalyticsAiPtm')?.addEventListener('click', () => openRsAiStudio('ptm', { autoClickId: 'btnAiGenPtmReport' }));
 
       document.getElementById('aiClassSelect')?.addEventListener('change', (e) => {
         const clsName = e.target.value;
