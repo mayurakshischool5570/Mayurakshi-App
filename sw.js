@@ -1,6 +1,6 @@
 /* Mayurakshi Result Sheet & Report Card Maker - service worker (v120.24) */
 
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.25-v120.24';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.25-v120.26';
 const LIB_CACHE = 'mayurakshi-libs-v1';
 const CACHE_PREFIX = 'mayurakshi-pwa-';
 const MAX_LIB_ENTRIES = 160;
@@ -40,7 +40,8 @@ const BYPASS_HOSTS = [
   'firebasedatabase.app',
   'firebaseio.com',
   'identitytoolkit.googleapis.com',
-  'securetoken.googleapis.com'
+  'securetoken.googleapis.com',
+  'workers.dev'
 ];
 
 const ASSET_TIMEOUT_MS = 8000;
