@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.25-v120.33" />
+  <meta name="app-version" content="2026.12.25-v120.34" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.33" />
-  <link rel="icon" href="favicon.ico?v=120.33" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.33" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.33" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.33" />
+    <link rel="manifest" href="manifest.json?v=120.34" />
+  <link rel="icon" href="favicon.ico?v=120.34" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.34" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.34" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.34" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.33" />
+  <link rel="stylesheet" href="styles.css?v=120.34" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -380,7 +380,17 @@
     .dup-badge-v96 { display: inline-block; margin-top: 2px; padding: 1px 5px; border-radius: 999px; font-size: 9px; font-weight: 800; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
     body.dark-mode .dup-badge-v96 { background: #450a0a !important; color: #fecaca !important; border-color: #dc2626 !important; }
     @media print { body.dark-mode, body.dark-mode * { background-color: #ffffff !important; color: #000000 !important; } }
-</style>
+
+    /* Mask secret/PIN/login fields with CSS disc security so browser password manager never prompts */
+    .secret-mask {
+      -webkit-text-security: disc !important;
+      text-security: disc;
+    }
+    .secret-mask.secret-revealed {
+      -webkit-text-security: none !important;
+      text-security: none;
+    }
+  </style>
   <style>
     /* v34 Report Card Design Studio Themes, Borders, Density & Watermark Opacity */
     .sheet-outer-frame[data-rc-theme="royal"] { border-color: #1e3a8a !important; box-shadow: inset 0 0 0 2px #3b82f6; }
@@ -501,17 +511,17 @@
         <h2 id="startupAuthTitle" class="text-lg font-extrabold text-slate-900">MAYURAKSHI ENGLISH ACADEMY</h2>
         <p class="text-xs text-slate-500 mt-0.5">App kholne ke liye apna School Email &amp; Password daalein</p>
       </div>
-      <form id="startupAuthForm" class="space-y-3 text-left">
+      <form id="startupAuthForm" autocomplete="off" class="space-y-3 text-left">
         <div>
           <label for="startupAuthEmail" class="block text-[11px] font-bold text-slate-700 mb-1">School Email</label>
-          <input id="startupAuthEmail" type="email" autocomplete="username" required placeholder="admin@mayurakshischool.in"
+          <input id="startupAuthEmail" type="email" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" required placeholder="admin@mayurakshischool.in"
             class="w-full px-3.5 py-2.5 text-sm font-medium border-2 border-slate-200 rounded-xl bg-slate-50 text-slate-900 focus:outline-none focus:border-indigo-600 focus:bg-white" />
         </div>
         <div>
           <label for="startupAuthPassword" class="block text-[11px] font-bold text-slate-700 mb-1">Password</label>
           <div class="relative">
-            <input id="startupAuthPassword" type="password" autocomplete="current-password" required placeholder="Enter password"
-              class="w-full px-3.5 py-2.5 pr-16 text-sm font-medium border-2 border-slate-200 rounded-xl bg-slate-50 text-slate-900 focus:outline-none focus:border-indigo-600 focus:bg-white" />
+            <input id="startupAuthPassword" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" required placeholder="Enter password"
+              class="secret-mask w-full px-3.5 py-2.5 pr-16 text-sm font-medium border-2 border-slate-200 rounded-xl bg-slate-50 text-slate-900 focus:outline-none focus:border-indigo-600 focus:bg-white" />
             <button id="btnToggleStartupPass" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 text-[11px] font-bold text-indigo-700 hover:bg-indigo-50 rounded-md transition">
               Show
             </button>
@@ -553,9 +563,9 @@
         <h2 class="text-lg font-extrabold text-slate-900">MAYURAKSHI ENGLISH ACADEMY</h2>
         <p class="text-xs text-slate-500 mt-0.5">App kholne ke liye apna School PIN daalein</p>
       </div>
-      <form id="appLockForm" class="space-y-3">
-        <input id="appLockPinInput" type="password" inputmode="numeric" maxlength="12" placeholder="Enter PIN (e.g. 2026)" autocomplete="off"
-          class="w-full px-4 py-3 text-center text-lg font-extrabold tracking-widest border-2 border-indigo-200 rounded-xl bg-slate-50 text-indigo-950 focus:outline-none focus:border-indigo-600 focus:bg-white" />
+      <form id="appLockForm" autocomplete="off" class="space-y-3">
+        <input id="appLockPinInput" type="text" inputmode="numeric" maxlength="12" placeholder="Enter PIN (e.g. 2026)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other"
+          class="secret-mask w-full px-4 py-3 text-center text-lg font-extrabold tracking-widest border-2 border-indigo-200 rounded-xl bg-slate-50 text-indigo-950 focus:outline-none focus:border-indigo-600 focus:bg-white" />
         <p id="appLockError" class="hidden text-xs font-bold text-rose-600">Galat PIN! Dobara check karein.</p>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md transition">
           Unlock App
@@ -622,7 +632,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.33</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.34</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -2200,11 +2210,11 @@
               <div id="fbAuthLoginForm" class="grid grid-cols-1 sm:grid-cols-5 gap-2 items-end">
                 <div class="sm:col-span-2">
                   <label for="fbAuthEmail" class="block text-[10px] font-bold text-slate-600 mb-0.5">School Cloud Email</label>
-                  <input id="fbAuthEmail" type="email" autocomplete="username" placeholder="admin@mayurakshischool.in" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+                  <input id="fbAuthEmail" type="email" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" placeholder="admin@mayurakshischool.in" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
                 </div>
                 <div class="sm:col-span-2">
                   <label for="fbAuthPassword" class="block text-[10px] font-bold text-slate-600 mb-0.5">Password</label>
-                  <input id="fbAuthPassword" type="password" autocomplete="current-password" placeholder="Enter password" class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+                  <input id="fbAuthPassword" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" placeholder="Enter password" class="secret-mask w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
                 </div>
                 <div>
                   <button id="btnFbSignIn" type="button" class="w-full px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
@@ -2221,12 +2231,12 @@
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
                 <div class="sm:col-span-2">
                   <label for="cloudDbUrl" class="block text-[11px] font-bold text-sky-900 mb-1">Firebase Realtime Database URL (Masked)</label>
-                  <input id="cloudDbUrl" type="password" autocomplete="off" value="https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app" placeholder="Secured Cloud Server URL" class="w-full px-2.5 py-1.5 text-xs border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+                  <input id="cloudDbUrl" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" value="https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app" placeholder="Secured Cloud Server URL" class="secret-mask w-full px-2.5 py-1.5 text-xs border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
                 </div>
                 <div>
                   <label for="cloudSyncKey" class="block text-[11px] font-bold text-sky-900 mb-1">School Secret Code (Hidden)</label>
                   <div class="flex items-center gap-1">
-                    <input id="cloudSyncKey" type="password" autocomplete="off" placeholder="••••••••" class="w-full px-2.5 py-1.5 text-xs font-bold border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
+                    <input id="cloudSyncKey" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" placeholder="••••••••" class="secret-mask w-full px-2.5 py-1.5 text-xs font-bold border border-sky-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-sky-500" />
                     <button id="btnToggleCloudKeyVis" type="button" class="px-2 py-1.5 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-800 text-[10px] font-bold shrink-0" title="Show/Hide Secret Code">Show</button>
                   </div>
                 </div>
@@ -2285,7 +2295,7 @@
             <div class="space-y-1.5">
               <label for="settingsAiWorkerUrlInput" class="block text-[11px] font-bold text-violet-900">Cloudflare AI Worker URL (Hidden)</label>
               <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
-                <input id="settingsAiWorkerUrlInput" type="password" autocomplete="off" placeholder="https://mayurakshi-result-ai.mayurakshischool5570.workers.dev" class="flex-1 min-w-0 px-2.5 py-1.5 text-xs border border-violet-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-violet-600" />
+                <input id="settingsAiWorkerUrlInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" placeholder="https://mayurakshi-result-ai.mayurakshischool5570.workers.dev" class="secret-mask flex-1 min-w-0 px-2.5 py-1.5 text-xs border border-violet-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-violet-600" />
                 <button id="btnToggleSettingsAiUrlVis" type="button" class="px-2 py-1.5 rounded-lg border border-violet-300 bg-white hover:bg-violet-100 text-violet-800 text-[10.5px] font-bold shrink-0">Show</button>
                 <button id="btnSettingsAiSaveTest" type="button" class="px-3 py-1.5 rounded-lg rs-ai-cta-violet text-white text-xs font-bold shadow-sm whitespace-nowrap shrink-0">Save &amp; Test AI</button>
               </div>
@@ -2310,11 +2320,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
                 <label for="setAdminPin" class="block text-[11px] font-bold text-indigo-900 mb-1">Admin PIN (Full Access)</label>
-                <input id="setAdminPin" type="password" autocomplete="new-password" inputmode="numeric" maxlength="12" placeholder="e.g. 2026" class="w-full px-2.5 py-1.5 text-xs font-bold tracking-wider border border-indigo-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-indigo-500" />
+                <input id="setAdminPin" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" inputmode="numeric" maxlength="12" placeholder="e.g. 2026" class="secret-mask w-full px-2.5 py-1.5 text-xs font-bold tracking-wider border border-indigo-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-indigo-500" />
               </div>
               <div>
                 <label for="setStaffPin" class="block text-[11px] font-bold text-indigo-900 mb-1">Staff PIN (Optional · Marks Only)</label>
-                <input id="setStaffPin" type="password" autocomplete="new-password" inputmode="numeric" maxlength="12" placeholder="Optional e.g. 1111" class="w-full px-2.5 py-1.5 text-xs font-bold tracking-wider border border-indigo-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-indigo-500" />
+                <input id="setStaffPin" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" inputmode="numeric" maxlength="12" placeholder="Optional e.g. 1111" class="secret-mask w-full px-2.5 py-1.5 text-xs font-bold tracking-wider border border-indigo-200 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-indigo-500" />
                 <label id="wrapClearStaffPin" class="hidden mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-rose-700 cursor-pointer select-none">
                   <input id="chkClearStaffPin" type="checkbox" class="rounded border-rose-300 text-rose-600 focus:ring-rose-500" />
                   <span>Staff PIN hatayein (Remove)</span>
@@ -4117,9 +4127,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.33', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.33', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.33', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.34', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.34', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.34', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4609,7 +4619,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.33').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.34').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -17751,8 +17761,8 @@
         const aEl = document.getElementById('cloudAutoSyncToggle');
         const drw = document.getElementById('cloudSecretSettingsDrawer');
         const tBtn = document.getElementById('btnToggleCloudKeyVis');
-        if (uEl) { uEl.value = cfg.url || DEFAULT_SCHOOL_CLOUD_URL; uEl.type = 'password'; }
-        if (kEl) { kEl.value = cfg.key || DEFAULT_SCHOOL_SYNC_KEY; kEl.type = 'password'; }
+        if (uEl) { uEl.value = cfg.url || DEFAULT_SCHOOL_CLOUD_URL; uEl.classList.remove('secret-revealed'); }
+        if (kEl) { kEl.value = cfg.key || DEFAULT_SCHOOL_SYNC_KEY; kEl.classList.remove('secret-revealed'); }
         if (tBtn) tBtn.textContent = 'Show';
         if (drw) drw.open = false;
         if (aEl) aEl.checked = cfg.auto;
@@ -17763,8 +17773,7 @@
         const kEl = document.getElementById('cloudSyncKey');
         const btn = document.getElementById('btnToggleCloudKeyVis');
         if (!kEl || !btn) return;
-        const show = kEl.type === 'password';
-        kEl.type = show ? 'text' : 'password';
+        const show = kEl.classList.toggle('secret-revealed');
         btn.textContent = show ? 'Hide' : 'Show';
       });
 
@@ -18071,8 +18080,7 @@
         const inp = document.getElementById('startupAuthPassword');
         const btn = document.getElementById('btnToggleStartupPass');
         if (!inp || !btn) return;
-        const isPass = inp.type === 'password';
-        inp.type = isPass ? 'text' : 'password';
+        const isPass = inp.classList.toggle('secret-revealed');
         btn.textContent = isPass ? 'Hide' : 'Show';
       });
 
@@ -26456,9 +26464,8 @@
         const inp = document.getElementById('settingsAiWorkerUrlInput');
         const btn = document.getElementById('btnToggleSettingsAiUrlVis');
         if (!inp || !btn) return;
-        const hidden = inp.type === 'password';
-        inp.type = hidden ? 'text' : 'password';
-        btn.textContent = hidden ? 'Hide' : 'Show';
+        const revealed = inp.classList.toggle('secret-revealed');
+        btn.textContent = revealed ? 'Hide' : 'Show';
       });
       document.getElementById('btnSettingsAiSaveTest')?.addEventListener('click', async () => {
         const inp = document.getElementById('settingsAiWorkerUrlInput');
