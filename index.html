@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.25-v120.23" />
+  <meta name="app-version" content="2026.12.25-v120.24" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=120.21" />
@@ -417,6 +417,54 @@
     body.dark-mode #rsPassportCropModal .rs-pp-card{background:#0f172a !important;color:#f1f5f9 !important;border-color:#334155 !important}
     body.dark-mode #rsPassportCropModal .rs-pp-soft{background:#1e293b !important;border-color:#334155 !important;color:#e2e8f0 !important}
     @media (min-width:640px){#rsPpPreviewBox{flex-direction:column}#rsPpPreviewMeta{text-align:center}}
+    /* v120.24 AI Studio Native App UI (Self-Contained, Light + Dark Mode) */
+    #modalRsAiStudio{background:rgba(15,23,42,.68) !important;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);padding:10px !important}
+    #modalRsAiStudio .rs-ai-shell{background:#fff;border:1px solid #cbd5e1;border-radius:18px;box-shadow:0 24px 50px -12px rgba(15,23,42,.38);width:100%;max-width:54rem;max-height:90dvh;display:flex;flex-direction:column;overflow:hidden}
+    #modalRsAiStudio .rs-ai-header{background:linear-gradient(135deg,#1e3a8a 0%,#3730a3 55%,#4f46e5 100%) !important;color:#fff !important;padding:12px 14px !important;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+    #modalRsAiStudio #rsAiStudioTitle{color:#fff !important;font-size:14.5px !important;line-height:1.25 !important;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0}
+    #modalRsAiStudio .rs-ai-model-badge{background:rgba(255,255,255,.18) !important;color:#fff !important;border:1px solid rgba(255,255,255,.28);font-size:10px !important;font-weight:700;padding:2px 7px !important;border-radius:999px;line-height:1.2}
+    #modalRsAiStudio #rsAiStudioSub{color:rgba(224,231,255,.92) !important;font-size:11px !important;line-height:1.3 !important;margin:2px 0 0 0}
+    #modalRsAiStudio .rs-ai-hdr-btn{background:rgba(255,255,255,.16) !important;color:#fff !important;border:1px solid rgba(255,255,255,.28) !important;padding:6px 10px !important;border-radius:9px !important;font-size:11.5px !important;font-weight:700 !important;line-height:1.1 !important;white-space:nowrap;cursor:pointer}
+    #modalRsAiStudio .rs-ai-hdr-btn:hover{background:rgba(255,255,255,.26) !important}
+    #modalRsAiStudio #rsAiConfigBar{background:#eef2ff !important;border-bottom:1px solid #c7d2fe !important;padding:10px 14px !important;color:#1e1b4b}
+    #modalRsAiStudio .rs-ai-tabs-bar{background:#f8fafc !important;border-bottom:1px solid #e2e8f0 !important;padding:8px 12px !important;display:flex !important;flex-wrap:wrap !important;gap:6px !important;overflow-x:visible !important;flex-shrink:0}
+    #modalRsAiStudio .rs-ai-tab{font-size:11.5px !important;line-height:1.2 !important;padding:6px 10px !important;border-radius:9px !important;font-weight:700 !important;cursor:pointer;transition:all .15s ease}
+    #modalRsAiStudio .rs-ai-tab.bg-violet-600{background:#4f46e5 !important;color:#fff !important;border:1px solid #4338ca !important;box-shadow:0 2px 6px rgba(79,70,229,.28)}
+    #modalRsAiStudio .rs-ai-tab.bg-white{background:#fff !important;color:#334155 !important;border:1px solid #cbd5e1 !important}
+    #modalRsAiStudio .rs-ai-body{flex:1;overflow-y:auto;padding:12px 14px !important;background:#fff;color:#0f172a}
+    #modalRsAiStudio .rs-ai-seg{display:grid !important;grid-template-columns:1fr 1fr;gap:4px;padding:3px;background:#f1f5f9 !important;border:1px solid #cbd5e1 !important;border-radius:11px !important;width:100%}
+    @media (min-width:640px){#modalRsAiStudio .rs-ai-seg{width:auto;display:inline-grid !important}}
+    #modalRsAiStudio .rs-ai-seg button{font-size:11.5px !important;line-height:1.25 !important;padding:7px 10px !important;border-radius:8px !important;font-weight:700 !important;border:none !important;cursor:pointer}
+    #modalRsAiStudio .rs-ai-seg button.bg-violet-600{background:#4f46e5 !important;color:#fff !important;box-shadow:0 1px 4px rgba(79,70,229,.3)}
+    #modalRsAiStudio .rs-ai-seg button.bg-white{background:transparent !important;color:#334155 !important}
+    #modalRsAiStudio .rs-ai-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+    #modalRsAiStudio .rs-ai-legend-pill{font-size:10.5px !important;line-height:1.2 !important;padding:3px 8px !important;border-radius:999px !important;font-weight:700 !important;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+    #modalRsAiStudio .rs-ai-pill-green{background:#dcfce7 !important;color:#14532d !important;border:1px solid #bbf7d0}
+    #modalRsAiStudio .rs-ai-pill-amber{background:#fef3c7 !important;color:#78350f !important;border:1px solid #fde68a}
+    #modalRsAiStudio .rs-ai-pill-red{background:#ffe4e6 !important;color:#881337 !important;border:1px solid #fecdd3}
+    #modalRsAiStudio label{font-size:12px !important;font-weight:700 !important;color:#334155 !important;margin-bottom:4px !important}
+    #modalRsAiStudio select,#modalRsAiStudio input[type="text"],#modalRsAiStudio input[type="url"]{height:38px !important;font-size:13px !important;padding:6px 10px !important;border:1px solid #cbd5e1 !important;border-radius:10px !important;background:#fff !important;color:#0f172a !important}
+    #modalRsAiStudio select:focus,#modalRsAiStudio input:focus,#modalRsAiStudio textarea:focus{outline:none;border-color:#4f46e5 !important;box-shadow:0 0 0 2px rgba(79,70,229,.15)}
+    #modalRsAiStudio .rs-ai-btn-primary{background:#4f46e5 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important;padding:9px 12px !important;cursor:pointer}
+    #modalRsAiStudio .rs-ai-btn-primary:hover{background:#4338ca !important}
+    #modalRsAiStudio .rs-ai-btn-secondary{background:#0284c7 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important;padding:9px 12px !important;cursor:pointer}
+    #modalRsAiStudio .rs-ai-btn-secondary:hover{background:#0369a1 !important}
+    #modalRsAiStudio .rs-ai-btn-emerald{background:#059669 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important;padding:9px 14px !important;cursor:pointer}
+    #modalRsAiStudio .rs-ai-btn-amber{background:#d97706 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important;padding:9px 14px !important;cursor:pointer}
+    #modalRsAiStudio .rs-ai-btn-grad{background:linear-gradient(135deg,#4f46e5 0%,#1d4ed8 100%) !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12px !important;font-weight:700 !important;padding:8px 12px !important;cursor:pointer}
+    #modalRsAiStudio .rs-ai-info-box{background:#f8fafc !important;border:1px solid #e2e8f0 !important;border-radius:11px !important;padding:10px 12px !important;font-size:12px !important;line-height:1.45 !important;color:#475569 !important}
+    #modalRsAiStudio .rs-ai-card-emerald{background:#ecfdf5 !important;border:1px solid #a7f3d0 !important;border-radius:12px !important;padding:11px 12px !important;color:#064e3b !important}
+    #modalRsAiStudio .rs-ai-card-amber{background:#fffbeb !important;border:1px solid #fde68a !important;border-radius:12px !important;padding:11px 12px !important;color:#78350f !important}
+    body.dark-mode #modalRsAiStudio .rs-ai-shell{background:#0f172a !important;border-color:#334155 !important}
+    body.dark-mode #modalRsAiStudio .rs-ai-tabs-bar{background:#1e293b !important;border-color:#334155 !important}
+    body.dark-mode #modalRsAiStudio .rs-ai-tab.bg-white{background:#0f172a !important;color:#e2e8f0 !important;border-color:#334155 !important}
+    body.dark-mode #modalRsAiStudio .rs-ai-body{background:#0f172a !important;color:#f1f5f9 !important}
+    body.dark-mode #modalRsAiStudio .rs-ai-seg{background:#1e293b !important;border-color:#334155 !important}
+    body.dark-mode #modalRsAiStudio .rs-ai-seg button.bg-white{color:#cbd5e1 !important}
+    body.dark-mode #modalRsAiStudio label{color:#cbd5e1 !important}
+    body.dark-mode #modalRsAiStudio select,body.dark-mode #modalRsAiStudio input[type="text"],body.dark-mode #modalRsAiStudio input[type="url"],body.dark-mode #modalRsAiStudio textarea{background:#1e293b !important;border-color:#475569 !important;color:#f8fafc !important}
+    body.dark-mode #modalRsAiStudio .rs-ai-info-box{background:#1e293b !important;border-color:#334155 !important;color:#cbd5e1 !important}
+    body.dark-mode #modalRsAiStudio #rsAiConfigBar{background:#1e1b4b !important;border-color:#3730a3 !important;color:#e0e7ff !important}
   </style>
 </head>
 <body class="min-h-screen flex flex-col dashboard-bg notranslate" translate="no">
@@ -555,7 +603,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.23</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.24</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -3688,18 +3736,18 @@
   <!-- v112 Smart Tools Reusable Modal -->
   <!-- AI STUDIO MODAL (v120.21 — Gemini Vision Marks Scanner, Register OCR, AI Remarks & PTM Assistant) -->
   <div id="modalRsAiStudio" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="rsAiStudioTitle">
-    <div class="bg-white rounded-2xl shadow-2xl border border-violet-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-3 bg-gradient-to-r from-violet-700 via-indigo-700 to-sky-700 text-white flex items-center justify-between gap-2 shrink-0">
+    <div class="rs-ai-shell">
+      <div class="rs-ai-header">
         <div class="min-w-0">
           <h3 id="rsAiStudioTitle" class="text-sm sm:text-base font-extrabold flex items-center gap-2 truncate">
             <span>🤖</span><span>Mayurakshi AI Studio</span>
-            <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold">Gemini 2.5 Flash</span>
+            <span class="rs-ai-model-badge">Gemini 2.5 Flash</span>
           </h3>
           <p id="rsAiStudioSub" class="text-[11px] text-violet-100 truncate">Vision Marks Scanner • Register → Students • AI Remarks • PTM Assistant</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btnAiToggleConfig" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition" title="Configure Cloudflare AI Worker URL">⚙️ AI Setup</button>
-          <button type="button" aria-label="Close AI Studio" data-close-modal="modalRsAiStudio" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">✕</button>
+          <button id="btnAiToggleConfig" type="button" class="rs-ai-hdr-btn" title="Configure Cloudflare AI Worker URL">⚙️ Setup</button>
+          <button type="button" aria-label="Close AI Studio" data-close-modal="modalRsAiStudio" class="rs-ai-hdr-btn">✕</button>
         </div>
       </div>
 
@@ -3711,13 +3759,13 @@
         </div>
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
           <input id="rsAiWorkerUrlInput" type="url" placeholder="https://mayurakshi-result-ai.mayurakshischool5570.workers.dev" class="flex-1 min-w-0 px-2.5 py-1.5 text-xs border border-violet-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-violet-600" />
-          <button id="btnAiSaveWorkerUrl" type="button" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold whitespace-nowrap">Save &amp; Test AI</button>
+          <button id="btnAiSaveWorkerUrl" type="button" class="rs-ai-btn-primary whitespace-nowrap">Save &amp; Test AI</button>
         </div>
         <p class="text-[10.5px] text-violet-800">Uses your existing Firebase login token (RS256 verified) + ₹0 Gemini Free Tier. Setting it once syncs to Laptop &amp; all devices via Cloud Sync.</p>
       </div>
 
       <!-- 4 AI Mode Tabs -->
-      <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto shrink-0">
+      <div class="rs-ai-tabs-bar">
         <button type="button" data-ai-tab="marks" class="rs-ai-tab px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-violet-600 text-white shadow-xs transition">📸 Vision Marks Scan</button>
         <button type="button" data-ai-tab="students" class="rs-ai-tab px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">📋 Register → Students</button>
         <button type="button" data-ai-tab="remarks" class="rs-ai-tab px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">✍️ AI Report Remarks</button>
@@ -3726,18 +3774,18 @@
       </div>
 
       <!-- Scrollable Tab Content -->
-      <div class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 bg-white">
+      <div class="rs-ai-body space-y-3">
         <!-- TAB 1: VISION MARKS SCANNER (Single + Multi-Subject Grid + Offline Tesseract Auto-Fallback) -->
         <div id="rsAiPanelMarks" class="rs-ai-panel space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="inline-flex rounded-lg border border-violet-300 overflow-hidden bg-white shadow-xs text-xs">
+            <div class="rs-ai-seg">
               <button id="btnAiScanModeSingle" type="button" class="px-3 py-1.5 font-bold bg-violet-600 text-white transition">📸 Single Subject</button>
               <button id="btnAiScanModeMulti" type="button" class="px-3 py-1.5 font-bold bg-white text-slate-700 hover:bg-violet-50 transition">📋 Multi-Subject Grid (Full Page)</button>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-bold">
-              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">🟢 High Match</span>
-              <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">🟡 Check / Unclear</span>
-              <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-900">🔴 Over Max</span>
+            <div class="rs-ai-legend">
+              <span class="rs-ai-legend-pill rs-ai-pill-green">🟢 High Match</span>
+              <span class="rs-ai-legend-pill rs-ai-pill-amber">🟡 Check / Unclear</span>
+              <span class="rs-ai-legend-pill rs-ai-pill-red">🔴 Over Max</span>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
@@ -3760,11 +3808,11 @@
             <div class="flex items-end gap-1.5">
               <input id="aiMarksCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
               <input id="aiMarksGalInput" type="file" accept="image/*" class="hidden" />
-              <button id="btnAiMarksCam" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold">📷 Camera</button>
-              <button id="btnAiMarksGal" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold">🖼️ Gallery</button>
+              <button id="btnAiMarksCam" type="button" class="flex-1 rs-ai-btn-primary">📷 Camera</button>
+              <button id="btnAiMarksGal" type="button" class="flex-1 rs-ai-btn-secondary">🖼️ Gallery</button>
             </div>
           </div>
-          <div id="aiMarksStatus" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+          <div id="aiMarksStatus" class="rs-ai-info-box">
             Handwritten marks register ki clear photo click ya upload karein — Gemini Vision Roll No. → Marks read karega (internet offline hone par local Tesseract auto-fallback chalega).
           </div>
           <!-- Single-Subject Verification Preview -->
@@ -3808,11 +3856,11 @@
             <div class="flex items-center gap-1.5">
               <input id="aiStuCamInput" type="file" accept="image/*" capture="environment" class="hidden" />
               <input id="aiStuGalInput" type="file" accept="image/*" class="hidden" />
-              <button id="btnAiStuCam" type="button" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold">📷 Camera Scan</button>
-              <button id="btnAiStuGal" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold">🖼️ Upload Photo</button>
+              <button id="btnAiStuCam" type="button" class="rs-ai-btn-primary">📷 Camera Scan</button>
+              <button id="btnAiStuGal" type="button" class="rs-ai-btn-secondary">🖼️ Upload Photo</button>
             </div>
           </div>
-          <div id="aiStuStatus" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+          <div id="aiStuStatus" class="rs-ai-info-box">
             Hindi ya English handwritten register dono support hain — names clean UPPERCASE English mein convert ho kar preview mein dikhenge.
           </div>
           <div id="aiStuPreviewWrap" class="hidden space-y-2">
@@ -3858,10 +3906,10 @@
               </select>
             </div>
             <div class="flex items-end">
-              <button id="btnAiGenerateRemarks" type="button" class="w-full px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold shadow-sm">🤖 Generate AI Remarks</button>
+              <button id="btnAiGenerateRemarks" type="button" class="w-full rs-ai-btn-primary">🤖 Generate AI Remarks</button>
             </div>
           </div>
-          <div id="aiRemarksStatus" class="text-xs text-slate-600 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-3 py-2">
+          <div id="aiRemarksStatus" class="rs-ai-card-emerald text-xs">
             🔒 Privacy-Safe: AI ko sirf anonymized marks &amp; percentage bheje jaate hain — student ka naam ya mobile kabhi nahi bheja jata.
           </div>
           <div id="aiRemarksPreviewWrap" class="hidden space-y-2">
@@ -3875,17 +3923,17 @@
         <!-- TAB 4: AI PTM REPORT & SCHOOL ASSISTANT -->
         <div id="rsAiPanelPtm" class="rs-ai-panel hidden space-y-3">
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <button id="btnAiGenPtmReport" type="button" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-bold shadow-sm">📊 Generate Full Class PTM Report</button>
+            <button id="btnAiGenPtmReport" type="button" class="rs-ai-btn-grad">📊 Generate Full Class PTM Report</button>
             <button type="button" data-ai-quick="Is class ke liye Result Day ka polite Hindi + English WhatsApp message parents ke liye likh do." class="rs-ai-quick px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 font-semibold border border-slate-200">Result Day Notice</button>
             <button type="button" data-ai-quick="Is class ke weak subjects aur Supp/Fail students ke liye 15-day practical improvement plan banao." class="rs-ai-quick px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 font-semibold border border-slate-200">15-Day Weak Plan</button>
             <button type="button" data-ai-quick="Class toppers ko motivate karne ke liye chhota assembly appreciation speech likho." class="rs-ai-quick px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 font-semibold border border-slate-200">Topper Speech</button>
           </div>
           <div class="flex gap-1.5">
             <input id="aiAssistantInput" type="text" placeholder="Kuch bhi poochhein (e.g., Maths average kaise improve karein, PTM script likho...)" class="flex-1 min-w-0 px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-violet-600" />
-            <button id="btnAiAssistantAsk" type="button" class="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shrink-0">Ask AI</button>
+            <button id="btnAiAssistantAsk" type="button" class="rs-ai-btn-primary shrink-0">Ask AI</button>
           </div>
           <!-- Polite Parent Result WhatsApp Generator (Zero PII sent to AI) -->
-          <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-2">
+          <div class="rs-ai-card-emerald space-y-2">
             <div class="text-xs font-extrabold text-emerald-950">💬 Polite Parent Result WhatsApp Message <span class="font-normal text-emerald-800">(Zero PII — naam phone par local judega)</span></div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="aiWaStudentSel" class="flex-1 min-w-[160px] px-2.5 py-1.5 text-xs bg-white border border-emerald-300 rounded-lg font-bold text-slate-800"></select>
@@ -3894,7 +3942,7 @@
                 <option value="Hindi">Hindi</option>
                 <option value="English">English</option>
               </select>
-              <button id="btnAiGenParentWa" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs whitespace-nowrap">✨ Draft Parent WA</button>
+              <button id="btnAiGenParentWa" type="button" class="rs-ai-btn-emerald whitespace-nowrap">✨ Draft Parent WA</button>
             </div>
           </div>
 
@@ -3909,12 +3957,12 @@
 
         <!-- TAB 5: AI TYPING-MISTAKE & ANOMALY CATCHER (Print se Pehle Check) -->
         <div id="rsAiPanelAnomaly" class="rs-ai-panel hidden space-y-3">
-          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex flex-wrap items-center justify-between gap-2">
+          <div class="rs-ai-card-amber text-xs flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="font-extrabold">🔍 Print se Pehle Marks Typing-Mistake &amp; Outlier Catcher</div>
               <div class="text-[11px] text-amber-800">Poori class ke anonymous marks matrix ko AI scan karke accidental typos (e.g. 88→8) aur sudden drops highlight karega.</div>
             </div>
-            <button id="btnAiRunAnomaly" type="button" class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm whitespace-nowrap">🔍 Scan Class Marks</button>
+            <button id="btnAiRunAnomaly" type="button" class="rs-ai-btn-amber whitespace-nowrap">🔍 Scan Class Marks</button>
           </div>
           <div id="aiAnomalyStatus" class="text-xs font-semibold text-slate-600"></div>
           <div id="aiAnomalyList" class="space-y-2 max-h-72 overflow-y-auto"></div>
@@ -4437,7 +4485,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.23').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.24').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
