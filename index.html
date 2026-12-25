@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.25-v120.34" />
+  <meta name="app-version" content="2026.12.25-v120.35" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.34" />
-  <link rel="icon" href="favicon.ico?v=120.34" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.34" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.34" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.34" />
+    <link rel="manifest" href="manifest.json?v=120.35" />
+  <link rel="icon" href="favicon.ico?v=120.35" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.35" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.35" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.35" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.34" />
+  <link rel="stylesheet" href="styles.css?v=120.35" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -390,6 +390,18 @@
       -webkit-text-security: none !important;
       text-security: none;
     }
+  
+    /* Inline AI panel mode inside Students/Marking/Report/Master/Analytics tabs */
+    .rs-ai-inline-host { margin-top: 2px; margin-bottom: 4px; }
+    .rs-ai-inline-mode .rs-ai-classbar,
+    .rs-ai-inline-mode .rs-ai-tabs-bar { display: none !important; }
+    .rs-ai-inline-mode {
+      border: 2px solid #6366f1 !important;
+      box-shadow: 0 10px 28px -8px rgba(79,70,229,.22) !important;
+    }
+    body.dark-mode .rs-ai-inline-mode {
+      border-color: #818cf8 !important;
+    }
   </style>
   <style>
     /* v34 Report Card Design Studio Themes, Borders, Density & Watermark Opacity */
@@ -428,54 +440,54 @@
     body.dark-mode #rsPassportCropModal .rs-pp-soft{background:#1e293b !important;border-color:#334155 !important;color:#e2e8f0 !important}
     @media (min-width:640px){#rsPpPreviewBox{flex-direction:column}#rsPpPreviewMeta{text-align:center}}
     /* v120.26 AI Studio Full-Page Native Tab UI (Self-Contained, Light + Dark Mode) */
-    #view-aistudio .rs-ai-shell{background:#fff;border:1px solid #cbd5e1;border-radius:16px;box-shadow:0 4px 18px -4px rgba(15,23,42,.10);width:100%;display:flex;flex-direction:column;overflow:hidden}
-    #view-aistudio .rs-ai-header{background:linear-gradient(135deg,#1e3a8a 0%,#3730a3 55%,#4f46e5 100%) !important;color:#fff !important;padding:14px 16px !important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-    #view-aistudio #rsAiStudioTitle{color:#fff !important;font-size:15.5px !important;line-height:1.25 !important;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0}
-    #view-aistudio .rs-ai-model-badge{background:rgba(255,255,255,.18) !important;color:#fff !important;border:1px solid rgba(255,255,255,.28);font-size:10px !important;font-weight:700;padding:2px 8px !important;border-radius:999px;line-height:1.2}
-    #view-aistudio #rsAiStudioSub{color:rgba(224,231,255,.92) !important;font-size:11.5px !important;line-height:1.3 !important;margin:2px 0 0 0}
-    #view-aistudio .rs-ai-hdr-btn{background:rgba(255,255,255,.16) !important;color:#fff !important;border:1px solid rgba(255,255,255,.28) !important;padding:6px 11px !important;border-radius:9px !important;font-size:11.5px !important;font-weight:700 !important;line-height:1.1 !important;white-space:nowrap;cursor:pointer}
-    #view-aistudio .rs-ai-hdr-btn:hover{background:rgba(255,255,255,.26) !important}
-    #view-aistudio .rs-ai-classbar{background:#f8fafc !important;border-bottom:1px solid #e2e8f0 !important;padding:10px 14px !important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-    #view-aistudio #rsAiConfigBar{background:#eef2ff !important;border-bottom:1px solid #c7d2fe !important;padding:10px 14px !important;color:#1e1b4b}
-    #view-aistudio .rs-ai-tabs-bar{background:#f1f5f9 !important;border-bottom:1px solid #e2e8f0 !important;padding:8px 14px !important;display:flex !important;flex-wrap:wrap !important;gap:6px !important}
-    #view-aistudio .rs-ai-tab{font-size:12px !important;line-height:1.2 !important;padding:7px 11px !important;border-radius:9px !important;font-weight:700 !important;cursor:pointer;transition:all .15s ease}
-    #view-aistudio .rs-ai-tab.bg-violet-600{background:#4f46e5 !important;color:#fff !important;border:1px solid #4338ca !important;box-shadow:0 2px 6px rgba(79,70,229,.28)}
-    #view-aistudio .rs-ai-tab.bg-white{background:#fff !important;color:#334155 !important;border:1px solid #cbd5e1 !important}
-    #view-aistudio .rs-ai-body{padding:14px 16px !important;background:#fff;color:#0f172a}
-    #view-aistudio .rs-ai-seg{display:grid !important;grid-template-columns:1fr 1fr;gap:4px;padding:3px;background:#f1f5f9 !important;border:1px solid #cbd5e1 !important;border-radius:11px !important;width:100%}
-    @media (min-width:640px){#view-aistudio .rs-ai-seg{width:auto;display:inline-grid !important}}
-    #view-aistudio .rs-ai-seg button{font-size:11.5px !important;line-height:1.25 !important;padding:7px 12px !important;border-radius:8px !important;font-weight:700 !important;border:none !important;cursor:pointer}
-    #view-aistudio .rs-ai-seg button.bg-violet-600{background:#4f46e5 !important;color:#fff !important;box-shadow:0 1px 4px rgba(79,70,229,.3)}
-    #view-aistudio .rs-ai-seg button.bg-white{background:transparent !important;color:#334155 !important}
-    #view-aistudio .rs-ai-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-    #view-aistudio .rs-ai-legend-pill{font-size:10.5px !important;line-height:1.2 !important;padding:3px 8px !important;border-radius:999px !important;font-weight:700 !important;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-    #view-aistudio .rs-ai-pill-green{background:#dcfce7 !important;color:#14532d !important;border:1px solid #bbf7d0}
-    #view-aistudio .rs-ai-pill-amber{background:#fef3c7 !important;color:#78350f !important;border:1px solid #fde68a}
-    #view-aistudio .rs-ai-pill-red{background:#ffe4e6 !important;color:#881337 !important;border:1px solid #fecdd3}
-    #view-aistudio label{font-size:12px !important;font-weight:700 !important;color:#334155 !important;margin-bottom:4px !important}
-    #view-aistudio select,#view-aistudio input[type="text"],#view-aistudio input[type="url"]{height:38px !important;font-size:13px !important;padding:6px 10px !important;border:1px solid #cbd5e1 !important;border-radius:10px !important;background:#fff !important;color:#0f172a !important}
-    #view-aistudio select:focus,#view-aistudio input:focus,#view-aistudio textarea:focus{outline:none;border-color:#4f46e5 !important;box-shadow:0 0 0 2px rgba(79,70,229,.15)}
-    #view-aistudio .rs-ai-btn-primary{background:#4f46e5 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important;padding:9px 12px !important;cursor:pointer}
-    #view-aistudio .rs-ai-btn-primary:hover{background:#4338ca !important}
-    #view-aistudio .rs-ai-btn-secondary{background:#0284c7 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important;padding:9px 12px !important;cursor:pointer}
-    #view-aistudio .rs-ai-btn-secondary:hover{background:#0369a1 !important}
-    #view-aistudio .rs-ai-btn-emerald{background:#059669 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important;padding:9px 14px !important;cursor:pointer}
-    #view-aistudio .rs-ai-btn-amber{background:#d97706 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important;padding:9px 14px !important;cursor:pointer}
-    #view-aistudio .rs-ai-btn-grad{background:linear-gradient(135deg,#4f46e5 0%,#1d4ed8 100%) !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12px !important;font-weight:700 !important;padding:8px 12px !important;cursor:pointer}
-    #view-aistudio .rs-ai-info-box{background:#f8fafc !important;border:1px solid #e2e8f0 !important;border-radius:11px !important;padding:10px 12px !important;font-size:12px !important;line-height:1.45 !important;color:#475569 !important}
-    #view-aistudio .rs-ai-card-emerald{background:#ecfdf5 !important;border:1px solid #a7f3d0 !important;border-radius:12px !important;padding:11px 12px !important;color:#064e3b !important}
-    #view-aistudio .rs-ai-card-amber{background:#fffbeb !important;border:1px solid #fde68a !important;border-radius:12px !important;padding:11px 12px !important;color:#78350f !important}
-    body.dark-mode #view-aistudio .rs-ai-shell{background:#0f172a !important;border-color:#334155 !important}
-    body.dark-mode #view-aistudio .rs-ai-classbar{background:#1e293b !important;border-color:#334155 !important}
-    body.dark-mode #view-aistudio .rs-ai-tabs-bar{background:#1e293b !important;border-color:#334155 !important}
-    body.dark-mode #view-aistudio .rs-ai-tab.bg-white{background:#0f172a !important;color:#e2e8f0 !important;border-color:#334155 !important}
-    body.dark-mode #view-aistudio .rs-ai-body{background:#0f172a !important;color:#f1f5f9 !important}
-    body.dark-mode #view-aistudio .rs-ai-seg{background:#1e293b !important;border-color:#334155 !important}
-    body.dark-mode #view-aistudio .rs-ai-seg button.bg-white{color:#cbd5e1 !important}
-    body.dark-mode #view-aistudio label{color:#cbd5e1 !important}
-    body.dark-mode #view-aistudio select,body.dark-mode #view-aistudio input[type="text"],body.dark-mode #view-aistudio input[type="url"],body.dark-mode #view-aistudio textarea{background:#1e293b !important;border-color:#475569 !important;color:#f8fafc !important}
-    body.dark-mode #view-aistudio .rs-ai-info-box{background:#1e293b !important;border-color:#334155 !important;color:#cbd5e1 !important}
-    body.dark-mode #view-aistudio #rsAiConfigBar{background:#1e1b4b !important;border-color:#3730a3 !important;color:#e0e7ff !important}
+    .rs-ai-scope .rs-ai-shell{background:#fff;border:1px solid #cbd5e1;border-radius:16px;box-shadow:0 4px 18px -4px rgba(15,23,42,.10);width:100%;display:flex;flex-direction:column;overflow:hidden}
+    .rs-ai-scope .rs-ai-header{background:linear-gradient(135deg,#1e3a8a 0%,#3730a3 55%,#4f46e5 100%) !important;color:#fff !important;padding:14px 16px !important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+    .rs-ai-scope #rsAiStudioTitle{color:#fff !important;font-size:15.5px !important;line-height:1.25 !important;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0}
+    .rs-ai-scope .rs-ai-model-badge{background:rgba(255,255,255,.18) !important;color:#fff !important;border:1px solid rgba(255,255,255,.28);font-size:10px !important;font-weight:700;padding:2px 8px !important;border-radius:999px;line-height:1.2}
+    .rs-ai-scope #rsAiStudioSub{color:rgba(224,231,255,.92) !important;font-size:11.5px !important;line-height:1.3 !important;margin:2px 0 0 0}
+    .rs-ai-scope .rs-ai-hdr-btn{background:rgba(255,255,255,.16) !important;color:#fff !important;border:1px solid rgba(255,255,255,.28) !important;padding:6px 11px !important;border-radius:9px !important;font-size:11.5px !important;font-weight:700 !important;line-height:1.1 !important;white-space:nowrap;cursor:pointer}
+    .rs-ai-scope .rs-ai-hdr-btn:hover{background:rgba(255,255,255,.26) !important}
+    .rs-ai-scope .rs-ai-classbar{background:#f8fafc !important;border-bottom:1px solid #e2e8f0 !important;padding:10px 14px !important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+    .rs-ai-scope #rsAiConfigBar{background:#eef2ff !important;border-bottom:1px solid #c7d2fe !important;padding:10px 14px !important;color:#1e1b4b}
+    .rs-ai-scope .rs-ai-tabs-bar{background:#f1f5f9 !important;border-bottom:1px solid #e2e8f0 !important;padding:8px 14px !important;display:flex !important;flex-wrap:wrap !important;gap:6px !important}
+    .rs-ai-scope .rs-ai-tab{font-size:12px !important;line-height:1.2 !important;padding:7px 11px !important;border-radius:9px !important;font-weight:700 !important;cursor:pointer;transition:all .15s ease}
+    .rs-ai-scope .rs-ai-tab.bg-violet-600{background:#4f46e5 !important;color:#fff !important;border:1px solid #4338ca !important;box-shadow:0 2px 6px rgba(79,70,229,.28)}
+    .rs-ai-scope .rs-ai-tab.bg-white{background:#fff !important;color:#334155 !important;border:1px solid #cbd5e1 !important}
+    .rs-ai-scope .rs-ai-body{padding:14px 16px !important;background:#fff;color:#0f172a}
+    .rs-ai-scope .rs-ai-seg{display:grid !important;grid-template-columns:1fr 1fr;gap:4px;padding:3px;background:#f1f5f9 !important;border:1px solid #cbd5e1 !important;border-radius:11px !important;width:100%}
+    @media (min-width:640px){.rs-ai-scope .rs-ai-seg{width:auto;display:inline-grid !important}}
+    .rs-ai-scope .rs-ai-seg button{font-size:11.5px !important;line-height:1.25 !important;padding:7px 12px !important;border-radius:8px !important;font-weight:700 !important;border:none !important;cursor:pointer}
+    .rs-ai-scope .rs-ai-seg button.bg-violet-600{background:#4f46e5 !important;color:#fff !important;box-shadow:0 1px 4px rgba(79,70,229,.3)}
+    .rs-ai-scope .rs-ai-seg button.bg-white{background:transparent !important;color:#334155 !important}
+    .rs-ai-scope .rs-ai-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+    .rs-ai-scope .rs-ai-legend-pill{font-size:10.5px !important;line-height:1.2 !important;padding:3px 8px !important;border-radius:999px !important;font-weight:700 !important;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+    .rs-ai-scope .rs-ai-pill-green{background:#dcfce7 !important;color:#14532d !important;border:1px solid #bbf7d0}
+    .rs-ai-scope .rs-ai-pill-amber{background:#fef3c7 !important;color:#78350f !important;border:1px solid #fde68a}
+    .rs-ai-scope .rs-ai-pill-red{background:#ffe4e6 !important;color:#881337 !important;border:1px solid #fecdd3}
+    .rs-ai-scope label{font-size:12px !important;font-weight:700 !important;color:#334155 !important;margin-bottom:4px !important}
+    .rs-ai-scope select,.rs-ai-scope input[type="text"],.rs-ai-scope input[type="url"]{height:38px !important;font-size:13px !important;padding:6px 10px !important;border:1px solid #cbd5e1 !important;border-radius:10px !important;background:#fff !important;color:#0f172a !important}
+    .rs-ai-scope select:focus,.rs-ai-scope input:focus,.rs-ai-scope textarea:focus{outline:none;border-color:#4f46e5 !important;box-shadow:0 0 0 2px rgba(79,70,229,.15)}
+    .rs-ai-scope .rs-ai-btn-primary{background:#4f46e5 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important;padding:9px 12px !important;cursor:pointer}
+    .rs-ai-scope .rs-ai-btn-primary:hover{background:#4338ca !important}
+    .rs-ai-scope .rs-ai-btn-secondary{background:#0284c7 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important;padding:9px 12px !important;cursor:pointer}
+    .rs-ai-scope .rs-ai-btn-secondary:hover{background:#0369a1 !important}
+    .rs-ai-scope .rs-ai-btn-emerald{background:#059669 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important;padding:9px 14px !important;cursor:pointer}
+    .rs-ai-scope .rs-ai-btn-amber{background:#d97706 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important;padding:9px 14px !important;cursor:pointer}
+    .rs-ai-scope .rs-ai-btn-grad{background:linear-gradient(135deg,#4f46e5 0%,#1d4ed8 100%) !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:12px !important;font-weight:700 !important;padding:8px 12px !important;cursor:pointer}
+    .rs-ai-scope .rs-ai-info-box{background:#f8fafc !important;border:1px solid #e2e8f0 !important;border-radius:11px !important;padding:10px 12px !important;font-size:12px !important;line-height:1.45 !important;color:#475569 !important}
+    .rs-ai-scope .rs-ai-card-emerald{background:#ecfdf5 !important;border:1px solid #a7f3d0 !important;border-radius:12px !important;padding:11px 12px !important;color:#064e3b !important}
+    .rs-ai-scope .rs-ai-card-amber{background:#fffbeb !important;border:1px solid #fde68a !important;border-radius:12px !important;padding:11px 12px !important;color:#78350f !important}
+    body.dark-mode .rs-ai-scope .rs-ai-shell{background:#0f172a !important;border-color:#334155 !important}
+    body.dark-mode .rs-ai-scope .rs-ai-classbar{background:#1e293b !important;border-color:#334155 !important}
+    body.dark-mode .rs-ai-scope .rs-ai-tabs-bar{background:#1e293b !important;border-color:#334155 !important}
+    body.dark-mode .rs-ai-scope .rs-ai-tab.bg-white{background:#0f172a !important;color:#e2e8f0 !important;border-color:#334155 !important}
+    body.dark-mode .rs-ai-scope .rs-ai-body{background:#0f172a !important;color:#f1f5f9 !important}
+    body.dark-mode .rs-ai-scope .rs-ai-seg{background:#1e293b !important;border-color:#334155 !important}
+    body.dark-mode .rs-ai-scope .rs-ai-seg button.bg-white{color:#cbd5e1 !important}
+    body.dark-mode .rs-ai-scope label{color:#cbd5e1 !important}
+    body.dark-mode .rs-ai-scope select,body.dark-mode .rs-ai-scope input[type="text"],body.dark-mode .rs-ai-scope input[type="url"],body.dark-mode .rs-ai-scope textarea{background:#1e293b !important;border-color:#475569 !important;color:#f8fafc !important}
+    body.dark-mode .rs-ai-scope .rs-ai-info-box{background:#1e293b !important;border-color:#334155 !important;color:#cbd5e1 !important}
+    body.dark-mode .rs-ai-scope #rsAiConfigBar{background:#1e1b4b !important;border-color:#3730a3 !important;color:#e0e7ff !important}
     .rs-ai-cta-violet{background:linear-gradient(135deg,#6d28d9 0%,#4f46e5 100%) !important;color:#fff !important;border:1px solid #5b21b6 !important}
     .rs-ai-cta-violet:hover{background:linear-gradient(135deg,#5b21b6 0%,#4338ca 100%) !important}
     .rs-ai-cta-amber{background:linear-gradient(135deg,#d97706 0%,#ea580c 100%) !important;color:#fff !important;border:1px solid #b45309 !important}
@@ -632,7 +644,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.34</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.35</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -936,6 +948,8 @@
         </div>
       </div>
 
+      <div id="aiInlineHost-students" class="rs-ai-inline-host rs-ai-scope hidden no-print"></div>
+
       <!-- All-Classes Quick Search Results Panel (Shown when Scope = All Classes) -->
       <div id="allClassesSearchPanel" class="hidden bg-white rounded-xl border-2 border-indigo-200 shadow-sm overflow-hidden">
         <div class="px-4 py-2.5 bg-indigo-50/80 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-2">
@@ -1098,6 +1112,8 @@
         </div>
       </div>
 
+      <div id="aiInlineHost-marks" class="rs-ai-inline-host rs-ai-scope hidden no-print"></div>
+
       <!-- Helper Hint -->
       <div class="no-print flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
         <span><div id="marksLockedBanner" class="hidden mb-2 px-3 py-2 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 text-xs font-bold flex items-center justify-between gap-2">
@@ -1197,6 +1213,8 @@
           </button>
         </div>
       </div>
+
+      <div id="aiInlineHost-reportcard" class="rs-ai-inline-host rs-ai-scope hidden no-print"></div>
 
       <!-- Editable Student Details & Photo Upload Bar for Report Card -->
       <div id="reportCardMetaEditor" class="no-print bg-indigo-50/70 rounded-xl border border-indigo-100 p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
@@ -1598,6 +1616,8 @@
         </div>
       </div>
 
+      <div id="aiInlineHost-broadsheet" class="rs-ai-inline-host rs-ai-scope hidden no-print"></div>
+
       <div id="broadsheetPreview" class="print-container bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-8 overflow-x-auto"></div>
     </section>
 
@@ -1649,6 +1669,8 @@
           </button>
         </div>
       </div>
+
+      <div id="aiInlineHost-analytics" class="rs-ai-inline-host rs-ai-scope hidden no-print"></div>
 
       <div id="analyticsCaptureArea" class="space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -1734,8 +1756,8 @@
       </div>
     </section>
     <!-- TAB 6: AI STUDIO (v120.26 — Full-Page Native App Tab with Class Selector, All Reports/Marks Readiness & Pattern-Smart Vision Scanner) -->
-    <section id="view-aistudio" class="tab-view hidden space-y-4 no-print">
-      <div class="rs-ai-shell">
+    <section id="view-aistudio" class="tab-view rs-ai-scope hidden space-y-4 no-print">
+      <div id="rsAiShellRoot" class="rs-ai-shell">
         <div class="rs-ai-header">
           <div class="min-w-0">
             <h3 id="rsAiStudioTitle">
@@ -1746,6 +1768,7 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btnAiBackToPrevTab" type="button" class="rs-ai-hdr-btn hidden" title="Wapas pichhle tab par jayein">← Back</button>
+            <button id="btnAiCloseInline" type="button" class="rs-ai-hdr-btn hidden" title="AI panel band karein">✕ Close</button>
           </div>
         </div>
 
@@ -4127,9 +4150,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.34', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.34', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.34', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.35', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.35', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.35', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4619,7 +4642,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.34').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.35').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -7341,7 +7364,7 @@
         if (activeTab === 'idcard') renderIdCardsTab(computed);
         if (activeTab === 'broadsheet') renderBroadsheet(computed);
         if (activeTab === 'analytics') renderAnalytics(computed);
-        if (activeTab === 'aistudio' && typeof refreshRsAiStudioView === 'function') refreshRsAiStudioView(computed);
+        if ((activeTab === 'aistudio' || (typeof _aiInlineHostTab !== 'undefined' && _aiInlineHostTab)) && typeof refreshRsAiStudioView === 'function') refreshRsAiStudioView(computed);
         if (typeof applyMarksLockUI === 'function') applyMarksLockUI();
       }
 
@@ -7354,6 +7377,9 @@
         const prevTab = activeTab;
         if (prevTab && prevTab !== nextTab) {
           _tabScrollPos[prevTab] = window.scrollY || 0;
+        }
+        if (typeof dockRsAiStudioHome === 'function' && (nextTab === 'aistudio' || (prevTab && prevTab !== nextTab))) {
+          dockRsAiStudioHome();
         }
         activeTab = nextTab;
         try { sessionStorage.setItem(ACTIVE_TAB_SS_KEY, nextTab); } catch (e) {}
@@ -26368,9 +26394,96 @@
       }
 
       var _aiReturnTab = '';
+      var _aiInlineHostTab = '';
+      var _aiInlineToolTab = '';
       var _AI_TAB_LABELS = { students: 'Students', marks: 'Marking Sheet', reportcard: 'Report Card', idcard: 'ID Card', broadsheet: 'Master Sheet', analytics: 'Analytics' };
+      var _AI_INLINE_META = {
+        students: { title: 'AI Register → Students Scanner', sub: 'Admission Register photo scan karke students yahin add karein' },
+        marks: { title: 'AI Vision Marks Scanner', sub: 'Handwritten marks sheet scan karke yahin auto-fill karein' },
+        anomaly: { title: 'AI Check Typos & Anomalies', sub: 'Print se pehle typing mistakes aur missing marks yahin check karein' },
+        remarks: { title: 'AI Report Card Remarks', sub: 'Poori class ya selected student ke personalized remarks yahin banayein' },
+        allreports: { title: 'AI All Reports & Marks Readiness', sub: 'Missing marks, blank remarks aur print readiness yahin dekhein' },
+        ptm: { title: 'AI Parent WhatsApp & PTM Assistant', sub: 'Polite parent WhatsApp message aur PTM insight yahin generate karein' }
+      };
+
+      function dockRsAiStudioHome() {
+        const shell = document.getElementById('rsAiShellRoot');
+        const home = document.getElementById('view-aistudio');
+        if (shell && home && shell.parentElement !== home) {
+          home.appendChild(shell);
+        }
+        if (shell) shell.classList.remove('rs-ai-inline-mode');
+        document.querySelectorAll('.rs-ai-inline-host').forEach((h) => h.classList.add('hidden'));
+        const closeBtn = document.getElementById('btnAiCloseInline');
+        if (closeBtn) closeBtn.classList.add('hidden');
+        const titleEl = document.getElementById('rsAiStudioTitle');
+        if (titleEl) {
+          titleEl.innerHTML = '<span>🤖</span><span>Mayurakshi AI Studio</span><span class="rs-ai-model-badge">Gemini 2.5 Flash</span>';
+        }
+        const subEl = document.getElementById('rsAiStudioSub');
+        if (subEl) {
+          subEl.textContent = 'Vision Marks Scanner • Register → Students • AI Remarks • All Reports & Marks • PTM Assistant';
+        }
+        _aiInlineHostTab = '';
+        _aiInlineToolTab = '';
+      }
+
+      function openRsAiInline(hostTab, aiTab, opts) {
+        const host = document.getElementById(`aiInlineHost-${hostTab}`);
+        const shell = document.getElementById('rsAiShellRoot');
+        if (!host || !shell) {
+          openRsAiStudio(aiTab, opts);
+          return;
+        }
+        // Clicking the same AI button again toggles the inline panel closed
+        if (_aiInlineHostTab === hostTab && _aiInlineToolTab === aiTab && !host.classList.contains('hidden')) {
+          dockRsAiStudioHome();
+          return;
+        }
+        document.querySelectorAll('.rs-ai-inline-host').forEach((h) => {
+          if (h !== host) h.classList.add('hidden');
+        });
+        host.appendChild(shell);
+        host.classList.remove('hidden');
+        shell.classList.add('rs-ai-inline-mode');
+        _aiInlineHostTab = hostTab;
+        _aiInlineToolTab = aiTab;
+
+        const backBtn = document.getElementById('btnAiBackToPrevTab');
+        if (backBtn) backBtn.classList.add('hidden');
+        const closeBtn = document.getElementById('btnAiCloseInline');
+        if (closeBtn) closeBtn.classList.remove('hidden');
+
+        const meta = _AI_INLINE_META[aiTab] || { title: 'Mayurakshi AI Studio', sub: 'Inline AI Tool' };
+        const clsLbl = (state && state.config && state.config.className) ? ` · ${state.config.className}` : '';
+        const titleEl = document.getElementById('rsAiStudioTitle');
+        if (titleEl) {
+          titleEl.innerHTML = `<span>🤖</span><span>${meta.title}</span><span class="rs-ai-model-badge">${_AI_TAB_LABELS[hostTab] || ''}${clsLbl}</span>`;
+        }
+        const subEl = document.getElementById('rsAiStudioSub');
+        if (subEl) subEl.textContent = meta.sub;
+
+        refreshRsAiStudioView();
+        switchRsAiTab(aiTab || 'marks');
+        if (opts && opts.subjectId) {
+          const subSel = document.getElementById('aiMarksSubjectSel');
+          if (subSel && Array.from(subSel.options).some((o) => o.value === opts.subjectId)) {
+            subSel.value = opts.subjectId;
+            if (typeof syncAiExamColumnsForSubject === 'function') syncAiExamColumnsForSubject();
+          }
+        }
+        if (opts && opts.studentId) {
+          const waSel = document.getElementById('aiWaStudentSel');
+          if (waSel && Array.from(waSel.options).some((o) => o.value === opts.studentId)) waSel.value = opts.studentId;
+        }
+        if (opts && opts.autoClickId) {
+          setTimeout(() => { document.getElementById(opts.autoClickId)?.click(); }, 80);
+        }
+        try { host.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+      }
 
       function openRsAiStudio(initialTab, opts) {
+        dockRsAiStudioHome();
         if (activeTab && activeTab !== 'aistudio') _aiReturnTab = activeTab;
         switchTab('aistudio');
         refreshRsAiStudioView();
@@ -26397,16 +26510,19 @@
         }
       }
 
+      document.getElementById('btnAiCloseInline')?.addEventListener('click', () => {
+        dockRsAiStudioHome();
+      });
       document.getElementById('btnAiBackToPrevTab')?.addEventListener('click', () => {
         if (_aiReturnTab && VALID_TABS.includes(_aiReturnTab)) switchTab(_aiReturnTab);
       });
-      document.getElementById('btnStudentsAiScan')?.addEventListener('click', () => openRsAiStudio('students'));
-      document.getElementById('btnMarksAiScan')?.addEventListener('click', () => openRsAiStudio('marks', { subjectId: typeof activeSubId !== 'undefined' ? activeSubId : '' }));
-      document.getElementById('btnMarksAiAnomaly')?.addEventListener('click', () => openRsAiStudio('anomaly', { autoClickId: 'btnAiRunAnomaly' }));
-      document.getElementById('btnReportAiRemarks')?.addEventListener('click', () => openRsAiStudio('remarks'));
-      document.getElementById('btnReportAiParentWa')?.addEventListener('click', () => openRsAiStudio('ptm', { studentId: typeof selectedReportStudentId !== 'undefined' ? selectedReportStudentId : '' }));
-      document.getElementById('btnBroadsheetAiReadiness')?.addEventListener('click', () => openRsAiStudio('allreports'));
-      document.getElementById('btnAnalyticsAiPtm')?.addEventListener('click', () => openRsAiStudio('ptm', { autoClickId: 'btnAiGenPtmReport' }));
+      document.getElementById('btnStudentsAiScan')?.addEventListener('click', () => openRsAiInline('students', 'students'));
+      document.getElementById('btnMarksAiScan')?.addEventListener('click', () => openRsAiInline('marks', 'marks', { subjectId: typeof activeSubId !== 'undefined' ? activeSubId : '' }));
+      document.getElementById('btnMarksAiAnomaly')?.addEventListener('click', () => openRsAiInline('marks', 'anomaly', { autoClickId: 'btnAiRunAnomaly' }));
+      document.getElementById('btnReportAiRemarks')?.addEventListener('click', () => openRsAiInline('reportcard', 'remarks'));
+      document.getElementById('btnReportAiParentWa')?.addEventListener('click', () => openRsAiInline('reportcard', 'ptm', { studentId: typeof selectedReportStudentId !== 'undefined' ? selectedReportStudentId : '' }));
+      document.getElementById('btnBroadsheetAiReadiness')?.addEventListener('click', () => openRsAiInline('broadsheet', 'allreports'));
+      document.getElementById('btnAnalyticsAiPtm')?.addEventListener('click', () => openRsAiInline('analytics', 'ptm', { autoClickId: 'btnAiGenPtmReport' }));
 
       document.getElementById('aiClassSelect')?.addEventListener('change', (e) => {
         const clsName = e.target.value;
@@ -26445,7 +26561,7 @@
       });
 
       document.getElementById('btnOpenAiStudioTop')?.addEventListener('click', () => openRsAiStudio('marks'));
-      document.getElementById('btnRcAiRemarkOpen')?.addEventListener('click', () => openRsAiStudio('remarks'));
+      document.getElementById('btnRcAiRemarkOpen')?.addEventListener('click', () => openRsAiInline('reportcard', 'remarks'));
       document.getElementById('aiMarksSubjectSel')?.addEventListener('change', syncAiExamColumnsForSubject);
 
       function syncSettingsAiSetupUI() {
@@ -26493,7 +26609,7 @@
         }
       });
       document.getElementById('btnOpenSettings')?.addEventListener('click', syncSettingsAiSetupUI);
-      if (typeof activeTab !== 'undefined' && activeTab === 'aistudio') { try { refreshRsAiStudioView(); } catch (_) {} }
+      if (typeof activeTab !== 'undefined' && (activeTab === 'aistudio' || _aiInlineHostTab)) { try { refreshRsAiStudioView(); } catch (_) {} }
 
       document.querySelectorAll('.rs-ai-tab').forEach((btn) => {
         btn.addEventListener('click', () => switchRsAiTab(btn.getAttribute('data-ai-tab')));
