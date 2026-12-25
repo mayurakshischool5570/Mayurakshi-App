@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.25-v120.35" />
+  <meta name="app-version" content="2026.12.25-v120.36" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.35" />
-  <link rel="icon" href="favicon.ico?v=120.35" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.35" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.35" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.35" />
+    <link rel="manifest" href="manifest.json?v=120.36" />
+  <link rel="icon" href="favicon.ico?v=120.36" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.36" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.36" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.36" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.35" />
+  <link rel="stylesheet" href="styles.css?v=120.36" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -391,16 +391,22 @@
       text-security: none;
     }
   
-    /* Inline AI panel mode inside Students/Marking/Report/Master/Analytics tabs */
-    .rs-ai-inline-host { margin-top: 2px; margin-bottom: 4px; }
+    /* Popup Modal AI mode (opens over current tab like other tool modals, showing ONLY the related AI panel) */
     .rs-ai-inline-mode .rs-ai-classbar,
     .rs-ai-inline-mode .rs-ai-tabs-bar { display: none !important; }
     .rs-ai-inline-mode {
-      border: 2px solid #6366f1 !important;
-      box-shadow: 0 10px 28px -8px rgba(79,70,229,.22) !important;
+      max-height: 90vh !important;
+      display: flex !important;
+      flex-direction: column !important;
+      border-radius: 16px !important;
+      box-shadow: 0 24px 48px -12px rgba(15,23,42,.38) !important;
     }
-    body.dark-mode .rs-ai-inline-mode {
-      border-color: #818cf8 !important;
+    .rs-ai-inline-mode .rs-ai-header { flex-shrink: 0 !important; }
+    .rs-ai-inline-mode .rs-ai-body {
+      overflow-y: auto !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      -webkit-overflow-scrolling: touch;
     }
   </style>
   <style>
@@ -644,7 +650,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.35</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.36</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -948,8 +954,6 @@
         </div>
       </div>
 
-      <div id="aiInlineHost-students" class="rs-ai-inline-host rs-ai-scope hidden no-print"></div>
-
       <!-- All-Classes Quick Search Results Panel (Shown when Scope = All Classes) -->
       <div id="allClassesSearchPanel" class="hidden bg-white rounded-xl border-2 border-indigo-200 shadow-sm overflow-hidden">
         <div class="px-4 py-2.5 bg-indigo-50/80 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-2">
@@ -1112,8 +1116,6 @@
         </div>
       </div>
 
-      <div id="aiInlineHost-marks" class="rs-ai-inline-host rs-ai-scope hidden no-print"></div>
-
       <!-- Helper Hint -->
       <div class="no-print flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
         <span><div id="marksLockedBanner" class="hidden mb-2 px-3 py-2 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 text-xs font-bold flex items-center justify-between gap-2">
@@ -1213,8 +1215,6 @@
           </button>
         </div>
       </div>
-
-      <div id="aiInlineHost-reportcard" class="rs-ai-inline-host rs-ai-scope hidden no-print"></div>
 
       <!-- Editable Student Details & Photo Upload Bar for Report Card -->
       <div id="reportCardMetaEditor" class="no-print bg-indigo-50/70 rounded-xl border border-indigo-100 p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
@@ -1616,8 +1616,6 @@
         </div>
       </div>
 
-      <div id="aiInlineHost-broadsheet" class="rs-ai-inline-host rs-ai-scope hidden no-print"></div>
-
       <div id="broadsheetPreview" class="print-container bg-white rounded-xl border border-slate-200 shadow-sm p-5 sm:p-8 overflow-x-auto"></div>
     </section>
 
@@ -1669,8 +1667,6 @@
           </button>
         </div>
       </div>
-
-      <div id="aiInlineHost-analytics" class="rs-ai-inline-host rs-ai-scope hidden no-print"></div>
 
       <div id="analyticsCaptureArea" class="space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -2001,6 +1997,7 @@
 
           <!-- TAB 5: AI PTM REPORT & SCHOOL ASSISTANT -->
           <div id="rsAiPanelPtm" class="rs-ai-panel hidden space-y-3">
+            <div id="aiPtmTopSection" class="space-y-3">
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
               <button id="btnAiGenPtmReport" type="button" class="rs-ai-btn-grad">📊 Generate Full Class PTM Report</button>
               <button type="button" data-ai-quick="Is class ke liye Result Day ka polite Hindi + English WhatsApp message parents ke liye likh do." class="rs-ai-quick px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 font-semibold border border-slate-200">Result Day Notice</button>
@@ -2011,8 +2008,9 @@
               <input id="aiAssistantInput" type="text" placeholder="Kuch bhi poochhein (e.g., Maths average kaise improve karein, PTM script likho...)" class="flex-1 min-w-0" />
               <button id="btnAiAssistantAsk" type="button" class="rs-ai-btn-primary shrink-0">Ask AI</button>
             </div>
+            </div>
             <!-- Polite Parent Result WhatsApp Generator (Zero PII sent to AI) -->
-            <div class="rs-ai-card-emerald space-y-2">
+            <div id="aiParentWaCard" class="rs-ai-card-emerald space-y-2">
               <div class="text-xs font-extrabold">💬 Polite Parent Result WhatsApp Message <span class="font-normal opacity-85">(Zero PII — naam phone par local judega)</span></div>
               <div class="flex flex-wrap items-center gap-2">
                 <select id="aiWaStudentSel" class="flex-1 min-w-[160px] font-bold"></select>
@@ -2050,6 +2048,11 @@
       </div>
     </section>
   </main>
+
+  <!-- MODAL: CONTEXTUAL AI TOOL POPUP (Opens over current tab without switching tabs) -->
+  <div id="modalRsAiPopup" class="no-print rs-ai-scope fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4" role="dialog" aria-modal="true">
+    <div id="rsAiPopupDialog" class="w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden rounded-2xl"></div>
+  </div>
 
   <!-- MODAL: SCHOOL & EXAM SETUP -->
   <div id="modalSettings" class="no-print fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
@@ -4150,9 +4153,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.35', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.35', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.35', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.36', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.36', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.36', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4642,7 +4645,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.35').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.36').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -26409,11 +26412,16 @@
       function dockRsAiStudioHome() {
         const shell = document.getElementById('rsAiShellRoot');
         const home = document.getElementById('view-aistudio');
+        const popup = document.getElementById('modalRsAiPopup');
+        if (popup) popup.classList.add('hidden');
         if (shell && home && shell.parentElement !== home) {
           home.appendChild(shell);
         }
         if (shell) shell.classList.remove('rs-ai-inline-mode');
-        document.querySelectorAll('.rs-ai-inline-host').forEach((h) => h.classList.add('hidden'));
+        const ptmTop = document.getElementById('aiPtmTopSection');
+        const waCard = document.getElementById('aiParentWaCard');
+        if (ptmTop) ptmTop.classList.remove('hidden');
+        if (waCard) waCard.classList.remove('hidden');
         const closeBtn = document.getElementById('btnAiCloseInline');
         if (closeBtn) closeBtn.classList.add('hidden');
         const titleEl = document.getElementById('rsAiStudioTitle');
@@ -26429,23 +26437,16 @@
       }
 
       function openRsAiInline(hostTab, aiTab, opts) {
-        const host = document.getElementById(`aiInlineHost-${hostTab}`);
+        const popup = document.getElementById('modalRsAiPopup');
+        const dialog = document.getElementById('rsAiPopupDialog');
         const shell = document.getElementById('rsAiShellRoot');
-        if (!host || !shell) {
+        if (!popup || !dialog || !shell) {
           openRsAiStudio(aiTab, opts);
           return;
         }
-        // Clicking the same AI button again toggles the inline panel closed
-        if (_aiInlineHostTab === hostTab && _aiInlineToolTab === aiTab && !host.classList.contains('hidden')) {
-          dockRsAiStudioHome();
-          return;
-        }
-        document.querySelectorAll('.rs-ai-inline-host').forEach((h) => {
-          if (h !== host) h.classList.add('hidden');
-        });
-        host.appendChild(shell);
-        host.classList.remove('hidden');
+        dialog.appendChild(shell);
         shell.classList.add('rs-ai-inline-mode');
+        popup.classList.remove('hidden');
         _aiInlineHostTab = hostTab;
         _aiInlineToolTab = aiTab;
 
@@ -26454,14 +26455,21 @@
         const closeBtn = document.getElementById('btnAiCloseInline');
         if (closeBtn) closeBtn.classList.remove('hidden');
 
-        const meta = _AI_INLINE_META[aiTab] || { title: 'Mayurakshi AI Studio', sub: 'Inline AI Tool' };
+        // Focus strictly on Parent WA vs PTM Report when opened from Report vs Analytics tab
+        const ptmTop = document.getElementById('aiPtmTopSection');
+        const waCard = document.getElementById('aiParentWaCard');
+        if (ptmTop) ptmTop.classList.toggle('hidden', !!(opts && opts.focusSection === 'wa'));
+        if (waCard) waCard.classList.toggle('hidden', !!(opts && opts.focusSection === 'ptm'));
+
+        const customTitle = (opts && opts.title) || (_AI_INLINE_META[aiTab] && _AI_INLINE_META[aiTab].title) || 'Mayurakshi AI Studio';
+        const customSub = (opts && opts.sub) || (_AI_INLINE_META[aiTab] && _AI_INLINE_META[aiTab].sub) || '';
         const clsLbl = (state && state.config && state.config.className) ? ` · ${state.config.className}` : '';
         const titleEl = document.getElementById('rsAiStudioTitle');
         if (titleEl) {
-          titleEl.innerHTML = `<span>🤖</span><span>${meta.title}</span><span class="rs-ai-model-badge">${_AI_TAB_LABELS[hostTab] || ''}${clsLbl}</span>`;
+          titleEl.innerHTML = `<span>🤖</span><span>${customTitle}</span><span class="rs-ai-model-badge">${_AI_TAB_LABELS[hostTab] || ''}${clsLbl}</span>`;
         }
         const subEl = document.getElementById('rsAiStudioSub');
-        if (subEl) subEl.textContent = meta.sub;
+        if (subEl) subEl.textContent = customSub;
 
         refreshRsAiStudioView();
         switchRsAiTab(aiTab || 'marks');
@@ -26479,8 +26487,14 @@
         if (opts && opts.autoClickId) {
           setTimeout(() => { document.getElementById(opts.autoClickId)?.click(); }, 80);
         }
-        try { host.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
       }
+
+      document.getElementById('modalRsAiPopup')?.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'modalRsAiPopup') dockRsAiStudioHome();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && _aiInlineHostTab) dockRsAiStudioHome();
+      });
 
       function openRsAiStudio(initialTab, opts) {
         dockRsAiStudioHome();
@@ -26520,9 +26534,9 @@
       document.getElementById('btnMarksAiScan')?.addEventListener('click', () => openRsAiInline('marks', 'marks', { subjectId: typeof activeSubId !== 'undefined' ? activeSubId : '' }));
       document.getElementById('btnMarksAiAnomaly')?.addEventListener('click', () => openRsAiInline('marks', 'anomaly', { autoClickId: 'btnAiRunAnomaly' }));
       document.getElementById('btnReportAiRemarks')?.addEventListener('click', () => openRsAiInline('reportcard', 'remarks'));
-      document.getElementById('btnReportAiParentWa')?.addEventListener('click', () => openRsAiInline('reportcard', 'ptm', { studentId: typeof selectedReportStudentId !== 'undefined' ? selectedReportStudentId : '' }));
+      document.getElementById('btnReportAiParentWa')?.addEventListener('click', () => openRsAiInline('reportcard', 'ptm', { focusSection: 'wa', title: 'AI Parent WhatsApp Message', sub: 'Selected student ke parents ke liye polite WhatsApp result message banayein', studentId: typeof selectedReportStudentId !== 'undefined' ? selectedReportStudentId : '' }));
       document.getElementById('btnBroadsheetAiReadiness')?.addEventListener('click', () => openRsAiInline('broadsheet', 'allreports'));
-      document.getElementById('btnAnalyticsAiPtm')?.addEventListener('click', () => openRsAiInline('analytics', 'ptm', { autoClickId: 'btnAiGenPtmReport' }));
+      document.getElementById('btnAnalyticsAiPtm')?.addEventListener('click', () => openRsAiInline('analytics', 'ptm', { focusSection: 'ptm', title: 'AI Class PTM & Principal Insight', sub: 'Poori class ka PTM summary, weak-subject focus aur improvement plan banayein', autoClickId: 'btnAiGenPtmReport' }));
 
       document.getElementById('aiClassSelect')?.addEventListener('change', (e) => {
         const clsName = e.target.value;
