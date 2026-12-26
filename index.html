@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.25-v120.36" />
+  <meta name="app-version" content="2026.12.25-v120.37" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.36" />
-  <link rel="icon" href="favicon.ico?v=120.36" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.36" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.36" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.36" />
+    <link rel="manifest" href="manifest.json?v=120.37" />
+  <link rel="icon" href="favicon.ico?v=120.37" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.37" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.37" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.37" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.36" />
+  <link rel="stylesheet" href="styles.css?v=120.37" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -650,7 +650,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.36</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.37</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -4153,9 +4153,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.36', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.36', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.36', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.37', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.37', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.37', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4645,7 +4645,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.36').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.37').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -14795,8 +14795,8 @@
         const safeLogoX = Math.max(24, Math.min(156, 72 + idLogoOffX));
         const safeLogoY = Math.max(4, Math.min(98, 51 + idLogoOffY));
         const htmlTextLeft = Math.round(Math.max(134, safeLogoX + idLogoPx / 2 + 4));
-        const htmlTextW = Math.max(228, 414 - htmlTextLeft);
-        const autoFitMul = Math.min(idNameMul, (htmlTextW / 210) * 1.15);
+        const htmlTextW = Math.max(180, 412 - htmlTextLeft);
+        const autoFitMul = Math.min(idNameMul, htmlTextW / 236);
         const photoHtml = st.photo
           ? `<div class="id-photo-touch-box" data-photo-adjust-id="${escapeHtml(st.id)}" data-photo-target="id" data-photo-pos-x="${idPosX}" data-photo-pos-y="${idPosY}" data-photo-zoom="${idZoom}" style="width:100%;height:100%;overflow:hidden;position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;"><img src="${safePhotoSrc(st.photo)}" alt="${escapeHtml(st.name)}" style="width:100%;height:100%;object-fit:cover;object-position:${idPosX}% ${idPosY}%;transform:scale(${idZoom});transform-origin:${idPosX}% ${idPosY}%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;" /><div class="no-print id-photo-hint" style="position:absolute;left:4px;right:4px;bottom:4px;background:rgba(15,23,42,0.68);color:#ffffff;font-size:8.5px;font-weight:700;text-align:center;padding:2px 4px;border-radius:5px;pointer-events:none;letter-spacing:0.2px;backdrop-filter:blur(2px);">✋ Touch Drag / Pinch</div></div>`
           : `<div style="width:100%;height:100%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;color:#94a3b8;line-height:1.3;">STUDENT<br/>PHOTO</div>`;
@@ -14970,7 +14970,32 @@
         return _side === 'both' ? `<div class="flex flex-wrap gap-4 justify-center items-start">${fHtml}${bHtml}</div>` : (fHtml || bHtml);
       }
 
+      function syncIdCardToolbarControls() {
+        const idCfgUi = (state.config && state.config.idCardDesign) || {};
+        const curLogoPx = Math.min(138, Math.max(70, Number(idCfgUi.logoSize) || 122));
+        const curLogoX = Math.min(35, Math.max(-35, Number(idCfgUi.logoOffsetX) || 0));
+        const curLogoY = Math.min(35, Math.max(-35, Number(idCfgUi.logoOffsetY) || 0));
+        const curNamePct = Math.min(130, Math.max(75, Number(idCfgUi.schoolNameScale) || 112));
+        const elLogo = document.getElementById('idLogoSize'); if (elLogo) elLogo.value = String(curLogoPx);
+        const elLogoLbl = document.getElementById('idLogoSizeVal'); if (elLogoLbl) elLogoLbl.textContent = `${curLogoPx}px`;
+        const elLogoX = document.getElementById('idLogoOffsetX'); if (elLogoX) elLogoX.value = String(curLogoX);
+        const elLogoXLbl = document.getElementById('idLogoXVal'); if (elLogoXLbl) elLogoXLbl.textContent = curLogoX > 0 ? `+${curLogoX}` : String(curLogoX);
+        const elLogoY = document.getElementById('idLogoOffsetY'); if (elLogoY) elLogoY.value = String(curLogoY);
+        const elLogoYLbl = document.getElementById('idLogoYVal'); if (elLogoYLbl) elLogoYLbl.textContent = curLogoY > 0 ? `+${curLogoY}` : String(curLogoY);
+        const elName = document.getElementById('idSchoolNameScale'); if (elName) elName.value = String(curNamePct);
+        const elNameLbl = document.getElementById('idSchoolScaleVal'); if (elNameLbl) elNameLbl.textContent = `${curNamePct}%`;
+
+        const isStaff = (typeof _idCardMode !== 'undefined' && _idCardMode === 'staff');
+        const _idSide = (idCfgUi.side === 'back' || idCfgUi.side === 'both') ? idCfgUi.side : 'front';
+        const _idStyle = isStaff ? (idCfgUi.staffStyle || 'crimson') : (idCfgUi.style || 'navy');
+        const _idSize = (idCfgUi.size === 'cr80') ? 'cr80' : 'large';
+        const elSideSel = document.getElementById('idCardSideSelect'); if (elSideSel) elSideSel.value = _idSide;
+        const elStyleSel = document.getElementById('idCardStyleSelect'); if (elStyleSel) elStyleSel.value = _idStyle;
+        const elSizeSel = document.getElementById('idCardSizeSelect'); if (elSizeSel) elSizeSel.value = _idSize;
+      }
+
       function renderIdCardsTab(computed) {
+        syncIdCardToolbarControls();
         if (typeof _idCardMode !== 'undefined' && _idCardMode === 'staff' && typeof renderStaffIdView === 'function') {
           renderStaffIdView();
           return;
@@ -24518,16 +24543,22 @@
         return { build };
       })();
 
-      // Wire ID Card Side & Style Selectors
+      // Wire ID Card Side & Style Selectors (Staff & Student styles saved independently + synced via updatedAt)
       document.getElementById('idCardSideSelect')?.addEventListener('change', (e) => {
         if (!state.config.idCardDesign) state.config.idCardDesign = {};
         state.config.idCardDesign.side = e.target.value;
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         renderIdCardsTab(computeAllResults());
       });
       document.getElementById('idCardStyleSelect')?.addEventListener('change', (e) => {
         if (!state.config.idCardDesign) state.config.idCardDesign = {};
-        state.config.idCardDesign.style = e.target.value;
+        if (typeof _idCardMode !== 'undefined' && _idCardMode === 'staff') {
+          state.config.idCardDesign.staffStyle = e.target.value;
+        } else {
+          state.config.idCardDesign.style = e.target.value;
+        }
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         renderIdCardsTab(computeAllResults());
       });
@@ -27429,6 +27460,7 @@
       document.getElementById('idCardSizeSelect')?.addEventListener('change', (e) => {
         if (!state.config.idCardDesign) state.config.idCardDesign = {};
         state.config.idCardDesign.size = e.target.value === 'cr80' ? 'cr80' : 'large';
+        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         showToast(e.target.value === 'cr80' ? '🪪 PVC CR80 Mode (54×85.6mm · 9 Cards/A4) active!' : '🪪 Large ID Mode (70×88mm · 6 Cards/A4) active!');
       });
@@ -27515,55 +27547,68 @@
         return state.config.staffIdList;
       }
 
+      function getStaffIdPalette() {
+        const idCfg = (state.config && state.config.idCardDesign) || {};
+        const key = idCfg.staffStyle || 'crimson';
+        const map = {
+          navy:    { pri: '#0b2c75', priRgb: [11, 44, 117], acc: '#1d4ed8', accRgb: [29, 78, 216],  trim: '#f97316', trimRgb: [249, 115, 22], border: '#93c5fd', tint: '#eff6ff', tintRgb: [239, 246, 255], shadow: 'rgba(11,44,117,0.14)' },
+          royal:   { pri: '#065f46', priRgb: [6, 95, 70],   acc: '#059669', accRgb: [5, 150, 105],  trim: '#d97706', trimRgb: [217, 119, 6],  border: '#6ee7b7', tint: '#ecfdf5', tintRgb: [236, 253, 245], shadow: 'rgba(6,95,70,0.14)' },
+          gold:    { pri: '#78350f', priRgb: [120, 53, 15], acc: '#b45309', accRgb: [180, 83, 9],   trim: '#d97706', trimRgb: [217, 119, 6],  border: '#fcd34d', tint: '#fffbeb', tintRgb: [255, 251, 235], shadow: 'rgba(120,53,15,0.14)' },
+          crimson: { pri: '#881337', priRgb: [136, 19, 55], acc: '#be123c', accRgb: [190, 18, 60],  trim: '#d97706', trimRgb: [217, 119, 6],  border: '#fda4af', tint: '#fff1f2', tintRgb: [255, 241, 242], shadow: 'rgba(136,19,55,0.14)' }
+        };
+        return map[key] || map.crimson;
+      }
+
       function buildStaffIdCardHtml(sf) {
+        const pal = getStaffIdPalette();
         const photoHtml = sf.photo
           ? `<img src="${safePhotoSrc(sf.photo)}" alt="${escapeHtml(sf.name)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;" />`
-          : `<div style="width:100%;height:100%;background:#fff1f2;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:800;color:#be123c;line-height:1.3;">STAFF<br/>PHOTO</div>`;
+          : `<div style="width:100%;height:100%;background:${pal.tint};display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:800;color:${pal.acc};line-height:1.3;">STAFF<br/>PHOTO</div>`;
         const mobileVal = (sf.mobile && sf.mobile.trim()) ? sf.mobile.trim() : '—';
         const addrVal = ((sf.address && sf.address.trim()) ? sf.address.trim() : 'MALWARA (R), JALORE').toUpperCase();
         const bloodVal = String(sf.bloodGroup || '').trim().toUpperCase();
+        const idCfg = (state.config && state.config.idCardDesign) || {};
+        const stfLogoPx = Math.round(Math.min(116, Math.max(58, (Number(idCfg.logoSize) || 122) * 0.78)));
+        const stfOffX = Math.min(35, Math.max(-35, Number(idCfg.logoOffsetX) || 0));
+        const stfOffY = Math.min(35, Math.max(-35, Number(idCfg.logoOffsetY) || 0));
+        const rawMul = Math.min(130, Math.max(75, Number(idCfg.schoolNameScale) || 112)) / 100;
+        const stfAvailW = Math.max(170, 378 - stfLogoPx - Math.max(0, stfOffX));
+        const stfMul = Math.min(rawMul, stfAvailW / 210);
         return `
-          <div class="id-card-unit" style="width:420px;min-width:420px;background:#ffffff;border-radius:20px;overflow:hidden;border:1.5px solid #fda4af;box-shadow:0 8px 24px rgba(136,19,55,0.14);position:relative;font-family:'Inter',sans-serif;margin:0 auto;">
+          <div class="id-card-unit" style="width:420px;min-width:420px;background:#ffffff;border-radius:20px;overflow:hidden;border:1.5px solid ${pal.border};box-shadow:0 8px 24px ${pal.shadow};position:relative;font-family:'Inter',sans-serif;margin:0 auto;">
             <div style="position:relative;height:54px;background:#ffffff;overflow:hidden;">
               <svg viewBox="0 0 420 60" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;display:block;">
-                <path d="M0,0 L420,0 L420,38 Q320,8 210,24 Q100,40 0,54 Z" fill="#881337"/>
-                <path d="M0,44 Q110,24 220,30 Q330,36 420,14 L420,24 Q330,44 215,36 Q105,30 0,56 Z" fill="#d97706"/>
-                <path d="M0,40 Q95,18 190,26 Q95,28 0,48 Z" fill="#be123c"/>
+                <path d="M0,0 L420,0 L420,38 Q320,8 210,24 Q100,40 0,54 Z" fill="${pal.pri}"/>
+                <path d="M0,44 Q110,24 220,30 Q330,36 420,14 L420,24 Q330,44 215,36 Q105,30 0,56 Z" fill="${pal.trim}"/>
+                <path d="M0,40 Q95,18 190,26 Q95,28 0,48 Z" fill="${pal.acc}"/>
               </svg>
               <div style="position:relative;z-index:2;width:72px;height:14px;border-radius:999px;background:#f1f5f9;border:1.5px solid #cbd5e1;margin:10px auto 0 auto;"></div>
             </div>
-            ${(() => {
-              const idCfg = (state.config && state.config.idCardDesign) || {};
-              const stfLogoPx = Math.round(Math.min(120, Math.max(58, (Number(idCfg.logoSize) || 122) * 0.78)));
-              const stfOffX = Math.min(35, Math.max(-35, Number(idCfg.logoOffsetX) || 0));
-              const stfOffY = Math.min(35, Math.max(-35, Number(idCfg.logoOffsetY) || 0));
-              const stfMul = Math.min(130, Math.max(75, Number(idCfg.schoolNameScale) || 112)) / 100;
-              return `<div style="display:flex;align-items:center;gap:10px;padding:6px 16px 4px 16px;">
-                <img src="${SCHOOL_LOGO_SRC}" alt="School Logo" style="width:${stfLogoPx}px;height:${stfLogoPx}px;object-fit:contain;flex-shrink:0;transform:translate(${stfOffX}px,${stfOffY}px);" />
-                <div style="text-align:center;flex:1;min-width:0;">
-                  <div style="font-size:${(22 * stfMul).toFixed(1)}px;font-weight:900;color:#881337;line-height:1.05;">MAYURAKSHI</div>
-                  <div style="font-size:${(14.5 * stfMul).toFixed(1)}px;font-weight:900;color:#881337;line-height:1.15;">ENGLISH ACADEMY</div>
-                  <div style="font-size:${(12.5 * stfMul).toFixed(1)}px;font-weight:900;color:#d97706;line-height:1.15;">SEC. SCHOOL · MALWARA (R)</div>
-                </div>
-              </div>`;
-            })()}
+            <div style="display:flex;align-items:center;gap:10px;padding:6px 16px 4px 16px;overflow:hidden;">
+              <img src="${SCHOOL_LOGO_SRC}" alt="School Logo" style="width:${stfLogoPx}px;height:${stfLogoPx}px;object-fit:contain;flex-shrink:0;transform:translate(${stfOffX}px,${stfOffY}px);" />
+              <div style="text-align:center;flex:1;min-width:0;">
+                <div style="font-size:${(22 * stfMul).toFixed(1)}px;font-weight:900;color:${pal.pri};line-height:1.05;white-space:nowrap;">MAYURAKSHI</div>
+                <div style="font-size:${(14.5 * stfMul).toFixed(1)}px;font-weight:900;color:${pal.pri};line-height:1.15;white-space:nowrap;">ENGLISH ACADEMY</div>
+                <div style="font-size:${(12.5 * stfMul).toFixed(1)}px;font-weight:900;color:${pal.trim};line-height:1.15;white-space:nowrap;">SEC. SCHOOL · MALWARA (R)</div>
+              </div>
+            </div>
             <div style="text-align:center;margin:6px 0 12px 0;">
-              <span style="display:inline-block;background:#881337;color:#ffffff;font-size:15px;font-weight:900;letter-spacing:1.2px;padding:7px 26px;border-radius:6px;border-left:4px solid #d97706;border-right:4px solid #d97706;">STAFF / TEACHER ID CARD</span>
+              <span style="display:inline-block;background:${pal.pri};color:#ffffff;font-size:15px;font-weight:900;letter-spacing:1.2px;padding:7px 26px;border-radius:6px;border-left:4px solid ${pal.trim};border-right:4px solid ${pal.trim};">STAFF / TEACHER ID CARD</span>
             </div>
             <table style="width:100%;border-collapse:collapse;padding:0 16px;">
               <tr>
                 <td style="width:154px;vertical-align:top;padding:0 8px 0 18px;text-align:center;">
-                  <div style="width:128px;height:154px;border:3px solid #881337;border-radius:10px;overflow:hidden;background:#ffffff;margin:0 auto;">${photoHtml}</div>
+                  <div style="width:128px;height:154px;border:3px solid ${pal.pri};border-radius:10px;overflow:hidden;background:#ffffff;margin:0 auto;">${photoHtml}</div>
                   <div style="margin-top:12px;text-align:center;min-height:44px;position:relative;">
                     ${state.config.schoolStamp ? `<img src="${safePhotoSrc(state.config.schoolStamp)}" style="position:absolute;left:4px;top:-4px;width:40px;height:40px;object-fit:contain;opacity:0.75;mix-blend-mode:multiply;" />` : ''}
                     ${state.config.sigPrincipal ? `<img src="${safePhotoSrc(state.config.sigPrincipal)}" style="max-height:34px;max-width:105px;object-fit:contain;display:block;margin:0 auto;mix-blend-mode:multiply;" />` : `<div style="height:26px;"></div>`}
-                    <div style="border-top:1.5px solid #334155;width:96px;margin:2px auto 0 auto;padding-top:2px;font-size:10.5px;font-weight:900;color:#881337;">PRINCIPAL</div>
+                    <div style="border-top:1.5px solid #334155;width:96px;margin:2px auto 0 auto;padding-top:2px;font-size:10.5px;font-weight:900;color:${pal.pri};">PRINCIPAL</div>
                   </div>
                 </td>
                 <td style="vertical-align:top;padding:2px 14px 0 4px;">
                   <table style="width:100%;border-collapse:collapse;font-size:12px;line-height:1.38;">
-                    <tr><td style="padding:4px 0;font-weight:700;color:#475569;width:88px;font-size:11px;">NAME</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:900;color:#881337;text-transform:uppercase;">${escapeHtml(String(sf.name || '—').toUpperCase())}</td></tr>
-                    <tr><td style="padding:4px 0;font-weight:700;color:#475569;font-size:11px;">POST</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:800;color:#be123c;text-transform:uppercase;">${escapeHtml(String(sf.designation || 'TEACHER').toUpperCase())}</td></tr>
+                    <tr><td style="padding:4px 0;font-weight:700;color:#475569;width:88px;font-size:11px;">NAME</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:900;color:${pal.pri};text-transform:uppercase;">${escapeHtml(String(sf.name || '—').toUpperCase())}</td></tr>
+                    <tr><td style="padding:4px 0;font-weight:700;color:#475569;font-size:11px;">POST</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:800;color:${pal.acc};text-transform:uppercase;">${escapeHtml(String(sf.designation || 'TEACHER').toUpperCase())}</td></tr>
                     <tr><td style="padding:4px 0;font-weight:700;color:#475569;font-size:11px;">EMP ID</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:800;color:#0f172a;text-transform:uppercase;">${escapeHtml(String(sf.empId || '—').toUpperCase())}</td></tr>
                     <tr><td style="padding:4px 0;font-weight:700;color:#475569;font-size:11px;">MOBILE</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:800;color:#0f172a;">${escapeHtml(mobileVal)}</td></tr>
                     ${bloodVal ? `<tr><td style="padding:4px 0;font-weight:700;color:#475569;font-size:11px;">BLOOD GRP</td><td style="padding:4px 4px;font-weight:800;">:</td><td style="padding:4px 0;font-weight:900;color:#dc2626;">${escapeHtml(bloodVal)}</td></tr>` : ''}
@@ -27572,40 +27617,46 @@
                 </td>
               </tr>
             </table>
-            <div style="margin-top:14px;background:#881337;color:#ffffff;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:1px;padding:9px 12px;border-top:4px solid #d97706;">★  FACULTY &amp; STAFF · MAYURAKSHI  ★</div>
+            <div style="margin-top:14px;background:${pal.pri};color:#ffffff;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:1px;padding:9px 12px;border-top:4px solid ${pal.trim};">★  FACULTY &amp; STAFF · MAYURAKSHI  ★</div>
           </div>
         `;
       }
 
       async function drawVectorStaffIdCard(pdf, sf, x, y, w, h) {
+        const pal = getStaffIdPalette();
+        const [pR, pG, pB] = pal.priRgb, [aR, aG, aB] = pal.accRgb, [tR, tG, tB] = pal.trimRgb, [tiR, tiG, tiB] = pal.tintRgb;
         const u = w / 420, extraH = Math.max(0, h - 528 * u);
         const px = (v) => x + v * u, py = (v) => y + v * u, pyB = (v) => y + extraH + v * u, ps = (v) => v * u, pt = (cssPx) => cssPx * u * 2.83465;
         pdf.setFillColor(255, 255, 255); pdf.rect(x, y, w, h, 'F');
         // Header wave
-        pdf.setFillColor(136, 19, 55);
+        pdf.setFillColor(pR, pG, pB);
         drawVectorSmoothPath(pdf, x, y, u, [['M', 0, 0], ['L', 420, 0], ['L', 420, 34], ['Q', 320, 8, 210, 22], ['Q', 100, 36, 0, 48]]);
-        pdf.setFillColor(217, 119, 6);
+        pdf.setFillColor(tR, tG, tB);
         drawVectorSmoothPath(pdf, x, y, u, [['M', 0, 40], ['Q', 110, 22, 220, 27], ['Q', 330, 32, 420, 13], ['L', 420, 22], ['Q', 330, 40, 215, 32], ['Q', 105, 27, 0, 50]]);
+        pdf.setFillColor(aR, aG, aB);
+        drawVectorSmoothPath(pdf, x, y, u, [['M', 0, 36], ['Q', 95, 16, 190, 23], ['Q', 95, 25, 0, 44]]);
         pdf.setFillColor(241, 245, 249); pdf.setDrawColor(203, 213, 225); pdf.setLineWidth(ps(1.4));
         pdf.roundedRect(px(174), py(9), ps(72), ps(12.5), ps(6.25), ps(6.25), 'FD');
         const stfIdCfg = (state.config && state.config.idCardDesign) || {};
-        const stfLogoS = Math.min(120, Math.max(58, (Number(stfIdCfg.logoSize) || 122) * 0.78));
+        const stfLogoS = Math.min(116, Math.max(58, (Number(stfIdCfg.logoSize) || 122) * 0.78));
         const stfOffX = Math.min(35, Math.max(-35, Number(stfIdCfg.logoOffsetX) || 0));
         const stfOffY = Math.min(35, Math.max(-35, Number(stfIdCfg.logoOffsetY) || 0));
-        const stfMul = Math.min(130, Math.max(75, Number(stfIdCfg.schoolNameScale) || 112)) / 100;
+        const rawMul = Math.min(130, Math.max(75, Number(stfIdCfg.schoolNameScale) || 112)) / 100;
+        const stfAvailW = Math.max(170, 378 - stfLogoS - Math.max(0, stfOffX));
+        const stfMul = Math.min(rawMul, stfAvailW / 210);
         const stfLogoY = 101 - stfLogoS / 2 + stfOffY;
         try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', px(20 + stfOffX), py(stfLogoY), ps(stfLogoS), ps(stfLogoS), 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
         pdf.setFont('helvetica', 'bold');
-        pdf.setTextColor(136, 19, 55); pdf.setFontSize(pt(22 * stfMul)); pdf.text('MAYURAKSHI', px(266), py(86), { align: 'center' });
+        pdf.setTextColor(pR, pG, pB); pdf.setFontSize(pt(22 * stfMul)); pdf.text('MAYURAKSHI', px(266), py(86), { align: 'center' });
         pdf.setFontSize(pt(14.5 * stfMul)); pdf.text('ENGLISH ACADEMY', px(266), py(109), { align: 'center' });
-        pdf.setTextColor(217, 119, 6); pdf.setFontSize(pt(12.5 * stfMul)); pdf.text('SEC. SCHOOL · MALWARA (R)', px(266), py(130), { align: 'center' });
+        pdf.setTextColor(tR, tG, tB); pdf.setFontSize(pt(12.5 * stfMul)); pdf.text('SEC. SCHOOL · MALWARA (R)', px(266), py(130), { align: 'center' });
         // Banner
-        pdf.setFillColor(136, 19, 55); pdf.roundedRect(px(74), py(154), ps(272), ps(32), ps(5), ps(5), 'F');
-        pdf.setFillColor(217, 119, 6); pdf.rect(px(74), py(154), ps(5), ps(32), 'F'); pdf.rect(px(341), py(154), ps(5), ps(32), 'F');
+        pdf.setFillColor(pR, pG, pB); pdf.roundedRect(px(74), py(154), ps(272), ps(32), ps(5), ps(5), 'F');
+        pdf.setFillColor(tR, tG, tB); pdf.rect(px(74), py(154), ps(5), ps(32), 'F'); pdf.rect(px(341), py(154), ps(5), ps(32), 'F');
         pdf.setTextColor(255, 255, 255); pdf.setFontSize(pt(14.5)); pdf.text('STAFF / TEACHER ID CARD', px(210), py(175), { align: 'center' });
         // Photo
         const phX = px(20), phY = py(206), phW = ps(128), phH = ps(154);
-        pdf.setFillColor(255, 241, 242); pdf.setDrawColor(136, 19, 55); pdf.setLineWidth(ps(2.6));
+        pdf.setFillColor(tiR, tiG, tiB); pdf.setDrawColor(pR, pG, pB); pdf.setLineWidth(ps(2.6));
         pdf.roundedRect(phX, phY, phW, phH, ps(8), ps(8), 'FD');
         if (sf.photo) {
           try {
@@ -27617,11 +27668,11 @@
         if (state.config && state.config.schoolStamp) { try { pdf.addImage(safePhotoSrc(state.config.schoolStamp), getImgFormatForPdf(state.config.schoolStamp), px(20), py(380), ps(40), ps(40), 'MEA_STAMP', 'NONE'); } catch (e) {} }
         if (state.config && state.config.sigPrincipal) { try { pdf.addImage(safePhotoSrc(state.config.sigPrincipal), getImgFormatForPdf(state.config.sigPrincipal), px(34), py(384), ps(100), ps(32), 'MEA_SIG_P', 'NONE'); } catch (e) {} }
         pdf.setDrawColor(51, 65, 85); pdf.setLineWidth(ps(1.4)); pdf.line(px(36), py(419), px(132), py(419));
-        pdf.setTextColor(136, 19, 55); pdf.setFontSize(pt(11)); pdf.text('PRINCIPAL', px(84), py(433), { align: 'center' });
+        pdf.setTextColor(pR, pG, pB); pdf.setFontSize(pt(11)); pdf.text('PRINCIPAL', px(84), py(433), { align: 'center' });
         // Fields
         const sRows = [
-          { lbl: 'NAME', val: sanitizePdfLatin(String(sf.name || '-').toUpperCase()), col: [136, 19, 55] },
-          { lbl: 'POST', val: sanitizePdfLatin(String(sf.designation || 'TEACHER').toUpperCase()), col: [190, 18, 60] },
+          { lbl: 'NAME', val: sanitizePdfLatin(String(sf.name || '-').toUpperCase()), col: [pR, pG, pB] },
+          { lbl: 'POST', val: sanitizePdfLatin(String(sf.designation || 'TEACHER').toUpperCase()), col: [aR, aG, aB] },
           { lbl: 'EMP ID', val: sanitizePdfLatin(String(sf.empId || '-').toUpperCase()), col: [15, 23, 42] },
           { lbl: 'MOBILE', val: sanitizePdfLatin(String(sf.mobile || '-')), col: [15, 23, 42] }
         ];
@@ -27637,10 +27688,10 @@
           cy += Math.max(1, lines.length) * 15 + 13;
         });
         // Footer bar
-        pdf.setFillColor(217, 119, 6); pdf.rect(x, pyB(486), w, ps(5), 'F');
-        pdf.setFillColor(136, 19, 55); pdf.rect(x, pyB(491), w, (y + h) - pyB(491), 'F');
+        pdf.setFillColor(tR, tG, tB); pdf.rect(x, pyB(486), w, ps(5), 'F');
+        pdf.setFillColor(pR, pG, pB); pdf.rect(x, pyB(491), w, (y + h) - pyB(491), 'F');
         pdf.setTextColor(255, 255, 255); pdf.setFontSize(pt(12.5)); pdf.text('FACULTY & STAFF  |  MAYURAKSHI', px(210), pyB(514), { align: 'center' });
-        pdf.setDrawColor(136, 19, 55); pdf.setLineWidth(ps(1.6)); pdf.rect(x, y, w, h, 'S');
+        pdf.setDrawColor(pR, pG, pB); pdf.setLineWidth(ps(1.6)); pdf.rect(x, y, w, h, 'S');
       }
 
       async function buildVectorStaffIdCardsPdf(staffArr) {
@@ -27691,6 +27742,7 @@
         if (bStf) bStf.className = isStaff ? 'px-2.5 py-1.5 text-xs font-bold bg-rose-600 text-white transition' : 'px-2.5 py-1.5 text-xs font-bold bg-white text-slate-700 hover:bg-slate-100 transition';
         document.getElementById('staffIdCardPanel')?.classList.toggle('hidden', !isStaff);
         document.getElementById('idCardMetaEditor')?.classList.toggle('hidden', isStaff || showAllIdCards);
+        if (typeof syncIdCardToolbarControls === 'function') syncIdCardToolbarControls();
         if (isStaff) renderStaffIdView(); else renderIdCardsTab(computeAllResults());
       }
 
