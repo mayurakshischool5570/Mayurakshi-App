@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.27-v120.40" />
+  <meta name="app-version" content="2026.12.27-v120.41" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.mayurakshischool5570.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.40" />
-  <link rel="icon" href="favicon.ico?v=120.40" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.40" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.40" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.40" />
+    <link rel="manifest" href="manifest.json?v=120.41" />
+  <link rel="icon" href="favicon.ico?v=120.41" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.41" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.41" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.41" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.40" />
+  <link rel="stylesheet" href="styles.css?v=120.41" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -650,7 +650,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.40</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.41</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -1345,6 +1345,7 @@
             <button id="btnUndoTab_idcard" data-undo-tab="idcard" type="button" disabled class="tab-undo-btn px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition opacity-50 cursor-not-allowed" title="Undo (0/7) — Ctrl+Z">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span data-undo-label="idcard">Undo (0/7)</span>
             </button>
+          <button id="btnIdCardFields" type="button" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Choose which student details appear on ID Card (auto-adjust layout)">🎛️ Card Fields</button>
           <button id="btnIdCardPreflight" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="ID Card Print Preflight, Missing Info & Unprinted-Only Vector PDF">📋 Preflight &amp; Unprinted</button>
           <button id="btnIdSelectedReprint" type="button" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Pick specific students to reprint in Vector PDF">☑️ Selected Reprint</button>
           <button id="btnIdQuickPrincipalSign" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Upload Principal Digital Signature (auto-prints on all ID Cards)">✍️ Principal Sign</button>
@@ -4153,9 +4154,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.40', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.40', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.40', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.41', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.41', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.41', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4651,7 +4652,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.40').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.41').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -14922,57 +14923,8 @@
                     <div style="border-top:1.5px solid #334155;width:96px;margin:2px auto 0 auto;padding-top:2px;font-size:11.5px;font-weight:800;color:#0b2c75;letter-spacing:0.4px;">PRINCIPAL</div>
                   </div>
                 </td>
-                <td style="vertical-align:top;padding:2px 16px 0 4px;">
-                  <table style="width:100%;border-collapse:collapse;font-size:12px;line-height:1.35;">
-                    <tr>
-                      <td style="padding:4px 0;font-weight:700;color:#334155;width:98px;vertical-align:top;white-space:nowrap;font-size:11px;">STUDENT NAME</td>
-                      <td style="padding:4px 4px;font-weight:800;color:#334155;width:10px;vertical-align:top;">:</td>
-                      <td style="padding:4px 0;font-weight:900;color:#1d4ed8;text-transform:uppercase;vertical-align:top;">${escapeHtml(String(st.name || '—').toUpperCase())}</td>
-                    </tr>
-                    <tr>
-                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">FATHER'S NAME</td>
-                      <td style="padding:4px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
-                      <td style="padding:4px 0;font-weight:800;color:#0f172a;text-transform:uppercase;vertical-align:top;">${escapeHtml(String(st.father || '—').toUpperCase())}</td>
-                    </tr>
-                    <tr>
-                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">CLASS</td>
-                      <td style="padding:4px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
-                      <td style="padding:4px 0;font-weight:800;color:#1d4ed8;text-transform:uppercase;vertical-align:top;">${escapeHtml(String(state.config.className || '').toUpperCase())}</td>
-                    </tr>
-                    <tr>
-                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">D.O.B.</td>
-                      <td style="padding:4px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
-                      <td style="padding:4px 0;font-weight:800;color:#0f172a;vertical-align:top;">${escapeHtml(formatDobDisplay(st.dob) || '—')}</td>
-                    </tr>
-                    <tr>
-                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">MOBILE NO.</td>
-                      <td style="padding:4px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
-                      <td style="padding:4px 0;font-weight:800;color:#0f172a;vertical-align:top;">${escapeHtml(mobileVal)}</td>
-                    </tr>
-                    <tr>
-                      <td style="padding:4px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">ADDRESS</td>
-                      <td style="padding:4px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
-                      <td style="padding:4px 0;font-weight:700;color:#0f172a;text-transform:uppercase;vertical-align:top;">${escapeHtml(addrVal)}</td>
-                    </tr>
-                    ${bloodVal ? `
-                    <tr>
-                      <td style="padding:3px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">BLOOD GRP</td>
-                      <td style="padding:3px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
-                      <td style="padding:3px 0;font-weight:900;color:#dc2626;vertical-align:top;">${escapeHtml(bloodVal)}</td>
-                    </tr>` : ''}
-                    ${houseVal ? `
-                    <tr>
-                      <td style="padding:3px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">HOUSE</td>
-                      <td style="padding:3px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
-                      <td style="padding:3px 0;font-weight:900;color:${houseHex || '#0f172a'};text-transform:uppercase;vertical-align:top;">${escapeHtml(houseVal.toUpperCase())} HOUSE</td>
-                    </tr>` : ''}
-                    ${busVal ? `
-                    <tr>
-                      <td style="padding:3px 0;font-weight:700;color:#334155;vertical-align:top;white-space:nowrap;font-size:11px;">BUS / VAN</td>
-                      <td style="padding:3px 4px;font-weight:800;color:#334155;vertical-align:top;">:</td>
-                      <td style="padding:3px 0;font-weight:800;color:#0f172a;text-transform:uppercase;vertical-align:top;">${escapeHtml(busVal)}</td>
-                    </tr>` : ''}
-                  </table>
+                <td style="vertical-align:middle;padding:2px 14px 0 4px;">
+                  ${renderStudentIdCardFieldsHtml(st, { mobileVal, addrVal, bloodVal, houseVal, busVal, houseHex })}
                 </td>
               </tr>
             </table>
@@ -15042,6 +14994,7 @@
         const elSideSel = document.getElementById('idCardSideSelect'); if (elSideSel) elSideSel.value = _idSide;
         const elStyleSel = document.getElementById('idCardStyleSelect'); if (elStyleSel) elStyleSel.value = _idStyle;
         const elSizeSel = document.getElementById('idCardSizeSelect'); if (elSizeSel) elSizeSel.value = _idSize;
+        const elFieldsBtn = document.getElementById('btnIdCardFields'); if (elFieldsBtn) elFieldsBtn.classList.toggle('hidden', isStaff);
       }
 
       function renderIdCardsTab(computed) {
@@ -16034,40 +15987,66 @@
           pdf.setFillColor(houseRgb[0], houseRgb[1], houseRgb[2]);
           pdf.rect(x, y, ps(7), h, 'F');
         }
-        const rows = [
-          { lbl: 'STUDENT NAME', val: sanitizePdfLatin(String(st.name || '-').toUpperCase()), col: _accRgb },
-          { lbl: "FATHER'S NAME", val: sanitizePdfLatin(String(st.father || '-').toUpperCase()), col: [15, 23, 42] },
-          { lbl: 'CLASS', val: sanitizePdfLatin(String(state.config.className || '').toUpperCase()), col: _accRgb },
-          { lbl: 'D.O.B.', val: sanitizePdfLatin(formatDobDisplay(st.dob) || '-'), col: [15, 23, 42] },
-          { lbl: 'MOBILE NO.', val: mobileVal, col: [15, 23, 42] },
-          { lbl: 'ADDRESS', val: addrVal, col: [15, 23, 42] }
-        ];
-        if (bloodVal) rows.push({ lbl: 'BLOOD GRP', val: bloodVal, col: [220, 38, 38] });
-        if (houseVal) rows.push({ lbl: 'HOUSE', val: houseVal.toUpperCase() + ' HOUSE', col: houseRgb || [15, 23, 42] });
-        if (busVal) rows.push({ lbl: 'BUS / VAN', val: busVal, col: [15, 23, 42] });
-        const compactExtra = rows.length > 6;
+        const rows = buildStudentIdCardRows(st, {
+          forPdf: true,
+          accentRgb: _accRgb,
+          mobileVal,
+          addrVal,
+          bloodVal,
+          houseVal,
+          busVal,
+          houseRgb
+        });
         const lblX = px(164);
-        const colonX = px(262);
-        const valX = px(271);
-        const valMaxW = ps(136);
-        let curY = compactExtra ? 220 : 228;
-        const lineStep = compactExtra ? 12.8 : 15;
-        const rowGap = compactExtra ? 7.2 : 12;
-        rows.forEach((r) => {
+        const colonX = px(260);
+        const valX = px(269);
+        const valMaxW = ps(138);
+        const availH = 216;
+        const tiers = [
+          { lblPt: 11.8, valPt: 13.0, lineStep: 16.0, rowGap: 14.0, addrMax: 3 },
+          { lblPt: 11.2, valPt: 12.2, lineStep: 15.0, rowGap: 11.5, addrMax: 3 },
+          { lblPt: 10.2, valPt: 11.2, lineStep: 13.0, rowGap: 7.5,  addrMax: 2 },
+          { lblPt: 9.4,  valPt: 10.2, lineStep: 11.6, rowGap: 5.2,  addrMax: 2 },
+          { lblPt: 8.6,  valPt: 9.4,  lineStep: 10.4, rowGap: 3.8,  addrMax: 2 },
+          { lblPt: 7.8,  valPt: 8.5,  lineStep: 9.4,  rowGap: 2.8,  addrMax: 2 }
+        ];
+        let chosenTier = tiers[tiers.length - 1];
+        let chosenWrapped = [];
+        let chosenTotalH = availH;
+        const startTierIdx = rows.length <= 4 ? 0 : (rows.length <= 6 ? 1 : 2);
+        for (let ti = startTierIdx; ti < tiers.length; ti++) {
+          const t = tiers[ti];
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(pt(t.valPt));
+          let totalH = 0;
+          const wList = rows.map((r) => {
+            const wrapped = pdf.splitTextToSize(r.val, valMaxW);
+            const maxL = r.key === 'address' ? t.addrMax : (ti >= 4 ? 1 : 2);
+            const linesToShow = wrapped.slice(0, maxL);
+            totalH += Math.max(1, linesToShow.length) * t.lineStep + t.rowGap;
+            return linesToShow;
+          });
+          chosenTier = t;
+          chosenWrapped = wList;
+          chosenTotalH = totalH;
+          if (totalH <= availH) break;
+        }
+        const extraSlack = Math.max(0, availH - chosenTotalH);
+        let curY = 222 + Math.min(28, Math.round(extraSlack * 0.35));
+        rows.forEach((r, idx) => {
+          const linesToShow = chosenWrapped[idx] || [r.val];
           pdf.setFont('helvetica', 'bold');
           pdf.setTextColor(51, 65, 85);
-          pdf.setFontSize(pt(compactExtra ? 10.0 : 11.2));
+          pdf.setFontSize(pt(chosenTier.lblPt));
           pdf.text(r.lbl, lblX, py(curY));
           pdf.text(':', colonX, py(curY));
 
           pdf.setTextColor(r.col[0], r.col[1], r.col[2]);
-          pdf.setFontSize(pt(compactExtra ? 10.8 : 12.2));
-          const wrapped = pdf.splitTextToSize(r.val, valMaxW);
-          const linesToShow = wrapped.slice(0, r.lbl === 'ADDRESS' ? (compactExtra ? 2 : 3) : 2);
+          pdf.setFontSize(pt(chosenTier.valPt));
           linesToShow.forEach((ln, li) => {
-            pdf.text(ln, valX, py(curY + li * lineStep));
+            pdf.text(ln, valX, py(curY + li * chosenTier.lineStep));
           });
-          curY += Math.max(1, linesToShow.length) * lineStep + rowGap;
+          curY += Math.max(1, linesToShow.length) * chosenTier.lineStep + chosenTier.rowGap;
         });
 
         // 9. Bottom Decorative Wave (100% Smooth Bezier Vector — anchored cleanly to bottom edge on both Large & CR80)
@@ -18455,7 +18434,7 @@
         const rClsTs = Number(remoteCls.updatedAt) || 0;
         const baseCls = rClsTs > lClsTs ? remoteCls : localCls;
         const otherCls = rClsTs > lClsTs ? localCls : remoteCls;
-        // v120.40: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
+        // v120.41: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
         const mergedDeletedSubjects = { ...(remoteCls.deletedSubjectIds || {}), ...(localCls.deletedSubjectIds || {}) };
         Object.keys(remoteCls.deletedSubjectIds || {}).forEach((id) => {
           const rDel = Number(remoteCls.deletedSubjectIds[id]) || 0;
@@ -18466,7 +18445,7 @@
           const dTs = Number(mergedDeletedSubjects[id]) || 0;
           if (dTs > 0 && dTs < _pruneCutoff) delete mergedDeletedSubjects[id];
         });
-        // v64 + v120.40: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
+        // v64 + v120.41: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
         const mergedSubMap = new Map();
         const mergedSubOrder = [];
         const _addMergedSub = (s, preferOnTie) => {
@@ -27583,6 +27562,175 @@
           openModal('modalSettings');
           showToast('Settings mein Principal Signature upload karein.', 'info');
         }
+      });
+
+      // --- v120.41 CUSTOM ID CARD FIELDS SELECTOR + AUTO-ADJUSTABLE LAYOUT ---
+      var ID_CARD_FIELD_CATALOG = [
+        { key: 'name',       label: 'Student Name',     cardLbl: 'STUDENT NAME',  def: true,  autoOnly: false },
+        { key: 'father',     label: "Father's Name",    cardLbl: "FATHER'S NAME", def: true,  autoOnly: false },
+        { key: 'mother',     label: "Mother's Name",    cardLbl: "MOTHER'S NAME", def: false, autoOnly: false },
+        { key: 'class',      label: 'Class',            cardLbl: 'CLASS',         def: true,  autoOnly: false },
+        { key: 'roll',       label: 'Roll No.',         cardLbl: 'ROLL NO.',      def: false, autoOnly: false },
+        { key: 'sr',         label: 'S.R. No.',         cardLbl: 'S.R. NO.',      def: false, autoOnly: false },
+        { key: 'nic',        label: 'NIC ID',           cardLbl: 'NIC ID',        def: false, autoOnly: false },
+        { key: 'dob',        label: 'Date of Birth',    cardLbl: 'D.O.B.',        def: true,  autoOnly: false },
+        { key: 'mobile',     label: 'Mobile No.',       cardLbl: 'MOBILE NO.',    def: true,  autoOnly: false },
+        { key: 'address',    label: 'Address',          cardLbl: 'ADDRESS',       def: true,  autoOnly: false },
+        { key: 'session',    label: 'Academic Session', cardLbl: 'SESSION',       def: false, autoOnly: false },
+        { key: 'bloodGroup', label: 'Blood Group (if filled)', cardLbl: 'BLOOD GRP', def: true, autoOnly: true },
+        { key: 'house',      label: 'House (if filled)',       cardLbl: 'HOUSE',     def: true, autoOnly: true },
+        { key: 'busRoute',   label: 'Bus / Van (if filled)',   cardLbl: 'BUS / VAN', def: true, autoOnly: true }
+      ];
+
+      function getIdCardFieldsConfig() {
+        const saved = (state && state.config && state.config.idCardDesign && state.config.idCardDesign.fields && typeof state.config.idCardDesign.fields === 'object')
+          ? state.config.idCardDesign.fields : null;
+        const out = {};
+        ID_CARD_FIELD_CATALOG.forEach((f) => {
+          out[f.key] = (saved && typeof saved[f.key] === 'boolean') ? saved[f.key] : f.def;
+        });
+        return out;
+      }
+
+      function buildStudentIdCardRows(st, opts) {
+        const o = opts || {};
+        const cfg = getIdCardFieldsConfig();
+        const forPdf = Boolean(o.forPdf);
+        const clean = (v) => forPdf ? sanitizePdfLatin(String(v || '-')) : String(v || '—');
+        const accentHex = o.accentHex || '#1d4ed8';
+        const accentRgb = o.accentRgb || [29, 78, 216];
+        const darkHex = '#0f172a';
+        const darkRgb = [15, 23, 42];
+        const dash = forPdf ? '-' : '—';
+        const rows = [];
+
+        const pushRow = (key, lbl, val, hexCol, rgbCol, weight) => {
+          rows.push({
+            key,
+            lbl,
+            val: clean(val),
+            hexCol: hexCol || darkHex,
+            col: rgbCol || darkRgb,
+            weight: weight || 800
+          });
+        };
+
+        if (cfg.name)       pushRow('name', 'STUDENT NAME', String(st.name || dash).toUpperCase(), accentHex, accentRgb, 900);
+        if (cfg.father)     pushRow('father', "FATHER'S NAME", String(st.father || dash).toUpperCase(), darkHex, darkRgb, 800);
+        if (cfg.mother)     pushRow('mother', "MOTHER'S NAME", String(st.mother || dash).toUpperCase(), darkHex, darkRgb, 800);
+        if (cfg.class)      pushRow('class', 'CLASS', String((state.config && state.config.className) || dash).toUpperCase(), accentHex, accentRgb, 800);
+        if (cfg.roll)       pushRow('roll', 'ROLL NO.', String(st.roll || dash).toUpperCase(), darkHex, darkRgb, 800);
+        if (cfg.sr)         pushRow('sr', 'S.R. NO.', String(st.sr || dash).toUpperCase(), darkHex, darkRgb, 800);
+        if (cfg.nic)        pushRow('nic', 'NIC ID', String(st.nic || dash).toUpperCase(), darkHex, darkRgb, 800);
+        if (cfg.dob)        pushRow('dob', 'D.O.B.', formatDobDisplay(st.dob) || dash, darkHex, darkRgb, 800);
+        if (cfg.mobile)     pushRow('mobile', 'MOBILE NO.', o.mobileVal || ((st.mobile && st.mobile.trim()) ? st.mobile.trim() : dash), darkHex, darkRgb, 800);
+        if (cfg.address)    pushRow('address', 'ADDRESS', o.addrVal || ((st.address && st.address.trim()) ? st.address.trim() : 'MALWARA (R), JALORE').toUpperCase(), darkHex, darkRgb, 700);
+        if (cfg.session)    pushRow('session', 'SESSION', String((state.config && state.config.session) || '2026-27').toUpperCase(), darkHex, darkRgb, 800);
+        if (cfg.bloodGroup && o.bloodVal) pushRow('bloodGroup', 'BLOOD GRP', o.bloodVal, '#dc2626', [220, 38, 38], 900);
+        if (cfg.house && o.houseVal)      pushRow('house', 'HOUSE', `${o.houseVal.toUpperCase()} HOUSE`, o.houseHex || darkHex, o.houseRgb || darkRgb, 900);
+        if (cfg.busRoute && o.busVal)     pushRow('busRoute', 'BUS / VAN', o.busVal, darkHex, darkRgb, 800);
+
+        if (!rows.length) {
+          pushRow('name', 'STUDENT NAME', String(st.name || dash).toUpperCase(), accentHex, accentRgb, 900);
+        }
+        return rows;
+      }
+
+      function renderStudentIdCardFieldsHtml(st, opts) {
+        const rows = buildStudentIdCardRows(st, { ...(opts || {}), forPdf: false });
+        // Estimate visual lines to auto-scale typography & padding cleanly inside the card
+        let estLines = 0;
+        rows.forEach((r) => {
+          const len = String(r.val || '').length;
+          estLines += r.key === 'address' ? (len > 22 ? 2.2 : 1.2) : (len > 20 ? 1.8 : 1);
+        });
+        let lblPx = 11, valPx = 12, padY = 4, lh = 1.35, lblW = 98;
+        if (estLines <= 4.5)      { lblPx = 12.2; valPx = 13.5; padY = 6.0; lh = 1.42; lblW = 104; }
+        else if (estLines <= 6.8) { lblPx = 11.0; valPx = 12.0; padY = 4.0; lh = 1.35; lblW = 98; }
+        else if (estLines <= 8.8) { lblPx = 10.2; valPx = 11.2; padY = 2.8; lh = 1.26; lblW = 92; }
+        else if (estLines <= 11)  { lblPx = 9.4;  valPx = 10.3; padY = 2.0; lh = 1.18; lblW = 86; }
+        else                      { lblPx = 8.6;  valPx = 9.5;  padY = 1.4; lh = 1.13; lblW = 80; }
+
+        return `<table style="width:100%;border-collapse:collapse;font-size:${valPx}px;line-height:${lh};">
+          ${rows.map((r) => `
+            <tr>
+              <td style="padding:${padY}px 0;font-weight:700;color:#334155;width:${lblW}px;vertical-align:top;white-space:nowrap;font-size:${lblPx}px;">${escapeHtml(r.lbl)}</td>
+              <td style="padding:${padY}px 4px;font-weight:800;color:#334155;width:10px;vertical-align:top;">:</td>
+              <td style="padding:${padY}px 0;font-weight:${r.weight};color:${r.hexCol};text-transform:uppercase;vertical-align:top;word-break:break-word;">${escapeHtml(r.val)}</td>
+            </tr>`).join('')}
+        </table>`;
+      }
+
+      document.getElementById('btnIdCardFields')?.addEventListener('click', () => {
+        const titleEl = document.getElementById('rsSmartModalTitle');
+        const subEl = document.getElementById('rsSmartModalSub');
+        const bodyEl = document.getElementById('rsSmartModalBody');
+        const footEl = document.getElementById('rsSmartModalFooter');
+        if (!bodyEl || !footEl) return;
+        const cur = getIdCardFieldsConfig();
+        if (titleEl) titleEl.textContent = '🎛️ ID Card Details Selector';
+        if (subEl) subEl.textContent = 'Jo details tick karenge wahi Student ID Card (Preview + PNG + Vector PDF) par auto-adjust hokar print hongi.';
+        bodyEl.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnIdFldPresetStd" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-bold text-indigo-900">Standard (6)</button>
+              <button id="btnIdFldPresetNic" type="button" class="px-2.5 py-1 rounded-lg bg-violet-50 hover:bg-violet-100 border border-violet-200 text-xs font-bold text-violet-900">With NIC &amp; SR</button>
+              <button id="btnIdFldPresetMini" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-900">Compact (4)</button>
+              <button id="btnIdFldPresetAll" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800">Select All</button>
+              <span id="idFldSelCount" class="ml-auto text-xs font-extrabold text-violet-800">0 active</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-72 overflow-y-auto p-1">
+              ${ID_CARD_FIELD_CATALOG.map((f) => `
+                <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-violet-50/50 cursor-pointer text-xs">
+                  <input type="checkbox" class="rs-id-fld-chk w-4 h-4 accent-violet-600" value="${f.key}" ${cur[f.key] ? 'checked' : ''} />
+                  <span class="font-bold text-slate-800 flex-1">${escapeHtml(f.label)}</span>
+                </label>
+              `).join('')}
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">💡 Font size aur line spacing selected details ke hisaab se automatically adjust ho jayegi—card kabhi cut ya overlap nahi hoga.</p>
+          </div>
+        `;
+        footEl.innerHTML = `
+          <button type="button" data-close-modal="modalRsSmartTool" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-bold">Cancel</button>
+          <button id="btnIdFldApply" type="button" class="px-4 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-sm">✓ Apply &amp; Save</button>
+        `;
+        const updateCnt = () => {
+          const n = bodyEl.querySelectorAll('.rs-id-fld-chk:checked').length;
+          const lbl = document.getElementById('idFldSelCount');
+          if (lbl) lbl.textContent = `${n} active`;
+        };
+        const applyPreset = (keys) => {
+          const set = new Set(keys);
+          bodyEl.querySelectorAll('.rs-id-fld-chk').forEach((c) => { c.checked = set.has(c.value); });
+          updateCnt();
+        };
+        bodyEl.addEventListener('change', updateCnt);
+        document.getElementById('btnIdFldPresetStd')?.addEventListener('click', () => applyPreset(['name', 'father', 'class', 'dob', 'mobile', 'address', 'bloodGroup', 'house', 'busRoute']));
+        document.getElementById('btnIdFldPresetNic')?.addEventListener('click', () => applyPreset(['name', 'father', 'class', 'sr', 'nic', 'dob', 'mobile', 'address', 'bloodGroup', 'house', 'busRoute']));
+        document.getElementById('btnIdFldPresetMini')?.addEventListener('click', () => applyPreset(['name', 'father', 'class', 'mobile']));
+        document.getElementById('btnIdFldPresetAll')?.addEventListener('click', () => applyPreset(ID_CARD_FIELD_CATALOG.map((f) => f.key)));
+        updateCnt();
+
+        document.getElementById('btnIdFldApply')?.addEventListener('click', () => {
+          const next = {};
+          let anyCore = false;
+          bodyEl.querySelectorAll('.rs-id-fld-chk').forEach((c) => {
+            next[c.value] = Boolean(c.checked);
+            if (c.checked) anyCore = true;
+          });
+          if (!anyCore) {
+            showToast('Kam se kam 1 detail select karna zaroori hai.', 'error');
+            return;
+          }
+          if (!state.config.idCardDesign) state.config.idCardDesign = {};
+          state.config.idCardDesign.fields = next;
+          state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+          saveState();
+          closeModal('modalRsSmartTool');
+          renderIdCardsTab(computeAllResults());
+          showToast('🎛️ ID Card details updated! Layout auto-adjust ho gaya.');
+        });
+        openModal('modalRsSmartTool');
       });
 
       // Selected-Only Reprint Modal
