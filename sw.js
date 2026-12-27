@@ -1,6 +1,6 @@
-/* Mayurakshi Result Sheet & Report Card Maker - service worker (v120.44) */
+/* Mayurakshi Result Sheet & Report Card Maker - service worker (v120.45) */
 
-const CACHE_NAME = 'mayurakshi-pwa-2026.12.27-v120.44';
+const CACHE_NAME = 'mayurakshi-pwa-2026.12.27-v120.45';
 const LIB_CACHE = 'mayurakshi-libs-v1';
 const CACHE_PREFIX = 'mayurakshi-pwa-';
 const MAX_LIB_ENTRIES = 160;

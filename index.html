@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.27-v120.44" />
+  <meta name="app-version" content="2026.12.27-v120.45" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.mayurakshischool5570.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.44" />
-  <link rel="icon" href="favicon.ico?v=120.44" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.44" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.44" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.44" />
+    <link rel="manifest" href="manifest.json?v=120.45" />
+  <link rel="icon" href="favicon.ico?v=120.45" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.45" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.45" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.45" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.44" />
+  <link rel="stylesheet" href="styles.css?v=120.45" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -650,7 +650,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.44</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.45</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -4156,9 +4156,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.44', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.44', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.44', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.45', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.45', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.45', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4654,7 +4654,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.44').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.45').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -18528,7 +18528,7 @@
         const rClsTs = Number(remoteCls.updatedAt) || 0;
         const baseCls = rClsTs > lClsTs ? remoteCls : localCls;
         const otherCls = rClsTs > lClsTs ? localCls : remoteCls;
-        // v120.44: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
+        // v120.45: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
         const mergedDeletedSubjects = { ...(remoteCls.deletedSubjectIds || {}), ...(localCls.deletedSubjectIds || {}) };
         Object.keys(remoteCls.deletedSubjectIds || {}).forEach((id) => {
           const rDel = Number(remoteCls.deletedSubjectIds[id]) || 0;
@@ -18539,7 +18539,7 @@
           const dTs = Number(mergedDeletedSubjects[id]) || 0;
           if (dTs > 0 && dTs < _pruneCutoff) delete mergedDeletedSubjects[id];
         });
-        // v64 + v120.44: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
+        // v64 + v120.45: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
         const mergedSubMap = new Map();
         const mergedSubOrder = [];
         const _addMergedSub = (s, preferOnTie) => {
@@ -27663,7 +27663,7 @@
         }
       });
 
-      // --- v120.44 AI VECTOR ID CARD THEME & LAYOUT DESIGNER (100% CRISP HTML + VECTOR PDF) ---
+      // --- v120.45 AI VECTOR ID CARD THEME & LAYOUT DESIGNER (100% CRISP HTML + VECTOR PDF) ---
       function hexToRgbTriplet(hex, fallback) {
         const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex || '').trim());
         return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : (fallback || [11, 44, 117]);
@@ -28034,29 +28034,31 @@
         openModal('modalRsSmartTool');
       });
 
-      // --- v120.44 CUSTOM ID CARD FIELDS SELECTOR + AUTO-ADJUSTABLE LAYOUT ---
-      var ID_CARD_FIELD_CATALOG = [
-        { key: 'name',       label: 'Student Name',     cardLbl: 'STUDENT NAME',  def: true,  autoOnly: false },
-        { key: 'father',     label: "Father's Name",    cardLbl: "FATHER'S NAME", def: true,  autoOnly: false },
-        { key: 'mother',     label: "Mother's Name",    cardLbl: "MOTHER'S NAME", def: false, autoOnly: false },
-        { key: 'class',      label: 'Class',            cardLbl: 'CLASS',         def: true,  autoOnly: false },
-        { key: 'roll',       label: 'Roll No.',         cardLbl: 'ROLL NO.',      def: false, autoOnly: false },
-        { key: 'sr',         label: 'S.R. No.',         cardLbl: 'S.R. NO.',      def: false, autoOnly: false },
-        { key: 'nic',        label: 'NIC ID',           cardLbl: 'NIC ID',        def: false, autoOnly: false },
-        { key: 'dob',        label: 'Date of Birth',    cardLbl: 'D.O.B.',        def: true,  autoOnly: false },
-        { key: 'mobile',     label: 'Mobile No.',       cardLbl: 'MOBILE NO.',    def: true,  autoOnly: false },
-        { key: 'address',    label: 'Address',          cardLbl: 'ADDRESS',       def: true,  autoOnly: false },
-        { key: 'session',    label: 'Academic Session', cardLbl: 'SESSION',       def: false, autoOnly: false },
-        { key: 'bloodGroup', label: 'Blood Group (if filled)', cardLbl: 'BLOOD GRP', def: true, autoOnly: true },
-        { key: 'house',      label: 'House (if filled)',       cardLbl: 'HOUSE',     def: true, autoOnly: true },
-        { key: 'busRoute',   label: 'Bus / Van (if filled)',   cardLbl: 'BUS / VAN', def: true, autoOnly: true }
-      ];
+      // --- v120.45 CUSTOM ID CARD FIELDS SELECTOR + AUTO-ADJUSTABLE LAYOUT ---
+      function getStudentIdFieldCatalog() {
+        return [
+          { key: 'name',       label: 'Student Name',     cardLbl: 'STUDENT NAME',  def: true,  autoOnly: false },
+          { key: 'father',     label: "Father's Name",    cardLbl: "FATHER'S NAME", def: true,  autoOnly: false },
+          { key: 'mother',     label: "Mother's Name",    cardLbl: "MOTHER'S NAME", def: false, autoOnly: false },
+          { key: 'class',      label: 'Class',            cardLbl: 'CLASS',         def: true,  autoOnly: false },
+          { key: 'roll',       label: 'Roll No.',         cardLbl: 'ROLL NO.',      def: false, autoOnly: false },
+          { key: 'sr',         label: 'S.R. No.',         cardLbl: 'S.R. NO.',      def: false, autoOnly: false },
+          { key: 'nic',        label: 'NIC ID',           cardLbl: 'NIC ID',        def: false, autoOnly: false },
+          { key: 'dob',        label: 'Date of Birth',    cardLbl: 'D.O.B.',        def: true,  autoOnly: false },
+          { key: 'mobile',     label: 'Mobile No.',       cardLbl: 'MOBILE NO.',    def: true,  autoOnly: false },
+          { key: 'address',    label: 'Address',          cardLbl: 'ADDRESS',       def: true,  autoOnly: false },
+          { key: 'session',    label: 'Academic Session', cardLbl: 'SESSION',       def: false, autoOnly: false },
+          { key: 'bloodGroup', label: 'Blood Group (if filled)', cardLbl: 'BLOOD GRP', def: true, autoOnly: true },
+          { key: 'house',      label: 'House (if filled)',       cardLbl: 'HOUSE',     def: true, autoOnly: true },
+          { key: 'busRoute',   label: 'Bus / Van (if filled)',   cardLbl: 'BUS / VAN', def: true, autoOnly: true }
+        ];
+      }
 
       function getIdCardFieldsConfig() {
         const saved = (state && state.config && state.config.idCardDesign && state.config.idCardDesign.fields && typeof state.config.idCardDesign.fields === 'object')
           ? state.config.idCardDesign.fields : null;
         const out = {};
-        ID_CARD_FIELD_CATALOG.forEach((f) => {
+        getStudentIdFieldCatalog().forEach((f) => {
           out[f.key] = (saved && typeof saved[f.key] === 'boolean') ? saved[f.key] : f.def;
         });
         return out;
@@ -28134,19 +28136,21 @@
         </table>`;
       }
 
-      var STAFF_ID_FIELD_CATALOG = [
-        { key: 'name',        label: 'Staff Name',              def: true },
-        { key: 'designation', label: 'Post / Designation',      def: true },
-        { key: 'empId',       label: 'Employee ID',             def: true },
-        { key: 'mobile',      label: 'Mobile No.',              def: true },
-        { key: 'bloodGroup',  label: 'Blood Group (if filled)', def: true },
-        { key: 'address',     label: 'Address',                 def: true }
-      ];
+      function getStaffIdFieldCatalog() {
+        return [
+          { key: 'name',        label: 'Staff Name',              def: true },
+          { key: 'designation', label: 'Post / Designation',      def: true },
+          { key: 'empId',       label: 'Employee ID',             def: true },
+          { key: 'mobile',      label: 'Mobile No.',              def: true },
+          { key: 'bloodGroup',  label: 'Blood Group (if filled)', def: true },
+          { key: 'address',     label: 'Address',                 def: true }
+        ];
+      }
       function getStaffIdFieldsConfig() {
         const saved = (state && state.config && state.config.idCardDesign && state.config.idCardDesign.staffFields && typeof state.config.idCardDesign.staffFields === 'object')
           ? state.config.idCardDesign.staffFields : null;
         const out = {};
-        STAFF_ID_FIELD_CATALOG.forEach((f) => { out[f.key] = (saved && typeof saved[f.key] === 'boolean') ? saved[f.key] : f.def; });
+        getStaffIdFieldCatalog().forEach((f) => { out[f.key] = (saved && typeof saved[f.key] === 'boolean') ? saved[f.key] : f.def; });
         return out;
       }
 
@@ -28163,7 +28167,7 @@
           if (subEl) subEl.textContent = 'Jo details tick karenge wahi Staff ID Card (Preview + Vector PDF) par print hongi.';
           bodyEl.innerHTML = `
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-1">
-              ${STAFF_ID_FIELD_CATALOG.map((f) => `
+              ${getStaffIdFieldCatalog().map((f) => `
                 <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-violet-50/50 cursor-pointer text-xs">
                   <input type="checkbox" class="rs-stf-fld-chk w-4 h-4 accent-violet-600" value="${f.key}" ${curStf[f.key] ? 'checked' : ''} />
                   <span class="font-bold text-slate-800 flex-1">${escapeHtml(f.label)}</span>
@@ -28202,7 +28206,7 @@
               <span id="idFldSelCount" class="ml-auto text-xs font-extrabold text-violet-800">0 active</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-72 overflow-y-auto p-1">
-              ${ID_CARD_FIELD_CATALOG.map((f) => `
+              ${getStudentIdFieldCatalog().map((f) => `
                 <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-violet-50/50 cursor-pointer text-xs">
                   <input type="checkbox" class="rs-id-fld-chk w-4 h-4 accent-violet-600" value="${f.key}" ${cur[f.key] ? 'checked' : ''} />
                   <span class="font-bold text-slate-800 flex-1">${escapeHtml(f.label)}</span>
@@ -28231,7 +28235,7 @@
         document.getElementById('btnIdFldPresetStd')?.addEventListener('click', () => applyPreset(['name', 'father', 'class', 'dob', 'mobile', 'address', 'bloodGroup', 'house', 'busRoute']));
         document.getElementById('btnIdFldPresetNic')?.addEventListener('click', () => applyPreset(['name', 'father', 'class', 'sr', 'nic', 'dob', 'mobile', 'address', 'bloodGroup', 'house', 'busRoute']));
         document.getElementById('btnIdFldPresetMini')?.addEventListener('click', () => applyPreset(['name', 'father', 'class', 'mobile']));
-        document.getElementById('btnIdFldPresetAll')?.addEventListener('click', () => applyPreset(ID_CARD_FIELD_CATALOG.map((f) => f.key)));
+        document.getElementById('btnIdFldPresetAll')?.addEventListener('click', () => applyPreset(getStudentIdFieldCatalog().map((f) => f.key)));
         updateCnt();
 
         document.getElementById('btnIdFldApply')?.addEventListener('click', () => {
