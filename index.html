@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.25-v120.38" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="app-version" content="2026.12.27-v120.40" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.mayurakshischool5570.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="manifest" href="manifest.json?v=120.38" />
-  <link rel="icon" href="favicon.ico?v=120.38" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.38" />
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.38" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=120.38" />
+    <link rel="manifest" href="manifest.json?v=120.40" />
+  <link rel="icon" href="favicon.ico?v=120.40" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=120.40" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=120.40" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=120.40" />
   <meta name="theme-color" content="#1e1b4b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mayurakshi App" />
   <title>Result Sheet &amp; Report Card Maker — Mayurakshi English Academy</title>
-  <link rel="stylesheet" href="styles.css?v=120.38" />
+  <link rel="stylesheet" href="styles.css?v=120.40" />
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
   <!-- Export & OCR libraries (xlsx-js-style, exceljs, html2canvas, jsPDF, autoTable, pdf.js, tesseract.js) are lazy-loaded on demand for fast startup -->
@@ -650,7 +650,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.38</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.40</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -4153,9 +4153,9 @@
       'use strict';
 
       const STORAGE_KEY = 'mayurakshi_result_maker_v3';
-      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.38', window.location.href).href;
-      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.38', window.location.href).href;
-      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.38', window.location.href).href;
+      let SCHOOL_LOGO_SRC = new URL('./school-logo.jpg?v=120.40', window.location.href).href;
+      let BANNER_IMG_SRC = new URL('./school-banner.jpg?v=120.40', window.location.href).href;
+      let RC_HEADER_BG_SRC = new URL('./rc-header-bg.jpg?v=120.40', window.location.href).href;
       let _brandAssetsPromise = null;
 
       async function fetchAssetAsDataUrl(urlWithQuery, fallbackRelative) {
@@ -4604,6 +4604,12 @@
         return removed;
       }
 
+      // [FIX] "Delete All Data" aur uska Undo is helper ko bulate the, par yeh kahin define hi nahi tha (ReferenceError)
+      function getSubjectsForPattern(pid) {
+        const pat = PATTERNS[pid] || PATTERNS[state && state.patternId] || PATTERNS.cls_6_8;
+        return JSON.parse(JSON.stringify((pat && pat.subjects) || []));
+      }
+
       function getDefaultState() {
         const classData = {};
         Object.keys(PATTERNS).forEach((pid) => {
@@ -4645,7 +4651,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.25-v120.38').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.40').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -5233,12 +5239,14 @@
         if (state.classData) delete state.classData;
         const clsKey = (state.config.className || 'SIXTH').toUpperCase();
         const prevDeletedIds = (state.classStore[clsKey] && state.classStore[clsKey].deletedIds) ? state.classStore[clsKey].deletedIds : {};
+        const prevDeletedSubjectIds = (state.classStore[clsKey] && state.classStore[clsKey].deletedSubjectIds) ? state.classStore[clsKey].deletedSubjectIds : {};
         state.classStore[clsKey] = {
           patternId: state.patternId,
           className: state.config.className,
           subjects: state.subjects,
           students: state.students,
           deletedIds: prevDeletedIds,
+          deletedSubjectIds: prevDeletedSubjectIds,
           updatedAt: (typeof syncedNow === 'function') ? syncedNow() : Date.now()
         };
         if (window._idbReadFailed) {
@@ -8322,8 +8330,42 @@
         renderSubjectEditor();
       });
       document.getElementById('btnSaveSubjects').addEventListener('click', () => {
-        state.subjects = tempSubjectsDraft.map((s) => ({ id: s.id, name: s.name.trim() || 'Subject' }));
-        activeSubId = state.subjects[0].id;
+        if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Update Subjects');
+        const nowTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        const prevSubs = Array.isArray(state.subjects) ? state.subjects : [];
+        const prevById = new Map(prevSubs.map((s) => [s && s.id, s]));
+        const nextSubs = tempSubjectsDraft.map((s) => {
+          const cleanName = String(s.name || '').trim() || 'Subject';
+          const prev = prevById.get(s.id);
+          const changed = !prev || String(prev.name || '').trim() !== cleanName;
+          return {
+            id: s.id,
+            name: cleanName,
+            updatedAt: changed ? nowTs : (Number(prev.updatedAt) || 0)
+          };
+        });
+        const nextIds = new Set(nextSubs.map((s) => s.id));
+        const clsKey = (state.config.className || 'SIXTH').toUpperCase();
+        if (!state.classStore) state.classStore = {};
+        if (!state.classStore[clsKey]) {
+          state.classStore[clsKey] = { patternId: state.patternId, className: state.config.className, subjects: prevSubs, students: state.students || [], deletedIds: {}, deletedSubjectIds: {} };
+        }
+        if (!state.classStore[clsKey].deletedSubjectIds || typeof state.classStore[clsKey].deletedSubjectIds !== 'object') {
+          state.classStore[clsKey].deletedSubjectIds = {};
+        }
+        prevSubs.forEach((s) => {
+          if (s && s.id && !nextIds.has(s.id)) {
+            state.classStore[clsKey].deletedSubjectIds[s.id] = nowTs;
+          }
+        });
+        nextSubs.forEach((s) => {
+          if (s && s.id && state.classStore[clsKey].deletedSubjectIds[s.id]) {
+            delete state.classStore[clsKey].deletedSubjectIds[s.id];
+            if (!s.updatedAt) s.updatedAt = nowTs;
+          }
+        });
+        state.subjects = nextSubs;
+        if (!nextIds.has(activeSubId)) activeSubId = state.subjects[0] ? state.subjects[0].id : 'hin';
         saveState();
         closeModal('modalSubjects');
         renderAll();
@@ -8580,7 +8622,12 @@
         const curCls = state.config.className;
         if (state.students.length) recordDeletedStudentIds(curCls, state.students);
         const pid = state.patternId;
-        state.subjects = JSON.parse(JSON.stringify(PATTERNS[pid].subjects));
+        const _demoSubTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        state.subjects = JSON.parse(JSON.stringify(PATTERNS[pid].subjects)).map((s) => ({ ...s, updatedAt: _demoSubTs }));
+        const _demoClsKey = String(curCls || 'SIXTH').toUpperCase();
+        if (state.classStore && state.classStore[_demoClsKey] && state.classStore[_demoClsKey].deletedSubjectIds) {
+          state.subjects.forEach((s) => { if (s && s.id) delete state.classStore[_demoClsKey].deletedSubjectIds[s.id]; });
+        }
         state.students = getDemoStudentsForPattern(pid);
         selectedReportStudentId = state.students[0] ? state.students[0].id : '';
         activeSubId = state.subjects[0] ? state.subjects[0].id : 'hin';
@@ -8595,8 +8642,11 @@
           try { await saveAutoSafetySnapshot('Before Load Sample'); } catch (e) {}
         }
         state = getDefaultState();
-        selectedReportStudentId = state.students[0].id;
-        activeSubId = state.subjects[0].id;
+        // [FIX] default state me ab koi demo student nahi hota, isliye `state.students[0].id` crash karta tha aur khaali state
+        // memory me reh jaati thi (agla auto-save use disk par likh deta). Ab demo students load hote hain aur guards lage hain.
+        state.students = getDemoStudentsForPattern(state.patternId);
+        selectedReportStudentId = state.students[0] ? state.students[0].id : '';
+        activeSubId = state.subjects[0] ? state.subjects[0].id : 'hin';
         saveState();
         closeModal('modalReset');
         renderAll();
@@ -18367,25 +18417,32 @@
         const normSr = (s) => String((s && s.sr) || '').trim().toUpperCase().replace(/\s+/g, '');
         const keyOf = (s) => (s.id || (normSr(s) ? 'sr_' + normSr(s) : '') || ('roll_' + s.roll + '_' + s.name));
         const byKey = new Map();
-        const srToKey = new Map();
         (remoteCls.students || []).forEach((rs) => {
           if (!rs) return;
-          const k = keyOf(rs);
-          byKey.set(k, rs);
-          const srk = normSr(rs);
-          if (srk) srToKey.set(srk, k);
+          byKey.set(keyOf(rs), rs);
         });
-        (localCls.students || []).forEach((ls) => {
-          if (!ls) return;
+        // [FIX] Ek hi student do phones par alag id se bana ho to SR number se jodte hain — lekin SIRF tab jab woh SR
+        // local-only aur remote-only dono taraf sirf ek student ka ho. Duplicate/placeholder SR ("0", "-") wale
+        // alag students ab ek-dusre me merge nahi honge (pehle sync par silently gayab ho jaate the).
+        const _localList = (localCls.students || []).filter(Boolean);
+        const _localKeys = new Set(_localList.map(keyOf));
+        const _groupBySr = (arr) => {
+          const g = new Map();
+          arr.forEach((s) => { const q = normSr(s); if (q) { if (!g.has(q)) g.set(q, []); g.get(q).push(s); } });
+          return g;
+        };
+        const _localOnlyBySr = _groupBySr(_localList.filter((s) => !byKey.has(keyOf(s))));
+        const _remoteOnlyBySr = _groupBySr(Array.from(byKey.entries()).filter(([k]) => !_localKeys.has(k)).map(([, s]) => s));
+        const srPair = new Map();
+        _localOnlyBySr.forEach((lArr, q) => {
+          const rArr = _remoteOnlyBySr.get(q);
+          if (lArr.length === 1 && rArr && rArr.length === 1) srPair.set(keyOf(lArr[0]), keyOf(rArr[0]));
+        });
+        _localList.forEach((ls) => {
           let k = keyOf(ls);
-          const srk = normSr(ls);
-          if (!byKey.has(k) && srk && srToKey.has(srk)) {
-            k = srToKey.get(srk);
-          }
+          if (!byKey.has(k) && srPair.has(k)) k = srPair.get(k);
           const rs = byKey.get(k);
-          const merged = rs ? mergeOneStudent(ls, rs) : ls;
-          byKey.set(k, merged);
-          if (srk && !srToKey.has(srk)) srToKey.set(srk, k);
+          byKey.set(k, rs ? mergeOneStudent(ls, rs) : ls);
         });
 
         const finalStudents = Array.from(byKey.values()).filter((st) => {
@@ -18398,22 +18455,54 @@
         const rClsTs = Number(remoteCls.updatedAt) || 0;
         const baseCls = rClsTs > lClsTs ? remoteCls : localCls;
         const otherCls = rClsTs > lClsTs ? localCls : remoteCls;
-        // v64: Union-merge subjects by sub.id so adding a subject on one phone is never wiped by marks entered on another
-        const mergedSubjects = Array.isArray(baseCls.subjects) ? baseCls.subjects.map((s) => ({ ...s })) : [];
-        const seenSubIds = new Set(mergedSubjects.map((s) => s && s.id));
-        if (Array.isArray(otherCls.subjects)) {
-          otherCls.subjects.forEach((s) => {
-            if (s && s.id && !seenSubIds.has(s.id)) {
-              mergedSubjects.push({ ...s });
-              seenSubIds.add(s.id);
+        // v120.40: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
+        const mergedDeletedSubjects = { ...(remoteCls.deletedSubjectIds || {}), ...(localCls.deletedSubjectIds || {}) };
+        Object.keys(remoteCls.deletedSubjectIds || {}).forEach((id) => {
+          const rDel = Number(remoteCls.deletedSubjectIds[id]) || 0;
+          const lDel = Number(mergedDeletedSubjects[id]) || 0;
+          if (rDel > lDel) mergedDeletedSubjects[id] = rDel;
+        });
+        Object.keys(mergedDeletedSubjects).forEach((id) => {
+          const dTs = Number(mergedDeletedSubjects[id]) || 0;
+          if (dTs > 0 && dTs < _pruneCutoff) delete mergedDeletedSubjects[id];
+        });
+        // v64 + v120.40: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
+        const mergedSubMap = new Map();
+        const mergedSubOrder = [];
+        const _addMergedSub = (s, preferOnTie) => {
+          if (!s || !s.id) return;
+          if (!mergedSubMap.has(s.id)) {
+            mergedSubMap.set(s.id, { ...s });
+            mergedSubOrder.push(s.id);
+          } else {
+            const cur = mergedSubMap.get(s.id);
+            const curTs = Number(cur.updatedAt) || 0;
+            const newTs = Number(s.updatedAt) || 0;
+            if (newTs > curTs || (preferOnTie && newTs === curTs)) {
+              mergedSubMap.set(s.id, { ...s });
             }
-          });
+          }
+        };
+        (Array.isArray(baseCls.subjects) ? baseCls.subjects : []).forEach((s) => _addMergedSub(s, true));
+        (Array.isArray(otherCls.subjects) ? otherCls.subjects : []).forEach((s) => _addMergedSub(s, false));
+        let mergedSubjects = mergedSubOrder.map((id) => mergedSubMap.get(id)).filter((s) => {
+          const delTs = Number(mergedDeletedSubjects[s.id]) || 0;
+          if (!delTs) return true;
+          return (Number(s.updatedAt) || 0) > delTs;
+        });
+        if (!mergedSubjects.length) {
+          const fallbackSub = (Array.isArray(baseCls.subjects) && baseCls.subjects[0]) || (Array.isArray(otherCls.subjects) && otherCls.subjects[0]) || null;
+          if (fallbackSub) {
+            mergedSubjects = [{ ...fallbackSub }];
+            if (fallbackSub.id) delete mergedDeletedSubjects[fallbackSub.id];
+          }
         }
         return {
           ...baseCls,
           subjects: mergedSubjects.length ? mergedSubjects : (baseCls.subjects || []),
           students: finalStudents,
           deletedIds: mergedDeleted,
+          deletedSubjectIds: mergedDeletedSubjects,
           updatedAt: Math.max(lClsTs, rClsTs, (typeof syncedNow === 'function') ? syncedNow() : Date.now())
         };
       }
@@ -18463,12 +18552,14 @@
           const nowTs = syncedNow();
           if (!state.classStore) state.classStore = {};
           const prevActiveDeletedIds = (state.classStore[activeCls] && state.classStore[activeCls].deletedIds) ? state.classStore[activeCls].deletedIds : {};
+          const prevActiveDeletedSubjectIds = (state.classStore[activeCls] && state.classStore[activeCls].deletedSubjectIds) ? state.classStore[activeCls].deletedSubjectIds : {};
           state.classStore[activeCls] = {
             patternId: state.patternId,
             className: state.config.className,
             subjects: state.subjects,
             students: state.students,
             deletedIds: prevActiveDeletedIds,
+            deletedSubjectIds: prevActiveDeletedSubjectIds,
             updatedAt: nowTs
           };
 
@@ -18898,13 +18989,15 @@
             // v120.2: Flush latest live in-memory active class before merge so mid-pull local edits are never dropped
             if (Array.isArray(state.students)) {
               const _prevDel = (state.classStore[curKeyBefore] && state.classStore[curKeyBefore].deletedIds) ? state.classStore[curKeyBefore].deletedIds : {};
+              const _prevSubDel = (state.classStore[curKeyBefore] && state.classStore[curKeyBefore].deletedSubjectIds) ? state.classStore[curKeyBefore].deletedSubjectIds : {};
               state.classStore[curKeyBefore] = {
                 ...(state.classStore[curKeyBefore] || {}),
                 patternId: state.patternId,
                 className: state.config.className || curKeyBefore,
                 subjects: state.subjects || [],
                 students: state.students,
-                deletedIds: _prevDel
+                deletedIds: _prevDel,
+                deletedSubjectIds: _prevSubDel
               };
             }
             Object.values(remoteClasses).forEach((entry) => {
@@ -22471,6 +22564,15 @@
           if (state.classStore[undoClsKey].deletedIds) {
             (state.students || []).forEach((st) => {
               if (st && st.id) delete state.classStore[undoClsKey].deletedIds[st.id];
+            });
+          }
+          if (state.classStore[undoClsKey].deletedSubjectIds) {
+            const _undoSubTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+            (state.subjects || []).forEach((sub) => {
+              if (sub && sub.id && state.classStore[undoClsKey].deletedSubjectIds[sub.id]) {
+                delete state.classStore[undoClsKey].deletedSubjectIds[sub.id];
+                sub.updatedAt = _undoSubTs;
+              }
             });
           }
         }
@@ -26092,6 +26194,10 @@
       // ==================== v120.21 MAYURAKSHI AI STUDIO (GEMINI 2.5 FLASH VIA CLOUDFLARE WORKER) ====================
       var RS_AI_WORKER_KEY = 'mayurakshi_rs_ai_worker_url_v1';
       var DEFAULT_RS_AI_WORKER_URL = 'https://mayurakshi-result-ai.mayurakshischool5570.workers.dev';
+      // [FIX] Firebase token + class data sirf school ke apne Cloudflare account ke worker ko jaye. Pehle koi bhi *.workers.dev
+      // chal jaata tha, aur URL synced config me hota hai (koi bhi ise badal kar token/data apne worker par mangwa sakta tha).
+      var RS_AI_HOST_SUFFIX = '.mayurakshischool5570.workers.dev';
+      function isAllowedRsAiHost(h) { return String(h || '').toLowerCase().endsWith(RS_AI_HOST_SUFFIX); }
       var _aiScannedMarks = [];
       var _aiScannedStudents = [];
       var _aiPendingRemarks = [];
@@ -26099,13 +26205,16 @@
       function getRsAiWorkerUrl() {
         const fromCfg = (state && state.config && state.config.aiWorkerUrl) ? String(state.config.aiWorkerUrl).trim() : '';
         const fromLs = (() => { try { return String(localStorage.getItem(RS_AI_WORKER_KEY || 'mayurakshi_rs_ai_worker_url_v1') || '').trim(); } catch (_) { return ''; } })();
-        const raw = fromCfg || fromLs || DEFAULT_RS_AI_WORKER_URL || 'https://mayurakshi-result-ai.mayurakshischool5570.workers.dev';
-        if (!raw) return '';
-        try {
-          const u = new URL(raw);
-          if (u.protocol !== 'https:' || !u.hostname.endsWith('.workers.dev')) return '';
-          return u.origin + u.pathname.replace(/\/+$/, '');
-        } catch (_) { return ''; }
+        // [FIX] pehla *valid* (https + apne account ka) URL use hota hai; galat/badla hua URL skip hokar default par aa jaata hai
+        const cands = [fromCfg, fromLs, DEFAULT_RS_AI_WORKER_URL];
+        for (const raw of cands) {
+          if (!raw) continue;
+          try {
+            const u = new URL(raw);
+            if (u.protocol === 'https:' && isAllowedRsAiHost(u.hostname)) return u.origin + u.pathname.replace(/\/+$/, '');
+          } catch (_) { /* agla candidate */ }
+        }
+        return '';
       }
 
       function saveRsAiWorkerUrl(url) {
@@ -26634,8 +26743,8 @@
         const raw = (inp?.value || '').trim();
         try {
           const u = new URL(raw);
-          if (u.protocol !== 'https:' || !u.hostname.endsWith('.workers.dev')) {
-            showToast('Sirf valid https://...workers.dev URL hi allowed hai.', 'error');
+          if (u.protocol !== 'https:' || !isAllowedRsAiHost(u.hostname)) {
+            showToast('Sirf apne account ka https://...mayurakshischool5570.workers.dev URL allowed hai.', 'error');
             return;
           }
         } catch (_) {
@@ -26648,6 +26757,7 @@
           const res = await callRsAiWorker('ping', {});
           if (pill) { pill.textContent = `Connected (${res.model || 'Gemini'}) ✓`; pill.className = 'px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold'; }
           showToast('🤖 AI Studio connected! Ab sabhi AI features ready hain.');
+          if (res && res.locked === false) showToast('⚠️ Worker me ALLOWED_EMAILS / ALLOWED_UIDS set nahi hai — Firebase project ka koi bhi login AI use kar sakta hai.', 'error');
         } catch (err) {
           if (pill) { pill.textContent = 'Error'; pill.className = 'px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold'; }
           showToast(err.message || 'AI test failed', 'error');
