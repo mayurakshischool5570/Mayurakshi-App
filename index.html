@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.27-v120.46" />
+  <meta name="app-version" content="2026.12.27-v120.47" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.mayurakshischool5570.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=120.45" />
@@ -650,7 +650,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.46</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.47</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -2094,7 +2094,8 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Class &amp; Section</label>
-            <input id="setClassName" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-500" />
+            <input id="setClassName" type="text" readonly title="Class badalne ke liye upar Class dropdown use karein" class="w-full px-3 py-2 border border-slate-200 rounded-lg bg-slate-100 text-slate-600 cursor-not-allowed focus:outline-none" />
+            <p class="text-[11px] text-slate-500 mt-1">Class badalne ke liye upar Class dropdown use karein (yahan se class rename nahi hota).</p>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Result Date</label>
@@ -4660,7 +4661,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.46').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.47').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -5185,8 +5186,10 @@
         delete state._snapReason;
         delete state._snapSavedAt;
         sanitizeAndHealState(state);
+        window._suppressCloudAutoPushOnce = true;
         saveState();
         renderAll();
+        await applyPostRestoreCloudPolicy('ask', 'Safety Rollback');
         showToast('Safety Snapshot successfully restore ho gaya!');
       }
 
@@ -5280,7 +5283,11 @@
         }
         if (typeof markClassDirtyForCloud === 'function') markClassDirtyForCloud(clsKey);
         // Debounced IndexedDB write (350ms) — LS mirror is deferred to pagehide/hidden to keep main thread fast!
-        if (typeof scheduleCloudAutoPush === 'function') scheduleCloudAutoPush(clsKey);
+        if (window._suppressCloudAutoPushOnce) {
+          window._suppressCloudAutoPushOnce = false;
+        } else if (typeof scheduleCloudAutoPush === 'function') {
+          scheduleCloudAutoPush(clsKey);
+        }
         if (window._idbSaveTimer) clearTimeout(window._idbSaveTimer);
         window._idbSaveTimer = setTimeout(() => {
           window._idbSaveTimer = null;
@@ -8243,7 +8250,7 @@
         state.config.schoolAddress = document.getElementById('setSchoolAddress').value.trim();
         state.config.examName = document.getElementById('setExamName').value.trim() || 'REPORT CARD';
         state.config.session = document.getElementById('setSession').value.trim() || '2026–27';
-        state.config.className = document.getElementById('setClassName').value.trim() || 'CLASS';
+        // v120.47: Class & Section is read-only in Settings — never overwrite another class or create "CLASS"
         const gA = Math.min(200, Math.max(1, Number(document.getElementById('setGradeA').value) || 171));
         const gB = Math.min(gA - 1, Math.max(1, Number(document.getElementById('setGradeB').value) || 141));
         const gC = Math.min(gB - 1, Math.max(1, Number(document.getElementById('setGradeC').value) || 101));
@@ -14254,10 +14261,12 @@
             activeSubId = state.subjects && state.subjects[0] ? state.subjects[0].id : 'hin';
             selectedReportStudentId = state.students && state.students[0] ? state.students[0].id : '';
             selectedIdCardStudentId = state.students && state.students[0] ? state.students[0].id : '';
+            window._suppressCloudAutoPushOnce = true;
             saveState();
             closeModal('modalSettings');
             renderAll();
             showToast(`Backup restored safely (${clsKeys.length || 1} classes, ${stuTotal} students)!`);
+            await applyPostRestoreCloudPolicy('ask', 'JSON Backup Restore');
           } catch (err) {
             showToast('Could not parse JSON backup file.', 'error');
           }
@@ -18569,7 +18578,7 @@
         const rClsTs = Number(remoteCls.updatedAt) || 0;
         const baseCls = rClsTs > lClsTs ? remoteCls : localCls;
         const otherCls = rClsTs > lClsTs ? localCls : remoteCls;
-        // v120.46: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
+        // v120.47: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
         const mergedDeletedSubjects = { ...(remoteCls.deletedSubjectIds || {}), ...(localCls.deletedSubjectIds || {}) };
         Object.keys(remoteCls.deletedSubjectIds || {}).forEach((id) => {
           const rDel = Number(remoteCls.deletedSubjectIds[id]) || 0;
@@ -18580,7 +18589,7 @@
           const dTs = Number(mergedDeletedSubjects[id]) || 0;
           if (dTs > 0 && dTs < _pruneCutoff) delete mergedDeletedSubjects[id];
         });
-        // v64 + v120.46: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
+        // v64 + v120.47: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
         const mergedSubMap = new Map();
         const mergedSubOrder = [];
         const _addMergedSub = (s, preferOnTie) => {
@@ -18643,7 +18652,80 @@
         return Object.keys(m).length;
       }
 
-      async function cloudPushAllOrClass(onlyClsKey, silent) {
+      function stampClassForAuthoritativeSync(clsObj, ts) {
+        if (!clsObj || typeof clsObj !== 'object') return;
+        const stamp = Number(ts) || ((typeof syncedNow === 'function') ? syncedNow() : Date.now());
+        clsObj.updatedAt = stamp;
+        if (Array.isArray(clsObj.students)) {
+          clsObj.students.forEach((st) => {
+            if (!st || typeof st !== 'object') return;
+            st.updatedAt = stamp;
+            if (st._fts && typeof st._fts === 'object') {
+              Object.keys(st._fts).forEach((k) => { st._fts[k] = stamp; });
+            }
+            if (st._pfts && typeof st._pfts === 'object') {
+              Object.keys(st._pfts).forEach((k) => { st._pfts[k] = stamp; });
+            }
+          });
+        }
+        if (Array.isArray(clsObj.subjects)) {
+          clsObj.subjects.forEach((sub) => {
+            if (sub && typeof sub === 'object') sub.updatedAt = stamp;
+          });
+        }
+      }
+
+      function stampStateForAuthoritativeRestore(stObj) {
+        if (!stObj || typeof stObj !== 'object') return;
+        const stamp = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        if (stObj.config && typeof stObj.config === 'object') stObj.config.updatedAt = stamp;
+        if (stObj.classStore && typeof stObj.classStore === 'object') {
+          Object.keys(stObj.classStore).forEach((ck) => stampClassForAuthoritativeSync(stObj.classStore[ck], stamp));
+        }
+        const activeKey = (stObj.config && stObj.config.className ? stObj.config.className : 'SIXTH').toUpperCase();
+        if (stObj.classStore && stObj.classStore[activeKey]) {
+          stObj.students = stObj.classStore[activeKey].students || stObj.students || [];
+          stObj.subjects = stObj.classStore[activeKey].subjects || stObj.subjects || [];
+        }
+      }
+
+      async function applyPostRestoreCloudPolicy(mode, label) {
+        const cfg = (typeof getCloudConfig === 'function') ? getCloudConfig() : null;
+        if (!cfg || !cfg.url || !cfg.key) return;
+        let pushAllPhones = (mode === 'all_phones');
+        if (mode === 'ask') {
+          pushAllPhones = confirm(
+            `Cloud Sync ON hai (${label || 'Restore'}).
+
+` +
+            `• OK = Sab phones (Cloud) par ye restored data lagayein
+` +
+            `• Cancel = Sirf IS PHONE par rakhein (Cloud Auto-Sync pause ho jayega)`
+          );
+        }
+        if (pushAllPhones) {
+          stampStateForAuthoritativeRestore(state);
+          if (typeof cloudAutoPushTimer !== 'undefined' && cloudAutoPushTimer) {
+            clearTimeout(cloudAutoPushTimer);
+            cloudAutoPushTimer = null;
+          }
+          window._suppressCloudAutoPushOnce = true;
+          saveState();
+          const ok = await cloudPushAllOrClass(null, false, { forceOverwrite: true, forceConfig: true });
+          if (ok) showToast(`☁️ ${label || 'Restore'} sab phones (Cloud) par apply ho gaya!`);
+        } else {
+          saveCloudConfig({ ...cfg, auto: false });
+          const autoEl = document.getElementById('cloudAutoSyncToggle');
+          if (autoEl) autoEl.checked = false;
+          showToast(`📱 ${label || 'Restore'} sirf is phone par laga hai (Cloud Auto-Sync pause kar diya gaya).`, 'info');
+        }
+      }
+
+      async function cloudPushAllOrClass(onlyClsKey, silent, opts) {
+        const pushOpts = (opts && typeof opts === 'object') ? opts : {};
+        const forceOverwrite = Boolean(pushOpts.forceOverwrite);
+        const forceConfig = Boolean(pushOpts.forceConfig);
+        const abortIfOtherNewerThan = Number(pushOpts.abortIfOtherDeviceNewerThan) || 0;
         if (window._idbReadFailed) {
           if (!silent) showToast('Storage read error — Cloud Push paused to protect existing data. Reload page or export JSON backup.', 'error');
           return false;
@@ -18703,7 +18785,7 @@
             } catch (e) { remoteCfgParsed = null; }
             const remoteCfgTs = Number((remoteCfgObj && remoteCfgObj.updatedAt) || (remoteCfgParsed && remoteCfgParsed.updatedAt)) || 0;
             const localCfgTs = Number(state.config && state.config.updatedAt) || 0;
-            if (remoteCfgParsed && remoteCfgTs > localCfgTs) {
+            if (!forceConfig && remoteCfgParsed && remoteCfgTs > localCfgTs) {
               const _locClassName = state.config.className;
               const _locAdmPin = state.config.adminPin;
               const _locStfPin = state.config.staffPin;
@@ -18711,8 +18793,8 @@
               const _mergedIdDes1 = (_safeRemoteCfg.idCardDesign && Object.keys(_safeRemoteCfg.idCardDesign).length) ? { ...(state.config.idCardDesign || {}), ..._safeRemoteCfg.idCardDesign } : state.config.idCardDesign;
               const _hasAdmH1 = Boolean(_safeRemoteCfg.adminPinHash || state.config.adminPinHash); const _hasStfH1 = Boolean(_safeRemoteCfg.staffPinHash || state.config.staffPinHash); state.config = { ...state.config, ..._safeRemoteCfg, idCardDesign: _mergedIdDes1, className: _locClassName, updatedAt: remoteCfgTs, adminPin: _hasAdmH1 ? '' : (_locAdmPin || remoteCfgParsed.adminPin || ''), staffPin: _hasStfH1 ? '' : (_locStfPin || remoteCfgParsed.staffPin || '') };
               break;
-            } else if (!remoteCfgParsed || localCfgTs > remoteCfgTs) {
-              const pushCfgTs = localCfgTs || nowTs;
+            } else if (forceConfig || !remoteCfgParsed || localCfgTs > remoteCfgTs) {
+              const pushCfgTs = forceConfig ? Math.max(remoteCfgTs + 1, localCfgTs || 0, nowTs) : (localCfgTs || nowTs);
               state.config.updatedAt = pushCfgTs;
               const { className: _omitLocalCls, ..._cfgForCloud } = sanitizeConfigForExport(state.config);
               const cfgHeaders = { 'Content-Type': 'application/json' };
@@ -18733,7 +18815,7 @@
             }
           }
 
-          if (remoteClassesMap && typeof remoteClassesMap === 'object') {
+          if (!forceOverwrite && remoteClassesMap && typeof remoteClassesMap === 'object') {
             Object.values(remoteClassesMap).forEach((entry) => {
               if (!entry || !entry.rawKey) return;
               const rk = entry.rawKey;
@@ -18841,8 +18923,11 @@
           };
 
           const dirtyKeysNow = Object.keys(readDirtyClassesMap());
-          const keysToPush = onlyClsKey
-            ? Array.from(new Set([String(onlyClsKey).toUpperCase(), ...dirtyKeysNow])).filter((k) => Boolean(state.classStore[k]))
+          const explicitKeys = Array.isArray(onlyClsKey)
+            ? onlyClsKey.map((k) => String(k).toUpperCase())
+            : (onlyClsKey ? [String(onlyClsKey).toUpperCase()] : null);
+          const keysToPush = explicitKeys
+            ? Array.from(new Set(forceOverwrite ? explicitKeys : [...explicitKeys, ...dirtyKeysNow])).filter((k) => Boolean(state.classStore[k]))
             : Object.keys(state.classStore);
           const pushedServerTsPatch = {};
           for (const ck of keysToPush) {
@@ -18860,15 +18945,29 @@
                   remoteEtag = remOneRes.headers.get('etag') || '';
                   const remEntry = await remOneRes.json();
                   if (remEntry) {
-                    let remCls = null;
-                    try { remCls = typeof remEntry.json === 'string' ? JSON.parse(remEntry.json) : remEntry.data; } catch (pe) { remCls = null; }
-                    if (remCls && Array.isArray(remCls.students)) {
-                      state.classStore[ck] = mergeClassDataSmart(state.classStore[ck], preserveLocalPhotosBeforeMerge(state.classStore[ck], remCls));
+                    const remEntryTs = Number(remEntry.updatedAt) || 0;
+                    if (abortIfOtherNewerThan > 0 && remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID && remEntryTs > abortIfOtherNewerThan) {
+                      cloudSyncBusy = false;
+                      updateCloudSyncBadges('Local Undo Only', 'warn');
+                      return 'CONFLICT_ABORTED';
+                    }
+                    if (!forceOverwrite) {
+                      let remCls = null;
+                      try { remCls = typeof remEntry.json === 'string' ? JSON.parse(remEntry.json) : remEntry.data; } catch (pe) { remCls = null; }
+                      if (remCls && Array.isArray(remCls.students)) {
+                        state.classStore[ck] = mergeClassDataSmart(state.classStore[ck], preserveLocalPhotosBeforeMerge(state.classStore[ck], remCls));
+                        if (ck === activeCls) {
+                          state.students = state.classStore[ck].students;
+                          if (Array.isArray(state.classStore[ck].subjects) && state.classStore[ck].subjects.length) state.subjects = state.classStore[ck].subjects;
+                        }
+                        if (remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID) mergedFromRemoteCount++;
+                      }
+                    } else if (remEntryTs >= (Number(state.classStore[ck].updatedAt) || 0)) {
+                      stampClassForAuthoritativeSync(state.classStore[ck], Math.max(remEntryTs + 1, syncedNow()));
                       if (ck === activeCls) {
                         state.students = state.classStore[ck].students;
                         if (Array.isArray(state.classStore[ck].subjects) && state.classStore[ck].subjects.length) state.subjects = state.classStore[ck].subjects;
                       }
-                      if (remEntry.updatedBy && remEntry.updatedBy !== CLOUD_DEVICE_ID) mergedFromRemoteCount++;
                     }
                   }
                 }
@@ -19086,7 +19185,7 @@
             if (parsedCfg && typeof parsedCfg === 'object') {
             const remoteCfgTs = Number(remoteCfg.updatedAt || (parsedCfg && parsedCfg.updatedAt)) || 0;
             const localCfgTs = Number(state.config && state.config.updatedAt) || 0;
-            if (!silent || !localCfgTs || remoteCfgTs >= localCfgTs) {
+            if (!localCfgTs || remoteCfgTs >= localCfgTs) {
               const _locClassName = state.config.className;
               const _locAdmPin = state.config.adminPin;
               const _locStfPin = state.config.staffPin;
@@ -22609,6 +22708,7 @@
           const snap = {
             tab: targetTab,
             label: label || 'Change',
+            capturedAt: (typeof syncedNow === 'function') ? syncedNow() : Date.now(),
             className: state.config.className,
             patternId: state.patternId,
             students: JSON.parse(JSON.stringify(state.students || [])),
@@ -22690,13 +22790,43 @@
             });
           }
         }
-        state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        const _undoNowTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+        state.config.updatedAt = _undoNowTs;
+        const _undoAffectedKeys = new Set([undoClsKey]);
+        if (snap.targetCls) _undoAffectedKeys.add(String(snap.targetCls).toUpperCase());
+        if (snap.multiClassBackup && typeof snap.multiClassBackup === 'object') {
+          Object.keys(snap.multiClassBackup).forEach((ck) => _undoAffectedKeys.add(String(ck).toUpperCase()));
+        }
+        _undoAffectedKeys.forEach((ck) => {
+          if (state.classStore && state.classStore[ck]) stampClassForAuthoritativeSync(state.classStore[ck], _undoNowTs);
+        });
+        const _undoCloudCfg = (typeof getCloudConfig === 'function') ? getCloudConfig() : null;
+        const _undoShouldPushCloud = Boolean(_undoCloudCfg && _undoCloudCfg.url && _undoCloudCfg.key && _undoCloudCfg.auto !== false);
+        if (_undoShouldPushCloud) {
+          if (typeof cloudAutoPushTimer !== 'undefined' && cloudAutoPushTimer) {
+            clearTimeout(cloudAutoPushTimer);
+            cloudAutoPushTimer = null;
+          }
+          window._suppressCloudAutoPushOnce = true;
+        }
         saveState();
         rebuildFlatUndoMirror();
         if (typeof syncScannerControlUIs === 'function') syncScannerControlUIs();
         renderAll();
         refreshAllTabUndoButtons();
         showToast(`Undo (${stack.length}/${MAX_TAB_UNDO} left): restored before "${snap.label}"!`);
+        if (_undoShouldPushCloud) {
+          const _undoKeysArr = Array.from(_undoAffectedKeys).filter((ck) => Boolean(state.classStore && state.classStore[ck]));
+          cloudPushAllOrClass(_undoKeysArr.length ? _undoKeysArr : undoClsKey, true, {
+            forceOverwrite: true,
+            forceConfig: true,
+            abortIfOtherDeviceNewerThan: Number(snap.capturedAt) || 0
+          }).then((res) => {
+            if (res === 'CONFLICT_ABORTED') {
+              showToast('⚠️ Beech me dusre phone ka naya data cloud par aa gaya tha — Undo sirf is phone par hua hai (Cloud data safe hai).', 'info');
+            }
+          }).catch(() => {});
+        }
       }
 
       document.getElementById('btnQuickUndo')?.addEventListener('click', () => performQuickUndo());
@@ -22994,9 +23124,11 @@
           if (!Array.isArray(parsed.students)) parsed.students = [];
           state = parsed;
           if (typeof sanitizeAndHealState === 'function') sanitizeAndHealState(state);
+          window._suppressCloudAutoPushOnce = true;
           saveState();
           renderAll();
           showToast(`Snapshot "${snapId}" restored successfully!`);
+          await applyPostRestoreCloudPolicy('all_phones', `Cloud Snapshot (${snapId})`);
         } catch (err) {
           showToast('Restore failed: ' + (err.message || err), 'error');
         }
@@ -27704,7 +27836,7 @@
         }
       });
 
-      // --- v120.46 AI VECTOR ID CARD THEME & LAYOUT DESIGNER (100% CRISP HTML + VECTOR PDF) ---
+      // --- v120.47 AI VECTOR ID CARD THEME & LAYOUT DESIGNER (100% CRISP HTML + VECTOR PDF) ---
       function hexToRgbTriplet(hex, fallback) {
         const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex || '').trim());
         return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : (fallback || [11, 44, 117]);
@@ -28075,7 +28207,7 @@
         openModal('modalRsSmartTool');
       });
 
-      // --- v120.46 CUSTOM ID CARD FIELDS SELECTOR + AUTO-ADJUSTABLE LAYOUT ---
+      // --- v120.47 CUSTOM ID CARD FIELDS SELECTOR + AUTO-ADJUSTABLE LAYOUT ---
       function getStudentIdFieldCatalog() {
         return [
           { key: 'name',       label: 'Student Name',     cardLbl: 'STUDENT NAME',  def: true,  autoOnly: false },
