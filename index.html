@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.27-v120.47" />
+  <meta name="app-version" content="2026.12.27-v120.48" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.mayurakshischool5570.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=120.45" />
@@ -650,7 +650,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.47</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.48</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -1195,6 +1195,9 @@
           <button id="btnOpenCertFromRc" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="medal" class="w-4 h-4"></i> Certificates / Poster
           </button>
+          <button id="btnReportGazettePdf" type="button" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Download Official Gazette / Green Sheet Register (A4 Landscape Vector PDF)">
+            <i data-lucide="scroll-text" class="w-4 h-4"></i> Official Gazette PDF
+          </button>
           <button id="btnReportPdf" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="file-text" class="w-4 h-4"></i> Download PDF
           </button>
@@ -1604,6 +1607,12 @@
           <button aria-label="Export ALL saved classes (Details + Results + School Toppers) into one Excel workbook" id="btnBroadsheetAllClassesExcel" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Export ALL saved classes (Details + Results + School Toppers) into one Excel workbook">
             <i data-lucide="layers" class="w-4 h-4"></i> All-Classes Master Excel
           </button>
+          <button id="btnBroadsheetGazettePdf" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Download Official Gazette / Green Sheet Register (A4 Landscape Vector PDF)">
+            <i data-lucide="scroll-text" class="w-4 h-4"></i> Official Gazette PDF
+          </button>
+          <button id="btnBroadsheetShalaDarpanCsv" type="button" class="px-3 py-1.5 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Export clean UTF-8 CSV for Shala Darpan / Board upload">
+            <i data-lucide="file-down" class="w-4 h-4"></i> Shala Darpan CSV
+          </button>
           <button aria-label="Copy entire Master Result Sheet to clipboard — directly paste (Ctrl+V) into Excel!" id="btnCopyMasterTable" class="px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Copy entire Master Result Sheet to clipboard — directly paste (Ctrl+V) into Excel!">
             <i data-lucide="clipboard-copy" class="w-4 h-4"></i> Copy for Excel
           </button>
@@ -1664,6 +1673,9 @@
           </button>
           <button id="btnOpenCertStudio" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="award" class="w-4 h-4"></i> Merit Certificates &amp; Poster
+          </button>
+          <button id="btnAnalyticsShalaDarpanCsv" type="button" class="px-3 py-1.5 rounded-lg border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition" title="Export clean Shala Darpan / Board CSV for this class">
+            <i data-lucide="file-down" class="w-4 h-4"></i> Shala Darpan CSV
           </button>
           <button id="btnAnalyticsPdf" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm transition">
             <i data-lucide="file-text" class="w-4 h-4"></i> PDF
@@ -1758,7 +1770,22 @@
             </div>
           </div>
         </div>
-      </div>
+      
+        <!-- Weak-Subject & Below-33% Alert Panel (v120.48) -->
+        <div id="analyticsWeakAlertCard" class="bg-white rounded-xl border border-rose-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i> Weak-Subject &amp; Below-33% Alert List
+              </h2>
+              <p class="text-xs text-slate-500">Subjects with low pass rate (&lt;75%) and students scoring below 33% in any subject</p>
+            </div>
+            <span id="analyticsWeakCountBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Checking...</span>
+          </div>
+          <div id="analyticsWeakSubjectsChips" class="flex flex-wrap gap-2"></div>
+          <div id="analyticsBelow33List" class="overflow-x-auto"></div>
+        </div>
+</div>
     </section>
     <!-- TAB 6: AI STUDIO (v120.26 — Full-Page Native App Tab with Class Selector, All Reports/Marks Readiness & Pattern-Smart Vision Scanner) -->
     <section id="view-aistudio" class="tab-view rs-ai-scope hidden space-y-4 no-print">
@@ -3896,10 +3923,96 @@
               <option value="off">OFF — Hide Barcode</option>
             </select>
           </div>
+          <div>
+            <label for="designProgressChartSelect" class="block text-xs font-bold text-slate-700 mb-1">📊 Progress Chart on Marksheet</label>
+            <select id="designProgressChartSelect" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold bg-white">
+              <option value="off">OFF — Classic Marksheet</option>
+              <option value="on">ON — Subject % Bar Graph</option>
+            </select>
+          </div>
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-slate-200">
           <button id="btnResetDesignStudio" type="button" class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold">Reset to Original</button>
           <button id="btnApplyDesignStudio" type="button" class="px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-bold shadow-sm">Apply &amp; Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BULK STUDENT PHOTO STUDIO (v120.48 — HTML5 Canvas Passport Crop + Frame + Mapping) -->
+  <div id="modalBulkPhotoStudio" class="no-print fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="bulkPhotoStudioTitle">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-sky-50 to-indigo-50 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="images" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="bulkPhotoStudioTitle" class="text-sm sm:text-base font-extrabold text-slate-900">Bulk Student Photo Studio (Passport Crop &amp; Auto-Match)</h3>
+            <p class="text-[11px] text-slate-600">30–50 photos ek saath upload karein · Roll/Name auto-match · Passport 3:4 crop + lightweight JPEG</p>
+          </div>
+        </div>
+        <button aria-label="Close Bulk Photo Studio" data-close-modal="modalBulkPhotoStudio" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-3 overflow-y-auto flex-1">
+        <!-- Upload Dropzone + Controls -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 items-stretch">
+          <div id="bulkPhotoDropzone" class="lg:col-span-2 border-2 border-dashed border-sky-300 bg-sky-50/60 hover:bg-sky-50 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 cursor-pointer transition">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-600/15 text-sky-700 flex items-center justify-center shrink-0">
+                <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-slate-900">Select or Drop 30–50 Student Photos Here</div>
+                <div class="text-[11px] text-slate-600">Tip: Roll No. (e.g. <code>601.jpg</code>) ya Student Name se file naam hone par auto-match ho jayega</div>
+              </div>
+            </div>
+            <button id="btnBulkPhotoPickFiles" type="button" class="px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm shrink-0">+ Choose Photos</button>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2 text-xs">
+            <div>
+              <label for="bulkPhotoFrameSelect" class="block font-bold text-slate-700 mb-1">Uniform Photo Frame / Border</label>
+              <select id="bulkPhotoFrameSelect" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-slate-800">
+                <option value="none">Clean Passport (No Border)</option>
+                <option value="navy">Uniform Navy School Frame</option>
+                <option value="gold">Royal Gold School Frame</option>
+                <option value="white">Classic White Border</option>
+              </select>
+            </div>
+            <div>
+              <label for="bulkPhotoQualitySelect" class="block font-bold text-slate-700 mb-1">Compression (Cloud Sync)</label>
+              <select id="bulkPhotoQualitySelect" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-slate-800">
+                <option value="balanced">Balanced ~20 KB (Fast Firebase Sync)</option>
+                <option value="high">High Sharpness ~38 KB</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Summary Strip -->
+        <div id="bulkPhotoStatsBar" class="hidden flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-100 border border-slate-200 text-xs font-bold">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="bulkPhotoStatTotal" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-800">0 Photos</span>
+            <span id="bulkPhotoStatMatched" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">0 Matched</span>
+            <span id="bulkPhotoStatUnmatched" class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">0 Unmatched</span>
+          </div>
+          <button id="btnBulkPhotoClearAll" type="button" class="text-rose-600 hover:text-rose-700 underline text-xs font-bold">Clear All</button>
+        </div>
+
+        <!-- Photo Mapping Grid -->
+        <div id="bulkPhotoGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+          <div class="col-span-full text-center py-8 text-xs text-slate-500">Abhi koi photo select nahi ki gayi hai. Upar "+ Choose Photos" dabakar class ki photos upload karein.</div>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] text-slate-600">Undo-safe &amp; Firebase Cloud Sync ready (automatic 3:4 passport crop)</span>
+        <div class="flex items-center gap-2">
+          <button type="button" data-close-modal="modalBulkPhotoStudio" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Close</button>
+          <button id="btnBulkPhotoApplyAll" type="button" disabled class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold shadow-sm transition">✓ Apply to All Matched Students</button>
         </div>
       </div>
     </div>
@@ -4661,7 +4774,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.47').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.48').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -6955,6 +7068,7 @@
                     </tr>
                   </table>
 
+                  ${(typeof buildReportCardProgressChartHtml === 'function') ? buildReportCardProgressChartHtml(st) : ''}
                   <!-- 4 Official Signatures in Tall Bordered Boxes (98px Height, Bigger 14.5px Labels) -->
                   <table style="width:100%;border-collapse:collapse;border:1.5px solid #000000;font-size:14.5px;font-weight:800;color:#000000;">
                     <tr>
@@ -7219,6 +7333,7 @@
           }
         });
         if (typeof renderExamComparisonAndImprovement === 'function') renderExamComparisonAndImprovement(computed);
+        if (typeof renderWeakSubjectAlertPanel === 'function') renderWeakSubjectAlertPanel(computed);
       }
 
       const STUDENTS_CLASS_BASE_LABELS = {
@@ -8250,7 +8365,7 @@
         state.config.schoolAddress = document.getElementById('setSchoolAddress').value.trim();
         state.config.examName = document.getElementById('setExamName').value.trim() || 'REPORT CARD';
         state.config.session = document.getElementById('setSession').value.trim() || '2026–27';
-        // v120.47: Class & Section is read-only in Settings — never overwrite another class or create "CLASS"
+        // v120.48: Class & Section is read-only in Settings — never overwrite another class or create "CLASS"
         const gA = Math.min(200, Math.max(1, Number(document.getElementById('setGradeA').value) || 171));
         const gB = Math.min(gA - 1, Math.max(1, Number(document.getElementById('setGradeB').value) || 141));
         const gC = Math.min(gB - 1, Math.max(1, Number(document.getElementById('setGradeC').value) || 101));
@@ -14068,9 +14183,8 @@
 
       // Bulk Student Photo Upload (Auto-Matches filenames like 601.jpg, Roll_602.png, 501.jpg to Roll No. or SR No.!)
       document.getElementById('btnBulkPhotos').addEventListener('click', () => {
-        const inp = document.getElementById('bulkPhotosInput');
-        inp.value = '';
-        inp.click();
+        if (typeof openBulkPhotoStudioModal === 'function') openBulkPhotoStudioModal();
+        else { const inp = document.getElementById('bulkPhotosInput'); if (inp) { inp.value = ''; inp.click(); } }
       });
 
       function rsMatchBulkPhotoFilename(filename, studentsList) {
@@ -15515,12 +15629,22 @@
         });
         y = pdf.lastAutoTable.finalY + 2.2;
 
-        // 6. 4 Official Signatures + Remarks
+        // 5B. Optional True Vector Progress Graph (v120.48 — Show Progress Chart on Marksheet)
         const hasRem = Boolean(st.remarks || st.remark || state.config.resultDate);
         const remH = hasRem ? 7.2 : 0;
         const bottomLimit = ph - m - 2.5;
         const sigLblH = 6.2;
-        const sigBoxH = Math.max(12, Math.min(20, bottomLimit - y - sigLblH - remH - 1.5));
+        if (dp.showProgressChart && typeof drawVectorReportCardProgressChart === 'function') {
+          const spaceBeforeSig = bottomLimit - y - sigLblH - remH - 13.5;
+          if (spaceBeforeSig >= 16) {
+            const chartH = Math.min(24, spaceBeforeSig);
+            drawVectorReportCardProgressChart(pdf, st, innerX, y, innerW, chartH);
+            y += chartH + 2.0;
+          }
+        }
+
+        // 6. 4 Official Signatures + Remarks
+        const sigBoxH = Math.max(11, Math.min(20, bottomLimit - y - sigLblH - remH - 1.5));
         const sigColW = innerW / 4;
 
         pdf.setDrawColor(0, 0, 0);
@@ -18578,7 +18702,7 @@
         const rClsTs = Number(remoteCls.updatedAt) || 0;
         const baseCls = rClsTs > lClsTs ? remoteCls : localCls;
         const otherCls = rClsTs > lClsTs ? localCls : remoteCls;
-        // v120.47: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
+        // v120.48: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
         const mergedDeletedSubjects = { ...(remoteCls.deletedSubjectIds || {}), ...(localCls.deletedSubjectIds || {}) };
         Object.keys(remoteCls.deletedSubjectIds || {}).forEach((id) => {
           const rDel = Number(remoteCls.deletedSubjectIds[id]) || 0;
@@ -18589,7 +18713,7 @@
           const dTs = Number(mergedDeletedSubjects[id]) || 0;
           if (dTs > 0 && dTs < _pruneCutoff) delete mergedDeletedSubjects[id];
         });
-        // v64 + v120.47: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
+        // v64 + v120.48: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
         const mergedSubMap = new Map();
         const mergedSubOrder = [];
         const _addMergedSub = (s, preferOnTie) => {
@@ -23144,7 +23268,8 @@
           density: d.density || 'normal',
           watermarkOpacity: (d.watermarkOpacity !== undefined && d.watermarkOpacity !== null) ? Number(d.watermarkOpacity) : 0.08,
           qrMode: d.qrMode || 'both',
-          idBarcode: d.idBarcode !== false
+          idBarcode: d.idBarcode !== false,
+          showProgressChart: Boolean(d.showProgressChart)
         };
       }
 
@@ -23157,6 +23282,7 @@
         const wSel = document.getElementById('designWatermarkSelect'); if (wSel) wSel.value = String(dp.watermarkOpacity);
         const qSel = document.getElementById('designQrModeSelect'); if (qSel) qSel.value = dp.qrMode || 'both';
         const ibSel = document.getElementById('designIdBarcodeSelect'); if (ibSel) ibSel.value = dp.idBarcode !== false ? 'on' : 'off';
+        const pcSel = document.getElementById('designProgressChartSelect'); if (pcSel) pcSel.value = dp.showProgressChart ? 'on' : 'off';
         openModal('modalDesignStudio');
         if (window.lucide) lucide.createIcons();
       });
@@ -23169,7 +23295,8 @@
           density: document.getElementById('designDensitySelect')?.value || 'normal',
           watermarkOpacity: Number(document.getElementById('designWatermarkSelect')?.value ?? 0.08),
           qrMode: document.getElementById('designQrModeSelect')?.value || 'both',
-          idBarcode: (document.getElementById('designIdBarcodeSelect')?.value || 'on') !== 'off'
+          idBarcode: (document.getElementById('designIdBarcodeSelect')?.value || 'on') !== 'off',
+          showProgressChart: (document.getElementById('designProgressChartSelect')?.value || 'off') === 'on'
         };
         state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
@@ -23180,7 +23307,7 @@
       });
 
       document.getElementById('btnResetDesignStudio')?.addEventListener('click', () => {
-        state.config.designPrefs = { theme: 'classic', border: 'classic', fontScale: 100, density: 'normal', watermarkOpacity: 0.08, qrMode: 'both', idBarcode: true };
+        state.config.designPrefs = { theme: 'classic', border: 'classic', fontScale: 100, density: 'normal', watermarkOpacity: 0.08, qrMode: 'both', idBarcode: true, showProgressChart: false };
         state.config.updatedAt = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
         saveState();
         renderAll();
@@ -27836,7 +27963,7 @@
         }
       });
 
-      // --- v120.47 AI VECTOR ID CARD THEME & LAYOUT DESIGNER (100% CRISP HTML + VECTOR PDF) ---
+      // --- v120.48 AI VECTOR ID CARD THEME & LAYOUT DESIGNER (100% CRISP HTML + VECTOR PDF) ---
       function hexToRgbTriplet(hex, fallback) {
         const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex || '').trim());
         return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : (fallback || [11, 44, 117]);
@@ -28207,7 +28334,7 @@
         openModal('modalRsSmartTool');
       });
 
-      // --- v120.47 CUSTOM ID CARD FIELDS SELECTOR + AUTO-ADJUSTABLE LAYOUT ---
+      // --- v120.48 CUSTOM ID CARD FIELDS SELECTOR + AUTO-ADJUSTABLE LAYOUT ---
       function getStudentIdFieldCatalog() {
         return [
           { key: 'name',       label: 'Student Name',     cardLbl: 'STUDENT NAME',  def: true,  autoOnly: false },
@@ -29131,6 +29258,580 @@
       };
 
 })();
-  </script>
+  
+      // ==================== v120.48: BULK PHOTO STUDIO, OFFICIAL GAZETTE PDF, PROGRESS CHART, WEAK ALERT & SHALA DARPAN CSV ====================
+
+      // --- A. Report Card Visual Progress Graph (HTML SVG + True Vector jsPDF) ---
+      function getStudentSubjectChartPoints(st) {
+        const subs = Array.isArray(state.subjects) ? state.subjects : [];
+        const pat = getPattern();
+        const subMax = (pat && Number(pat.subMax)) || 200;
+        return subs.map((sub) => {
+          const det = st && st.subjectDetails ? st.subjectDetails[sub.id] : null;
+          const obt = det ? Number(det.total) || 0 : 0;
+          const mx = (det && Number(det.max)) ? Number(det.max) : subMax;
+          const pct = mx > 0 ? Math.max(0, Math.min(100, (obt / mx) * 100)) : 0;
+          const shortName = String(sub.name || '').trim().toUpperCase().slice(0, 10);
+          return { id: sub.id, name: shortName, fullName: String(sub.name || ''), obt, mx, pct };
+        });
+      }
+
+      function buildReportCardProgressChartHtml(st) {
+        const dp = (typeof getDesignPrefs === 'function') ? getDesignPrefs() : {};
+        if (!dp.showProgressChart) return '';
+        const pts = getStudentSubjectChartPoints(st);
+        if (!pts.length) return '';
+        const svgW = 900, svgH = 104, padL = 34, padR = 14, padT = 18, padB = 22;
+        const plotW = svgW - padL - padR, plotH = svgH - padT - padB;
+        const slotW = plotW / pts.length;
+        const barW = Math.min(54, Math.max(22, slotW * 0.56));
+        const passY = padT + plotH * (1 - 0.33);
+        const bars = pts.map((p, i) => {
+          const cx = padL + i * slotW + slotW / 2;
+          const bh = Math.max(2, (p.pct / 100) * plotH);
+          const by = padT + plotH - bh;
+          const fill = p.pct >= 75 ? '#059669' : (p.pct >= 50 ? '#4f46e5' : (p.pct >= 33 ? '#d97706' : '#e11d48'));
+          return `
+            <rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${fill}" />
+            <text x="${cx.toFixed(1)}" y="${(by - 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${Math.round(p.pct)}%</text>
+            <text x="${cx.toFixed(1)}" y="${(svgH - 6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">${escapeHtml(p.name)}</text>`;
+        }).join('');
+        return `
+          <div style="margin:7px 0;padding:5px 8px 3px 8px;border:1.2px solid #000000;background:#ffffff;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#0f172a;margin-bottom:2px;">
+              <span>SUBJECT-WISE PROGRESS GRAPH (%)</span>
+              <span style="font-size:9.5px;color:#475569;">Green ≥75% · Indigo ≥50% · Amber ≥33% · Red &lt;33%</span>
+            </div>
+            <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%;height:96px;display:block;">
+              <line x1="${padL}" y1="${padT + plotH}" x2="${svgW - padR}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.2" />
+              <line x1="${padL}" y1="${padT}" x2="${svgW - padR}" y2="${padT}" stroke="#e2e8f0" stroke-width="1" />
+              <line x1="${padL}" y1="${(padT + plotH * 0.5).toFixed(1)}" x2="${svgW - padR}" y2="${(padT + plotH * 0.5).toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />
+              <line x1="${padL}" y1="${passY.toFixed(1)}" x2="${svgW - padR}" y2="${passY.toFixed(1)}" stroke="#e11d48" stroke-width="1" stroke-dasharray="4 3" />
+              <text x="${padL - 4}" y="${(passY + 3).toFixed(1)}" text-anchor="end" font-size="9" font-weight="700" fill="#be123c">33%</text>
+              <text x="${padL - 4}" y="${(padT + 3).toFixed(1)}" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">100</text>
+              ${bars}
+            </svg>
+          </div>`;
+      }
+
+      function drawVectorReportCardProgressChart(pdf, st, x, y, w, h) {
+        const pts = getStudentSubjectChartPoints(st);
+        if (!pts.length) return;
+        pdf.setFillColor(255, 255, 255);
+        pdf.setDrawColor(0, 0, 0);
+        pdf.setLineWidth(0.28);
+        pdf.rect(x, y, w, h, 'FD');
+        pdf.setFont('helvetica', 'bold');
+        pdf.setTextColor(15, 23, 42);
+        pdf.setFontSize(6.8);
+        pdf.text('SUBJECT-WISE PROGRESS GRAPH (%)', x + 2.5, y + 3.6);
+        pdf.setFont('helvetica', 'normal');
+        pdf.setTextColor(100, 116, 139);
+        pdf.setFontSize(5.8);
+        pdf.text('Pass Line: 33%', x + w - 2.5, y + 3.6, { align: 'right' });
+
+        const padL = 9, padR = 4, padT = 6.2, padB = 4.2;
+        const plotX = x + padL, plotY = y + padT, plotW = w - padL - padR, plotH = Math.max(6, h - padT - padB);
+        pdf.setDrawColor(51, 65, 85); pdf.setLineWidth(0.22);
+        pdf.line(plotX, plotY + plotH, plotX + plotW, plotY + plotH);
+        const passY = plotY + plotH * (1 - 0.33);
+        pdf.setDrawColor(225, 29, 72); pdf.setLineWidth(0.18);
+        if (typeof pdf.setLineDashPattern === 'function') pdf.setLineDashPattern([1.2, 1.0], 0);
+        pdf.line(plotX, passY, plotX + plotW, passY);
+        if (typeof pdf.setLineDashPattern === 'function') pdf.setLineDashPattern([], 0);
+        pdf.setFontSize(5.2); pdf.setTextColor(190, 18, 60);
+        pdf.text('33%', plotX - 1.2, passY + 0.9, { align: 'right' });
+
+        const slotW = plotW / pts.length;
+        const barW = Math.min(14, Math.max(5.5, slotW * 0.54));
+        pts.forEach((p, i) => {
+          const cx = plotX + i * slotW + slotW / 2;
+          const bh = Math.max(0.8, (p.pct / 100) * plotH);
+          const by = plotY + plotH - bh;
+          const col = p.pct >= 75 ? [5, 150, 105] : (p.pct >= 50 ? [79, 70, 229] : (p.pct >= 33 ? [217, 119, 6] : [225, 29, 72]));
+          pdf.setFillColor(col[0], col[1], col[2]);
+          pdf.rect(cx - barW / 2, by, barW, bh, 'F');
+          pdf.setFont('helvetica', 'bold');
+          pdf.setTextColor(15, 23, 42);
+          pdf.setFontSize(5.8);
+          pdf.text(`${Math.round(p.pct)}%`, cx, Math.max(plotY + 1.5, by - 0.8), { align: 'center' });
+          pdf.setFontSize(5.4);
+          pdf.text(sanitizePdfLatin(p.name).slice(0, 9), cx, y + h - 1.1, { align: 'center' });
+        });
+      }
+
+      // --- B. Official Gazette / Green Sheet Register (A4 Landscape True Vector PDF) ---
+      async function buildVectorGazettePdf() {
+        await ensureBrandAssetsLoaded();
+        if (!(await ensureJsPdfLoaded(true))) return;
+        const computed = computeAllResults();
+        if (!computed.length) { showToast('Is class me koi student nahi hai.', 'info'); return; }
+        showToast('Generating Official Gazette / Green Sheet PDF...', 'info');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        const pw = 297, ph = 210, m = 9;
+        const subs = Array.isArray(state.subjects) ? state.subjects : [];
+        const pat = getPattern();
+        const subMax = (pat && Number(pat.subMax)) || 200;
+        const clsName = sanitizePdfLatin(state.config.className || 'CLASS');
+        const schoolName = sanitizePdfLatin(state.config.schoolName || 'MAYURAKSHI ENGLISH ACADEMY');
+        const schoolAddr = sanitizePdfLatin(state.config.schoolAddress || '');
+        const session = sanitizePdfLatin(state.config.session || '2026-27');
+        const dateStr = sanitizePdfLatin(state.config.resultDate || new Date().toLocaleDateString('en-IN'));
+
+        const drawGazetteHeader = () => {
+          pdf.setDrawColor(15, 23, 42); pdf.setLineWidth(0.5);
+          pdf.rect(m - 2, m - 2, pw - (m - 2) * 2, ph - (m - 2) * 2, 'S');
+          pdf.setFillColor(15, 23, 42);
+          pdf.rect(m, m, pw - m * 2, 17, 'F');
+          if (typeof SCHOOL_LOGO_SRC !== 'undefined' && SCHOOL_LOGO_SRC) {
+            try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', m + 2, m + 1.5, 14, 14, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
+          }
+          pdf.setFont('helvetica', 'bold'); pdf.setTextColor(255, 255, 255); pdf.setFontSize(13.5);
+          pdf.text(schoolName.toUpperCase(), pw / 2, m + 6.5, { align: 'center' });
+          pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.2);
+          pdf.text(`${schoolAddr ? schoolAddr + '  |  ' : ''}OFFICIAL RESULT GAZETTE / GREEN SHEET REGISTER`, pw / 2, m + 11.4, { align: 'center' });
+          pdf.setFont('helvetica', 'bold'); pdf.setTextColor(253, 224, 71); pdf.setFontSize(8.4);
+          pdf.text(`CLASS: ${clsName}    |    SESSION: ${session}    |    DATE: ${dateStr}    |    TOTAL STUDENTS: ${computed.length}`, pw / 2, m + 15.6, { align: 'center' });
+        };
+
+        const shortSubHeader = (name) => {
+          const s = sanitizePdfLatin(String(name || '')).toUpperCase().trim();
+          if (s.length <= 8) return `${s}\n(${subMax})`;
+          return `${s.slice(0, 7)}.\n(${subMax})`;
+        };
+
+        const head = [[
+          'ROLL',
+          'STUDENT NAME',
+          "FATHER'S NAME",
+          ...subs.map((s) => shortSubHeader(s.name)),
+          `TOTAL\n(${computed[0].grandMax})`,
+          '%',
+          'GRD',
+          'RANK',
+          'RESULT'
+        ]];
+
+        const body = computed.map((st) => {
+          const subVals = subs.map((s) => {
+            const det = st.subjectDetails && st.subjectDetails[s.id];
+            return det ? String(det.total) : '-';
+          });
+          return [
+            sanitizePdfLatin(st.roll || '-'),
+            sanitizePdfLatin(String(st.name || '-').toUpperCase()),
+            sanitizePdfLatin(String(st.father || '-').toUpperCase()),
+            ...subVals,
+            String(st.total),
+            `${st.pct.toFixed(1)}%`,
+            sanitizePdfLatin(st.grade || '-'),
+            sanitizePdfLatin(st.rank ?? '-'),
+            st.status === 'Pass' ? 'PASS' : 'FAIL'
+          ];
+        });
+
+        const subCount = subs.length;
+        const tblFs = subCount >= 8 ? 6.8 : (subCount >= 6 ? 7.4 : 8.0);
+        pdf.autoTable({
+          head,
+          body,
+          startY: m + 19,
+          margin: { left: m, right: m, top: m + 19, bottom: 18 },
+          theme: 'grid',
+          styles: { font: 'helvetica', fontSize: tblFs, cellPadding: 1.3, valign: 'middle', halign: 'center', textColor: [15, 23, 42], lineColor: [71, 85, 105], lineWidth: 0.2 },
+          headStyles: { fillColor: [226, 232, 240], textColor: [15, 23, 42], fontStyle: 'bold', fontSize: Math.max(6.2, tblFs - 0.4), halign: 'center' },
+          alternateRowStyles: { fillColor: [248, 250, 252] },
+          columnStyles: {
+            0: { cellWidth: 13, fontStyle: 'bold' },
+            1: { halign: 'left', fontStyle: 'bold', cellWidth: subCount >= 8 ? 34 : 40 },
+            2: { halign: 'left', cellWidth: subCount >= 8 ? 32 : 38 }
+          },
+          didParseCell: (data) => {
+            if (data.section === 'body' && data.column.index === head[0].length - 1) {
+              const v = String(data.cell.raw || '');
+              data.cell.styles.fontStyle = 'bold';
+              data.cell.styles.textColor = v === 'PASS' ? [4, 120, 87] : [190, 18, 60];
+            }
+          },
+          didDrawPage: () => {
+            drawGazetteHeader();
+          }
+        });
+
+        // Summary + Signatures at bottom of final page
+        const passCnt = computed.filter((s) => s.status === 'Pass').length;
+        const failCnt = computed.length - passCnt;
+        const passPct = computed.length ? ((passCnt / computed.length) * 100).toFixed(1) : '0.0';
+        const topper = computed.slice().sort((a, b) => b.pct - a.pct)[0];
+        let fy = (pdf.lastAutoTable && pdf.lastAutoTable.finalY) ? pdf.lastAutoTable.finalY + 4 : ph - 28;
+        if (fy > ph - 26) { pdf.addPage(); drawGazetteHeader(); fy = m + 22; }
+        pdf.setFillColor(241, 245, 249); pdf.setDrawColor(100, 116, 139); pdf.setLineWidth(0.25);
+        pdf.rect(m, fy, pw - m * 2, 7.5, 'FD');
+        pdf.setFont('helvetica', 'bold'); pdf.setTextColor(15, 23, 42); pdf.setFontSize(7.8);
+        pdf.text(
+          `SUMMARY:  TOTAL: ${computed.length}   |   PASSED: ${passCnt}   |   FAILED: ${failCnt}   |   PASS %: ${passPct}%   |   CLASS TOPPER: ${topper ? sanitizePdfLatin(topper.name) + ' (' + topper.pct.toFixed(2) + '%)' : '-'}`,
+          pw / 2, fy + 4.9, { align: 'center' }
+        );
+        const sigY = Math.min(ph - 12, fy + 18);
+        pdf.setDrawColor(51, 65, 85); pdf.setLineWidth(0.3);
+        const sigCols = [
+          { x: m + 36, lbl: sanitizePdfLatin(state.config.teacherName || 'CLASS TEACHER') },
+          { x: pw / 2, lbl: 'EXAM INCHARGE' },
+          { x: pw - m - 36, lbl: sanitizePdfLatin(state.config.principalName || 'PRINCIPAL / HEADMASTER') }
+        ];
+        sigCols.forEach((sc) => {
+          pdf.line(sc.x - 26, sigY - 4, sc.x + 26, sigY - 4);
+          pdf.setFont('helvetica', 'bold'); pdf.setFontSize(7.5); pdf.setTextColor(15, 23, 42);
+          pdf.text(sc.lbl.toUpperCase(), sc.x, sigY, { align: 'center' });
+        });
+
+        pdf.save(`${getSafeFileBase('Official_Gazette_Green_Sheet')}.pdf`);
+        showToast('📜 Official Gazette / Green Sheet Vector PDF downloaded!');
+      }
+
+      document.getElementById('btnBroadsheetGazettePdf')?.addEventListener('click', buildVectorGazettePdf);
+      document.getElementById('btnReportGazettePdf')?.addEventListener('click', buildVectorGazettePdf);
+
+      // --- C. Weak-Subject & Below-33% Alert Panel (Analytics) ---
+      function renderWeakSubjectAlertPanel(computed) {
+        const badgeEl = document.getElementById('analyticsWeakCountBadge');
+        const chipsEl = document.getElementById('analyticsWeakSubjectsChips');
+        const listEl = document.getElementById('analyticsBelow33List');
+        if (!badgeEl || !chipsEl || !listEl) return;
+        const rows = Array.isArray(computed) ? computed : [];
+        const subs = Array.isArray(state.subjects) ? state.subjects : [];
+        const pat = getPattern();
+        const subMax = (pat && Number(pat.subMax)) || 200;
+
+        // 1. Weak subjects (<75% pass rate or avg <50%)
+        const weakSubs = [];
+        subs.forEach((sub) => {
+          let pass = 0, sumPct = 0, cnt = 0;
+          rows.forEach((st) => {
+            const det = st.subjectDetails && st.subjectDetails[sub.id];
+            if (!det) return;
+            const mx = Number(det.max) || subMax;
+            const pct = mx > 0 ? (Number(det.total) / mx) * 100 : 0;
+            sumPct += pct; cnt++;
+            if (pct >= 33) pass++;
+          });
+          if (!cnt) return;
+          const passRate = (pass / cnt) * 100;
+          const avgPct = sumPct / cnt;
+          if (passRate < 75 || avgPct < 50) {
+            weakSubs.push({ name: sub.name, passRate, avgPct, failCnt: cnt - pass });
+          }
+        });
+        chipsEl.innerHTML = weakSubs.length
+          ? weakSubs.map((ws) => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold">⚠️ ${escapeHtml(ws.name)}: Pass ${ws.passRate.toFixed(0)}% · Avg ${ws.avgPct.toFixed(0)}% (${ws.failCnt} below 33%)</span>`).join('')
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">✅ All subjects above 75% pass rate &amp; 50% average</span>`;
+
+        // 2. Students scoring below 33% in any subject
+        const alertStudents = [];
+        rows.forEach((st) => {
+          const weakList = [];
+          subs.forEach((sub) => {
+            const det = st.subjectDetails && st.subjectDetails[sub.id];
+            if (!det) return;
+            const mx = Number(det.max) || subMax;
+            const pct = mx > 0 ? (Number(det.total) / mx) * 100 : 0;
+            if (pct < 33) weakList.push(`${sub.name} (${det.total}/${mx} · ${pct.toFixed(0)}%)`);
+          });
+          if (weakList.length) alertStudents.push({ st, weakList });
+        });
+
+        badgeEl.textContent = alertStudents.length
+          ? `${alertStudents.length} Student${alertStudents.length > 1 ? 's' : ''} Need Attention`
+          : '0 Alerts · All ≥33%';
+        badgeEl.className = alertStudents.length
+          ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200'
+          : 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+
+        if (!alertStudents.length) {
+          listEl.innerHTML = `<div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 text-xs font-semibold text-emerald-800">🎉 Sabhi students ne har subject mein 33% ya usse zyada marks score kiye hain.</div>`;
+          return;
+        }
+        listEl.innerHTML = `
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-rose-50 border-b border-rose-200 text-rose-900 text-[11px] uppercase">
+                <th class="py-2 px-2.5 text-left font-bold">Roll</th>
+                <th class="py-2 px-2.5 text-left font-bold">Student Name</th>
+                <th class="py-2 px-2.5 text-left font-bold">Weak Subjects (&lt;33%)</th>
+                <th class="py-2 px-2.5 text-center font-bold">Overall %</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${alertStudents.map(({ st, weakList }) => `
+                <tr>
+                  <td class="py-2 px-2.5 font-bold text-slate-800">${escapeHtml(st.roll || '-')}</td>
+                  <td class="py-2 px-2.5 font-bold text-slate-900">${escapeHtml(st.name || '-')}</td>
+                  <td class="py-2 px-2.5 text-rose-700 font-semibold">${weakList.map(escapeHtml).join(', ')}</td>
+                  <td class="py-2 px-2.5 text-center font-bold ${st.pct < 33 ? 'text-rose-700' : 'text-amber-700'}">${st.pct.toFixed(1)}%</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>`;
+      }
+
+      // --- D. Clean Board / Shala Darpan CSV Export ---
+      function exportShalaDarpanCsv() {
+        const computed = computeAllResults();
+        if (!computed.length) { showToast('Is class me export karne ke liye koi student nahi hai.', 'info'); return; }
+        const subs = Array.isArray(state.subjects) ? state.subjects : [];
+        const escCsv = (val) => {
+          const s = String(val ?? '').replace(/\r?\n/g, ' ').trim();
+          return (/[",]/.test(s)) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+        const headers = [
+          'SR No', 'NIC ID', 'Roll No', 'Student Name', "Father's Name", "Mother's Name",
+          'DOB', 'Mobile', 'Class', 'Session',
+          ...subs.map((s) => s.name),
+          'Grand Total', 'Max Marks', 'Percentage', 'Grade', 'Rank', 'Result'
+        ];
+        const lines = [headers.map(escCsv).join(',')];
+        computed.forEach((st) => {
+          const subCols = subs.map((s) => {
+            const det = st.subjectDetails && st.subjectDetails[s.id];
+            return det ? det.total : 0;
+          });
+          lines.push([
+            st.sr || '', st.nic || '', st.roll || '', st.name || '', st.father || '', st.mother || '',
+            st.dob || '', st.mobile || '', state.config.className || '', state.config.session || '',
+            ...subCols,
+            st.total, st.grandMax, st.pct.toFixed(2), st.grade || '', st.rank ?? '', st.status === 'Pass' ? 'PASS' : 'FAIL'
+          ].map(escCsv).join(','));
+        });
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${getSafeFileBase('Shala_Darpan_Export')}.csv`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        showToast(`📄 Shala Darpan CSV downloaded (${computed.length} students)!`);
+      }
+
+      document.getElementById('btnBroadsheetShalaDarpanCsv')?.addEventListener('click', exportShalaDarpanCsv);
+      document.getElementById('btnAnalyticsShalaDarpanCsv')?.addEventListener('click', exportShalaDarpanCsv);
+
+      // --- E. Bulk Student Photo Studio (HTML5 Canvas Passport Crop + Frame + Mapping) ---
+      var _bulkStudioItems = [];
+
+      function processPassportPhotoCanvas(imgEl, frameStyle, qualityMode) {
+        const W = 240, H = 320; // Crisp 3:4 passport ratio
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+        const pad = frameStyle === 'none' ? 0 : (frameStyle === 'white' ? 8 : 10);
+        const dw = W - pad * 2, dh = H - pad * 2;
+        const iw = imgEl.naturalWidth || imgEl.width || W;
+        const ih = imgEl.naturalHeight || imgEl.height || H;
+        const targetRatio = dw / dh;
+        const srcRatio = iw / ih;
+        let sx = 0, sy = 0, sw = iw, sh = ih;
+        if (srcRatio > targetRatio) {
+          sw = ih * targetRatio;
+          sx = (iw - sw) / 2;
+        } else {
+          sh = iw / targetRatio;
+          // Slight upper bias (18%) so student head/face stays centered in passport frame
+          sy = Math.max(0, (ih - sh) * 0.18);
+        }
+        ctx.drawImage(imgEl, sx, sy, sw, sh, pad, pad, dw, dh);
+        if (frameStyle === 'navy') {
+          ctx.strokeStyle = '#0b2c75'; ctx.lineWidth = 6; ctx.strokeRect(3, 3, W - 6, H - 6);
+          ctx.strokeStyle = '#f97316'; ctx.lineWidth = 2; ctx.strokeRect(8, 8, W - 16, H - 16);
+        } else if (frameStyle === 'gold') {
+          ctx.strokeStyle = '#92400e'; ctx.lineWidth = 6; ctx.strokeRect(3, 3, W - 6, H - 6);
+          ctx.strokeStyle = '#eab308'; ctx.lineWidth = 2.5; ctx.strokeRect(8, 8, W - 16, H - 16);
+        } else if (frameStyle === 'white') {
+          ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.strokeRect(1, 1, W - 2, H - 2);
+        }
+        const q = qualityMode === 'high' ? 0.88 : 0.72;
+        return canvas.toDataURL('image/jpeg', q);
+      }
+
+      function renderBulkPhotoStudioGrid() {
+        const grid = document.getElementById('bulkPhotoGrid');
+        const statsBar = document.getElementById('bulkPhotoStatsBar');
+        const btnApply = document.getElementById('btnBulkPhotoApplyAll');
+        if (!grid) return;
+        const matchedCnt = _bulkStudioItems.filter((it) => Boolean(it.studentId)).length;
+        const unmatchedCnt = _bulkStudioItems.length - matchedCnt;
+        if (statsBar) statsBar.classList.toggle('hidden', !_bulkStudioItems.length);
+        const stTot = document.getElementById('bulkPhotoStatTotal'); if (stTot) stTot.textContent = `${_bulkStudioItems.length} Photo${_bulkStudioItems.length === 1 ? '' : 's'}`;
+        const stMat = document.getElementById('bulkPhotoStatMatched'); if (stMat) stMat.textContent = `${matchedCnt} Matched`;
+        const stUnm = document.getElementById('bulkPhotoStatUnmatched'); if (stUnm) stUnm.textContent = `${unmatchedCnt} Unmatched`;
+        if (btnApply) {
+          btnApply.disabled = matchedCnt === 0;
+          btnApply.textContent = matchedCnt > 0 ? `✓ Apply to ${matchedCnt} Matched Student${matchedCnt > 1 ? 's' : ''}` : '✓ Apply to All Matched Students';
+        }
+        if (!_bulkStudioItems.length) {
+          grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-500">Abhi koi photo select nahi ki gayi hai. Upar "+ Choose Photos" dabakar class ki photos upload karein.</div>`;
+          return;
+        }
+        const stuOpts = (state.students || []).map((s) => `<option value="${escapeHtml(s.id)}">Roll ${escapeHtml(s.roll || '-')} — ${escapeHtml(s.name || 'Student')}</option>`).join('');
+        grid.innerHTML = _bulkStudioItems.map((it, idx) => {
+          const isMatched = Boolean(it.studentId);
+          const kb = Math.max(1, Math.round((it.dataUrl.length * 0.75) / 1024));
+          return `
+            <div class="rounded-xl border ${isMatched ? 'border-emerald-300 bg-emerald-50/40' : 'border-amber-300 bg-amber-50/50'} p-2.5 flex flex-col gap-2">
+              <div class="flex items-start gap-2.5">
+                <img src="${it.dataUrl}" alt="${escapeHtml(it.fileName)}" class="w-14 h-[74px] object-cover rounded-lg border border-slate-300 shrink-0 bg-white" />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${isMatched ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-200 text-amber-900'}">${isMatched ? escapeHtml(it.reason || 'Matched') : 'Unmatched'}</span>
+                    <button type="button" data-bps-remove="${idx}" class="text-slate-400 hover:text-rose-600 text-xs font-black px-1" title="Remove photo">✕</button>
+                  </div>
+                  <div class="text-[11px] font-semibold text-slate-700 truncate mt-1" title="${escapeHtml(it.fileName)}">${escapeHtml(it.fileName)}</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">240×320 · ~${kb} KB</div>
+                </div>
+              </div>
+              <select data-bps-map="${idx}" class="w-full px-2 py-1 text-[11px] font-bold rounded-lg border ${isMatched ? 'border-emerald-300 bg-white text-slate-800' : 'border-amber-400 bg-white text-amber-900'} focus:outline-none focus:border-indigo-500">
+                <option value="">— Select Student —</option>
+                ${stuOpts}
+              </select>
+            </div>`;
+        }).join('');
+        _bulkStudioItems.forEach((it, idx) => {
+          const sel = grid.querySelector(`[data-bps-map="${idx}"]`);
+          if (sel) sel.value = it.studentId || '';
+        });
+      }
+
+      async function ingestBulkStudioFiles(fileList) {
+        const files = Array.from(fileList || []).filter((f) => f && /^image\//i.test(f.type || 'image/jpeg'));
+        if (!files.length) return;
+        const frameStyle = document.getElementById('bulkPhotoFrameSelect')?.value || 'none';
+        const qualityMode = document.getElementById('bulkPhotoQualitySelect')?.value || 'balanced';
+        const usedIds = new Set(_bulkStudioItems.map((x) => x.studentId).filter(Boolean));
+        showToast(`Processing ${files.length} photo${files.length > 1 ? 's' : ''}...`, 'info');
+        for (const file of files) {
+          try {
+            const img = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => {
+                const im = new Image();
+                im.onload = () => resolve(im);
+                im.onerror = reject;
+                im.src = reader.result;
+              };
+              reader.onerror = reject;
+              reader.readAsDataURL(file);
+            });
+            const m = (typeof rsMatchBulkPhotoFilename === 'function') ? rsMatchBulkPhotoFilename(file.name, state.students) : { student: null, reason: 'unmatched' };
+            let stuId = '';
+            let reason = m.reason || 'unmatched';
+            if (m.student && !usedIds.has(m.student.id)) {
+              stuId = m.student.id;
+              usedIds.add(stuId);
+            } else if (m.student) {
+              reason = 'Duplicate';
+            }
+            const dataUrl = processPassportPhotoCanvas(img, frameStyle, qualityMode);
+            _bulkStudioItems.push({ fileName: file.name, img, dataUrl, studentId: stuId, reason });
+          } catch (e) {}
+        }
+        renderBulkPhotoStudioGrid();
+      }
+
+      function reprocessBulkStudioPreviews() {
+        if (!_bulkStudioItems.length) return;
+        const frameStyle = document.getElementById('bulkPhotoFrameSelect')?.value || 'none';
+        const qualityMode = document.getElementById('bulkPhotoQualitySelect')?.value || 'balanced';
+        _bulkStudioItems.forEach((it) => {
+          if (it.img) it.dataUrl = processPassportPhotoCanvas(it.img, frameStyle, qualityMode);
+        });
+        renderBulkPhotoStudioGrid();
+      }
+
+      function openBulkPhotoStudioModal() {
+        openModal('modalBulkPhotoStudio');
+        renderBulkPhotoStudioGrid();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      (function bindBulkPhotoStudioEvents() {
+        const pickBtn = document.getElementById('btnBulkPhotoPickFiles');
+        const dropzone = document.getElementById('bulkPhotoDropzone');
+        const hiddenInp = document.getElementById('bulkPhotosInput');
+        const triggerPick = () => {
+          if (!hiddenInp) return;
+          hiddenInp.dataset.studioMode = '1';
+          hiddenInp.value = '';
+          hiddenInp.click();
+        };
+        pickBtn?.addEventListener('click', (e) => { e.stopPropagation(); triggerPick(); });
+        dropzone?.addEventListener('click', triggerPick);
+        dropzone?.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('ring-2', 'ring-sky-500'); });
+        dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('ring-2', 'ring-sky-500'));
+        dropzone?.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('ring-2', 'ring-sky-500');
+          if (e.dataTransfer && e.dataTransfer.files) ingestBulkStudioFiles(e.dataTransfer.files);
+        });
+        // Capture change on bulkPhotosInput when opened from Bulk Photo Studio
+        hiddenInp?.addEventListener('change', (e) => {
+          if (hiddenInp.dataset.studioMode === '1') {
+            hiddenInp.dataset.studioMode = '';
+            e.stopImmediatePropagation();
+            ingestBulkStudioFiles(e.target.files);
+          }
+        }, true);
+        document.getElementById('bulkPhotoFrameSelect')?.addEventListener('change', reprocessBulkStudioPreviews);
+        document.getElementById('bulkPhotoQualitySelect')?.addEventListener('change', reprocessBulkStudioPreviews);
+        document.getElementById('btnBulkPhotoClearAll')?.addEventListener('click', () => {
+          _bulkStudioItems = [];
+          renderBulkPhotoStudioGrid();
+        });
+        document.getElementById('bulkPhotoGrid')?.addEventListener('change', (e) => {
+          const sel = e.target.closest('[data-bps-map]');
+          if (!sel) return;
+          const idx = Number(sel.dataset.bpsMap);
+          if (_bulkStudioItems[idx]) {
+            _bulkStudioItems[idx].studentId = sel.value;
+            _bulkStudioItems[idx].reason = sel.value ? 'Manual Map' : 'unmatched';
+            renderBulkPhotoStudioGrid();
+          }
+        });
+        document.getElementById('bulkPhotoGrid')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-bps-remove]');
+          if (!btn) return;
+          const idx = Number(btn.dataset.bpsRemove);
+          if (idx >= 0 && idx < _bulkStudioItems.length) {
+            _bulkStudioItems.splice(idx, 1);
+            renderBulkPhotoStudioGrid();
+          }
+        });
+        document.getElementById('btnBulkPhotoApplyAll')?.addEventListener('click', async () => {
+          const matched = _bulkStudioItems.filter((it) => Boolean(it.studentId));
+          if (!matched.length) return;
+          try {
+            if (typeof saveAutoSafetySnapshot === 'function') await saveAutoSafetySnapshot(`Before Bulk Photo Studio (${matched.length})`);
+          } catch (_) {}
+          if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot(`Bulk Photo Studio (${matched.length})`, { tab: 'students' });
+          const nowTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+          let applied = 0;
+          matched.forEach((it) => {
+            const st = (state.students || []).find((s) => s.id === it.studentId);
+            if (!st) return;
+            st.photo = it.dataUrl;
+            st._photoRev = nowTs;
+            st.updatedAt = nowTs;
+            if (!st._pfts || typeof st._pfts !== 'object') st._pfts = {};
+            st._pfts.photo = nowTs;
+            applied++;
+          });
+          saveState();
+          renderAll();
+          _bulkStudioItems = [];
+          closeModal('modalBulkPhotoStudio');
+          showToast(`📸 ${applied} student${applied > 1 ? 's' : ''} ki passport photos apply & save ho gayi!`);
+        });
+      })();
+
+</script>
 </body>
 </html>
