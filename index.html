@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.27-v120.48" />
+  <meta name="app-version" content="2026.12.27-v120.49" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.mayurakshischool5570.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=120.45" />
@@ -650,7 +650,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.48</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.49</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -1771,7 +1771,7 @@
           </div>
         </div>
       
-        <!-- Weak-Subject & Below-33% Alert Panel (v120.48) -->
+        <!-- Weak-Subject & Below-33% Alert Panel (v120.49) -->
         <div id="analyticsWeakAlertCard" class="bg-white rounded-xl border border-rose-200 p-4 sm:p-5 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -3939,7 +3939,7 @@
     </div>
   </div>
 
-  <!-- MODAL: BULK STUDENT PHOTO STUDIO (v120.48 — HTML5 Canvas Passport Crop + Frame + Mapping) -->
+  <!-- MODAL: BULK STUDENT PHOTO STUDIO (v120.49 — HTML5 Canvas Passport Crop + Frame + Mapping) -->
   <div id="modalBulkPhotoStudio" class="no-print fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="bulkPhotoStudioTitle">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-sky-50 to-indigo-50 flex items-center justify-between gap-2">
@@ -4774,7 +4774,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.48').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.49').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -8365,7 +8365,7 @@
         state.config.schoolAddress = document.getElementById('setSchoolAddress').value.trim();
         state.config.examName = document.getElementById('setExamName').value.trim() || 'REPORT CARD';
         state.config.session = document.getElementById('setSession').value.trim() || '2026–27';
-        // v120.48: Class & Section is read-only in Settings — never overwrite another class or create "CLASS"
+        // v120.49: Class & Section is read-only in Settings — never overwrite another class or create "CLASS"
         const gA = Math.min(200, Math.max(1, Number(document.getElementById('setGradeA').value) || 171));
         const gB = Math.min(gA - 1, Math.max(1, Number(document.getElementById('setGradeB').value) || 141));
         const gC = Math.min(gB - 1, Math.max(1, Number(document.getElementById('setGradeC').value) || 101));
@@ -15629,7 +15629,7 @@
         });
         y = pdf.lastAutoTable.finalY + 2.2;
 
-        // 5B. Optional True Vector Progress Graph (v120.48 — Show Progress Chart on Marksheet)
+        // 5B. Optional True Vector Progress Graph (v120.49 — Show Progress Chart on Marksheet)
         const hasRem = Boolean(st.remarks || st.remark || state.config.resultDate);
         const remH = hasRem ? 7.2 : 0;
         const bottomLimit = ph - m - 2.5;
@@ -18702,7 +18702,7 @@
         const rClsTs = Number(remoteCls.updatedAt) || 0;
         const baseCls = rClsTs > lClsTs ? remoteCls : localCls;
         const otherCls = rClsTs > lClsTs ? localCls : remoteCls;
-        // v120.48: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
+        // v120.49: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
         const mergedDeletedSubjects = { ...(remoteCls.deletedSubjectIds || {}), ...(localCls.deletedSubjectIds || {}) };
         Object.keys(remoteCls.deletedSubjectIds || {}).forEach((id) => {
           const rDel = Number(remoteCls.deletedSubjectIds[id]) || 0;
@@ -18713,7 +18713,7 @@
           const dTs = Number(mergedDeletedSubjects[id]) || 0;
           if (dTs > 0 && dTs < _pruneCutoff) delete mergedDeletedSubjects[id];
         });
-        // v64 + v120.48: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
+        // v64 + v120.49: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
         const mergedSubMap = new Map();
         const mergedSubOrder = [];
         const _addMergedSub = (s, preferOnTie) => {
@@ -27963,7 +27963,7 @@
         }
       });
 
-      // --- v120.48 AI VECTOR ID CARD THEME & LAYOUT DESIGNER (100% CRISP HTML + VECTOR PDF) ---
+      // --- v120.49 AI VECTOR ID CARD THEME & LAYOUT DESIGNER (100% CRISP HTML + VECTOR PDF) ---
       function hexToRgbTriplet(hex, fallback) {
         const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex || '').trim());
         return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : (fallback || [11, 44, 117]);
@@ -28334,7 +28334,7 @@
         openModal('modalRsSmartTool');
       });
 
-      // --- v120.48 CUSTOM ID CARD FIELDS SELECTOR + AUTO-ADJUSTABLE LAYOUT ---
+      // --- v120.49 CUSTOM ID CARD FIELDS SELECTOR + AUTO-ADJUSTABLE LAYOUT ---
       function getStudentIdFieldCatalog() {
         return [
           { key: 'name',       label: 'Student Name',     cardLbl: 'STUDENT NAME',  def: true,  autoOnly: false },
@@ -29257,9 +29257,8 @@
         renderAll
       };
 
-})();
-  
-      // ==================== v120.48: BULK PHOTO STUDIO, OFFICIAL GAZETTE PDF, PROGRESS CHART, WEAK ALERT & SHALA DARPAN CSV ====================
+
+      // ==================== v120.49: BULK PHOTO STUDIO, OFFICIAL GAZETTE PDF, PROGRESS CHART, WEAK ALERT & SHALA DARPAN CSV ====================
 
       // --- A. Report Card Visual Progress Graph (HTML SVG + True Vector jsPDF) ---
       function getStudentSubjectChartPoints(st) {
@@ -29832,6 +29831,7 @@
         });
       })();
 
+})();
 </script>
 </body>
 </html>
