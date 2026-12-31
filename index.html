@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
-  <meta name="app-version" content="2026.12.27-v120.49" />
+  <meta name="app-version" content="2026.12.27-v120.51" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src 'self' https://mayurakshi---school-default-rtdb.asia-southeast1.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://tessdata.projectnaptha.com https://*.mayurakshischool5570.workers.dev data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="manifest.json?v=120.45" />
@@ -650,7 +650,7 @@
         <button aria-label="Toggle Large Text Size (A+)" id="btnToggleLargeFont" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-extrabold flex items-center justify-center transition" title="Toggle Large Text (A+)">A+</button>
         <button aria-label="Check for App Update" id="btnHeaderCheckUpdate" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2 sm:py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold flex items-center justify-center gap-1 transition" title="Check for App Update">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.49</span>
+          <span id="headerUpdateBtnLabel" class="inline text-[11px] sm:text-xs">v120.51</span>
         </button>
         <button aria-label="Session Switcher & Past Archive" id="btnHeaderSessionSwitcher" class="shrink-0 whitespace-nowrap min-w-[44px] h-[34px] px-2.5 sm:min-w-0 sm:w-auto sm:h-auto sm:px-2.5 sm:py-2 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition" title="Switch Academic Session (2026–27 ↔ 2027–28) & View Past Archives">
           <i data-lucide="calendar-range" class="w-4 h-4"></i>
@@ -1045,6 +1045,9 @@
             </button>
             <button id="btnMarksAiScan" type="button" class="px-3 py-1.5 rounded-lg rs-ai-cta-violet text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="Handwritten marks register ki photo se Single ya All-Subjects marks auto-fill karein">
               <span>🤖</span> AI Scan Marks
+            </button>
+            <button id="btnMarksImportPdfTable" type="button" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition" title="Direct PDF Table se Student List ya Marks import karein (pdf.js)">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Import PDF Table
             </button>
             <button id="btnMarksAiAnomaly" type="button" class="px-3 py-1.5 rounded-lg rs-ai-cta-amber text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="Print se pehle AI se typing mistakes aur outlier marks pakdein">
               <span>🔍</span> AI Check Typos
@@ -1771,7 +1774,7 @@
           </div>
         </div>
       
-        <!-- Weak-Subject & Below-33% Alert Panel (v120.49) -->
+        <!-- Weak-Subject & Below-33% Alert Panel (v120.51) -->
         <div id="analyticsWeakAlertCard" class="bg-white rounded-xl border border-rose-200 p-4 sm:p-5 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1881,6 +1884,16 @@
                 <input id="aiMarksGalInput" type="file" accept="image/*" class="hidden" />
                 <button id="btnAiMarksCam" type="button" class="flex-1 rs-ai-btn-primary">📷 Camera</button>
                 <button id="btnAiMarksGal" type="button" class="flex-1 rs-ai-btn-secondary">🖼️ Gallery</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl border border-indigo-200/80 bg-indigo-50/50 text-xs">
+              <label class="inline-flex items-center gap-2 font-bold text-slate-800 cursor-pointer">
+                <input id="aiMarksAutoCleanToggle" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                <span>✨ Mini CamScanner Auto-Clean (Shadow Remove + Crisp B&amp;W before OCR)</span>
+              </label>
+              <div id="aiMarksCleanPreviewWrap" class="hidden inline-flex items-center gap-2">
+                <img id="aiMarksCleanThumb" alt="Cleaned register preview" class="w-10 h-10 object-cover rounded border border-slate-300 bg-white cursor-pointer" title="Cleaned B&amp;W register photo sent to OCR" />
+                <span class="text-[11px] font-bold text-emerald-700">✓ Shadow Removed</span>
               </div>
             </div>
             <div id="aiMarksStatus" class="rs-ai-info-box">
@@ -3939,7 +3952,7 @@
     </div>
   </div>
 
-  <!-- MODAL: BULK STUDENT PHOTO STUDIO (v120.49 — HTML5 Canvas Passport Crop + Frame + Mapping) -->
+  <!-- MODAL: BULK STUDENT PHOTO STUDIO (v120.51 — HTML5 Canvas Passport Crop + Frame + Mapping) -->
   <div id="modalBulkPhotoStudio" class="no-print fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="bulkPhotoStudioTitle">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-sky-50 to-indigo-50 flex items-center justify-between gap-2">
@@ -4013,6 +4026,79 @@
         <div class="flex items-center gap-2">
           <button type="button" data-close-modal="modalBulkPhotoStudio" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Close</button>
           <button id="btnBulkPhotoApplyAll" type="button" disabled class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold shadow-sm transition">✓ Apply to All Matched Students</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PDF TABLE -> DIRECT IMPORT (v120.51 — pdf.js) -->
+  <div id="modalPdfTableImport" class="no-print fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="pdfTableImportTitle">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-gradient-to-r from-sky-50 to-indigo-50 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="pdfTableImportTitle" class="text-sm sm:text-base font-extrabold text-slate-900">PDF Table → Direct Import (Students &amp; Marks)</h3>
+            <p class="text-[11px] text-slate-600">Printed PDF table (Shala Darpan / Result PDF / Marks List) seedha padh kar import karein</p>
+          </div>
+        </div>
+        <button aria-label="Close PDF Table Import" data-close-modal="modalPdfTableImport" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-3 overflow-y-auto flex-1 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-2.5 p-3 rounded-xl border border-sky-200 bg-sky-50/60">
+          <input id="pdfTableFileInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+          <button id="btnPickPdfTableFile" type="button" class="px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm">📄 Select PDF File</button>
+          <span id="pdfTableFileStatus" class="text-xs font-semibold text-slate-700">Koi PDF select nahi ki gayi hai.</span>
+        </div>
+
+        <div id="pdfTableControlsWrap" class="hidden grid grid-cols-1 sm:grid-cols-4 gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div>
+            <label for="pdfTableImportMode" class="block font-bold text-slate-700 mb-1">Import Mode</label>
+            <select id="pdfTableImportMode" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold">
+              <option value="marks">Fill Marks into Subject</option>
+              <option value="students">Add Students to Class</option>
+            </select>
+          </div>
+          <div id="pdfTableSubWrap">
+            <label for="pdfTableSubjectSel" class="block font-bold text-slate-700 mb-1">Target Subject</label>
+            <select id="pdfTableSubjectSel" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold"></select>
+          </div>
+          <div id="pdfTableExamWrap">
+            <label for="pdfTableExamSel" class="block font-bold text-slate-700 mb-1">Exam Column</label>
+            <select id="pdfTableExamSel" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold">
+              <option value="t1">Test 1</option>
+              <option value="t2">Test 2</option>
+              <option value="t3">Test 3</option>
+              <option value="hyW" selected>Half Yearly (Written)</option>
+              <option value="hyO">Half Yearly (Oral)</option>
+              <option value="yrW">Annual (Written)</option>
+              <option value="yrO">Annual (Oral)</option>
+            </select>
+          </div>
+          <div id="pdfTableColWrap">
+            <label for="pdfTableMarksColSel" class="block font-bold text-slate-700 mb-1">Marks Column in PDF</label>
+            <select id="pdfTableMarksColSel" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold"></select>
+          </div>
+        </div>
+
+        <div id="pdfTablePreviewWrap" class="hidden overflow-x-auto border border-slate-200 rounded-xl max-h-[48vh]">
+          <table class="w-full text-xs border-collapse">
+            <thead id="pdfTablePreviewHead" class="bg-slate-100 text-slate-700 sticky top-0"></thead>
+            <tbody id="pdfTablePreviewBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] text-slate-600">Undo-safe &amp; Cloud Sync-safe · Review rows before importing</span>
+        <div class="flex items-center gap-2">
+          <button type="button" data-close-modal="modalPdfTableImport" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Close</button>
+          <button id="btnConfirmPdfTableImport" type="button" disabled class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold shadow-sm">✓ Confirm &amp; Import</button>
         </div>
       </div>
     </div>
@@ -4228,9 +4314,22 @@
             <input id="admitExamTimeInput" type="text" placeholder="e.g. 09:00 AM – 12:15 PM" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500" />
           </div>
         </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="admitStudentScope" class="block text-xs font-bold text-slate-700 mb-1">Students to Print</label>
+            <select id="admitStudentScope" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-indigo-500"></select>
+          </div>
+          <div>
+            <label for="admitPdfLayoutSelect" class="block text-xs font-bold text-slate-700 mb-1">Vector PDF Layout</label>
+            <select id="admitPdfLayoutSelect" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white font-semibold focus:outline-none focus:border-indigo-500">
+              <option value="2">2 per A4 — Large Hall Ticket (Best for Timetable + Rules)</option>
+              <option value="4">4 per A4 — Compact Admit Card (Paper Saver)</option>
+            </select>
+          </div>
+        </div>
         <div>
-          <label for="admitStudentScope" class="block text-xs font-bold text-slate-700 mb-1">Students to Print</label>
-          <select id="admitStudentScope" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-indigo-500"></select>
+          <label for="admitRulesInput" class="block text-xs font-bold text-slate-700 mb-1">Exam Rules / Instructions (prints on Vector PDF)</label>
+          <input id="admitRulesInput" type="text" value="1. Reach exam hall 15 mins before time.  2. Bring Admit Card &amp; own stationery.  3. Electronic devices strictly prohibited." class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500" />
         </div>
         <div>
           <div class="flex items-center justify-between mb-1.5">
@@ -4247,6 +4346,9 @@
         </button>
         <button id="btnPrintAdmitCards" type="button" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
           <i data-lucide="printer" class="w-4 h-4"></i> Print Admit Cards (4/A4)
+        </button>
+        <button id="btnDownloadAdmitPdf" type="button" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition" title="Download Print-Ready True Vector A4 PDF (2 or 4 Admit Cards per page)">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Download Vector PDF
         </button>
       </div>
     </div>
@@ -4774,7 +4876,7 @@
       let subjectChartInstance = null;
       let gradeChartInstance = null;
       let tempSubjectsDraft = [];
-      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.49').trim();
+      const APP_VERSION = (document.querySelector('meta[name="app-version"]')?.getAttribute('content') || '2026.12.27-v120.51').trim();
       const undoStack = []; // Flattened mirror for photo GC protection
       let _lastSeenMetaRev = 0;
       const _pendingCloudPushClasses = new Set();
@@ -7294,6 +7396,7 @@
           </tr>
         `).join('');
 
+        if (typeof renderWeakSubjectAlertPanel === 'function') renderWeakSubjectAlertPanel(computed);
         if (typeof Chart === 'undefined') return;
 
         const subCtx = document.getElementById('subjectChart').getContext('2d');
@@ -7333,7 +7436,6 @@
           }
         });
         if (typeof renderExamComparisonAndImprovement === 'function') renderExamComparisonAndImprovement(computed);
-        if (typeof renderWeakSubjectAlertPanel === 'function') renderWeakSubjectAlertPanel(computed);
       }
 
       const STUDENTS_CLASS_BASE_LABELS = {
@@ -8365,7 +8467,7 @@
         state.config.schoolAddress = document.getElementById('setSchoolAddress').value.trim();
         state.config.examName = document.getElementById('setExamName').value.trim() || 'REPORT CARD';
         state.config.session = document.getElementById('setSession').value.trim() || '2026–27';
-        // v120.49: Class & Section is read-only in Settings — never overwrite another class or create "CLASS"
+        // v120.51: Class & Section is read-only in Settings — never overwrite another class or create "CLASS"
         const gA = Math.min(200, Math.max(1, Number(document.getElementById('setGradeA').value) || 171));
         const gB = Math.min(gA - 1, Math.max(1, Number(document.getElementById('setGradeB').value) || 141));
         const gC = Math.min(gB - 1, Math.max(1, Number(document.getElementById('setGradeC').value) || 101));
@@ -15629,7 +15731,7 @@
         });
         y = pdf.lastAutoTable.finalY + 2.2;
 
-        // 5B. Optional True Vector Progress Graph (v120.49 — Show Progress Chart on Marksheet)
+        // 5B. Optional True Vector Progress Graph (v120.51 — Show Progress Chart on Marksheet)
         const hasRem = Boolean(st.remarks || st.remark || state.config.resultDate);
         const remH = hasRem ? 7.2 : 0;
         const bottomLimit = ph - m - 2.5;
@@ -18702,7 +18804,7 @@
         const rClsTs = Number(remoteCls.updatedAt) || 0;
         const baseCls = rClsTs > lClsTs ? remoteCls : localCls;
         const otherCls = rClsTs > lClsTs ? localCls : remoteCls;
-        // v120.49: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
+        // v120.51: Subject tombstones (deletedSubjectIds) so deleting a subject stays deleted across single-phone & multi-phone Cloud Sync
         const mergedDeletedSubjects = { ...(remoteCls.deletedSubjectIds || {}), ...(localCls.deletedSubjectIds || {}) };
         Object.keys(remoteCls.deletedSubjectIds || {}).forEach((id) => {
           const rDel = Number(remoteCls.deletedSubjectIds[id]) || 0;
@@ -18713,7 +18815,7 @@
           const dTs = Number(mergedDeletedSubjects[id]) || 0;
           if (dTs > 0 && dTs < _pruneCutoff) delete mergedDeletedSubjects[id];
         });
-        // v64 + v120.49: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
+        // v64 + v120.51: Union-merge subjects by sub.id (picking newer updatedAt on conflict), then strip tombstoned subjects
         const mergedSubMap = new Map();
         const mergedSubOrder = [];
         const _addMergedSub = (s, preferOnTie) => {
@@ -26626,7 +26728,41 @@
         return data;
       }
 
-      function compressImageFileForAi(file, maxSide = 1600, quality = 0.84) {
+      function applyMiniCamScannerFilter(ctx, w, h) {
+        try {
+          const srcData = ctx.getImageData(0, 0, w, h);
+          const d = srcData.data;
+          // 1. Estimate local background illumination on a downscaled canvas (removes phone shadows & yellow paper tint)
+          const bw = Math.max(16, Math.round(w / 14));
+          const bh = Math.max(16, Math.round(h / 14));
+          const smallCv = document.createElement('canvas');
+          smallCv.width = bw; smallCv.height = bh;
+          const sCtx = smallCv.getContext('2d');
+          sCtx.drawImage(ctx.canvas, 0, 0, bw, bh);
+          const bgCv = document.createElement('canvas');
+          bgCv.width = w; bgCv.height = h;
+          const bCtx = bgCv.getContext('2d');
+          bCtx.imageSmoothingEnabled = true;
+          bCtx.drawImage(smallCv, 0, 0, w, h);
+          const bg = bCtx.getImageData(0, 0, w, h).data;
+
+          // 2. Normalize luminance against local background + crisp B&W ink contrast stretch
+          for (let i = 0; i < d.length; i += 4) {
+            const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            const bgLum = Math.max(48, 0.299 * bg[i] + 0.587 * bg[i + 1] + 0.114 * bg[i + 2]);
+            let norm = (lum / bgLum) * 248;
+            if (norm >= 210) norm = 255;
+            else if (norm <= 135) norm = Math.max(0, norm * 0.45);
+            else norm = ((norm - 135) / 75) * 195 + 60;
+            const v = norm < 0 ? 0 : (norm > 255 ? 255 : norm | 0);
+            d[i] = v; d[i + 1] = v; d[i + 2] = v;
+          }
+          ctx.putImageData(srcData, 0, 0);
+        } catch (e) {}
+      }
+
+      function compressImageFileForAi(file, maxSide = 1600, quality = 0.84, opts) {
+        const autoClean = Boolean(opts && opts.autoClean);
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onerror = () => reject(new Error('Image read failed'));
@@ -26647,8 +26783,9 @@
               ctx.fillStyle = '#ffffff';
               ctx.fillRect(0, 0, w, h);
               ctx.drawImage(img, 0, 0, w, h);
-              const dataUrl = cv.toDataURL('image/jpeg', quality);
-              resolve({ mimeType: 'image/jpeg', imageBase64: dataUrl.split(',')[1] || '' });
+              if (autoClean) applyMiniCamScannerFilter(ctx, w, h);
+              const dataUrl = cv.toDataURL('image/jpeg', autoClean ? Math.max(quality, 0.88) : quality);
+              resolve({ mimeType: 'image/jpeg', imageBase64: dataUrl.split(',')[1] || '', dataUrl });
             };
             img.src = reader.result;
           };
@@ -27332,7 +27469,14 @@
         if (_aiMarksScanMode === 'multi') {
           if (stEl) stEl.textContent = '🤖 Gemini Vision poore Multi-Subject register page ko scan kar raha hai...';
           try {
-            const imgPayload = await compressImageFileForAi(file);
+                        const _useClean = Boolean(document.getElementById('aiMarksAutoCleanToggle')?.checked);
+            const imgPayload = await compressImageFileForAi(file, 1600, 0.84, { autoClean: _useClean });
+            const _cWrap = document.getElementById('aiMarksCleanPreviewWrap');
+            const _cThumb = document.getElementById('aiMarksCleanThumb');
+            if (_cWrap && _cThumb) {
+              if (_useClean && imgPayload.dataUrl) { _cThumb.src = imgPayload.dataUrl; _cWrap.classList.remove('hidden'); }
+              else _cWrap.classList.add('hidden');
+            }
             const checkedIds = new Set(Array.from(document.querySelectorAll('.rs-ai-multi-sub-chk:checked')).map((c) => c.value));
             const chosenSubs = (state.subjects || []).filter((sb) => !checkedIds.size || checkedIds.has(sb.id));
             if (document.querySelectorAll('.rs-ai-multi-sub-chk').length > 0 && checkedIds.size === 0) {
@@ -27446,7 +27590,14 @@
             sourceTag = '📶 Offline Tesseract OCR';
           } else {
             try {
-              const imgPayload = await compressImageFileForAi(file);
+                          const _useClean = Boolean(document.getElementById('aiMarksAutoCleanToggle')?.checked);
+            const imgPayload = await compressImageFileForAi(file, 1600, 0.84, { autoClean: _useClean });
+            const _cWrap = document.getElementById('aiMarksCleanPreviewWrap');
+            const _cThumb = document.getElementById('aiMarksCleanThumb');
+            if (_cWrap && _cThumb) {
+              if (_useClean && imgPayload.dataUrl) { _cThumb.src = imgPayload.dataUrl; _cWrap.classList.remove('hidden'); }
+              else _cWrap.classList.add('hidden');
+            }
               const data = await callRsAiWorker('vision_marks_scan', {
                 ...imgPayload,
                 subjectName: subObj ? subObj.name : 'Subject',
@@ -27963,7 +28114,7 @@
         }
       });
 
-      // --- v120.49 AI VECTOR ID CARD THEME & LAYOUT DESIGNER (100% CRISP HTML + VECTOR PDF) ---
+      // --- v120.51 AI VECTOR ID CARD THEME & LAYOUT DESIGNER (100% CRISP HTML + VECTOR PDF) ---
       function hexToRgbTriplet(hex, fallback) {
         const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex || '').trim());
         return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : (fallback || [11, 44, 117]);
@@ -28334,7 +28485,7 @@
         openModal('modalRsSmartTool');
       });
 
-      // --- v120.49 CUSTOM ID CARD FIELDS SELECTOR + AUTO-ADJUSTABLE LAYOUT ---
+      // --- v120.51 CUSTOM ID CARD FIELDS SELECTOR + AUTO-ADJUSTABLE LAYOUT ---
       function getStudentIdFieldCatalog() {
         return [
           { key: 'name',       label: 'Student Name',     cardLbl: 'STUDENT NAME',  def: true,  autoOnly: false },
@@ -29258,13 +29409,13 @@
       };
 
 
-      // ==================== v120.49: BULK PHOTO STUDIO, OFFICIAL GAZETTE PDF, PROGRESS CHART, WEAK ALERT & SHALA DARPAN CSV ====================
+      // ==================== v120.51: BULK PHOTO STUDIO, OFFICIAL GAZETTE PDF, PROGRESS CHART, WEAK ALERT & SHALA DARPAN CSV ====================
 
       // --- A. Report Card Visual Progress Graph (HTML SVG + True Vector jsPDF) ---
       function getStudentSubjectChartPoints(st) {
         const subs = Array.isArray(state.subjects) ? state.subjects : [];
         const pat = getPattern();
-        const subMax = (pat && Number(pat.subMax)) || 200;
+        const subMax = (pat && Number(pat.subjectMax || pat.subMax)) || 200;
         return subs.map((sub) => {
           const det = st && st.subjectDetails ? st.subjectDetails[sub.id] : null;
           const obt = det ? Number(det.total) || 0 : 0;
@@ -29371,7 +29522,7 @@
         const pw = 297, ph = 210, m = 9;
         const subs = Array.isArray(state.subjects) ? state.subjects : [];
         const pat = getPattern();
-        const subMax = (pat && Number(pat.subMax)) || 200;
+        const subMax = (pat && Number(pat.subjectMax || pat.subMax)) || 200;
         const clsName = sanitizePdfLatin(state.config.className || 'CLASS');
         const schoolName = sanitizePdfLatin(state.config.schoolName || 'MAYURAKSHI ENGLISH ACADEMY');
         const schoolAddr = sanitizePdfLatin(state.config.schoolAddress || '');
@@ -29501,7 +29652,7 @@
         const rows = Array.isArray(computed) ? computed : [];
         const subs = Array.isArray(state.subjects) ? state.subjects : [];
         const pat = getPattern();
-        const subMax = (pat && Number(pat.subMax)) || 200;
+        const subMax = (pat && Number(pat.subjectMax || pat.subMax)) || 200;
 
         // 1. Weak subjects (<75% pass rate or avg <50%)
         const weakSubs = [];
@@ -29830,6 +29981,465 @@
           showToast(`📸 ${applied} student${applied > 1 ? 's' : ''} ki passport photos apply & save ho gayi!`);
         });
       })();
+
+
+      // ==================== v120.51: VECTOR ADMIT CARDS PDF (2/A4 & 4/A4) + PDF TABLE DIRECT IMPORT (pdf.js) ====================
+
+      // --- A. Bulk Exam Admit Cards / Hall Tickets (True Vector A4 PDF — 2/A4 or 4/A4) ---
+      async function buildVectorAdmitCardsPdf() {
+        await ensureBrandAssetsLoaded();
+        if (!(await ensureJsPdfLoaded(true))) return;
+        const examTitle = (document.getElementById('admitExamTitleInput')?.value || 'ANNUAL EXAMINATION').trim().toUpperCase();
+        const examTime = (document.getElementById('admitExamTimeInput')?.value || '09:00 AM - 12:15 PM').trim();
+        const scopeVal = document.getElementById('admitStudentScope')?.value || 'all';
+        const perPage = Number(document.getElementById('admitPdfLayoutSelect')?.value) === 4 ? 4 : 2;
+        const rulesText = (document.getElementById('admitRulesInput')?.value || '').trim();
+        const datesMap = {};
+        document.querySelectorAll('#admitTimetableRows input[data-tt-sub]').forEach((inp) => {
+          const sid = inp.getAttribute('data-tt-sub');
+          if (sid && inp.value.trim()) datesMap[sid] = inp.value.trim();
+        });
+        const students = scopeVal === 'all'
+          ? (state.students || [])
+          : (state.students || []).filter((s) => s.id === scopeVal);
+        if (!students.length) { showToast('Is class me koi student nahi hai.', 'error'); return; }
+
+        showToast(`Generating Vector Admit Cards PDF (${perPage}/A4)...`, 'info');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pw = 210, ph = 297;
+        const schName = sanitizePdfLatin(state.config.schoolName || 'MAYURAKSHI ENGLISH ACADEMY').toUpperCase();
+        const schAddr = sanitizePdfLatin(state.config.schoolAddress || 'MALWARA (R), JALORE');
+        const clsName = sanitizePdfLatin(state.config.className || '').toUpperCase();
+        const session = sanitizePdfLatin(state.config.session || '2026-27');
+        const subs = Array.isArray(state.subjects) ? state.subjects : [];
+        const ttList = subs.filter((s) => datesMap[s.id]).length
+          ? subs.filter((s) => datesMap[s.id]).map((s) => ({ name: s.name, date: datesMap[s.id] }))
+          : subs.slice(0, 6).map((s) => ({ name: s.name, date: 'As per Schedule' }));
+
+        const drawOneAdmitCard = async (st, cx, cy, cw, ch, isLarge) => {
+          // Outer border
+          pdf.setFillColor(255, 255, 255);
+          pdf.setDrawColor(11, 44, 117);
+          pdf.setLineWidth(0.55);
+          pdf.roundedRect(cx, cy, cw, ch, 2.2, 2.2, 'FD');
+
+          // Header banner
+          const hdrH = isLarge ? 18 : 15;
+          pdf.setFillColor(11, 44, 117);
+          pdf.rect(cx, cy, cw, hdrH, 'F');
+          pdf.setFillColor(249, 115, 22);
+          pdf.rect(cx, cy + hdrH, cw, 1.3, 'F');
+
+          const logoS = isLarge ? 14 : 11;
+          if (typeof SCHOOL_LOGO_SRC !== 'undefined' && SCHOOL_LOGO_SRC) {
+            try { pdf.addImage(SCHOOL_LOGO_SRC, 'JPEG', cx + 2.5, cy + (hdrH - logoS) / 2, logoS, logoS, 'MEA_SCHOOL_LOGO', 'NONE'); } catch (e) {}
+          }
+          const txtCx = cx + (cw + logoS) / 2;
+          pdf.setFont('helvetica', 'bold'); pdf.setTextColor(255, 255, 255);
+          pdf.setFontSize(isLarge ? 11.5 : 7.8);
+          pdf.text(schName.slice(0, isLarge ? 48 : 34), txtCx, cy + (isLarge ? 6.5 : 5.4), { align: 'center' });
+          pdf.setFont('helvetica', 'normal'); pdf.setFontSize(isLarge ? 7.4 : 5.5);
+          pdf.text(`${schAddr}  |  SESSION: ${session}`.slice(0, isLarge ? 65 : 42), txtCx, cy + (isLarge ? 11.2 : 9.2), { align: 'center' });
+          pdf.setFont('helvetica', 'bold'); pdf.setTextColor(253, 224, 71);
+          pdf.setFontSize(isLarge ? 8.2 : 6.0);
+          pdf.text(`ADMIT CARD  -  ${sanitizePdfLatin(examTitle)}`.slice(0, isLarge ? 58 : 38), txtCx, cy + (isLarge ? 15.8 : 13.0), { align: 'center' });
+
+          // Photo + Student Details
+          const bodyY = cy + hdrH + 3.2;
+          const phW = isLarge ? 25 : 19;
+          const phH = isLarge ? 31 : 23;
+          const phX = cx + cw - phW - 3.5;
+          pdf.setFillColor(248, 250, 252); pdf.setDrawColor(148, 163, 184); pdf.setLineWidth(0.3);
+          pdf.roundedRect(phX, bodyY, phW, phH, 1.2, 1.2, 'FD');
+          if (st.photo) {
+            try {
+              const fitted = await cropPhotoForVectorCard(st.photo, Number(st.photoZoom) || 1, (st.photoPosY !== undefined && st.photoPosY !== '') ? Number(st.photoPosY) : 20, (st.photoPosX !== undefined && st.photoPosX !== '') ? Number(st.photoPosX) : 50);
+              if (fitted) pdf.addImage(fitted, 'JPEG', phX + 0.5, bodyY + 0.5, phW - 1, phH - 1, undefined, 'FAST');
+            } catch (e) {}
+          } else {
+            pdf.setFont('helvetica', 'bold'); pdf.setFontSize(6.5); pdf.setTextColor(148, 163, 184);
+            pdf.text('PHOTO', phX + phW / 2, bodyY + phH / 2 + 1.5, { align: 'center' });
+          }
+
+          const infoX = cx + 3.5;
+          const infoW = phX - infoX - 3;
+          let iy = bodyY + (isLarge ? 4.2 : 3.4);
+          const step = isLarge ? 5.6 : 4.5;
+          const detRows = [
+            { l: 'ROLL NO.', v: `${sanitizePdfLatin(st.roll || '-')}    |    CLASS: ${clsName}`, bold: true, col: [11, 44, 117] },
+            { l: 'STUDENT', v: sanitizePdfLatin(String(st.name || '-').toUpperCase()), bold: true, col: [0, 0, 0] },
+            { l: 'FATHER', v: sanitizePdfLatin(String(st.father || '-').toUpperCase()), bold: true, col: [0, 0, 0] },
+            { l: 'SR / NIC', v: `${sanitizePdfLatin(st.sr || '-')}  ${st.nic ? '/ ' + sanitizePdfLatin(st.nic) : ''}`, bold: false, col: [30, 41, 59] },
+            { l: 'TIMING', v: sanitizePdfLatin(examTime), bold: false, col: [30, 41, 59] }
+          ];
+          detRows.forEach((r) => {
+            pdf.setFont('helvetica', 'bold'); pdf.setTextColor(71, 85, 105); pdf.setFontSize(isLarge ? 7.4 : 5.7);
+            pdf.text(`${r.l}:`, infoX, iy);
+            pdf.setFont('helvetica', r.bold ? 'bold' : 'normal');
+            pdf.setTextColor(r.col[0], r.col[1], r.col[2]);
+            pdf.setFontSize(isLarge ? 8.4 : 6.2);
+            const lblOff = isLarge ? 21 : 14;
+            const clipped = pdf.splitTextToSize(r.v, infoW - lblOff)[0] || r.v;
+            pdf.text(clipped, infoX + lblOff, iy);
+            iy += step;
+          });
+
+          // Compact Time-Table grid
+          let ty = Math.max(bodyY + phH + 2.5, iy + 1.2);
+          const colsPerRow = isLarge ? 2 : 1;
+          const maxTt = isLarge ? 8 : 6;
+          const shownTt = ttList.slice(0, maxTt);
+          const rowH = isLarge ? 5.2 : 4.2;
+          const ttHeadH = isLarge ? 5.0 : 4.2;
+          const ttW = cw - 7;
+          pdf.setFillColor(226, 232, 240); pdf.setDrawColor(100, 116, 139); pdf.setLineWidth(0.2);
+          pdf.rect(infoX, ty, ttW, ttHeadH, 'FD');
+          pdf.setFont('helvetica', 'bold'); pdf.setTextColor(15, 23, 42); pdf.setFontSize(isLarge ? 7.0 : 5.5);
+          pdf.text('EXAMINATION TIME-TABLE', infoX + ttW / 2, ty + ttHeadH - 1.4, { align: 'center' });
+          ty += ttHeadH;
+
+          const halfW = ttW / colsPerRow;
+          const numRows = Math.ceil(shownTt.length / colsPerRow);
+          for (let ri = 0; ri < numRows; ri++) {
+            for (let ci = 0; ci < colsPerRow; ci++) {
+              const item = shownTt[ri * colsPerRow + ci];
+              const rx = infoX + ci * halfW;
+              pdf.setFillColor(ri % 2 === 0 ? 255 : 248, ri % 2 === 0 ? 255 : 250, ri % 2 === 0 ? 255 : 252);
+              pdf.rect(rx, ty, halfW, rowH, 'FD');
+              if (item) {
+                pdf.setFont('helvetica', 'bold'); pdf.setTextColor(15, 23, 42); pdf.setFontSize(isLarge ? 6.8 : 5.4);
+                pdf.text(sanitizePdfLatin(item.name).toUpperCase().slice(0, isLarge ? 20 : 18), rx + 1.5, ty + rowH - 1.4);
+                pdf.setFont('helvetica', 'normal'); pdf.setTextColor(51, 65, 85);
+                pdf.text(sanitizePdfLatin(item.date).slice(0, isLarge ? 18 : 16), rx + halfW - 1.5, ty + rowH - 1.4, { align: 'right' });
+              }
+            }
+            ty += rowH;
+          }
+
+          // Exam Rules box
+          const sigZoneH = isLarge ? 20 : 15;
+          const rulesSpace = (cy + ch - sigZoneH - 2) - (ty + 1.5);
+          if (rulesText && rulesSpace >= 6) {
+            ty += 1.5;
+            pdf.setFillColor(255, 251, 235); pdf.setDrawColor(217, 119, 6); pdf.setLineWidth(0.2);
+            const rLines = pdf.splitTextToSize(`RULES: ${sanitizePdfLatin(rulesText)}`, ttW - 3).slice(0, isLarge ? 2 : 2);
+            const rBoxH = Math.min(rulesSpace, rLines.length * (isLarge ? 3.5 : 2.8) + 2.5);
+            pdf.rect(infoX, ty, ttW, rBoxH, 'FD');
+            pdf.setFont('helvetica', 'normal'); pdf.setTextColor(120, 53, 15); pdf.setFontSize(isLarge ? 6.4 : 5.0);
+            rLines.forEach((ln, li) => pdf.text(ln, infoX + 1.5, ty + (isLarge ? 3.2 : 2.5) + li * (isLarge ? 3.3 : 2.6)));
+          }
+
+          // Signatures + Stamp at bottom
+          const sigBaseY = cy + ch - 4.2;
+          const sigImgY = sigBaseY - (isLarge ? 11.5 : 8.5);
+          const sCols = isLarge ? 3 : 2;
+          const sColW = ttW / sCols;
+          if (state.config.schoolStamp) {
+            try { pdf.addImage(safePhotoSrc(state.config.schoolStamp), getImgFormatForPdf(state.config.schoolStamp), infoX + ttW - sColW + 2, sigImgY - 1, isLarge ? 11 : 8, isLarge ? 11 : 8, 'MEA_STAMP', 'NONE'); } catch (e) {}
+          }
+          if (state.config.sigPrincipal) {
+            try { pdf.addImage(safePhotoSrc(state.config.sigPrincipal), getImgFormatForPdf(state.config.sigPrincipal), infoX + ttW - sColW * 0.72, sigImgY, sColW * 0.65, isLarge ? 9 : 7, 'MEA_SIG_P', 'NONE'); } catch (e) {}
+          }
+          const sigNames = isLarge
+            ? ['Student Signature', sanitizePdfLatin(state.config.teacherName || 'Class Teacher'), sanitizePdfLatin(state.config.principalName || 'Principal')]
+            : ['Student Sign', 'Principal / Exam Incharge'];
+          pdf.setDrawColor(51, 65, 85); pdf.setLineWidth(0.25);
+          sigNames.forEach((lbl, si) => {
+            const scx = infoX + si * sColW + sColW / 2;
+            const lw = Math.min(sColW - 8, isLarge ? 36 : 30);
+            pdf.line(scx - lw / 2, sigBaseY - 3, scx + lw / 2, sigBaseY - 3);
+            pdf.setFont('helvetica', 'bold'); pdf.setTextColor(15, 23, 42); pdf.setFontSize(isLarge ? 6.8 : 5.4);
+            pdf.text(lbl.toUpperCase().slice(0, 24), scx, sigBaseY, { align: 'center' });
+          });
+        };
+
+        for (let i = 0; i < students.length; i += perPage) {
+          if (i > 0) pdf.addPage();
+          const chunk = students.slice(i, i + perPage);
+          if (perPage === 2) {
+            const cw = 190, ch = 134, mx = 10, my = 10, gapY = 9;
+            for (let k = 0; k < chunk.length; k++) {
+              await drawOneAdmitCard(chunk[k], mx, my + k * (ch + gapY), cw, ch, true);
+            }
+            // Scissor cut line
+            pdf.setDrawColor(148, 163, 184); pdf.setLineWidth(0.2);
+            if (typeof pdf.setLineDashPattern === 'function') pdf.setLineDashPattern([2, 2], 0);
+            pdf.line(6, ph / 2, pw - 6, ph / 2);
+            if (typeof pdf.setLineDashPattern === 'function') pdf.setLineDashPattern([], 0);
+          } else {
+            const cw = 93, ch = 134, mx = 9, my = 10, gx = 6, gy = 9;
+            for (let k = 0; k < chunk.length; k++) {
+              const col = k % 2, row = Math.floor(k / 2);
+              await drawOneAdmitCard(chunk[k], mx + col * (cw + gx), my + row * (ch + gy), cw, ch, false);
+            }
+            pdf.setDrawColor(148, 163, 184); pdf.setLineWidth(0.2);
+            if (typeof pdf.setLineDashPattern === 'function') pdf.setLineDashPattern([2, 2], 0);
+            pdf.line(6, ph / 2, pw - 6, ph / 2);
+            pdf.line(pw / 2, 6, pw / 2, ph - 6);
+            if (typeof pdf.setLineDashPattern === 'function') pdf.setLineDashPattern([], 0);
+          }
+        }
+        closeModal('modalAdmitCards');
+        pdf.save(`${getSafeFileBase(`Admit_Cards_${perPage}perA4`)}.pdf`);
+        showToast(`🎫 Vector Admit Cards PDF downloaded (${students.length} students · ${perPage}/A4)!`);
+      }
+
+      document.getElementById('btnDownloadAdmitPdf')?.addEventListener('click', buildVectorAdmitCardsPdf);
+
+      // --- B. PDF Table -> Direct Import (pdf.js) ---
+      var _pdfTableParsedRows = [];
+      var _pdfTableHeaders = [];
+
+      function openPdfTableImportModal() {
+        const subSel = document.getElementById('pdfTableSubjectSel');
+        if (subSel) {
+          subSel.innerHTML = (state.subjects || []).map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
+        }
+        openModal('modalPdfTableImport');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderPdfTablePreview() {
+        const headEl = document.getElementById('pdfTablePreviewHead');
+        const bodyEl = document.getElementById('pdfTablePreviewBody');
+        const mode = document.getElementById('pdfTableImportMode')?.value || 'marks';
+        const marksColIdx = Number(document.getElementById('pdfTableMarksColSel')?.value) || 0;
+        const btnConfirm = document.getElementById('btnConfirmPdfTableImport');
+        if (!headEl || !bodyEl) return;
+        const stuOpts = (state.students || []).map((s) => `<option value="${escapeHtml(s.id)}">Roll ${escapeHtml(s.roll || '-')} — ${escapeHtml(s.name || '')}</option>`).join('');
+        if (mode === 'marks') {
+          headEl.innerHTML = `<tr>
+            <th class="py-2 px-2 text-left">PDF Row (Roll / Name)</th>
+            <th class="py-2 px-2 text-left">Matched Student</th>
+            <th class="py-2 px-2 text-center w-24">Marks</th>
+          </tr>`;
+          bodyEl.innerHTML = _pdfTableParsedRows.map((r, idx) => {
+            const rawMarks = String(r.cells[marksColIdx] ?? '').trim();
+            const isMatched = Boolean(r.studentId);
+            return `<tr class="${isMatched ? 'bg-emerald-50/40' : 'bg-amber-50/50'}">
+              <td class="py-1.5 px-2 font-semibold text-slate-800">${escapeHtml(r.cells.slice(0, 3).join(' · '))}</td>
+              <td class="py-1.5 px-2">
+                <select data-pti-stu="${idx}" class="w-full px-2 py-1 rounded border ${isMatched ? 'border-emerald-300' : 'border-amber-400'} bg-white text-xs font-bold">
+                  <option value="">— Skip / Unmatched —</option>
+                  ${stuOpts}
+                </select>
+              </td>
+              <td class="py-1.5 px-2 text-center">
+                <input data-pti-val="${idx}" type="text" value="${escapeHtml(rawMarks)}" class="w-16 px-1.5 py-1 text-center font-bold border border-slate-300 rounded bg-white" />
+              </td>
+            </tr>`;
+          }).join('');
+          _pdfTableParsedRows.forEach((r, idx) => {
+            const sel = bodyEl.querySelector(`[data-pti-stu="${idx}"]`);
+            if (sel) sel.value = r.studentId || '';
+          });
+        } else {
+          headEl.innerHTML = `<tr>
+            <th class="py-2 px-2 text-left">Roll No.</th>
+            <th class="py-2 px-2 text-left">Student Name</th>
+            <th class="py-2 px-2 text-left">Father's Name</th>
+            <th class="py-2 px-2 text-center">Include</th>
+          </tr>`;
+          bodyEl.innerHTML = _pdfTableParsedRows.map((r, idx) => `
+            <tr>
+              <td class="py-1.5 px-2"><input data-pti-roll="${idx}" type="text" value="${escapeHtml(r.guessRoll)}" class="w-16 px-1.5 py-1 border border-slate-300 rounded bg-white font-bold" /></td>
+              <td class="py-1.5 px-2"><input data-pti-name="${idx}" type="text" value="${escapeHtml(r.guessName)}" class="w-full px-2 py-1 border border-slate-300 rounded bg-white font-bold" /></td>
+              <td class="py-1.5 px-2"><input data-pti-father="${idx}" type="text" value="${escapeHtml(r.guessFather)}" class="w-full px-2 py-1 border border-slate-300 rounded bg-white" /></td>
+              <td class="py-1.5 px-2 text-center"><input data-pti-inc="${idx}" type="checkbox" checked class="rounded border-slate-300 text-indigo-600" /></td>
+            </tr>`).join('');
+        }
+        if (btnConfirm) btnConfirm.disabled = _pdfTableParsedRows.length === 0;
+      }
+
+      async function parsePdfTableFile(file) {
+        const statusEl = document.getElementById('pdfTableFileStatus');
+        if (!file) return;
+        if (statusEl) statusEl.textContent = 'Reading PDF table with pdf.js...';
+        try {
+          if (typeof ensurePdfJsLoaded === 'function') await ensurePdfJsLoaded();
+          if (typeof pdfjsLib === 'undefined') throw new Error('pdf.js load nahi ho paya (internet check karein).');
+          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
+          const allRows = [];
+          for (let p = 1; p <= Math.min(pdf.numPages, 25); p++) {
+            const page = await pdf.getPage(p);
+            const tc = await page.getTextContent();
+            const items = (tc.items || []).filter((it) => it && String(it.str || '').trim());
+            const lineBuckets = [];
+            items.forEach((it) => {
+              const x = Number(it.transform && it.transform[4]) || 0;
+              const y = Number(it.transform && it.transform[5]) || 0;
+              const txt = String(it.str).trim();
+              let bucket = lineBuckets.find((b) => Math.abs(b.y - y) <= 4.5);
+              if (!bucket) { bucket = { y, items: [] }; lineBuckets.push(bucket); }
+              bucket.items.push({ x, txt });
+            });
+            lineBuckets.sort((a, b) => b.y - a.y);
+            lineBuckets.forEach((b) => {
+              b.items.sort((a, c) => a.x - c.x);
+              const cells = [];
+              b.items.forEach((it) => {
+                if (cells.length && (it.x - cells[cells.length - 1].endX) < 12) {
+                  cells[cells.length - 1].txt += ' ' + it.txt;
+                  cells[cells.length - 1].endX = it.x + it.txt.length * 4.5;
+                } else {
+                  cells.push({ txt: it.txt, endX: it.x + it.txt.length * 4.5 });
+                }
+              });
+              const rowArr = cells.map((c) => c.txt.trim()).filter(Boolean);
+              if (rowArr.length >= 2) allRows.push(rowArr);
+            });
+          }
+          // Filter out obvious header/title lines, keep data rows
+          const skipRe = /^(MAYURAKSHI|OFFICIAL|RESULT|SESSION|CLASS|ROLL|SR\.?\s*NO|STUDENT\s*NAME|S\.?\s*NO|TOTAL\s*STUDENTS)/i;
+          const dataRows = allRows.filter((r) => !skipRe.test(r[0]) && r.length >= 2);
+          if (!dataRows.length) {
+            if (statusEl) statusEl.textContent = '⚠️ Is PDF me koi structured table row detect nahi hui (agar scanned photo PDF hai to AI Scan Marks use karein).';
+            return;
+          }
+          const maxCols = Math.min(12, Math.max(...dataRows.map((r) => r.length)));
+          _pdfTableHeaders = Array.from({ length: maxCols }, (_, i) => `Column ${i + 1}`);
+          const colSel = document.getElementById('pdfTableMarksColSel');
+          if (colSel) {
+            colSel.innerHTML = _pdfTableHeaders.map((h, i) => `<option value="${i}">${h} (e.g. ${escapeHtml(String(dataRows[0][i] || '-').slice(0, 14))})</option>`).join('');
+            // Auto-select last numeric-looking column
+            let bestCol = maxCols - 1;
+            for (let c = maxCols - 1; c >= 1; c--) {
+              const numHits = dataRows.slice(0, 10).filter((r) => /^\d+(\.\d+)?$|^AB$/i.test(String(r[c] || '').trim())).length;
+              if (numHits >= Math.min(3, dataRows.length)) { bestCol = c; break; }
+            }
+            colSel.value = String(bestCol);
+          }
+          const normStr = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
+          _pdfTableParsedRows = dataRows.map((cells) => {
+            const c0 = String(cells[0] || '').trim();
+            const c1 = String(cells[1] || '').trim();
+            const c2 = String(cells[2] || '').trim();
+            const guessRoll = /^\d{1,5}$/.test(c0) ? c0 : (/^\d{1,5}$/.test(c1) ? c1 : '');
+            const guessName = /^\d{1,5}$/.test(c0) ? c1 : c0;
+            const guessFather = /^\d{1,5}$/.test(c0) ? (c2 && !/^\d+(\.\d+)?$/.test(c2) ? c2 : '') : (c1 && !/^\d+(\.\d+)?$/.test(c1) ? c1 : '');
+            let matchedSt = null;
+            if (guessRoll) {
+              matchedSt = (state.students || []).find((s) => String(parseInt(s.roll, 10)) === String(parseInt(guessRoll, 10)));
+            }
+            if (!matchedSt && guessName.length >= 3) {
+              const gn = normStr(guessName);
+              matchedSt = (state.students || []).find((s) => normStr(s.name) === gn || normStr(s.name).startsWith(gn));
+            }
+            return { cells, guessRoll, guessName, guessFather, studentId: matchedSt ? matchedSt.id : '' };
+          });
+          if (statusEl) statusEl.textContent = `✓ ${file.name} — ${_pdfTableParsedRows.length} table rows extracted (${_pdfTableParsedRows.filter((r) => r.studentId).length} auto-matched).`;
+          document.getElementById('pdfTableControlsWrap')?.classList.remove('hidden');
+          document.getElementById('pdfTablePreviewWrap')?.classList.remove('hidden');
+          renderPdfTablePreview();
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `⚠️ ${err.message || 'PDF read failed'}`;
+          showToast(err.message || 'PDF table read failed', 'error');
+        }
+      }
+
+      (function bindPdfTableImportEvents() {
+        document.getElementById('btnMarksImportPdfTable')?.addEventListener('click', openPdfTableImportModal);
+        document.getElementById('btnPickPdfTableFile')?.addEventListener('click', () => {
+          const inp = document.getElementById('pdfTableFileInput');
+          if (inp) { inp.value = ''; inp.click(); }
+        });
+        document.getElementById('pdfTableFileInput')?.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (f) parsePdfTableFile(f);
+        });
+        document.getElementById('pdfTableImportMode')?.addEventListener('change', (e) => {
+          const isMarks = e.target.value === 'marks';
+          document.getElementById('pdfTableSubWrap')?.classList.toggle('hidden', !isMarks);
+          document.getElementById('pdfTableExamWrap')?.classList.toggle('hidden', !isMarks);
+          document.getElementById('pdfTableColWrap')?.classList.toggle('hidden', !isMarks);
+          renderPdfTablePreview();
+        });
+        document.getElementById('pdfTableMarksColSel')?.addEventListener('change', renderPdfTablePreview);
+        document.getElementById('pdfTablePreviewBody')?.addEventListener('change', (e) => {
+          const sel = e.target.closest('[data-pti-stu]');
+          if (sel) {
+            const idx = Number(sel.dataset.ptiStu);
+            if (_pdfTableParsedRows[idx]) _pdfTableParsedRows[idx].studentId = sel.value;
+          }
+        });
+        document.getElementById('btnConfirmPdfTableImport')?.addEventListener('click', () => {
+          const mode = document.getElementById('pdfTableImportMode')?.value || 'marks';
+          const bodyEl = document.getElementById('pdfTablePreviewBody');
+          if (!bodyEl || !_pdfTableParsedRows.length) return;
+          const nowTs = (typeof syncedNow === 'function') ? syncedNow() : Date.now();
+          if (mode === 'marks') {
+            const subId = document.getElementById('pdfTableSubjectSel')?.value || '';
+            const examKey = document.getElementById('pdfTableExamSel')?.value || 'hyW';
+            if (!subId) { showToast('Target Subject select karein.', 'error'); return; }
+            const pat = getPattern();
+            const maxM = (typeof getAiExamMaxMarks === 'function') ? getAiExamMaxMarks(examKey, pat) : 100;
+            const writes = [];
+            _pdfTableParsedRows.forEach((r, idx) => {
+              const sid = bodyEl.querySelector(`[data-pti-stu="${idx}"]`)?.value || '';
+              const raw = (bodyEl.querySelector(`[data-pti-val="${idx}"]`)?.value || '').trim();
+              if (!sid || !raw) return;
+              const st = (state.students || []).find((s) => s.id === sid);
+              if (!st) return;
+              const up = raw.toUpperCase();
+              const val = (up === 'AB' || up === 'ABS' || up === 'ABSENT') ? 'AB' : normalizeMark(raw, maxM);
+              if (val) writes.push({ st, val });
+            });
+            if (!writes.length) { showToast('Koi valid matched marks row nahi mili.', 'info'); return; }
+            if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('PDF Table Marks Import', { tab: 'marks' });
+            writes.forEach(({ st, val }) => {
+              const m = ensureSubjectMarks(st, subId);
+              m[examKey] = val;
+              if (!m._fts || typeof m._fts !== 'object') m._fts = {};
+              m._fts[examKey] = nowTs;
+              m._ts = nowTs;
+              st.updatedAt = nowTs;
+            });
+            saveState();
+            renderAll();
+            closeModal('modalPdfTableImport');
+            showToast(`📄 PDF Table se ${writes.length} students ke marks fill ho gaye!`);
+          } else {
+            const toAdd = [];
+            _pdfTableParsedRows.forEach((r, idx) => {
+              const inc = bodyEl.querySelector(`[data-pti-inc="${idx}"]`)?.checked;
+              if (!inc) return;
+              const name = (bodyEl.querySelector(`[data-pti-name="${idx}"]`)?.value || '').trim().toUpperCase();
+              if (!name) return;
+              const roll = (bodyEl.querySelector(`[data-pti-roll="${idx}"]`)?.value || '').trim();
+              const father = (bodyEl.querySelector(`[data-pti-father="${idx}"]`)?.value || '').trim().toUpperCase();
+              toAdd.push({ roll, name, father });
+            });
+            if (!toAdd.length) { showToast('Add karne ke liye koi student row selected nahi hai.', 'info'); return; }
+            if (typeof pushUndoSnapshot === 'function') pushUndoSnapshot('PDF Table Students Import', { tab: 'students' });
+            toAdd.forEach((item, idx) => {
+              const nextRoll = item.roll || String((state.students || []).length + 1);
+              state.students.push({
+                id: 'stu_pdf_' + nowTs + '_' + idx,
+                roll: nextRoll,
+                sr: '',
+                nic: '',
+                name: item.name,
+                father: item.father,
+                mother: '',
+                dob: '',
+                mobile: '',
+                address: 'MALWARA (R), JALORE',
+                attendance: '',
+                marks: {},
+                updatedAt: nowTs
+              });
+            });
+            saveState();
+            renderAll();
+            closeModal('modalPdfTableImport');
+            showToast(`📄 PDF Table se ${toAdd.length} naye students class me add ho gaye!`);
+          }
+        });
+      })();
+
 
 })();
 </script>
